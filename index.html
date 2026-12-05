@@ -40,7 +40,6 @@
       position: relative;
     }
 
-    /* Неоновый фиолетово-синий фон как на фото */
     .bg-aurora-layer {
       position: fixed;
       inset: 0;
@@ -320,7 +319,6 @@
       margin-bottom: 0;
     }
 
-    /* Строка поиска игр и товаров в стиле фото */
     .search-box-wrap {
       position: relative;
       min-width: 260px;
@@ -390,7 +388,6 @@
       gap: 8px;
     }
 
-    /* Главный рекламный баннер как на фото */
     .hero-banner {
       position: relative;
       width: 100%;
@@ -483,7 +480,6 @@
       box-shadow: 0 0 26px rgba(192, 132, 252, 0.8);
     }
 
-    /* Сетка игр с неоновой рамкой и кнопкой «Купить» как на фото */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -535,17 +531,6 @@
       color: #ffffff;
     }
 
-    .game-badge {
-      font-size: 0.72rem;
-      background: rgba(168, 85, 247, 0.18);
-      color: var(--ice-blue);
-      padding: 2px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      display: inline-block;
-      font-weight: 600;
-    }
-
     .game-card-buy-btn {
       width: 100%;
       background: linear-gradient(90deg, #4f46e5, #8b5cf6);
@@ -567,7 +552,6 @@
       color: #facc15;
     }
 
-    /* Полоса преимуществ как внизу фото */
     .trust-strip {
       margin-top: 2rem;
       background: linear-gradient(90deg, rgba(24, 11, 58, 0.92), rgba(38, 15, 84, 0.92), rgba(20, 10, 52, 0.92));
@@ -1282,7 +1266,6 @@
 </head>
 <body>
 
-  <!-- Динамический неоново-фиолетовый фон -->
   <div class="bg-aurora-layer" aria-hidden="true">
     <div class="aurora-blob blob-1"></div>
     <div class="aurora-blob blob-2"></div>
@@ -1321,7 +1304,6 @@
   </header>
 
   <div class="container">
-    <!-- 1. ГЛАВНАЯ -->
     <section id="sec-main" class="page-section active">
       <div class="hero-banner">
         <div class="banner-slide active" id="main-banner-slide" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=85');">
@@ -1341,7 +1323,7 @@
           <div class="banner-content">
             <span class="banner-tag"><i class="fa-solid fa-trophy"></i> ИГРОВЫЕ ТУРНИРЫ</span>
             <div class="banner-title">УЧАСТВУЙ И ВЫИГРЫВАЙ TJS</div>
-            <div class="banner-desc">Принимай участие в турнирах по Free Fire и PUBG Mobile!</div>
+            <div class="banner-desc">Принимай участие в турнирах по Free Fire, PUBG Mobile, Clash of Clans и Clash Royale!</div>
             <button type="button" class="banner-cta-btn" onclick="switchTab('tournaments')">
               Смотреть турниры &rsaquo;
             </button>
@@ -1361,7 +1343,6 @@
       <div class="games-grid" id="main-popular-games"></div>
       <div class="matched-products-panel" id="main-matched-products" style="display:none;"></div>
 
-      <!-- Полоса преимуществ как внизу фото -->
       <div class="trust-strip">
         <div class="trust-item">
           <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -1394,7 +1375,6 @@
       </div>
     </section>
 
-    <!-- 2. ИГРЫ -->
     <section id="sec-games" class="page-section">
       <div class="section-header-row">
         <div class="section-title"><i class="fa-solid fa-gamepad" style="color:#c084fc;"></i> Каталог Игр</div>
@@ -1409,7 +1389,6 @@
       <div class="matched-products-panel" id="games-matched-products" style="display:none;"></div>
     </section>
 
-    <!-- 3. ПРОДАЖА АККАУНТОВ -->
     <section id="sec-accounts" class="page-section">
       <div class="section-title"><i class="fa-solid fa-shopping-cart" style="color:#c084fc;"></i> Продажа Игровых Аккаунтов</div>
       <div class="account-layout">
@@ -1431,11 +1410,11 @@
             </div>
             <div class="form-group">
               <label>Уровень / Ранг</label>
-              <input type="text" id="acc-level" placeholder="Например: 65 lvl / Героический" required>
+              <input type="text" id="acc-level" placeholder="Например: TH15 / 65 lvl / Героический" required>
             </div>
             <div class="form-group">
               <label>Описание аккаунта</label>
-              <textarea id="acc-desc" rows="3" placeholder="Скины, пропуска, привязки..." required></textarea>
+              <textarea id="acc-desc" rows="3" placeholder="Скины, пропуска, ратуша, кубки, привязки..." required></textarea>
             </div>
             <div class="form-group">
               <label>Цена (TJS / сомони)</label>
@@ -1449,13 +1428,11 @@
       </div>
     </section>
 
-    <!-- 4. ТУРНИРЫ -->
     <section id="sec-tournaments" class="page-section">
       <div class="section-title"><i class="fa-solid fa-trophy" style="color:#f472b6;"></i> Киберспортивные Турниры</div>
       <div class="tournaments-grid" id="tournaments-display-grid"></div>
     </section>
 
-    <!-- 5. ТОП ДОНАТЕРОВ -->
     <section id="sec-top" class="page-section">
       <div class="section-title"><i class="fa-solid fa-medal" style="color:#ffd700;"></i> Топ Донатеров</div>
       <div class="top-tabs">
@@ -1465,7 +1442,6 @@
       <div class="leaderboard" id="leaderboard-list"></div>
     </section>
 
-    <!-- 6. ОТЗЫВЫ -->
     <section id="sec-reviews" class="page-section">
       <div class="section-title"><i class="fa-solid fa-comments" style="color:#c084fc;"></i> Отзывы Покупателей</div>
       <div class="reviews-layout">
@@ -1492,7 +1468,6 @@
       </div>
     </section>
 
-    <!-- 7. КОМПАКТНЫЙ ЛИЧНЫЙ КАБИНЕТ -->
     <section id="sec-cabinet" class="page-section">
       <div class="section-title"><i class="fa-solid fa-id-badge" style="color:#c084fc;"></i> Личный Кабинет</div>
       <div class="cabinet-compact-grid">
@@ -1505,8 +1480,8 @@
             </div>
           </div>
           <div class="form-group" style="margin-bottom:0.6rem;">
-            <label>Ваш игровой ID / Nickname</label>
-            <input type="text" id="cabinet-game-id" placeholder="Например: 84920481">
+            <label>Ваш игровой ID / Nickname / Player Tag</label>
+            <input type="text" id="cabinet-game-id" placeholder="Например: 84920481 или #2PP9Q8L">
           </div>
           <button type="button" class="btn-submit" onclick="saveCabinetGameId()"><i class="fa-solid fa-check"></i> Сохранить ID</button>
         </div>
@@ -1522,13 +1497,12 @@
       </div>
     </section>
 
-    <!-- 8. АДМИНКА -->
     <section id="sec-admin" class="page-section">
       <div class="section-title"><i class="fa-solid fa-user-shield" style="color:var(--red-color);"></i> Панель Главного Администратора</div>
 
       <div class="admin-grid">
         <div class="admin-card">
-          <h3><i class="fa-solid fa-gamepad"></i> Добавить Новую Игру</h3>
+          <h3><i class="fa-solid fa-gamepad"></i> Добавить Новую Игру (для всех)</h3>
           <form onsubmit="handleAddGameAdmin(event)" style="margin-top:10px;">
             <div class="form-group">
               <label>ID игры (латиницей, например: codm)</label>
@@ -1539,7 +1513,7 @@
               <input type="text" id="admin-game-name" placeholder="Call of Duty Mobile" required>
             </div>
             <div class="form-group">
-              <label>Валюта / Подпись (например: CP / Пропуска)</label>
+              <label>Валюта / Подпись (например: CP / Пропуска / Gems)</label>
               <input type="text" id="admin-game-currency" placeholder="CP / Пропуска" required>
             </div>
             <div class="form-group">
@@ -1556,7 +1530,7 @@
         </div>
 
         <div class="admin-card">
-          <h3><i class="fa-solid fa-cart-plus"></i> Добавить Товар в Игру</h3>
+          <h3><i class="fa-solid fa-cart-plus"></i> Добавить Товар с Фото в Игру (для всех)</h3>
           <form onsubmit="handleAddProductAdmin(event)" style="margin-top:10px;">
             <div class="form-group">
               <label>Выберите игру</label>
@@ -1567,8 +1541,8 @@
               <select id="admin-prod-cat" required></select>
             </div>
             <div class="form-group">
-              <label>Название товара (UC, Ваучер, Алмазы, Прокачка и т.д.)</label>
-              <input type="text" id="admin-prod-name" placeholder="Например: 325 UC / Ваучер / 310 Алмазов" required>
+              <label>Название товара (UC, Алмазы, Gems, Gold Pass и т.д.)</label>
+              <input type="text" id="admin-prod-name" placeholder="Например: 325 UC / 500 Gems / Gold Pass" required>
             </div>
             <div class="form-group">
               <label>Цена (TJS / сомони)</label>
@@ -1595,12 +1569,12 @@
               <select id="admin-cat-game" required></select>
             </div>
             <div class="form-group">
-              <label>ID категории (англ, например: vouchers или leveling)</label>
-              <input type="text" id="admin-cat-id" placeholder="например: leveling" required>
+              <label>ID категории (англ, например: vouchers или passes)</label>
+              <input type="text" id="admin-cat-id" placeholder="например: passes" required>
             </div>
             <div class="form-group">
-              <label>Название категории (например: Ваучеры, Прокачка)</label>
-              <input type="text" id="admin-cat-title" placeholder="например: Прокачка" required>
+              <label>Название категории (например: Ваучеры, Пропуска)</label>
+              <input type="text" id="admin-cat-title" placeholder="например: Пропуска" required>
             </div>
             <button type="submit" class="btn-submit" style="background:linear-gradient(90deg,#4f46e5,#8b5cf6); color:white;"><i class="fa-solid fa-plus"></i> Добавить Категорию</button>
           </form>
@@ -1615,7 +1589,7 @@
             </div>
             <div class="form-group">
               <label>Название турнира</label>
-              <input type="text" id="admin-tourn-title" placeholder="Free Fire Solo Cup" required>
+              <input type="text" id="admin-tourn-title" placeholder="Clash Royale / Free Fire Cup" required>
             </div>
             <div class="form-group">
               <label>Картинка турнира (ссылка или из галереи)</label>
@@ -1693,7 +1667,6 @@
     </section>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ИГРЫ -->
   <div class="modal-overlay" id="game-modal">
     <div class="modal-game-box">
       <button type="button" class="modal-close" onclick="closeGameModal()">&times;</button>
@@ -1704,8 +1677,8 @@
         <div class="player-id-box">
           <i class="fa-solid fa-id-card" style="font-size:1.5rem; color:#c084fc;"></i>
           <div style="flex:1;">
-            <label style="display:block; font-size:0.8rem; color:var(--text-muted);">Игровой ID / Nickname</label>
-            <input type="text" id="modal-player-id" placeholder="Введите ваш ID игрока (Например: 84920481)" style="background:none; border:none; color:white; font-size:1.05rem; width:100%; outline:none; font-weight:bold;">
+            <label style="display:block; font-size:0.8rem; color:var(--text-muted);">Игровой ID / Nickname / Tag</label>
+            <input type="text" id="modal-player-id" placeholder="Введите ваш ID игрока (Например: 84920481 или #2PP9Q8L)" style="background:none; border:none; color:white; font-size:1.05rem; width:100%; outline:none; font-weight:bold;">
           </div>
         </div>
 
@@ -1715,7 +1688,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО АККАУНТА, КОММЕНТАРИЕВ И ПОКУПКИ -->
   <div class="modal-overlay" id="account-modal">
     <div class="modal-game-box">
       <button type="button" class="modal-close" onclick="closeAccountModal()">&times;</button>
@@ -1753,7 +1725,6 @@
     </div>
   </div>
 
-  <!-- НИЖНИЙ БЛОК С ОПЛАТОЙ ТАДЖИКИСТАНА И ПОДДЕРЖКОЙ -->
   <footer>
     <div class="footer-inner">
       <div class="payment-guide-box">
@@ -1762,8 +1733,8 @@
           Как оплатить и задонатить в Таджикистане (TJS)
         </div>
         <p class="payment-guide-text">
-          1. Откройте нужную игру, выберите категорию (Алмазы, Ваучеры, Пропуска, Прокачка, UC и др.) и нужный пакет в <b>TJS (сомони)</b>.<br>
-          2. Укажите ваш <b>Игровой ID / Nickname</b> и нажмите <b>«Купить»</b> — откроется чат в Telegram с готовой заявкой.<br>
+          1. Откройте нужную игру, выберите категорию (Валюта, Ваучеры / Пропуска, Прокачка, UC, Алмазы, Gems и др.) и нужный пакет в <b>TJS (сомони)</b>.<br>
+          2. Укажите ваш <b>Игровой ID / Nickname / Tag</b> и нажмите <b>«Купить»</b> — откроется чат в Telegram с готовой заявкой.<br>
           3. Переведите сумму через удобный платёжный способ Таджикистана и отправьте скриншот чека оператору для зачисления.
         </p>
 
@@ -1814,17 +1785,18 @@
     </div>
   </footer>
 
-  <!-- ОСНОВНОЙ UI И ЛОГИКА СТРАНИЦЫ -->
   <script>
     const BASE_GAMES = [
       { id: "freefire", name: "Free Fire", currency: "Алмазы", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=85" },
       { id: "pubg", name: "PUBG Mobile", currency: "UC", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=85" },
+      { id: "clashofclans", name: "Clash of Clans", currency: "Gems / Gold Pass", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85" },
+      { id: "clashroyale", name: "Clash Royale", currency: "Gems / Pass Royale", img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&w=700&q=85" },
       { id: "tgstars", name: "Telegram Stars", currency: "Купить / Premium", img: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=700&q=85" },
       { id: "steam", name: "Пополнение Steam", currency: "Баланс / Ключи", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=700&q=85" },
       { id: "mlbb", name: "Mobile Legends", currency: "Diamonds", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=85" },
       { id: "standoff2", name: "Standoff 2", currency: "Gold", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=700&q=85" },
-      { id: "brawlstars", name: "Brawl Stars", currency: "Gems", img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&w=700&q=85" },
-      { id: "genshin", name: "Genshin Impact", currency: "Кристаллы", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85" }
+      { id: "brawlstars", name: "Brawl Stars", currency: "Gems", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=85" },
+      { id: "genshin", name: "Genshin Impact", currency: "Кристаллы", img: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=700&q=85" }
     ];
 
     const DEFAULT_CATEGORIES = [
@@ -1834,20 +1806,42 @@
     ];
 
     const DEFAULT_PRODUCTS = [
-      { id: "p1", gameId: "freefire", cat: "currency", name: "100 Алмазов", price: 12, img: "" },
-      { id: "p2", gameId: "freefire", cat: "currency", name: "310 Алмазов", price: 34, img: "" },
-      { id: "p3", gameId: "freefire", cat: "currency", name: "520 Алмазов", price: 55, img: "" },
-      { id: "p4", gameId: "freefire", cat: "vouchers", name: "Недельный ваучер", price: 22, img: "" },
-      { id: "p5", gameId: "freefire", cat: "vouchers", name: "Месячный ваучер", price: 95, img: "" },
-      { id: "p6", gameId: "pubg", cat: "currency", name: "60 UC", price: 11, img: "" },
-      { id: "p7", gameId: "pubg", cat: "currency", name: "325 UC", price: 54, img: "" },
-      { id: "p8", gameId: "tgstars", cat: "currency", name: "100 Stars", price: 18, img: "" },
-      { id: "p9", gameId: "tgstars", cat: "vouchers", name: "Telegram Premium 1 мес", price: 45, img: "" },
-      { id: "p10", gameId: "steam", cat: "currency", name: "Пополнение Steam 50 TJS", price: 53, img: "" },
-      { id: "p11", gameId: "mlbb", cat: "currency", name: "86 Diamonds", price: 15, img: "" },
-      { id: "p12", gameId: "standoff2", cat: "currency", name: "100 Gold", price: 14, img: "" },
-      { id: "p13", gameId: "brawlstars", cat: "currency", name: "30 Gems", price: 18, img: "" },
-      { id: "p14", gameId: "genshin", cat: "currency", name: "60 Кристаллов", price: 11, img: "" }
+      { id: "p1", gameId: "freefire", cat: "currency", name: "100 Алмазов", price: 12, img: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=500&q=80" },
+      { id: "p2", gameId: "freefire", cat: "currency", name: "310 Алмазов", price: 34, img: "https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?auto=format&fit=crop&w=500&q=80" },
+      { id: "p3", gameId: "freefire", cat: "currency", name: "520 Алмазов", price: 55, img: "https://images.unsplash.com/photo-1614680376739-414d95ff43df?auto=format&fit=crop&w=500&q=80" },
+      { id: "p4", gameId: "freefire", cat: "vouchers", name: "Недельный ваучер", price: 22, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80" },
+      { id: "p5", gameId: "freefire", cat: "vouchers", name: "Месячный ваучер", price: 95, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p6", gameId: "pubg", cat: "currency", name: "60 UC", price: 11, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=500&q=80" },
+      { id: "p7", gameId: "pubg", cat: "currency", name: "325 UC", price: 54, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=500&q=80" },
+      { id: "p8", gameId: "pubg", cat: "currency", name: "660 UC", price: 105, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=500&q=80" },
+      { id: "p9", gameId: "pubg", cat: "vouchers", name: "Royale Pass", price: 85, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p10", gameId: "clashofclans", cat: "currency", name: "500 Gems (Кристаллов)", price: 58, img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" },
+      { id: "p11", gameId: "clashofclans", cat: "currency", name: "1200 Gems (Кристаллов)", price: 118, img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" },
+      { id: "p12", gameId: "clashofclans", cat: "vouchers", name: "Gold Pass (Золотой пропуск)", price: 78, img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p13", gameId: "clashroyale", cat: "currency", name: "80 Gems (Кристаллов)", price: 14, img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&w=500&q=80" },
+      { id: "p14", gameId: "clashroyale", cat: "currency", name: "500 Gems (Кристаллов)", price: 58, img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&w=500&q=80" },
+      { id: "p15", gameId: "clashroyale", cat: "vouchers", name: "Pass Royale Diamond", price: 125, img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p16", gameId: "tgstars", cat: "currency", name: "100 Stars", price: 18, img: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=500&q=80" },
+      { id: "p17", gameId: "tgstars", cat: "vouchers", name: "Telegram Premium 1 мес", price: 45, img: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p18", gameId: "steam", cat: "currency", name: "Пополнение Steam 50 TJS", price: 53, img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=500&q=80" },
+      { id: "p19", gameId: "steam", cat: "currency", name: "Пополнение Steam 100 TJS", price: 105, img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p20", gameId: "mlbb", cat: "currency", name: "86 Diamonds", price: 15, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80" },
+      { id: "p21", gameId: "mlbb", cat: "currency", name: "172 Diamonds", price: 29, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p22", gameId: "standoff2", cat: "currency", name: "100 Gold", price: 14, img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=500&q=80" },
+      { id: "p23", gameId: "standoff2", cat: "currency", name: "500 Gold", price: 65, img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p24", gameId: "brawlstars", cat: "currency", name: "30 Gems", price: 18, img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80" },
+      { id: "p25", gameId: "brawlstars", cat: "vouchers", name: "Brawl Pass Plus", price: 105, img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80" },
+
+      { id: "p26", gameId: "genshin", cat: "currency", name: "60 Кристаллов", price: 11, img: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=500&q=80" },
+      { id: "p27", gameId: "genshin", cat: "vouchers", name: "Благословение Луны", price: 52, img: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=500&q=80" }
     ];
 
     window.allGames = [...BASE_GAMES];
@@ -2107,7 +2101,11 @@
       const playerId = (document.getElementById("modal-player-id")?.value || "").trim() || "не указан";
       localStorage.setItem("donat_tj_game_id", playerId);
       const msg = encodeURIComponent(
-        `Здравствуйте! Хочу купить в DONAT SHOP TJ:\nИгра: ${gameName}\nТовар: ${prodName}\nЦена: ${price} TJS\nМой ID / Nick: ${playerId}`
+        `Здравствуйте! Хочу купить в DONAT SHOP TJ:
+Игра: ${gameName}
+Товар: ${prodName}
+Цена: ${price} TJS
+Мой ID / Nick: ${playerId}`
       );
       window.open(`https://t.me/protocol_x7?text=${msg}`, "_blank", "noopener,noreferrer");
     }
@@ -2489,7 +2487,6 @@
     });
   </script>
 
-  <!-- FIREBASE SDK v11.6.0 — ПОЛНЫЙ РАБОЧИЙ БЛОК -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
