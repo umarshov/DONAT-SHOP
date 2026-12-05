@@ -320,9 +320,9 @@
     }
 
     .btn-ghost {
-      background: rgba(30, 12, 18, 0.9);
+      background: rgba(16, 8, 14, 0.86);
       color: #ffffff;
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.42);
       border-radius: 9px;
       padding: 0.44rem 0.75rem;
       font-weight: 700;
@@ -342,64 +342,47 @@
 
     .hero-showcase {
       position: relative;
-      min-height: 270px;
+      min-height: 295px;
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
       background-color: #16070d;
-      background-size: cover;
-      background-position: center;
-      padding: 1.6rem 1.85rem;
+      padding: 1.2rem 1.4rem;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      display: block;
+    }
+
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(10, 4, 7, 0.92) 0%, rgba(127, 29, 29, 0.42) 55%, rgba(10, 4, 7, 0.88) 100%);
-      z-index: 0;
+      background: linear-gradient(180deg, rgba(10, 4, 14, 0.06) 0%, rgba(10, 4, 14, 0.14) 62%, rgba(10, 4, 14, 0.78) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 540px;
-    }
-
-    .hero-tag {
-      display: inline-flex;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(239, 68, 68, 0.24);
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      color: #fca5a5;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .hero-title {
-      font-size: 2.15rem;
-      font-weight: 900;
-      line-height: 1.08;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
-    }
-
-    .hero-title span { color: #ef4444; }
-
-    .hero-desc {
-      color: #e8dce0;
-      font-size: 0.9rem;
-      margin: 0.6rem 0 1rem;
-      line-height: 1.45;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .section-box {
@@ -801,6 +784,7 @@
       .main-shell { grid-template-columns: 1fr; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
+      .hero-showcase { min-height: 220px; }
     }
   </style>
 </head>
@@ -868,21 +852,15 @@
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
         <section class="hero-showcase" id="promo-banner">
+          <img id="banner-bg-img" class="hero-bg-img" src="" alt="DONAT SHOP TJ">
           <div class="hero-overlay"></div>
           <div class="hero-content">
-            <span class="hero-tag" id="banner-tag">🔥 Free Fire &amp; PUBG Mobile</span>
-            <h1 class="hero-title" id="banner-title">DONAT SHOP TJ</h1>
-            <p class="hero-desc" id="banner-desc">
-              Выберите игру в каталоге, откройте категории товаров и оформите заказ через поддержку.
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-red" onclick="scrollToCatalog()">
-                Перейти в каталог →
-              </button>
-              <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
-                🖼 Реклама и товары
-              </button>
-            </div>
+            <button type="button" class="btn-red" onclick="scrollToCatalog()">
+              Перейти в каталог →
+            </button>
+            <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
+              🖼 Реклама и товары
+            </button>
           </div>
         </section>
 
@@ -1075,21 +1053,11 @@
         <div class="form-row-2">
           <div>
             <label class="label-dark">Ссылка на фото баннера</label>
-            <input type="text" id="banner-url-input" class="input-dark" placeholder="file:///... или https://...">
+            <input type="text" id="banner-url-input" class="input-dark" placeholder="https://... или файл">
           </div>
           <div>
             <label class="label-dark">Загрузить фото из галереи</label>
             <input type="file" id="banner-file-input" class="input-dark" accept="image/*" onchange="handleBannerFile(event)">
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div>
-            <label class="label-dark">Заголовок баннера</label>
-            <input type="text" id="banner-title-input" class="input-dark" value="DONAT SHOP TJ">
-          </div>
-          <div>
-            <label class="label-dark">Текст баннера</label>
-            <input type="text" id="banner-desc-input" class="input-dark" value="Быстрый донат и аккаунты по всем играм.">
           </div>
         </div>
         <button type="button" class="btn-red" onclick="saveBannerSettings()">✓ Сохранить рекламу</button>
@@ -1243,9 +1211,8 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v3';
-    const DEFAULT_BANNER_PHOTO = 'file:///C:/Users/akhme/Pictures/8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
-    const FALLBACK_BANNER_PHOTO = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v4';
+    const HERO_BANNER_IMAGE = '8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
 
     const _TG_SUPPORT = [
       atob('cHJvdG9jb2xfeDc='),
@@ -1281,12 +1248,7 @@
           subcats: Array.isArray(g.subcats) ? g.subcats : ['Все'],
           items: Array.isArray(g.items) ? g.items : []
         })) : DEFAULT_GAMES.map(g => ({ ...g, items: [] })),
-        banner: (raw && raw.banner) ? raw.banner : {
-          tag: 'Free Fire & PUBG Mobile',
-          title: 'DONAT SHOP TJ',
-          desc: 'Выберите игру в каталоге, откройте категории товаров и оформите заказ через поддержку.',
-          img: DEFAULT_BANNER_PHOTO
-        },
+        bannerImg: (raw && raw.bannerImg) || HERO_BANNER_IMAGE,
         reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
         accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
         donators: Array.isArray(raw && raw.donators) ? raw.donators : [],
@@ -1311,7 +1273,7 @@
     async function syncToFirebase() {
       const payload = {
         games: state.games,
-        banner: state.banner,
+        bannerImg: state.bannerImg,
         reviews: state.reviews,
         accounts: state.accounts,
         donators: state.donators
@@ -1334,6 +1296,7 @@
           state = normalizeState({
             ...state,
             ...remote,
+            bannerImg: remote.bannerImg || state.bannerImg || HERO_BANNER_IMAGE,
             googleUser: state.googleUser
           });
           saveLocalState();
@@ -1395,25 +1358,16 @@
     }
 
     function applyBanner() {
-      const b = state.banner;
-      const box = document.getElementById('promo-banner');
-      const src = b.img || DEFAULT_BANNER_PHOTO;
-
-      const tester = new Image();
-      tester.onload = () => {
-        box.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+      const imgEl = document.getElementById('banner-bg-img');
+      const currentImg = state.bannerImg || HERO_BANNER_IMAGE;
+      imgEl.onerror = () => {
+        if (imgEl.getAttribute('src') !== HERO_BANNER_IMAGE) {
+          imgEl.src = HERO_BANNER_IMAGE;
+        }
       };
-      tester.onerror = () => {
-        box.style.backgroundImage = `url("${FALLBACK_BANNER_PHOTO}")`;
-      };
-      tester.src = src;
-
-      document.getElementById('banner-tag').textContent = `🔥 ${b.tag}`;
-      document.getElementById('banner-title').textContent = b.title;
-      document.getElementById('banner-desc').textContent = b.desc;
-      document.getElementById('banner-url-input').value = b.img || '';
-      document.getElementById('banner-title-input').value = b.title || '';
-      document.getElementById('banner-desc-input').value = b.desc || '';
+      imgEl.src = currentImg;
+      const inp = document.getElementById('banner-url-input');
+      if (inp) inp.value = currentImg;
     }
 
     function handleBannerFile(e) {
@@ -1422,7 +1376,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        state.banner.img = reader.result;
+        state.bannerImg = reader.result;
         document.getElementById('banner-url-input').value = reader.result;
         saveState();
         applyBanner();
@@ -1433,11 +1387,7 @@
     function saveBannerSettings() {
       if (!isAdminSession()) return;
       const urlVal = document.getElementById('banner-url-input').value.trim();
-      const titleVal = document.getElementById('banner-title-input').value.trim();
-      const descVal = document.getElementById('banner-desc-input').value.trim();
-      if (urlVal) state.banner.img = urlVal;
-      if (titleVal) state.banner.title = titleVal;
-      if (descVal) state.banner.desc = descVal;
+      state.bannerImg = urlVal || HERO_BANNER_IMAGE;
       saveState();
       applyBanner();
       closeAdminSiteModal();
