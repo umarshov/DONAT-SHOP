@@ -10,11 +10,11 @@
   <style>
     :root {
       --bg-dark: #090507;
-      --bg-panel: rgba(20, 10, 15, 0.9);
-      --bg-card: rgba(28, 12, 18, 0.92);
+      --bg-panel: rgba(20, 10, 15, 0.92);
+      --bg-card: rgba(28, 12, 18, 0.94);
       --red-main: #ef4444;
-      --red-glow: rgba(239, 68, 68, 0.45);
-      --red-border: rgba(248, 113, 113, 0.42);
+      --red-glow: rgba(239, 68, 68, 0.48);
+      --red-border: rgba(248, 113, 113, 0.45);
       --gold: #f59e0b;
       --green: #22c55e;
       --text-main: #ffffff;
@@ -50,7 +50,7 @@
       position: sticky;
       top: 0;
       z-index: 80;
-      background: rgba(12, 6, 9, 0.92);
+      background: rgba(12, 6, 9, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--red-border);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
@@ -146,12 +146,6 @@
       color: #ffffff;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .user-chip {
       background: rgba(34, 14, 21, 0.9);
       border: 1px solid var(--red-border);
@@ -160,7 +154,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      cursor: pointer;
     }
 
     .user-chip-avatar {
@@ -229,12 +222,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.52rem 0.65rem;
+      padding: 0.5rem 0.65rem;
       border-radius: 9px;
       background: rgba(18, 8, 12, 0.75);
       border: 1px solid transparent;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: 0.18s;
     }
@@ -252,17 +245,19 @@
       gap: 9px;
     }
 
-    .cat-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+    .cat-icon-badge {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
       background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.35);
       color: #f87171;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     .promo-box {
@@ -290,9 +285,9 @@
       color: #ffffff;
       border: 1px solid rgba(254, 202, 202, 0.35);
       border-radius: 9px;
-      padding: 0.5rem 0.85rem;
+      padding: 0.48rem 0.8rem;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -315,29 +310,44 @@
 
     .hero-showcase {
       position: relative;
-      min-height: 280px;
+      min-height: 295px;
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
-      background:
-        linear-gradient(90deg, rgba(11, 5, 8, 0.92) 0%, rgba(127, 29, 29, 0.42) 55%, rgba(11, 5, 8, 0.92) 100%),
-        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-      padding: 1.8rem 2rem;
+      background-size: cover;
+      background-position: center;
+      padding: 1.65rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      transition: background-image 0.4s ease;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 4, 7, 0.92) 0%, rgba(127, 29, 29, 0.45) 55%, rgba(10, 4, 7, 0.88) 100%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
     }
 
     .hero-tag {
-      display: inline-block;
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid rgba(248, 113, 113, 0.55);
       color: #fca5a5;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       padding: 3px 10px;
       border-radius: 6px;
@@ -345,11 +355,11 @@
     }
 
     .hero-title {
-      font-size: 2.35rem;
+      font-size: 2.2rem;
       font-weight: 900;
       letter-spacing: 0.5px;
-      line-height: 1.05;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      line-height: 1.08;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
     }
 
     .hero-title span {
@@ -357,11 +367,32 @@
     }
 
     .hero-desc {
-      color: #e2d5d9;
-      font-size: 0.94rem;
-      max-width: 480px;
-      margin: 0.65rem 0 1.1rem;
+      color: #e8dce0;
+      font-size: 0.92rem;
+      margin: 0.65rem 0 1.05rem;
       line-height: 1.45;
+    }
+
+    .hero-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(18, 8, 12, 0.82);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .section-box {
@@ -402,51 +433,72 @@
 
     .games-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.9rem;
     }
 
     .game-tile {
       background: var(--bg-card);
-      border: 1px solid rgba(248, 113, 113, 0.32);
-      border-radius: 13px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       transition: 0.2s;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     .game-tile:hover {
       transform: translateY(-4px);
       border-color: #f87171;
-      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.32);
     }
 
     .game-tile img {
       width: 100%;
-      height: 108px;
+      height: 112px;
       object-fit: cover;
       display: block;
       background: #1c0c12;
     }
 
+    .game-emblem-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(12, 6, 9, 0.88);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fde047;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .game-tile-body {
-      padding: 0.6rem 0.65rem;
+      padding: 0.65rem 0.7rem;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .game-tile-name {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
     }
 
     .game-tile-sub {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .perks-row {
@@ -466,15 +518,15 @@
     }
 
     .perk-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: rgba(239, 68, 68, 0.18);
       color: #f87171;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
@@ -721,28 +773,26 @@
       <nav class="top-nav">
         <button type="button" class="nav-pill active" onclick="filterByCategory('ALL', this)"><i class="fa-solid fa-house"></i> Главная</button>
         <button type="button" class="nav-pill" onclick="scrollToCatalog()"><i class="fa-solid fa-layer-group"></i> Каталог</button>
-        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="nav-pill nav-tg">
-          <i class="fa-brands fa-telegram"></i> @protocol_x7
-        </a>
-        <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="nav-pill nav-tg">
-          <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
-        </a>
+        <button type="button" class="nav-pill nav-tg" onclick="openSupportLink(0)">
+          <i class="fa-brands fa-telegram"></i> Поддержка 1
+        </button>
+        <button type="button" class="nav-pill nav-tg" onclick="openSupportLink(1)">
+          <i class="fa-brands fa-telegram"></i> Поддержка 2
+        </button>
       </nav>
 
-      <div class="header-right">
-        <div class="user-chip">
-          <div class="user-chip-avatar">A</div>
-          <div>
-            <div class="user-chip-name">Игрок_TJ</div>
-            <div class="user-chip-bal">Баланс: 0 TJS</div>
-          </div>
+      <div class="user-chip">
+        <div class="user-chip-avatar"><i class="fa-solid fa-user-shield"></i></div>
+        <div>
+          <div class="user-chip-name">Игрок_TJ</div>
+          <div class="user-chip-bal">Баланс: 0 TJS</div>
         </div>
       </div>
     </div>
   </header>
 
   <div class="main-shell">
-    <!-- ЛЕВАЯ КОЛОНКА -->
+    <!-- LEVAYA KOLONKA -->
     <aside class="side-panel">
       <div>
         <div class="panel-heading"><i class="fa-solid fa-diamond" style="color:#ef4444;"></i> Категории</div>
@@ -759,21 +809,32 @@
       </div>
     </aside>
 
-    <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
+    <!-- TSENTRALNAYA KOLONKA -->
     <main class="center-col">
-      <section class="hero-showcase">
-        <div>
-          <span class="hero-tag">Быстро · Безопасно · Выгодно</span>
-          <h1 class="hero-title">DONAT <span>SHOP TJ</span></h1>
-          <p class="hero-desc">
-            Магазин игрового доната. Выберите игру, а товары и цены добавляет администратор напрямую в карточке игры.
+      <!-- REKLAMNIY BANNER SVERKHU -->
+      <section class="hero-showcase" id="promo-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag" id="banner-tag"><i class="fa-solid fa-fire"></i> Free Fire &amp; PUBG Mobile</span>
+          <h1 class="hero-title" id="banner-title">DONAT <span>SHOP TJ</span></h1>
+          <p class="hero-desc" id="banner-desc">
+            Быстрое пополнение любимых игр. Выберите игру в каталоге, а товары и цены добавляет администратор.
           </p>
-          <button type="button" class="btn-red" onclick="scrollToCatalog()">
-            Перейти в каталог <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="hero-controls">
+            <button type="button" class="btn-red" onclick="scrollToCatalog()">
+              Перейти в каталог <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button type="button" class="hero-arrow-btn" onclick="prevBanner()" aria-label="Назад">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="hero-arrow-btn" onclick="nextBanner()" aria-label="Вперёд">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
         </div>
       </section>
 
+      <!-- SETKA IGR S ZNACHKAMI -->
       <section class="section-box" id="catalog-section">
         <div class="section-top">
           <div class="section-heading"><i class="fa-solid fa-gamepad" style="color:#ef4444;"></i> Популярные игры</div>
@@ -782,6 +843,7 @@
         <div class="games-strip" id="games-grid"></div>
       </section>
 
+      <!-- PREIMUSHCHESTVA SNIZU -->
       <section class="perks-row">
         <div class="perk-card">
           <div class="perk-icon"><i class="fa-solid fa-bolt"></i></div>
@@ -797,32 +859,29 @@
             <div class="perk-desc">Без передачи пароля</div>
           </div>
         </div>
-        <div class="perk-card">
+        <div class="perk-card" style="cursor:pointer;" onclick="openSupportLink(0)">
           <div class="perk-icon" style="color:#38bdf8; background:rgba(56,189,248,0.16);"><i class="fa-brands fa-telegram"></i></div>
           <div>
             <div class="perk-title">Поддержка Telegram</div>
-            <div class="perk-desc">
-              <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">@protocol_x7</a> ·
-              <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">@Chel_ovek_01</a>
-            </div>
+            <div class="perk-desc">Открыть чат с оператором</div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ПРАВАЯ КОЛОНКА -->
+    <!-- PRAVAYA KOLONKA -->
     <aside class="side-panel">
       <div>
         <div class="panel-heading"><i class="fa-solid fa-crown" style="color:#f59e0b;"></i> Личный кабинет</div>
         <div class="right-menu-list">
           <button type="button" class="right-menu-btn" onclick="scrollToCatalog()"><i class="fa-solid fa-bag-shopping"></i> Мои заказы</button>
           <button type="button" class="right-menu-btn" onclick="scrollToCatalog()"><i class="fa-solid fa-wallet"></i> Пополнить баланс</button>
-          <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="right-menu-btn">
-            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> @protocol_x7
-          </a>
-          <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="right-menu-btn">
-            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> @Chel_ovek_01
-          </a>
+          <button type="button" class="right-menu-btn" onclick="openSupportLink(0)">
+            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> Поддержка Telegram #1
+          </button>
+          <button type="button" class="right-menu-btn" onclick="openSupportLink(1)">
+            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> Поддержка Telegram #2
+          </button>
         </div>
       </div>
 
@@ -839,25 +898,25 @@
       </div>
 
       <div class="tg-card-box">
-        <div style="font-size:0.9rem; font-weight:800;">Поддержка Telegram</div>
-        <div style="font-size:0.75rem; color:var(--text-muted);">Напишите любому оператору:</div>
-        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0284c7; box-shadow:none;">
-          <i class="fa-brands fa-telegram"></i> @protocol_x7
-        </a>
-        <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0369a1; box-shadow:none;">
-          <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
-        </a>
+        <div style="font-size:0.9rem; font-weight:800;">Наш Telegram</div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Связь с поддержкой</div>
+        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
+          <i class="fa-brands fa-telegram"></i> Оператор 1
+        </button>
+        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
+          <i class="fa-brands fa-telegram"></i> Оператор 2
+        </button>
       </div>
     </aside>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ИГРЫ (ТОВАРЫ ДОБАВЛЯЕТ АДМИН) -->
+  <!-- MODALNOE OKNO IGRI (TOVARI DOBAVLYAET ADMIN) -->
   <div class="modal-backdrop" id="game-modal" onclick="if (event.target === this) closeGameModal()">
     <div class="modal-card">
       <button type="button" class="modal-x" onclick="closeGameModal()">&times;</button>
       <h2 id="modal-title" style="font-size:1.45rem; font-weight:900;">Игра</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-        Товары пока не добавлены — переключитесь на вкладку «Админ: + Товар», чтобы добавить позиции.
+        Товары добавляет администратор во вкладке «Админ: + Товар».
       </p>
 
       <div class="tabs-bar" id="modal-tabs"></div>
@@ -868,34 +927,81 @@
   <footer>
     <div>DONAT SHOP TJ © 2026</div>
     <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
-      <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc; font-weight:700;">
-        <i class="fa-brands fa-telegram"></i> @protocol_x7
-      </a>
-      <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc; font-weight:700;">
-        <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
-      </a>
+      <button type="button" class="tab-btn" style="color:#7dd3fc;" onclick="openSupportLink(0)">
+        <i class="fa-brands fa-telegram"></i> Поддержка 1
+      </button>
+      <button type="button" class="tab-btn" style="color:#7dd3fc;" onclick="openSupportLink(1)">
+        <i class="fa-brands fa-telegram"></i> Поддержка 2
+      </button>
       <span>Оплата: Alif Mobi · Dushanbe City · DC Next</span>
     </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = 'donat_shop_tj_empty_items_v1';
+    const STORAGE_KEY = 'donat_shop_tj_hidden_tg_v1';
+
+    // Skrytie kontakti podderjki (ne otobrajayutsya otkritim tekstom na stranitse)
+    const _TG_SUPPORT = [
+      atob('cHJvdG9jb2xfeDc='),
+      atob('Q2hlbF9vdmVrXzAx')
+    ];
+
+    function openSupportLink(idx) {
+      const handle = _TG_SUPPORT[idx] || _TG_SUPPORT[0];
+      window.open('https://t.me/' + encodeURIComponent(handle), '_blank', 'noopener,noreferrer');
+    }
+
+    const BANNERS = [
+      {
+        tag: 'Free Fire & PUBG Mobile',
+        title: 'DONAT <span>SHOP TJ</span>',
+        desc: 'Популярные игры с моментальным зачислением. Выберите игру, а товары добавляет администратор.',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        tag: 'Standoff 2 · Genshin · MLBB',
+        title: 'ТОП ИГРЫ <span>КАТАЛОГА</span>',
+        desc: 'Удобный выбор игр и быстрая связь с поддержкой в Telegram.',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80'
+      }
+    ];
+
+    let bannerIdx = 0;
+
+    function applyBanner() {
+      const b = BANNERS[bannerIdx];
+      const box = document.getElementById('promo-banner');
+      box.style.backgroundImage = `url('${b.img}')`;
+      document.getElementById('banner-tag').innerHTML = `<i class="fa-solid fa-fire"></i> ${escapeHtml(b.tag)}`;
+      document.getElementById('banner-title').innerHTML = b.title;
+      document.getElementById('banner-desc').textContent = b.desc;
+    }
+
+    function nextBanner() {
+      bannerIdx = (bannerIdx + 1) % BANNERS.length;
+      applyBanner();
+    }
+
+    function prevBanner() {
+      bannerIdx = (bannerIdx - 1 + BANNERS.length) % BANNERS.length;
+      applyBanner();
+    }
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'ff', name: 'Free Fire', sub: 'Алмазы', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'roblox', name: 'Roblox', sub: 'Robux', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'so2', name: 'Standoff 2', sub: 'Gold', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'cr', name: 'Clash Royale', sub: 'Гемы', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'blood', name: 'Blood Strike', sub: 'Золото', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'sus', name: 'Super Sus', sub: 'Монеты', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', items: [] },
-      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', items: [] }
+      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC', badge: 'UC', icon: 'fa-crosshairs', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'ff', name: 'Free Fire', sub: 'Алмазы', badge: 'FF', icon: 'fa-fire', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы', badge: 'COC', icon: 'fa-shield', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux', badge: 'R$', icon: 'fa-cube', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'so2', name: 'Standoff 2', sub: 'Gold', badge: 'SO2', icon: 'fa-coins', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс', badge: 'STEAM', icon: 'fa-wallet', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', icon: 'fa-star', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы', badge: 'ML', icon: 'fa-gem', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы', badge: 'BS', icon: 'fa-bolt', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы', badge: 'CR', icon: 'fa-crown', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', icon: 'fa-crosshairs', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', icon: 'fa-coins', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', icon: 'fa-coins', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', items: [] },
+      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы', badge: 'GI', icon: 'fa-gem', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', items: [] }
     ];
 
     function loadGames() {
@@ -929,13 +1035,16 @@
       const box = document.getElementById('left-category-list');
       const allRow = `
         <div class="cat-item ${selectedGameId === 'ALL' ? 'active' : ''}" onclick="filterByCategory('ALL')">
-          <span class="cat-item-left"><span class="cat-badge"><i class="fa-solid fa-border-all"></i></span> Все игры</span>
+          <span class="cat-item-left"><span class="cat-icon-badge"><i class="fa-solid fa-border-all"></i></span> Все игры</span>
           <span>&rsaquo;</span>
         </div>
       `;
       const gameRows = games.map(g => `
         <div class="cat-item ${selectedGameId === g.id ? 'active' : ''}" onclick="filterByCategory('${escapeHtml(g.id)}')">
-          <span class="cat-item-left"><span class="cat-badge">${escapeHtml(g.name.charAt(0))}</span> ${escapeHtml(g.name)}</span>
+          <span class="cat-item-left">
+            <span class="cat-icon-badge"><i class="fa-solid ${escapeHtml(g.icon || 'fa-gamepad')}"></i></span>
+            ${escapeHtml(g.name)}
+          </span>
           <span>&rsaquo;</span>
         </div>
       `).join('');
@@ -973,12 +1082,13 @@
 
       grid.innerHTML = filtered.map(g => `
         <div class="game-tile" onclick="openGame('${escapeHtml(g.id)}')">
+          <span class="game-emblem-pill"><i class="fa-solid ${escapeHtml(g.icon || 'fa-gem')}"></i> ${escapeHtml(g.badge || 'TOP')}</span>
           <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.name)}" loading="lazy">
           <div class="game-tile-body">
             <div class="game-tile-name">${escapeHtml(g.name)}</div>
-            <div class="game-tile-sub">Товаров: ${(g.items || []).length}</div>
-            <button type="button" class="btn-red" style="padding:0.35rem 0.5rem; font-size:0.76rem;" onclick="event.stopPropagation(); openGame('${escapeHtml(g.id)}')">
-              Открыть &rarr;
+            <div class="game-tile-sub"><i class="fa-solid fa-tag" style="color:#f87171;"></i> Товаров: ${(g.items || []).length}</div>
+            <button type="button" class="btn-red" style="padding:0.36rem 0.5rem; font-size:0.76rem;" onclick="event.stopPropagation(); openGame('${escapeHtml(g.id)}')">
+              Купить &rarr;
             </button>
           </div>
         </div>
@@ -1029,12 +1139,12 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="submit" class="btn-red"><i class="fa-solid fa-plus"></i> Сохранить товар</button>
-                <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0284c7; box-shadow:none;">
-                  <i class="fa-brands fa-telegram"></i> @protocol_x7
-                </a>
-                <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0369a1; box-shadow:none;">
-                  <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
-                </a>
+                <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
+                  <i class="fa-brands fa-telegram"></i> Поддержка 1
+                </button>
+                <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
+                  <i class="fa-brands fa-telegram"></i> Поддержка 2
+                </button>
               </div>
             </form>
           </div>
@@ -1053,15 +1163,15 @@
 
       grid.innerHTML = currentModalGame.items.map((it, idx) => `
         <div class="item-box">
-          <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(it.name)}</div>
+          <div style="font-weight:800; font-size:0.95rem;"><i class="fa-solid fa-gem" style="color:#f87171;"></i> ${escapeHtml(it.name)}</div>
           <div class="item-price">${escapeHtml(it.price)}</div>
           <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
-            <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.74rem;">
-              @protocol_x7
-            </a>
-            <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.74rem; background:#0284c7; box-shadow:none;">
-              @Chel_ovek_01
-            </a>
+            <button type="button" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.75rem;" onclick="openSupportLink(0)">
+              Купить #1
+            </button>
+            <button type="button" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.75rem; background:#0284c7; box-shadow:none;" onclick="openSupportLink(1)">
+              Купить #2
+            </button>
             <button type="button" class="tab-btn" onclick="deleteAdminItem(${idx})" title="Удалить">&times;</button>
           </div>
         </div>
@@ -1094,6 +1204,7 @@
       renderModal();
     }
 
+    applyBanner();
     renderLeftCategories();
     renderGamesGrid();
   </script>
