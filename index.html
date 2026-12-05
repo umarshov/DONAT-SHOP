@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WINTER DONATE SHOP — Игровые валюты и аккаунты</title>
+  <title>DONAT SHOP TJ — Игровые валюты и аккаунты</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   
@@ -475,6 +475,7 @@
       display: flex;
       gap: 12px;
       margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .top-tab-btn {
@@ -504,6 +505,7 @@
       align-items: center;
       padding: 1rem 1.5rem;
       border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 10px;
     }
 
     .rank {
@@ -524,8 +526,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: 14px;
+      margin-right: 6px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .leader-name { flex: 1; font-weight: 700; }
@@ -730,7 +733,7 @@
   <header>
     <div class="header-container">
       <div class="logo" onclick="switchTab('main', this)">
-        <i class="fa-solid fa-snowflake"></i> WINTER<span>DONATE</span>
+        <i class="fa-solid fa-snowflake"></i> DONAT <span>SHOP TJ</span>
       </div>
 
       <nav>
@@ -814,7 +817,7 @@
               <textarea id="acc-desc" rows="3" placeholder="Скины, пропуска, привязки..." required></textarea>
             </div>
             <div class="form-group">
-              <label>Цена (₽)</label>
+              <label>Цена (₽ / сомони)</label>
               <input type="number" id="acc-price" placeholder="1500" required>
             </div>
             <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Опубликовать</button>
@@ -874,6 +877,28 @@
             <input type="text" id="admin-banner-input" value="GTA 6 — ПРЕДЗАКАЗ">
           </div>
           <button class="btn-submit" onclick="updateBannerTitle()">Сохранить баннер</button>
+        </div>
+
+        <div class="admin-card">
+          <h3><i class="fa-solid fa-trophy"></i> Добавить / Обновить в Топ Донатеров</h3>
+          <form onsubmit="handleAddTopDonator(event)" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Период топа</label>
+              <select id="top-period-select">
+                <option value="day">Топ Дня</option>
+                <option value="month">Топ Месяца</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Никнейм донатера</label>
+              <input type="text" id="top-name-input" placeholder="Например: Player_TJ" required>
+            </div>
+            <div class="form-group">
+              <label>Сумма доната</label>
+              <input type="text" id="top-amount-input" placeholder="Например: 5,000 ₽" required>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Добавить в Топ</button>
+          </form>
         </div>
 
         <div class="admin-card">
@@ -950,7 +975,6 @@
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
 
-    // Экспорт в глобальное окно для обращения из HTML onclick-обработчиков
     window.db = db;
     window.auth = auth;
     window.googleProvider = googleProvider;
@@ -975,6 +999,19 @@
       window.updateStats();
     }, (error) => {
       console.warn("Firestore listener warning (reviews):", error);
+    });
+
+    // Подписка в реальном времени на Топ Донатеров
+    const qTop = query(collection(db, "top_donators"), orderBy("createdAt", "desc"));
+    onSnapshot(qTop, (snapshot) => {
+      const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      window.topDonators = {
+        day: items.filter(x => x.period === 'day'),
+        month: items.filter(x => x.period === 'month')
+      };
+      window.renderTop(window.currentTopPeriod || 'day');
+    }, (error) => {
+      console.warn("Firestore listener warning (top_donators):", error);
     });
 
     // Подписка на настройки (баннер)
@@ -1005,7 +1042,6 @@
           avatarBox.innerText = (user.displayName || 'U')[0].toUpperCase();
         }
 
-        // Кнопка Админки появится для администраторов
         document.getElementById('nav-admin').style.display = 'flex';
       } else {
         window.currentUser = null;
@@ -1016,10 +1052,11 @@
       }
       window.renderAccounts();
       window.renderReviews();
+      window.renderTop(window.currentTopPeriod || 'day');
     });
   </script>
 
-  <!-- СНАРИЯД ЛОГИКИ САЙТА -->
+  <!-- СКРИПТ ЛОГИКИ САЙТА -->
   <script>
     const GAMES = [
       { id: 'pubg', name: 'PUBG Mobile', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10', currency: 'UC' },
@@ -1037,21 +1074,10 @@
 
     window.accounts = [];
     window.reviews = [];
+    window.topDonators = { day: [], month: [] };
+    window.currentTopPeriod = 'day';
     window.isLoggedIn = false;
     window.currentUser = null;
-
-    const TOP_DONATORS = {
-      day: [
-        { name: 'Снежный_Король', amount: '15,400 ₽' },
-        { name: 'Vortex_Player', amount: '9,200 ₽' },
-        { name: 'Frosty_Gamer', amount: '6,100 ₽' }
-      ],
-      month: [
-        { name: 'Легенда_007', amount: '124,000 ₽' },
-        { name: 'Снежный_Король', amount: '98,500 ₽' },
-        { name: 'Shadow_Ninja', amount: '65,000 ₽' }
-      ]
-    };
 
     let selectedGame = null;
     let currentCategory = 'currency';
@@ -1175,7 +1201,7 @@
         alert('Сначала введите ваш игровой ID или никнейм!');
         return;
       }
-      alert(`Заявка создана!\nИгра: ${selectedGame.name}\nID: ${playerId}\nТовар: ${itemName}\nСумма: ${price}`);
+      alert(`Заявка создана в DONAT SHOP TJ!\nИгра: ${selectedGame.name}\nID: ${playerId}\nТовар: ${itemName}\nСумма: ${price}`);
     }
 
     async function handleSellAccount(e) {
@@ -1231,9 +1257,9 @@
             </div>
             <p class="account-desc">${acc.desc}</p>
             <div class="account-footer">
-              <span class="account-price">${acc.price} ₽</span>
+              <span class="account-price">${acc.price}</span>
               <div style="display:flex; gap:6px;">
-                <button class="btn-buy" style="width:auto; padding:0.45rem 0.9rem;" onclick="alert('Свяжитесь с продавцом по аккаунту ${acc.game} (${acc.price} ₽)')">Купить</button>
+                <button class="btn-buy" style="width:auto; padding:0.45rem 0.9rem;" onclick="alert('Свяжитесь с продавцом по аккаунту ${acc.game} (${acc.price})')">Купить</button>
                 ${window.isLoggedIn ? `<button class="btn-delete" onclick="deleteAccount('${acc.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
               </div>
             </div>
@@ -1243,22 +1269,61 @@
     };
 
     function switchTopTab(period, btnEl) {
+      window.currentTopPeriod = period;
       document.querySelectorAll('.top-tab-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       renderTop(period);
     }
 
-    function renderTop(period) {
+    window.renderTop = function(period) {
       const list = document.getElementById('leaderboard-list');
-      const data = TOP_DONATORS[period] || [];
+      const data = (window.topDonators && window.topDonators[period]) ? window.topDonators[period] : [];
+
+      if (data.length === 0) {
+        list.innerHTML = `<div class="empty-box"><i class="fa-solid fa-trophy" style="font-size:2rem; margin-bottom:10px;"></i><p>Список топа пока пуст. Войдите и добавьте участников через вкладку «Админка».</p></div>`;
+        return;
+      }
+
       list.innerHTML = data.map((u, i) => `
         <div class="leader-item">
           <div class="rank rank-${i + 1}">#${i + 1}</div>
-          <div class="leader-avatar">${u.name[0]}</div>
+          <div class="leader-avatar">${(u.name || 'U')[0].toUpperCase()}</div>
           <div class="leader-name">${u.name}</div>
           <div class="leader-amount">${u.amount}</div>
+          ${window.isLoggedIn ? `<button class="btn-delete" onclick="deleteTopDonator('${u.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
         </div>
       `).join('');
+    };
+
+    async function handleAddTopDonator(e) {
+      e.preventDefault();
+      const entry = {
+        period: document.getElementById('top-period-select').value,
+        name: document.getElementById('top-name-input').value.trim(),
+        amount: document.getElementById('top-amount-input').value.trim(),
+        createdAt: Date.now()
+      };
+
+      if (window.db && window.firestoreTools) {
+        try {
+          await window.firestoreTools.addDoc(window.firestoreTools.collection(window.db, "top_donators"), entry);
+          alert('Участник добавлен в Топ Донатеров!');
+        } catch (err) {
+          console.error(err);
+          alert('Ошибка добавления в топ.');
+        }
+      }
+      e.target.reset();
+    }
+
+    async function deleteTopDonator(id) {
+      if (window.db && window.firestoreTools) {
+        try {
+          await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "top_donators", id));
+        } catch (err) {
+          console.error(err);
+        }
+      }
     }
 
     function renderStars() {
@@ -1340,7 +1405,7 @@
           alert("Не удалось войти через Google. Убедитесь, что провайдер Google включен в Firebase Console.");
         }
       } else {
-        alert("Заполните firebaseConfig в коде перед автоавторизацией.");
+        alert("Заполните firebaseConfig в коде перед авторизацией.");
       }
     }
 
@@ -1419,13 +1484,14 @@
       draw();
     }
 
-    // Привязка к window
     window.loginWithGoogle = loginWithGoogle;
     window.logoutGoogle = logoutGoogle;
     window.handleSellAccount = handleSellAccount;
     window.deleteAccount = deleteAccount;
     window.handleAddReview = handleAddReview;
     window.deleteReview = deleteReview;
+    window.handleAddTopDonator = handleAddTopDonator;
+    window.deleteTopDonator = deleteTopDonator;
     window.updateBannerTitle = updateBannerTitle;
   </script>
 </body>
