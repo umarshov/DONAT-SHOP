@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DONAT SHOP TJ — Магазин игрового доната</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     :root {
@@ -991,7 +990,7 @@
           </div>
           <div id="admin-donator-form-wrap" style="display:none;">
             <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров (только админ)</div>
+              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
               <div class="form-row-2">
                 <div>
                   <label class="label-dark">Имя / Ник игрока</label>
@@ -1129,30 +1128,22 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО GOOGLE-АККАУНТА -->
+  <!-- МОДАЛЬНОЕ ОКНО ВХОДА ЧЕРЕЗ GOOGLE -->
   <div class="modal-backdrop" id="google-modal" onclick="if (event.target === this) closeGoogleModal()">
-    <div class="modal-card" style="max-width:460px;">
+    <div class="modal-card" style="max-width:440px; text-align:center;">
       <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
-      <h2 style="font-size:1.25rem; font-weight:900;">Вход через Google</h2>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-        Войдите в свой аккаунт Google. Полный ник формируется из профиля Google.
+      <h2 style="font-size:1.3rem; font-weight:900;">Вход через Google</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+        Выберите аккаунт Google для входа. Полный ник берётся из вашего профиля Google.
       </p>
-      <div id="gsi-button-container" style="margin-top:0.85rem;"></div>
-      <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(248,113,113,0.2);">
-        <div class="label-dark">Вход в аккаунт Google:</div>
-        <div style="margin-bottom:8px;">
-          <label class="label-dark">Google Email</label>
-          <input type="email" id="g-email-input" class="input-dark" placeholder="name@gmail.com" required>
-        </div>
-        <div style="margin-bottom:8px;">
-          <label class="label-dark">Google Client ID (опционально)</label>
-          <input type="text" id="g-client-id" class="input-dark" placeholder="xxxx.apps.googleusercontent.com">
-        </div>
-        <button type="button" class="btn-red" style="width:100%;" onclick="continueWithGoogleProfile()">
-          Продолжить через Google
+
+      <div style="margin-top:1.1rem; display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn-red" style="width:100%; padding:0.65rem 0.9rem; font-size:0.88rem;" onclick="signInWithGoogleAccount()">
+          <span class="ico" id="modal-google-ico"></span> Войти через аккаунт Google
         </button>
-        <button type="button" class="btn-ghost" style="width:100%; margin-top:6px;" onclick="logoutGoogleProfile()">
-          Выйти из Google
+        <div id="google-auth-status" style="font-size:0.76rem; color:#fca5a5; min-height:18px;"></div>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="logoutGoogleProfile()">
+          Выйти из аккаунта Google
         </button>
       </div>
     </div>
@@ -1163,10 +1154,17 @@
     <div>Оплата: Alif Mobi · Dushanbe City · DC Next</div>
   </footer>
 
-  <!-- Firebase SDK + конфигурация donat-shop-tj -->
+  <!-- Firebase Auth Google + Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
@@ -1180,7 +1178,35 @@
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch {}
-    window.__FIREBASE_APP__ = app;
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    window.__FIREBASE_GOOGLE_SIGNIN__ = async function () {
+      const statusEl = document.getElementById('google-auth-status');
+      try {
+        if (statusEl) statusEl.textContent = '';
+        const cred = await signInWithPopup(auth, provider);
+        const u = cred.user;
+        if (u && u.email) {
+          window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '');
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Откройте сайт по ссылке http/https или проверьте Google-вход в Firebase Auth.';
+        }
+      }
+    };
+
+    window.__FIREBASE_GOOGLE_SIGNOUT__ = async function () {
+      try { await signOut(auth); } catch {}
+    };
+
+    onAuthStateChanged(auth, (u) => {
+      if (u && u.email) {
+        window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '', true);
+      }
+    });
   </script>
 
   <script>
@@ -1207,6 +1233,7 @@
       document.getElementById('nav-ico-acc').innerHTML = SVG_ICONS.users;
       document.getElementById('nav-ico-don').innerHTML = SVG_ICONS.trophy;
       document.getElementById('google-ico').innerHTML = SVG_ICONS.google;
+      document.getElementById('modal-google-ico').innerHTML = SVG_ICONS.google;
       document.getElementById('side-google-ico').innerHTML = SVG_ICONS.google;
       document.getElementById('adm-btn-ico').innerHTML = SVG_ICONS.gear;
       document.getElementById('left-cat-ico').innerHTML = SVG_ICONS.gem;
@@ -1216,7 +1243,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v2';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v3';
     const DEFAULT_BANNER_PHOTO = 'file:///C:/Users/akhme/Pictures/8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
     const FALLBACK_BANNER_PHOTO = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
 
@@ -1263,8 +1290,7 @@
         reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
         accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
         donators: Array.isArray(raw && raw.donators) ? raw.donators : [],
-        googleUser: (raw && raw.googleUser) || null,
-        googleClientId: (raw && raw.googleClientId) || ''
+        googleUser: (raw && raw.googleUser) || null
       };
     }
 
@@ -1308,8 +1334,7 @@
           state = normalizeState({
             ...state,
             ...remote,
-            googleUser: state.googleUser,
-            googleClientId: state.googleClientId
+            googleUser: state.googleUser
           });
           saveLocalState();
           renderAll();
@@ -1632,21 +1657,20 @@
       openGame(g.id);
     }
 
-    function buildGoogleNicknameFromEmail(email, givenName) {
-      if (givenName && givenName.trim()) return givenName.trim();
-      const localPart = (email || 'player').split('@')[0] || 'player';
-      return localPart.replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+    function formatGoogleNick(email, displayName) {
+      if (displayName && displayName.trim()) return displayName.trim();
+      const prefix = (email || 'player').split('@')[0] || 'player';
+      return prefix.replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function setGoogleSession(email, fullName, picture) {
+    window.applyGoogleAccount = function (email, displayName, picture, silent) {
       const cleanEmail = (email || '').trim().toLowerCase();
       if (!cleanEmail) return;
-      const isAdmin = cleanEmail === ADMIN_GOOGLE_EMAIL;
       state.googleUser = {
-        fullName: fullName || buildGoogleNicknameFromEmail(cleanEmail, ''),
         email: cleanEmail,
+        fullName: formatGoogleNick(cleanEmail, displayName),
         picture: picture || '',
-        isAdmin
+        isAdmin: cleanEmail === ADMIN_GOOGLE_EMAIL
       };
       saveLocalState();
       updateGoogleLabel();
@@ -1654,80 +1678,19 @@
       renderAccountsList();
       renderDonatorsList();
       renderModal();
-      closeGoogleModal();
-    }
+      if (!silent) closeGoogleModal();
+    };
 
-    function decodeJwtPayload(token) {
-      try {
-        const part = token.split('.')[1];
-        const json = atob(part.replace(/-/g, '+').replace(/_/g, '/'));
-        return JSON.parse(json);
-      } catch {
-        return null;
+    function signInWithGoogleAccount() {
+      if (typeof window.__FIREBASE_GOOGLE_SIGNIN__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNIN__();
       }
-    }
-
-    function handleGoogleCredentialResponse(response) {
-      const data = decodeJwtPayload(response.credential);
-      if (!data || !data.email) return;
-      const fullName = buildGoogleNicknameFromEmail(data.email, data.name || '');
-      setGoogleSession(data.email, fullName, data.picture || '');
-    }
-
-    function initGoogleSignInButton() {
-      const container = document.getElementById('gsi-button-container');
-      const clientId = (document.getElementById('g-client-id').value || state.googleClientId || '').trim();
-      if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
-        state.googleClientId = clientId;
-        saveLocalState();
-        container.innerHTML = '';
-        window.google.accounts.id.initialize({
-          client_id: clientId,
-          callback: handleGoogleCredentialResponse
-        });
-        window.google.accounts.id.renderButton(container, {
-          theme: 'filled_black',
-          size: 'large',
-          width: 380
-        });
-      } else {
-        container.innerHTML = '';
-      }
-    }
-
-    function continueWithGoogleProfile() {
-      const clientId = document.getElementById('g-client-id').value.trim();
-      const emailInput = document.getElementById('g-email-input').value.trim();
-      if (clientId) {
-        state.googleClientId = clientId;
-        initGoogleSignInButton();
-      }
-      if (window.google && window.google.accounts && window.google.accounts.oauth2 && clientId) {
-        const tokenClient = window.google.accounts.oauth2.initTokenClient({
-          client_id: clientId,
-          scope: 'profile email',
-          callback: async (tokenResp) => {
-            if (!tokenResp || !tokenResp.access_token) return;
-            try {
-              const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                headers: { Authorization: 'Bearer ' + tokenResp.access_token }
-              });
-              const profile = await res.json();
-              if (profile && profile.email) {
-                setGoogleSession(profile.email, buildGoogleNicknameFromEmail(profile.email, profile.name || ''), profile.picture || '');
-              }
-            } catch {}
-          }
-        });
-        tokenClient.requestAccessToken();
-        return;
-      }
-
-      if (!emailInput) return;
-      setGoogleSession(emailInput, buildGoogleNicknameFromEmail(emailInput, ''), '');
     }
 
     function logoutGoogleProfile() {
+      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNOUT__();
+      }
       state.googleUser = null;
       saveLocalState();
       updateGoogleLabel();
@@ -1739,9 +1702,8 @@
     }
 
     function openGoogleModal() {
-      document.getElementById('g-client-id').value = state.googleClientId || '';
-      document.getElementById('g-email-input').value = (state.googleUser && state.googleUser.email) || '';
-      initGoogleSignInButton();
+      const st = document.getElementById('google-auth-status');
+      if (st) st.textContent = '';
       document.getElementById('google-modal').classList.add('open');
     }
 
