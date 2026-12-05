@@ -1147,12 +1147,12 @@
     <!-- 1. ГЛАВНАЯ -->
     <section id="sec-main" class="page-section active">
       <div class="hero-banner">
-        <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');">
+        <div class="banner-slide active" id="main-banner-slide" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');">
           <div class="banner-overlay"></div>
           <div class="banner-content">
-            <span class="banner-tag">СКОРО В ПРОДАЖЕ</span>
+            <span class="banner-tag" id="main-banner-tag">СКОРО В ПРОДАЖЕ</span>
             <div class="banner-title" id="main-banner-title">GTA 6 — ПРЕДЗАКАЗ В ТАДЖИКИСТАНЕ</div>
-            <div class="banner-desc">Быстрое пополнение игровых валют и аккаунтов по самым выгодным ценам в TJS (сомони)!</div>
+            <div class="banner-desc" id="main-banner-desc">Быстрое пополнение игровых валют и аккаунтов по самым выгодным ценам в TJS (сомони)!</div>
             <button class="nav-btn active" onclick="switchTab('games')">Перейти к играм</button>
           </div>
         </div>
@@ -1385,8 +1385,8 @@
               <select id="admin-cat-game" required></select>
             </div>
             <div class="form-group">
-              <label>ID категории (англ, например: vouchers или boost)</label>
-              <input type="text" id="admin-cat-id" placeholder="например: boost" required>
+              <label>ID категории (англ, например: vouchers или leveling)</label>
+              <input type="text" id="admin-cat-id" placeholder="например: leveling" required>
             </div>
             <div class="form-group">
               <label>Название категории (например: Ваучеры, Прокачка)</label>
@@ -1436,11 +1436,30 @@
         <!-- Баннер и Топ Донатеры -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-rectangle-ad"></i> Управление Рекламой & Топом</h3>
-          <div class="form-group" style="margin-top:10px;">
-            <label>Заголовок главного баннера</label>
-            <input type="text" id="admin-banner-input" value="GTA 6 — ПРЕДЗАКАЗ В ТАДЖИКИСТАНЕ">
-          </div>
-          <button class="btn-submit" onclick="updateBannerTitle()" style="margin-bottom:1.5rem;">Сохранить баннер</button>
+          <form onsubmit="updateBannerSettings(event)" style="margin-top:10px; margin-bottom:1.5rem;">
+            <div class="form-group">
+              <label>Бейдж баннера</label>
+              <input type="text" id="admin-banner-tag-input" value="СКОРО В ПРОДАЖЕ" required>
+            </div>
+            <div class="form-group">
+              <label>Заголовок главного баннера</label>
+              <input type="text" id="admin-banner-input" value="GTA 6 — ПРЕДЗАКАЗ В ТАДЖИКИСТАНЕ" required>
+            </div>
+            <div class="form-group">
+              <label>Описание баннера</label>
+              <input type="text" id="admin-banner-desc-input" value="Быстрое пополнение игровых валют и аккаунтов по самым выгодным ценам в TJS (сомони)!" required>
+            </div>
+            <div class="form-group">
+              <label>Картинка баннера (ссылка или из галереи)</label>
+              <input type="url" id="admin-banner-img-input" placeholder="https://..." oninput="previewImageUrl(this.value, 'banner-preview-box', 'banner-preview-img')">
+              <input type="file" id="admin-banner-img-file" accept="image/*" style="margin-top:8px;" onchange="handleFileInput(this, 'admin-banner-img-input', 'banner-preview-box', 'banner-preview-img')">
+              <div class="photo-preview-box" id="banner-preview-box">
+                <img id="banner-preview-img" src="" alt="preview">
+                <span style="font-size:0.8rem; color:var(--ice-blue);">Картинка баннера</span>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Сохранить баннер</button>
+          </form>
 
           <h4 style="border-top:1px solid #334155; padding-top:10px; margin-bottom:10px;">Добавить в Топ Донатеров</h4>
           <form onsubmit="handleAddTopDonator(event)">
@@ -1668,12 +1687,37 @@
 
     // Слушатель настроек баннера
     onSnapshot(doc(db, "settings", "banner"), (docSnap) => {
-      if (docSnap.exists() && docSnap.data().title) {
-        const val = docSnap.data().title;
+      if (docSnap.exists()) {
+        const data = docSnap.data();
         const mainTitle = document.getElementById('main-banner-title');
-        const adminInput = document.getElementById('admin-banner-input');
-        if (mainTitle) mainTitle.innerText = val;
-        if (adminInput) adminInput.value = val;
+        const mainTag = document.getElementById('main-banner-tag');
+        const mainDesc = document.getElementById('main-banner-desc');
+        const mainSlide = document.getElementById('main-banner-slide');
+
+        const adminTitle = document.getElementById('admin-banner-input');
+        const adminTag = document.getElementById('admin-banner-tag-input');
+        const adminDesc = document.getElementById('admin-banner-desc-input');
+        const adminImg = document.getElementById('admin-banner-img-input');
+
+        if (data.title) {
+          if (mainTitle) mainTitle.innerText = data.title;
+          if (adminTitle) adminTitle.value = data.title;
+        }
+        if (data.tag) {
+          if (mainTag) mainTag.innerText = data.tag;
+          if (adminTag) adminTag.value = data.tag;
+        }
+        if (data.desc) {
+          if (mainDesc) mainDesc.innerText = data.desc;
+          if (adminDesc) adminDesc.value = data.desc;
+        }
+        if (data.img) {
+          if (mainSlide) mainSlide.style.backgroundImage = `url('${data.img}')`;
+          if (adminImg) {
+            adminImg.value = data.img;
+            window.previewImageUrl(data.img, 'banner-preview-box', 'banner-preview-img');
+          }
+        }
       }
     });
 
@@ -2571,12 +2615,25 @@
       }
     }
 
-    async function updateBannerTitle() {
+    async function updateBannerSettings(e) {
+      if (e && e.preventDefault) e.preventDefault();
       if (!window.isAdmin) return;
-      const val = document.getElementById('admin-banner-input').value;
+
+      const tag = (document.getElementById('admin-banner-tag-input')?.value || '').trim();
+      const title = (document.getElementById('admin-banner-input')?.value || '').trim();
+      const desc = (document.getElementById('admin-banner-desc-input')?.value || '').trim();
+      const img = (document.getElementById('admin-banner-img-input')?.value || '').trim();
+
+      const payload = { tag, title, desc };
+      if (img) payload.img = img;
+
       try {
-        await window.firestoreTools.setDoc(window.firestoreTools.doc(window.db, "settings", "banner"), { title: val });
-        alert("Заголовок рекламы обновлен!");
+        await window.firestoreTools.setDoc(
+          window.firestoreTools.doc(window.db, "settings", "banner"),
+          payload,
+          { merge: true }
+        );
+        alert("Настройки баннера обновлены!");
       } catch (err) {
         alert("Ошибка обновления: " + err.message);
       }
@@ -2670,7 +2727,7 @@
     window.handleAddCategoryAdmin = handleAddCategoryAdmin;
     window.handleAddTournamentAdmin = handleAddTournamentAdmin;
     window.deleteTournamentDb = deleteTournamentDb;
-    window.updateBannerTitle = updateBannerTitle;
+    window.updateBannerSettings = updateBannerSettings;
     window.handleAddTopDonator = handleAddTopDonator;
     window.deleteTopDonator = deleteTopDonator;
     window.updateAdminCategoryOptions = updateAdminCategoryOptions;
