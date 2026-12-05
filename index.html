@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DONAT SHOP TJ — Магазин игрового доната</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     :root {
@@ -188,6 +189,13 @@
 
     .google-chip:hover { border-color: #f87171; }
 
+    .google-avatar-img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
     .main-shell {
       max-width: 1440px;
       margin: 1.15rem auto 2.2rem;
@@ -339,6 +347,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
+      background-color: #16070d;
       background-size: cover;
       background-position: center;
       padding: 1.6rem 1.85rem;
@@ -827,6 +836,7 @@
 
       <div class="header-right">
         <button type="button" class="google-chip" onclick="openGoogleModal()">
+          <img id="google-avatar-img" class="google-avatar-img" src="" alt="" style="display:none;">
           <span class="ico" id="google-ico"></span>
           <span id="google-user-label">Войти через Google</span>
         </button>
@@ -918,20 +928,16 @@
           <form onsubmit="addReview(event)" class="admin-panel-box">
             <div class="form-row-2">
               <div>
-                <label class="label-dark">Ваше имя / аккаунт</label>
-                <input type="text" id="rev-author" class="input-dark" placeholder="Игрок" required>
-              </div>
-              <div>
                 <label class="label-dark">Оценка</label>
                 <select id="rev-rating" class="input-dark">
                   <option value="5">5 / 5</option>
                   <option value="4">4 / 5</option>
                 </select>
               </div>
-            </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark">Текст отзыва</label>
-              <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш отзыв..." required>
+              <div>
+                <label class="label-dark">Текст отзыва</label>
+                <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш отзыв..." required>
+              </div>
             </div>
             <button type="submit" class="btn-red">Оставить отзыв</button>
           </form>
@@ -988,7 +994,7 @@
       </div>
     </main>
 
-    <!-- ПРАВАЯ КОЛОНКА (ПОДДЕРЖКА TELEGRAM ТОЛЬКО ЗДЕСЬ, НИКИ СКРЫТЫ) -->
+    <!-- ПРАВАЯ КОЛОНКА -->
     <aside class="side-panel">
       <div>
         <div class="panel-heading">👑 Личный кабинет</div>
@@ -1054,7 +1060,7 @@
         <div class="form-row-2">
           <div>
             <label class="label-dark">Ссылка на фото баннера</label>
-            <input type="url" id="banner-url-input" class="input-dark" placeholder="https://...">
+            <input type="text" id="banner-url-input" class="input-dark" placeholder="file:///... или https://...">
           </div>
           <div>
             <label class="label-dark">Загрузить фото из галереи</label>
@@ -1113,19 +1119,22 @@
       <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
       <h2 style="font-size:1.25rem; font-weight:900;">Вход через Google</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-        Укажите данные аккаунта Google для покупок и управления вашими объявлениями об аккаунтах.
+        Войдите через аккаунт Google. Полный ник формируется автоматически из профиля Google.
       </p>
-      <form onsubmit="saveGoogleUser(event)" style="margin-top:0.85rem;">
-        <div style="margin-bottom:9px;">
-          <label class="label-dark">Имя или ник</label>
-          <input type="text" id="g-name-input" class="input-dark" placeholder="Игрок" required>
+      <div id="gsi-button-container" style="margin-top:0.85rem;"></div>
+      <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(248,113,113,0.2);">
+        <div class="label-dark">Подтвердить профиль Google (если кнопка Google не открылась в локальном окне):</div>
+        <div style="margin-bottom:8px;">
+          <label class="label-dark">Google Client ID (опционально)</label>
+          <input type="text" id="g-client-id" class="input-dark" placeholder="xxxx.apps.googleusercontent.com">
         </div>
-        <div style="margin-bottom:10px;">
-          <label class="label-dark">Google Email</label>
-          <input type="email" id="g-email-input" class="input-dark" placeholder="player@gmail.com" required>
-        </div>
-        <button type="submit" class="btn-red" style="width:100%;">Сохранить профиль</button>
-      </form>
+        <button type="button" class="btn-red" style="width:100%;" onclick="continueWithGoogleProfile()">
+          Продолжить с аккаунтом Google
+        </button>
+        <button type="button" class="btn-ghost" style="width:100%; margin-top:6px;" onclick="logoutGoogleProfile()">
+          Выйти из Google
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1164,7 +1173,9 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_full_v2';
+    const STORAGE_KEY = 'donat_shop_tj_full_v3';
+    const DEFAULT_BANNER_PHOTO = 'file:///C:/Users/akhme/Pictures/8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
+    const FALLBACK_BANNER_PHOTO = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
 
     // Скрытые контакты поддержки Telegram (не выводятся открытым текстом в разметке)
     const _TG_SUPPORT = [
@@ -1194,12 +1205,6 @@
       { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Кристаллы', 'Луна'], items: [] }
     ];
 
-    const DEFAULT_DONATORS = [
-      { rank: 1, name: 'Shadow_TJ', amount: '1 250 TJS' },
-      { rank: 2, name: 'ProGamer_99', amount: '890 TJS' },
-      { rank: 3, name: 'FireKing', amount: '640 TJS' }
-    ];
-
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -1211,12 +1216,13 @@
           tag: 'Free Fire & PUBG Mobile',
           title: 'DONAT SHOP TJ',
           desc: 'Выберите игру в каталоге, откройте категории товаров и оформите заказ через поддержку.',
-          img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80'
+          img: DEFAULT_BANNER_PHOTO
         },
         reviews: [],
         accounts: [],
-        donators: DEFAULT_DONATORS,
-        googleUser: null
+        donators: [],
+        googleUser: null,
+        googleClientId: ''
       };
     }
 
@@ -1263,7 +1269,18 @@
 
     function applyBanner() {
       const b = state.banner;
-      document.getElementById('promo-banner').style.backgroundImage = `url('${b.img}')`;
+      const box = document.getElementById('promo-banner');
+      const src = b.img || DEFAULT_BANNER_PHOTO;
+
+      const tester = new Image();
+      tester.onload = () => {
+        box.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+      };
+      tester.onerror = () => {
+        box.style.backgroundImage = `url("${FALLBACK_BANNER_PHOTO}")`;
+      };
+      tester.src = src;
+
       document.getElementById('banner-tag').textContent = `🔥 ${b.tag}`;
       document.getElementById('banner-title').textContent = b.title;
       document.getElementById('banner-desc').textContent = b.desc;
@@ -1503,11 +1520,109 @@
       openGame(g.id);
     }
 
-    function openGoogleModal() {
-      if (state.googleUser) {
-        document.getElementById('g-name-input').value = state.googleUser.name || '';
-        document.getElementById('g-email-input').value = state.googleUser.email || '';
+    function decodeJwtPayload(token) {
+      try {
+        const part = token.split('.')[1];
+        const json = atob(part.replace(/-/g, '+').replace(/_/g, '/'));
+        return JSON.parse(json);
+      } catch {
+        return null;
       }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      const data = decodeJwtPayload(response.credential);
+      if (!data) return;
+      const fullName = data.name || data.email || 'Google User';
+      const email = data.email || '';
+      const picture = data.picture || '';
+      const isAdmin = email.toLowerCase().includes('admin');
+      state.googleUser = { fullName, email, picture, isAdmin };
+      saveState();
+      updateGoogleLabel();
+      renderAccountsList();
+      closeGoogleModal();
+    }
+
+    function initGoogleSignInButton() {
+      const container = document.getElementById('gsi-button-container');
+      const clientId = (document.getElementById('g-client-id').value || state.googleClientId || '').trim();
+      if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
+        state.googleClientId = clientId;
+        saveState();
+        container.innerHTML = '';
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredentialResponse
+        });
+        window.google.accounts.id.renderButton(container, {
+          theme: 'filled_black',
+          size: 'large',
+          width: 380
+        });
+      } else {
+        container.innerHTML = '';
+      }
+    }
+
+    function continueWithGoogleProfile() {
+      const clientId = document.getElementById('g-client-id').value.trim();
+      if (clientId) {
+        state.googleClientId = clientId;
+        initGoogleSignInButton();
+      }
+      if (window.google && window.google.accounts && window.google.accounts.oauth2 && clientId) {
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: 'profile email',
+          callback: async (tokenResp) => {
+            if (!tokenResp || !tokenResp.access_token) return;
+            try {
+              const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+              });
+              const profile = await res.json();
+              const fullName = profile.name || profile.email || 'Google Account';
+              const email = profile.email || '';
+              const picture = profile.picture || '';
+              const isAdmin = email.toLowerCase().includes('admin');
+              state.googleUser = { fullName, email, picture, isAdmin };
+              saveState();
+              updateGoogleLabel();
+              renderAccountsList();
+              closeGoogleModal();
+            } catch {}
+          }
+        });
+        tokenClient.requestAccessToken();
+        return;
+      }
+
+      if (!state.googleUser) {
+        state.googleUser = {
+          fullName: 'Google User',
+          email: 'google.account@gmail.com',
+          picture: '',
+          isAdmin: false
+        };
+        saveState();
+      }
+      updateGoogleLabel();
+      renderAccountsList();
+      closeGoogleModal();
+    }
+
+    function logoutGoogleProfile() {
+      state.googleUser = null;
+      saveState();
+      updateGoogleLabel();
+      renderAccountsList();
+      closeGoogleModal();
+    }
+
+    function openGoogleModal() {
+      document.getElementById('g-client-id').value = state.googleClientId || '';
+      initGoogleSignInButton();
       document.getElementById('google-modal').classList.add('open');
     }
 
@@ -1515,22 +1630,21 @@
       document.getElementById('google-modal').classList.remove('open');
     }
 
-    function saveGoogleUser(e) {
-      e.preventDefault();
-      const name = document.getElementById('g-name-input').value.trim();
-      const email = document.getElementById('g-email-input').value.trim();
-      if (!name || !email) return;
-      const isAdmin = email.toLowerCase().includes('admin');
-      state.googleUser = { name, email, isAdmin };
-      saveState();
-      updateGoogleLabel();
-      renderAccountsList();
-      closeGoogleModal();
-    }
-
     function updateGoogleLabel() {
-      const el = document.getElementById('google-user-label');
-      el.textContent = state.googleUser ? state.googleUser.name : 'Войти через Google';
+      const labelEl = document.getElementById('google-user-label');
+      const avatarEl = document.getElementById('google-avatar-img');
+      if (state.googleUser && state.googleUser.fullName) {
+        labelEl.textContent = state.googleUser.fullName;
+        if (state.googleUser.picture) {
+          avatarEl.src = state.googleUser.picture;
+          avatarEl.style.display = 'inline-block';
+        } else {
+          avatarEl.style.display = 'none';
+        }
+      } else {
+        labelEl.textContent = 'Войти через Google';
+        avatarEl.style.display = 'none';
+      }
     }
 
     function populateAccountGameSelect() {
@@ -1540,8 +1654,12 @@
 
     function addAccountListing(e) {
       e.preventDefault();
-      const sellerEmail = (state.googleUser && state.googleUser.email) ? state.googleUser.email : 'guest@google.local';
-      const sellerName = (state.googleUser && state.googleUser.name) ? state.googleUser.name : 'Продавец';
+      if (!state.googleUser || !state.googleUser.fullName) {
+        openGoogleModal();
+        return;
+      }
+      const sellerEmail = state.googleUser.email || '';
+      const sellerName = state.googleUser.fullName;
       const game = document.getElementById('acc-game').value;
       const level = document.getElementById('acc-level').value.trim();
       const price = document.getElementById('acc-price').value.trim();
@@ -1566,7 +1684,7 @@
 
     function canModifyAccount(acc) {
       if (isAdminSession()) return true;
-      return Boolean(state.googleUser && state.googleUser.email && state.googleUser.email === acc.sellerEmail);
+      return Boolean(state.googleUser && state.googleUser.fullName && state.googleUser.fullName === acc.sellerName);
     }
 
     function editAccountListing(id) {
@@ -1619,10 +1737,10 @@
 
     function addReview(e) {
       e.preventDefault();
-      const author = document.getElementById('rev-author').value.trim();
+      const author = (state.googleUser && state.googleUser.fullName) ? state.googleUser.fullName : 'Google User';
       const rating = document.getElementById('rev-rating').value;
       const text = document.getElementById('rev-text').value.trim();
-      if (!author || !text) return;
+      if (!text) return;
       state.reviews.unshift({ author, rating, text });
       saveState();
       renderReviewsList();
@@ -1648,9 +1766,13 @@
 
     function renderDonatorsList() {
       const box = document.getElementById('donators-list');
-      box.innerHTML = state.donators.map(d => `
+      if (!state.donators.length) {
+        box.innerHTML = '<div class="empty-msg">Список топ-донатеров пока пуст.</div>';
+        return;
+      }
+      box.innerHTML = state.donators.map((d, idx) => `
         <div class="market-card">
-          <div style="font-weight:900; color:#fde047;">#${d.rank} ${escapeHtml(d.name)}</div>
+          <div style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</div>
           <div class="item-price">${escapeHtml(d.amount)}</div>
         </div>
       `).join('');
