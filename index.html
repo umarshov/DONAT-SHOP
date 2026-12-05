@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DONAT SHOP TJ — Магазин игрового доната</title>
+  <title>DONAT SHOP TJ — Magazin igrovogo donata</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
@@ -542,6 +542,9 @@
       border-radius: 13px;
       padding: 0.85rem;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .modal-backdrop {
@@ -719,7 +722,10 @@
         <button type="button" class="nav-pill active" onclick="filterByCategory('ALL', this)"><i class="fa-solid fa-house"></i> Главная</button>
         <button type="button" class="nav-pill" onclick="scrollToCatalog()"><i class="fa-solid fa-layer-group"></i> Каталог</button>
         <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="nav-pill nav-tg">
-          <i class="fa-brands fa-telegram"></i> Поддержка Telegram
+          <i class="fa-brands fa-telegram"></i> @protocol_x7
+        </a>
+        <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="nav-pill nav-tg">
+          <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
         </a>
       </nav>
 
@@ -791,13 +797,16 @@
             <div class="perk-desc">Без передачи пароля</div>
           </div>
         </div>
-        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="perk-card">
+        <div class="perk-card">
           <div class="perk-icon" style="color:#38bdf8; background:rgba(56,189,248,0.16);"><i class="fa-brands fa-telegram"></i></div>
           <div>
             <div class="perk-title">Поддержка Telegram</div>
-            <div class="perk-desc">@protocol_x7</div>
+            <div class="perk-desc">
+              <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">@protocol_x7</a> ·
+              <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">@Chel_ovek_01</a>
+            </div>
           </div>
-        </a>
+        </div>
       </section>
     </main>
 
@@ -809,7 +818,10 @@
           <button type="button" class="right-menu-btn" onclick="scrollToCatalog()"><i class="fa-solid fa-bag-shopping"></i> Мои заказы</button>
           <button type="button" class="right-menu-btn" onclick="scrollToCatalog()"><i class="fa-solid fa-wallet"></i> Пополнить баланс</button>
           <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="right-menu-btn">
-            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> Поддержка @protocol_x7
+            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> @protocol_x7
+          </a>
+          <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="right-menu-btn">
+            <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> @Chel_ovek_01
           </a>
         </div>
       </div>
@@ -827,10 +839,13 @@
       </div>
 
       <div class="tg-card-box">
-        <div style="font-size:0.9rem; font-weight:800; margin-bottom:4px;">Поддержка Telegram</div>
-        <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;">@protocol_x7 — вопросы по оплате и заказам</div>
-        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="width:100%; background:#0284c7; box-shadow:none;">
-          <i class="fa-brands fa-telegram"></i> Перейти в Telegram
+        <div style="font-size:0.9rem; font-weight:800;">Поддержка Telegram</div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Напишите любому оператору:</div>
+        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0284c7; box-shadow:none;">
+          <i class="fa-brands fa-telegram"></i> @protocol_x7
+        </a>
+        <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0369a1; box-shadow:none;">
+          <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
         </a>
       </div>
     </aside>
@@ -855,6 +870,9 @@
     <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
       <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc; font-weight:700;">
         <i class="fa-brands fa-telegram"></i> @protocol_x7
+      </a>
+      <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc; font-weight:700;">
+        <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
       </a>
       <span>Оплата: Alif Mobi · Dushanbe City · DC Next</span>
     </div>
@@ -1012,7 +1030,10 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="submit" class="btn-red"><i class="fa-solid fa-plus"></i> Сохранить товар</button>
                 <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0284c7; box-shadow:none;">
-                  <i class="fa-brands fa-telegram"></i> Поддержка @protocol_x7
+                  <i class="fa-brands fa-telegram"></i> @protocol_x7
+                </a>
+                <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="background:#0369a1; box-shadow:none;">
+                  <i class="fa-brands fa-telegram"></i> @Chel_ovek_01
                 </a>
               </div>
             </form>
@@ -1034,9 +1055,12 @@
         <div class="item-box">
           <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(it.name)}</div>
           <div class="item-price">${escapeHtml(it.price)}</div>
-          <div style="display:flex; gap:6px; margin-top:4px;">
-            <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.78rem;">
-              Купить в TG
+          <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+            <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.74rem;">
+              @protocol_x7
+            </a>
+            <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.74rem; background:#0284c7; box-shadow:none;">
+              @Chel_ovek_01
             </a>
             <button type="button" class="tab-btn" onclick="deleteAdminItem(${idx})" title="Удалить">&times;</button>
           </div>
