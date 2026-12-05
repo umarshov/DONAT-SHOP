@@ -1,1 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WINTER DONATE SHOP — Игровые валюты и аккаунты</title>
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. ПЕРЕМЕННЫЕ И ОСНОВНЫЕ СТИЛИ (Синий, Белый, Красный, Зеленый + Зима)
+       ========================================================================== */
+    :root {
+      --primary-blue: #1e40af;
+      --accent-blue: #3b82f6;
+      --ice-blue: #dbeafe;
+      --red-color: #ef4444;
+      --green-color: #22c55e;
+      --white: #ffffff;
+      --dark-bg: #0b132b;
+      --card-bg: rgba(27, 38, 59, 0.85);
+      --card-border: rgba(59, 130, 246, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', 'Roboto', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(180deg, #070b19 0%, #0f172a 50%, #1e293b 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Анимация Падающего Снега на Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ==========================================================================
+       2. ШАПКА И НАВИГАЦИЯ
+       ========================================================================== */
+    header {
+      background: rgba(11, 19, 43, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent-blue);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .header-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .logo i {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .logo span {
+      color: var(--red-color);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent-blue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      color: var(--white);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .auth-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-google {
+      background: var(--white);
+      color: #333;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.2);
+    }
+
+    .btn-google:hover {
+      background: #f1f5f9;
+      transform: scale(1.03);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 30px;
+      border: 1px solid var(--card-border);
+    }
+
+    .avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* ==========================================================================
+       3. СЕКЦИИ И ОСНОВНОЙ КОНТЕЙНЕР
+       ========================================================================== */
+    .container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 5px solid var(--red-color);
+      padding-left: 12px;
+    }
+
+    /* ==========================================================================
+       4. ГЛАВНАЯ СТРАНИЦА: СЛАЙДЕР РЕКЛАМЫ И БАННЕРЫ
+       ========================================================================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      border: 2px solid var(--accent-blue);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .banner-slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      display: flex;
+      align-items: flex-end;
+      padding: 2.5rem;
+    }
+
+    .banner-slide.active { opacity: 1; }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(11, 19, 43, 0.95) 10%, rgba(11,19,43,0.2) 100%);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .banner-tag {
+      background: var(--red-color);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .banner-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .banner-desc {
+      color: var(--ice-blue);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       5. КАРТОЧКИ ИГР (ИГРЫ)
+       ========================================================================== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent-blue);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .game-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-info {
+      padding: 1rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(27,38,59,0.5) 0%, rgba(15,23,42,0.9) 100%);
+    }
+
+    .game-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .game-badge {
+      font-size: 0.75rem;
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--green-color);
+      padding: 3px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--green-color);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       6. ПРОДАЖА АККАУНТОВ
+       ========================================================================== */
+    .account-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+    }
+
+    .sell-form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: fit-content;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-color), #16a34a);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .account-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .account-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .account-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .account-game-name {
+      color: var(--accent-blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .account-level {
+      background: var(--red-color);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      float: right;
+      font-weight: 700;
+    }
+
+    .account-desc {
+      font-size: 0.9rem;
+      color: var(--ice-blue);
+      margin: 8px 0;
+      flex: 1;
+    }
+
+    .account-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .account-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green-color);
+    }
+
+    /* ==========================================================================
+       7. ТОП ДОНАТЕРОВ
+       ========================================================================== */
+    .top-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .top-tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 0.6rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .top-tab-btn.active {
+      background: var(--red-color);
+      border-color: var(--red-color);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    }
+
+    .leaderboard {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .leader-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: 0.2s;
+    }
+
+    .leader-item:hover { background: rgba(59, 130, 246, 0.1); }
+
+    .rank {
+      font-size: 1.4rem;
+      font-weight: 800;
+      width: 40px;
+    }
+
+    .rank-1 { color: #ffd700; }
+    .rank-2 { color: #c0c0c0; }
+    .rank-3 { color: #cd7f32; }
+
+    .leader-avatar {
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      margin-margin-right: 15px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-right: 15px;
+    }
+
+    .leader-name { flex: 1; font-weight: 700; font-size: 1.05rem; }
+    .leader-amount { font-size: 1.2rem; font-weight: 800; color: var(--green-color); }
+
+    /* ==========================================================================
+       8. ОТЗЫВЫ
+       ========================================================================== */
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+    }
+
+    .stars-rating {
+      display: flex;
+      gap: 5px;
+      color: #ffd700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .review-author { font-weight: 700; color: var(--ice-blue); }
+    .review-date { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ==========================================================================
+       9. МОДАЛЬНОЕ ОКНО ИГРЫ И ПОКУПКИ
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-game-box {
+      background: #0f172a;
+      border: 2px solid var(--accent-blue);
+      width: 900px;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 20px;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px; right: 20px;
+      background: var(--red-color);
+      color: white;
+      border: none;
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 10;
+    }
+
+    .modal-header-banner {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .modal-header-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, #0f172a 0%, transparent 100%);
+    }
+
+    .modal-game-title {
+      position: relative;
+      z-index: 2;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .modal-content-body { padding: 1.5rem; }
+
+    .player-id-box {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .item-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 8px;
+    }
+
+    .item-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+
+    .item-tab-btn.active {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--green-color);
+      transform: translateY(-3px);
+    }
+
+    .product-icon {
+      font-size: 2.2rem;
+      color: #f59e0b;
+      margin-bottom: 8px;
+    }
+
+    .product-name { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+    .product-price { color: var(--green-color); font-weight: 800; font-size: 1.2rem; margin-bottom: 8px; }
+
+    .btn-buy {
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-buy:hover { background: var(--primary-blue); }
+
+    /* ==========================================================================
+       10. АДМИН ПАНЕЛЬ
+       ========================================================================== */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .admin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .admin-badge {
+      background: var(--red-color);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 768px) {
+      .header-container { flex-direction: column; gap: 10px; }
+      nav { overflow-x: auto; width: 100%; padding-bottom: 5px; }
+      .account-layout, .reviews-layout, .admin-grid { grid-template-columns: 1fr; }
+      .hero-banner { height: 220px; }
+      .banner-title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Анимационный Кавас для Снега -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- ШАПКА -->
+  <header>
+    <div class="header-container">
+      <div class="logo" onclick="switchTab('main')">
+        <i class="fa-solid fa-snowflake"></i> WINTER<span>DONATE</span>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" onclick="switchTab('main')"><i class="fa-solid fa-house"></i> Главная</button>
+        <button class="nav-btn" onclick="switchTab('games')"><i class="fa-solid fa-gamepad"></i> Игры</button>
+        <button class="nav-btn" onclick="switchTab('accounts')"><i class="fa-solid fa-user-tag"></i> Продажа аккаунтов</button>
+        <button class="nav-btn" onclick="switchTab('top')"><i class="fa-solid fa-trophy"></i> Топ Донатеров</button>
+        <button class="nav-btn" onclick="switchTab('reviews')"><i class="fa-solid fa-star"></i> Отзывы</button>
+        <button class="nav-btn" id="nav-admin" style="display:none;" onclick="switchTab('admin')"><i class="fa-solid fa-user-shield"></i> Админка</button>
+      </nav>
+
+      <div class="auth-area">
+        <button class="btn-google" id="login-btn" onclick="toggleGoogleLogin()">
+          <i class="fa-brands fa-google" style="color:#ea4335;"></i> Войти
+        </button>
+        <div class="user-profile" id="user-profile" style="display:none;">
+          <div class="avatar" id="user-avatar">A</div>
+          <span id="user-name" style="font-weight:700;">Admin</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <div class="container">
+
+    <!-- 1. ГЛАВНАЯ СТРАНИЦА -->
+    <section id="sec-main" class="page-section active">
+      <!-- Слайдер Баннеров Рекламы -->
+      <div class="hero-banner">
+        <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');">
+          <div class="banner-overlay"></div>
+          <div class="banner-content">
+            <span class="banner-tag">СКОРО В ПРОДАЖЕ</span>
+            <div class="banner-title">GTA 6 — ПРЕДЗАКАЗ</div>
+            <div class="banner-desc">Будь первым, кто оформит предзаказ игровой валюты и бонусов для GTA 6 Online!</div>
+            <button class="nav-btn active" onclick="switchTab('games')">Перейти к играм</button>
+          </div>
+        </div>
+
+        <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80');">
+          <div class="banner-overlay"></div>
+          <div class="banner-content">
+            <span class="banner-tag">АКЦИЯ ИЗ ЗИМЫ</span>
+            <div class="banner-title">CALL OF DUTY & CS 2</div>
+            <div class="banner-desc">Скидки до 30% на пополнение Steam и покупку скинов этой зимой!</div>
+            <button class="nav-btn active" onclick="switchTab('games')">Купить валюту</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрая Сетка Популярных Игр -->
+      <div class="section-title"><i class="fa-solid fa-fire" style="color:var(--red-color);"></i> Популярные Игры</div>
+      <div class="games-grid" id="main-popular-games"></div>
+    </section>
+
+    <!-- 2. ИГРЫ (Все 11 игр) -->
+    <section id="sec-games" class="page-section">
+      <div class="section-title"><i class="fa-solid fa-gamepad"></i> Каталог Игр (11)</div>
+      <div class="games-grid" id="all-games-grid"></div>
+    </section>
+
+    <!-- 3. ПРОДАЖА АККАУНТОВ -->
+    <section id="sec-accounts" class="page-section">
+      <div class="section-title"><i class="fa-solid fa-shopping-cart"></i> Продажа Игровых Аккаунтов</div>
+      
+      <div class="account-layout">
+        <!-- Форма добавления аккаунта -->
+        <div class="sell-form-card">
+          <h3 style="margin-bottom:1rem; border-bottom:1px solid #334155; padding-bottom:8px;">Выставить аккаунт</h3>
+          <form id="sell-account-form" onsubmit="handleSellAccount(event)">
+            <div class="form-group">
+              <label>Выберите игру</label>
+              <select id="acc-game-select" required></select>
+            </div>
+            <div class="form-group">
+              <label>Ссылка на фото аккаунта</label>
+              <input type="url" id="acc-img" placeholder="https://..." required>
+            </div>
+            <div class="form-group">
+              <label>Уровень / Ранг</label>
+              <input type="text" id="acc-level" placeholder="Например: 65 lvl / Героический" required>
+            </div>
+            <div class="form-group">
+              <label>Описание аккаунта</label>
+              <textarea id="acc-desc" rows="3" placeholder="Редкие скины, Ваучеры..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Цена (₽)</label>
+              <input type="number" id="acc-price" placeholder="1500" required>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Опубликовать</button>
+          </form>
+        </div>
+
+        <!-- Витрина Аккаунтов -->
+        <div class="accounts-grid" id="accounts-display-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. ТОП ДОНАТЕРОВ -->
+    <section id="sec-top" class="page-section">
+      <div class="section-title"><i class="fa-solid fa-trophy" style="color:#ffd700;"></i> Зал Славы Донатеров</div>
+
+      <div class="top-tabs">
+        <button class="top-tab-btn active" onclick="switchTopTab('day')">Топ Дня</button>
+        <button class="top-tab-btn" onclick="switchTopTab('month')">Топ Месяца</button>
+      </div>
+
+      <div class="leaderboard" id="leaderboard-list"></div>
+    </section>
+
+    <!-- 5. ОТЗЫВЫ -->
+    <section id="sec-reviews" class="page-section">
+      <div class="section-title"><i class="fa-solid fa-comments"></i> Отзывы Покупателей</div>
+
+      <div class="reviews-layout">
+        <!-- Форма отзыва -->
+        <div class="sell-form-card">
+          <h3 style="margin-bottom:1rem;">Оставить отзыв</h3>
+          <form onsubmit="handleAddReview(event)">
+            <div class="form-group">
+              <label>Ваше Имя</label>
+              <input type="text" id="rev-name" placeholder="Игрок123" required>
+            </div>
+            <div class="form-group">
+              <label>Оценка</label>
+              <div class="stars-rating" id="star-picker">
+                <i class="fa-solid fa-star" onclick="setRating(1)"></i>
+                <i class="fa-solid fa-star" onclick="setRating(2)"></i>
+                <i class="fa-solid fa-star" onclick="setRating(3)"></i>
+                <i class="fa-solid fa-star" onclick="setRating(4)"></i>
+                <i class="fa-solid fa-star" onclick="setRating(5)"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Ваш отзыв</label>
+              <textarea id="rev-text" rows="3" placeholder="Всё пришло быстро!" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit" style="background:var(--accent-blue);"><i class="fa-solid fa-paper-plane"></i> Отправить</button>
+          </form>
+        </div>
+
+        <!-- Список отзывов -->
+        <div id="reviews-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. АДМИНКА -->
+    <section id="sec-admin" class="page-section">
+      <div class="section-title"><i class="fa-solid fa-user-shield"></i> Панель Администратора</div>
+
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3><i class="fa-solid fa-rectangle-ad"></i> Управление Рекламой</h3>
+          <p style="color:var(--text-muted); margin: 10px 0;">Настройка активных рекламных баннеров на главной странице.</p>
+          <div class="form-group">
+            <label>Заголовок рекламы</label>
+            <input type="text" value="GTA 6 — ПРЕДЗАКАЗ">
+          </div>
+          <button class="btn-submit" onclick="alert('Реклама успешно обновлена!')">Сохранить баннер</button>
+        </div>
+
+        <div class="admin-card">
+          <h3><i class="fa-solid fa-boxes-stacked"></i> Статистика Сайта</h3>
+          <p style="margin-top:15px;">Всего продаж: <b>1,420</b></p>
+          <p>Активных аккаунтов: <b>24</b></p>
+          <p>Доход за сегодня: <b style="color:var(--green-color)">45,900 ₽</b></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ИГРЫ И ПОКУПКИ ТОВАРОВ -->
+  <div class="modal-overlay" id="game-modal">
+    <div class="modal-game-box">
+      <button class="modal-close" onclick="closeGameModal()">&times;</button>
+      
+      <div class="modal-header-banner" id="modal-banner">
+        <div class="modal-game-title" id="modal-title">Название Игры</div>
+      </div>
+
+      <div class="modal-content-body">
+        <!-- Поле ввода ID игрока -->
+        <div class="player-id-box">
+          <i class="fa-solid fa-id-card" style="font-size:1.5rem; color:var(--accent-blue);"></i>
+          <div style="flex:1;">
+            <label style="display:block; font-size:0.8rem; color:var(--text-muted);">Игровой ID / Nickname</label>
+            <input type="text" id="modal-player-id" placeholder="Введите ваш ID игрока (Например: 84920481)" style="background:none; border:none; color:white; font-size:1.1rem; width:100%; outline:none; font-weight:bold;">
+          </div>
+        </div>
+
+        <!-- Категории товаров внутри игры -->
+        <div class="item-tabs">
+          <button class="item-tab-btn active" onclick="switchProductCategory('currency')">Алмазы / UC / Валюта</button>
+          <button class="item-tab-btn" onclick="switchProductCategory('passes')">Ваучеры / Пропуска</button>
+          <button class="item-tab-btn" onclick="switchProductCategory('bundles')">Наборы</button>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="products-grid" id="modal-products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       ДАННЫЕ ИГР, ТОВАРОВ, ТОПОВ И ОТЗЫВОВ
+       ========================================================================== */
+    const GAMES = [
+      { id: 'pubg', name: 'PUBG Mobile', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80', currency: 'UC' },
+      { id: 'ff', name: 'Free Fire', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80', currency: 'Алмазы' },
+      { id: 'tg', name: 'Telegram Stars', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80', currency: 'Stars' },
+      { id: 'steam', name: 'Пополнение Steam', img: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=500&q=80', currency: 'Рубли' },
+      { id: 'mlbb', name: 'Mobile Legends', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=500&q=80', currency: 'Алмазы' },
+      { id: 'so2', name: 'Standoff 2', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=500&q=80', currency: 'Голда' },
+      { id: 'coc', name: 'Clash of Clans', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=500&q=80', currency: 'Гемы' },
+      { id: 'cr', name: 'Clash Royale', img: 'https://images.unsplash.com/photo-1580234811497-9df7fd2f357e?auto=format&fit=crop&w=500&q=80', currency: 'Гемы' },
+      { id: 'roblox', name: 'Roblox', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=500&q=80', currency: 'Робуксы' },
+      { id: 'brawl', name: 'Brawl Stars', img: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=500&q=80', currency: 'Гемы' },
+      { id: 'genshin', name: 'Genshin Impact', img: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=500&q=80', currency: 'Кристаллы' }
+    ];
+
+    let accounts = [
+      { game: 'Free Fire', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80', level: '72 lvl', desc: 'Олдовский аккаунт, 15 пропусков, куча эволюций', price: 2500 },
+      { game: 'PUBG Mobile', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80', level: 'Завоеватель', desc: 'M416 Ледник 4 ур., костюм мумии', price: 5400 }
+    ];
+
+    const TOP_DONATORS = {
+      day: [
+        { name: 'Снежный_Король', amount: '15,400 ₽' },
+        { name: 'Vortex_Player', amount: '9,200 ₽' },
+        { name: 'Frosty_Gamer', amount: '6,100 ₽' }
+      ],
+      month: [
+        { name: 'Легенда_007', amount: '124,000 ₽' },
+        { name: 'Снежный_Король', amount: '98,500 ₽' },
+        { name: 'Shadow_Ninja', amount: '65,000 ₽' }
+      ]
+    };
+
+    let reviews = [
+      { name: 'Алексей M.', rating: 5, text: 'Купил 600 UC в PUBG, пришли за 2 минуты! Спасибо!', date: 'Сегодня' },
+      { name: 'Дмитрий', rating: 5, text: 'Отличный магазин, взял ваучер на неделю в FF.', date: 'Вчера' }
+    ];
+
+    let selectedGame = null;
+    let currentCategory = 'currency';
+    let currentRating = 5;
+    let isAdmin = false;
+
+    /* ==========================================================================
+       ИНИЦИАЛИЗАЦИЯ И НАВИГАЦИЯ
+       ========================================================================== */
+    window.onload = function() {
+      initSnow();
+      renderGames();
+      renderAccounts();
+      renderTop('day');
+      renderReviews();
+      populateGameSelect();
+      startBannerSlider();
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById('sec-' + tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    /* ==========================================================================
+       ОТРИСОВКА ИГР И МОДАЛКИ
+       ========================================================================== */
+    function renderGames() {
+      const mainGrid = document.getElementById('main-popular-games');
+      const allGrid = document.getElementById('all-games-grid');
+
+      mainGrid.innerHTML = '';
+      allGrid.innerHTML = '';
+
+      GAMES.forEach((game, index) => {
+        const cardHtml = `
+          <div class="game-card" onclick="openGameModal('${game.id}')">
+            <img src="${game.img}" class="game-img" alt="${game.name}">
+            <div class="game-info">
+              <div class="game-title">${game.name}</div>
+              <span class="game-badge"><i class="fa-solid fa-bolt"></i> Авто-выдача</span>
+            </div>
+          </div>
+        `;
+
+        allGrid.innerHTML += cardHtml;
+        if(index < 4) mainGrid.innerHTML += cardHtml;
+      });
+    }
+
+    function openGameModal(gameId) {
+      selectedGame = GAMES.find(g => g.id === gameId);
+      document.getElementById('modal-title').innerText = selectedGame.name;
+      document.getElementById('modal-banner').style.backgroundImage = `url('${selectedGame.img}')`;
+      document.getElementById('game-modal').classList.add('active');
+      switchProductCategory('currency');
+    }
+
+    function closeGameModal() {
+      document.getElementById('game-modal').classList.remove('active');
+    }
+
+    function switchProductCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.item-tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const grid = document.getElementById('modal-products-grid');
+      grid.innerHTML = '';
+
+      let items = [];
+      if(cat === 'currency') {
+        items = [
+          { name: `100 ${selectedGame.currency}`, price: '120 ₽', icon: 'fa-gem' },
+          { name: `310 ${selectedGame.currency}`, price: '340 ₽', icon: 'fa-gem' },
+          { name: `520 ${selectedGame.currency}`, price: '560 ₽', icon: 'fa-gem' },
+          { name: `1060 ${selectedGame.currency}`, price: '1100 ₽', icon: 'fa-gem' }
+        ];
+      } else if(cat === 'passes') {
+        items = [
+          { name: 'Недельный Ваучер', price: '190 ₽', icon: 'fa-ticket' },
+          { name: 'Месячный Ваучер', price: '790 ₽', icon: 'fa-ticket' },
+          { name: 'Боевой Пропуск', price: '450 ₽', icon: 'fa-id-badge' }
+        ];
+      } else {
+        items = [
+          { name: 'Стартовый Набор', price: '99 ₽', icon: 'fa-box-open' },
+          { name: 'Мега Пакетище', price: '1490 ₽', icon: 'fa-boxes-packing' }
+        ];
+      }
+
+      items.forEach(item => {
+        grid.innerHTML += `
+          <div class="product-card">
+            <i class="fa-solid ${item.icon} product-icon"></i>
+            <div class="product-name">${item.name}</div>
+            <div class="product-price">${item.price}</div>
+            <button class="btn-buy" onclick="buyProduct('${item.name}')">Купить</button>
+          </div>
+        `;
+      });
+    }
+
+    function buyProduct(itemName) {
+      const playerId = document.getElementById('modal-player-id').value;
+      if(!playerId) {
+        alert('Пожалуйста, введите ваш игровой ID!');
+        return;
+      }
+      alert(`Заказ на "${itemName}" для ID ${playerId} создан! Переход к оплате...`);
+    }
+
+    /* ==========================================================================
+       ПРОДАЖА АККАУНТОВ
+       ========================================================================== */
+    function populateGameSelect() {
+      const select = document.getElementById('acc-game-select');
+      GAMES.forEach(g => {
+        select.innerHTML += `<option value="${g.name}">${g.name}</option>`;
+      });
+    }
+
+    function renderAccounts() {
+      const grid = document.getElementById('accounts-display-grid');
+      grid.innerHTML = '';
+      accounts.forEach(acc => {
+        grid.innerHTML += `
+          <div class="account-card">
+            <img src="${acc.img}" class="account-img">
+            <div class="account-body">
+              <div>
+                <span class="account-game-name">${acc.game}</span>
+                <span class="account-level">${acc.level}</span>
+              </div>
+              <div class="account-desc">${acc.desc}</div>
+              <div class="account-footer">
+                <div class="account-price">${acc.price} ₽</div>
+                <button class="btn-buy" style="width:auto; padding:5px 15px;" onclick="alert('Связь с продавцом...')">Купить</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function handleSellAccount(e) {
+      e.preventDefault();
+      const newAcc = {
+        game: document.getElementById('acc-game-select').value,
+        img: document.getElementById('acc-img').value,
+        level: document.getElementById('acc-level').value,
+        desc: document.getElementById('acc-desc').value,
+        price: document.getElementById('acc-price').value
+      };
+      accounts.unshift(newAcc);
+      renderAccounts();
+      alert('Аккаунт успешно выставлен на продажу!');
+      e.target.reset();
+    }
+
+    /* ==========================================================================
+       ТОП ДОНАТЕРОВ
+       ========================================================================== */
+    function switchTopTab(type) {
+      document.querySelectorAll('.top-tab-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      renderTop(type);
+    }
+
+    function renderTop(type) {
+      const list = document.getElementById('leaderboard-list');
+      list.innerHTML = '';
+      TOP_DONATORS[type].forEach((item, index) => {
+        list.innerHTML += `
+          <div class="leader-item">
+            <div class="rank rank-${index+1}">#${index+1}</div>
+            <div class="leader-avatar"><i class="fa-solid fa-crown"></i></div>
+            <div class="leader-name">${item.name}</div>
+            <div class="leader-amount">${item.amount}</div>
+          </div>
+        `;
+      });
+    }
+
+    /* ==========================================================================
+       ОТЗЫВЫ
+       ========================================================================== */
+    function setRating(r) {
+      currentRating = r;
+      const stars = document.querySelectorAll('#star-picker i');
+      stars.forEach((s, idx) => {
+        s.style.color = idx < r ? '#ffd700' : '#475569';
+      });
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      list.innerHTML = '';
+      reviews.forEach(r => {
+        let starsHtml = '';
+        for(let i=0; i<5; i++) {
+          starsHtml += `<i class="fa-solid fa-star" style="color:${i < r.rating ? '#ffd700' : '#475569'}"></i>`;
+        }
+        list.innerHTML += `
+          <div class="review-card">
+            <div class="review-header">
+              <span class="review-author">${r.name}</span>
+              <span class="review-date">${r.date}</span>
+            </div>
+            <div style="margin-bottom:6px;">${starsHtml}</div>
+            <p style="color:var(--ice-blue);">${r.text}</p>
+          </div>
+        `;
+      });
+    }
+
+    function handleAddReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value;
+      const text = document.getElementById('rev-text').value;
+      reviews.unshift({ name, rating: currentRating, text, date: 'Только что' });
+      renderReviews();
+      e.target.reset();
+      alert('Спасибо за ваш отзыв!');
+    }
+
+    /* ==========================================================================
+       ВХОД И АДМИНКА (Эмуляция Google Auth)
+       ========================================================================== */
+    function toggleGoogleLogin() {
+      isAdmin = !isAdmin;
+      const loginBtn = document.getElementById('login-btn');
+      const userProfile = document.getElementById('user-profile');
+      const navAdmin = document.getElementById('nav-admin');
+
+      if(isAdmin) {
+        loginBtn.style.display = 'none';
+        userProfile.style.display = 'flex';
+        navAdmin.style.display = 'flex';
+        alert('Успешный вход в аккаунт Администратора!');
+      }
+    }
+
+    /* ==========================================================================
+       АНИМАЦИЯ СНЕГА (Canvas Animation)
+       ========================================================================== */
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const numFlakes = 70;
+      const flakes = [];
+
+      for(let i = 0; i < numFlakes; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 3 + 1,
+          d: Math.random() * numFlakes,
+          speed: Math.random() * 1 + 0.5
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.beginPath();
+        for(let i = 0; i < numFlakes; i++) {
+          const f = flakes[i];
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+        }
+        ctx.fill();
+        update();
+      }
+
+      function update() {
+        for(let i = 0; i < numFlakes; i++) {
+          const f = flakes[i];
+          f.y += f.speed;
+          f.x += Math.sin(f.d) * 0.5;
+          if(f.y > height) {
+            flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed };
+          }
+        }
+      }
+
+      setInterval(draw, 25);
+    }
+
+    function startBannerSlider() {
+      const slides = document.querySelectorAll('.banner-slide');
+      let current = 0;
+      setInterval(() => {
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
