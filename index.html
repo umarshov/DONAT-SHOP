@@ -2811,5 +2811,42 @@
     window.renderModalProducts = renderModalProducts;
     window.renderModalCategories = renderModalCategories;
   </script>
+<!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ АККАУНТА И КОММЕНТАРИЕВ -->
+  <div class="modal-overlay" id="account-modal">
+    <div class="modal-game-box">
+      <button type="button" class="modal-close" onclick="closeAccountModal()">&times;</button>
+      <div class="modal-header-banner" id="acc-modal-banner">
+        <div class="modal-game-title" id="acc-modal-title">Аккаунт</div>
+      </div>
+      <div class="modal-content-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+          <div>
+            <span class="account-level" style="float:none; margin-right:8px;" id="acc-modal-level">LVL</span>
+            <span class="account-price" id="acc-modal-price">0 TJS</span>
+          </div>
+          <a href="#" id="acc-modal-buy-link" target="_blank" rel="noopener noreferrer" class="btn-buy" style="width:auto; padding:0.5rem 1rem;">
+            <i class="fa-brands fa-telegram"></i> Купить аккаунт
+          </a>
+        </div>
+
+        <p id="acc-modal-desc" style="color:var(--ice-blue); margin-bottom:1.4rem; line-height:1.5;"></p>
+
+        <h3 style="margin-bottom:0.8rem; font-size:1.05rem;"><i class="fa-solid fa-comments"></i> Комментарии покупателей</h3>
+        <form onsubmit="handleAddAccountComment(event)" style="margin-bottom:1rem;">
+          <div class="form-group">
+            <input type="text" id="acc-comment-author" placeholder="Ваше имя (или ник)" required>
+          </div>
+          <div class="form-group">
+            <textarea id="acc-comment-text" rows="2" placeholder="Напишите вопрос или комментарий об аккаунте..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" style="background:var(--accent-blue); color:#fff;">
+            <i class="fa-solid fa-paper-plane"></i> Оставить комментарий
+          </button>
+        </form>
+
+        <div id="acc-comments-list"></div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
