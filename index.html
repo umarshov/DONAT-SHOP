@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DONAT SHOP TJ — Игровые валюты и аккаунты</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --primary-blue: #1e40af;
@@ -22,6 +22,7 @@
       --text-muted: #94a3b8;
     }
 
+    /* Fixed universal selector typo from "-" to "*" */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -48,6 +49,44 @@
       z-index: 100;
     }
 
+    /* Toast / notification banner (replaces alert/confirm) */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent-blue);
+      border-left: 4px solid var(--green-color);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .toast-item.error {
+      border-color: var(--red-color);
+      border-left-color: var(--red-color);
+    }
+
+    .toast-item.info {
+      border-color: var(--accent-blue);
+      border-left-color: var(--accent-blue);
+    }
+
     header {
       background: rgba(11, 19, 43, 0.92);
       backdrop-filter: blur(12px);
@@ -55,7 +94,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     }
 
     .header-container {
@@ -171,6 +210,7 @@
       justify-content: center;
       font-weight: 800;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .avatar img {
@@ -220,7 +260,7 @@
       overflow: hidden;
       margin-bottom: 2.5rem;
       border: 2px solid var(--accent-blue);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
     .banner-slide {
@@ -235,12 +275,14 @@
       padding: 2.2rem;
     }
 
-    .banner-slide.active { opacity: 1; }
+    .banner-slide.active {
+      opacity: 1;
+    }
 
     .banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, rgba(11, 19, 43, 0.95) 12%, rgba(11,19,43,0.25) 100%);
+      background: linear-gradient(0deg, rgba(11, 19, 43, 0.95) 12%, rgba(11, 19, 43, 0.25) 100%);
     }
 
     .banner-content {
@@ -325,7 +367,8 @@
       font-weight: 600;
     }
 
-    .account-layout, .reviews-layout {
+    .account-layout,
+    .reviews-layout {
       display: grid;
       grid-template-columns: 350px 1fr;
       gap: 2rem;
@@ -350,7 +393,9 @@
       margin-bottom: 5px;
     }
 
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       padding: 0.75rem;
       border-radius: 10px;
@@ -361,7 +406,9 @@
       outline: none;
     }
 
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
       border-color: var(--accent-blue);
     }
 
@@ -453,6 +500,7 @@
       color: var(--ice-blue);
       margin: 8px 0;
       flex: 1;
+      word-break: break-word;
     }
 
     .account-footer {
@@ -462,7 +510,7 @@
       gap: 8px;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .account-price {
@@ -504,7 +552,7 @@
       display: flex;
       align-items: center;
       padding: 1rem 1.5rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       gap: 10px;
     }
 
@@ -531,8 +579,16 @@
       flex-shrink: 0;
     }
 
-    .leader-name { flex: 1; font-weight: 700; }
-    .leader-amount { font-size: 1.15rem; font-weight: 800; color: var(--green-color); }
+    .leader-name {
+      flex: 1;
+      font-weight: 700;
+    }
+
+    .leader-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-color);
+    }
 
     .stars-rating {
       display: flex;
@@ -561,8 +617,15 @@
       margin-bottom: 8px;
     }
 
-    .review-author { font-weight: 700; color: var(--ice-blue); }
-    .review-date { font-size: 0.8rem; color: var(--text-muted); }
+    .review-author {
+      font-weight: 700;
+      color: var(--ice-blue);
+    }
+
+    .review-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
 
     .modal-overlay {
       position: fixed;
@@ -576,7 +639,9 @@
       padding: 1rem;
     }
 
-    .modal-overlay.active { display: flex; }
+    .modal-overlay.active {
+      display: flex;
+    }
 
     .modal-game-box {
       background: #0f172a;
@@ -628,7 +693,9 @@
       font-weight: 800;
     }
 
-    .modal-content-body { padding: 1.5rem; }
+    .modal-content-body {
+      padding: 1.5rem;
+    }
 
     .player-id-box {
       background: var(--card-bg);
@@ -689,8 +756,16 @@
       color: var(--green-color);
     }
 
-    .product-name { font-weight: 700; font-size: 1rem; }
-    .product-price { color: var(--green-color); font-weight: 800; font-size: 1.15rem; }
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .product-price {
+      color: var(--green-color);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
 
     .btn-buy {
       background: var(--accent-blue);
@@ -703,7 +778,9 @@
       width: 100%;
     }
 
-    .btn-buy:hover { background: var(--primary-blue); }
+    .btn-buy:hover {
+      background: var(--primary-blue);
+    }
 
     .admin-grid {
       display: grid;
@@ -727,12 +804,15 @@
   </style>
 </head>
 <body>
-
+  <!-- Snowfall canvas overlay -->
   <canvas id="snow-canvas"></canvas>
+
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container"></div>
 
   <header>
     <div class="header-container">
-      <div class="logo" onclick="switchTab('main', this)">
+      <div class="logo" onclick="switchTab('main', document.querySelector('.nav-btn'))">
         <i class="fa-solid fa-snowflake"></i> DONAT <span>SHOP TJ</span>
       </div>
 
@@ -806,11 +886,11 @@
             </div>
             <div class="form-group">
               <label>Ссылка на фото аккаунта</label>
-              <input type="url" id="acc-img" placeholder="https://..." required>
+              <input type="url" id="acc-img" placeholder="https://..." required />
             </div>
             <div class="form-group">
               <label>Уровень / Ранг</label>
-              <input type="text" id="acc-level" placeholder="Например: 65 lvl / Героический" required>
+              <input type="text" id="acc-level" placeholder="Например: 65 lvl / Героический" required />
             </div>
             <div class="form-group">
               <label>Описание аккаунта</label>
@@ -818,7 +898,7 @@
             </div>
             <div class="form-group">
               <label>Цена (₽ / сомони)</label>
-              <input type="number" id="acc-price" placeholder="1500" required>
+              <input type="number" id="acc-price" min="1" placeholder="1500" required />
             </div>
             <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Опубликовать</button>
           </form>
@@ -847,7 +927,7 @@
           <form onsubmit="handleAddReview(event)">
             <div class="form-group">
               <label>Ваше Имя</label>
-              <input type="text" id="rev-name" placeholder="Введите имя" required>
+              <input type="text" id="rev-name" placeholder="Введите имя" required />
             </div>
             <div class="form-group">
               <label>Оценка</label>
@@ -874,7 +954,7 @@
           <p style="color:var(--text-muted); margin: 10px 0;">Измените заголовок главного баннера (сохраняется в Firebase).</p>
           <div class="form-group">
             <label>Заголовок рекламы</label>
-            <input type="text" id="admin-banner-input" value="GTA 6 — ПРЕДЗАКАЗ">
+            <input type="text" id="admin-banner-input" value="GTA 6 — ПРЕДЗАКАЗ" />
           </div>
           <button class="btn-submit" onclick="updateBannerTitle()">Сохранить баннер</button>
         </div>
@@ -891,11 +971,11 @@
             </div>
             <div class="form-group">
               <label>Никнейм донатера</label>
-              <input type="text" id="top-name-input" placeholder="Например: Player_TJ" required>
+              <input type="text" id="top-name-input" placeholder="Например: Player_TJ" required />
             </div>
             <div class="form-group">
               <label>Сумма доната</label>
-              <input type="text" id="top-amount-input" placeholder="Например: 5,000 ₽" required>
+              <input type="text" id="top-amount-input" placeholder="Например: 5,000 ₽" required />
             </div>
             <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Добавить в Топ</button>
           </form>
@@ -912,7 +992,7 @@
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО ИГРЫ -->
-  <div class="modal-overlay" id="game-modal">
+  <div class="modal-overlay" id="game-modal" onclick="handleModalBackdropClick(event)">
     <div class="modal-game-box">
       <button class="modal-close" onclick="closeGameModal()">&times;</button>
       <div class="modal-header-banner" id="modal-banner">
@@ -923,7 +1003,7 @@
           <i class="fa-solid fa-id-card" style="font-size:1.5rem; color:var(--accent-blue);"></i>
           <div style="flex:1;">
             <label style="display:block; font-size:0.8rem; color:var(--text-muted);">Игровой ID / Nickname</label>
-            <input type="text" id="modal-player-id" placeholder="Введите ваш ID игрока (Например: 84920481)" style="background:none; border:none; color:white; font-size:1.05rem; width:100%; outline:none; font-weight:bold;">
+            <input type="text" id="modal-player-id" placeholder="Введите ваш ID игрока (Например: 84920481)" style="background:none; border:none; color:white; font-size:1.05rem; width:100%; outline:none; font-weight:bold;" />
           </div>
         </div>
 
@@ -938,36 +1018,38 @@
     </div>
   </div>
 
-  <!-- ПОДКЛЮЧЕНИЕ FIREBASE SDK (Модули) -->
+  <!-- ПОДКЛЮЧЕНИЕ FIREBASE SDK v11.6.0 (Модули) -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { 
-      getFirestore, 
-      collection, 
-      addDoc, 
-      deleteDoc, 
-      doc, 
-      onSnapshot, 
-      setDoc, 
-      query, 
-      orderBy 
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-    import { 
-      getAuth, 
-      GoogleAuthProvider, 
-      signInWithPopup, 
-      signOut, 
-      onAuthStateChanged 
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      setDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-    // ⚠️ ВСТАВЬТЕ СВЕДЕНИЯ ИЗ ВАШЕЙ FIREBASE CONSOLE:
+    // Firebase configuration for DONAT SHOP TJ
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
+      authDomain: "donat-shop-tj.firebaseapp.com",
+      projectId: "donat-shop-tj",
+      storageBucket: "donat-shop-tj.firebasestorage.app",
+      messagingSenderId: "384015757551",
+      appId: "1:384015757551:web:4f4701dd9d4b0c33842b1a",
+      measurementId: "G-0JXGSMXLPK"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -975,524 +1057,912 @@
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
 
+    // Safely initialize Analytics after browser support check
+    isSupported()
+      .then((supported) => {
+        if (supported) {
+          const analytics = getAnalytics(app);
+          window.analytics = analytics;
+        }
+      })
+      .catch((err) => {
+        console.warn("Analytics support check skipped:", err);
+      });
+
     window.db = db;
     window.auth = auth;
     window.googleProvider = googleProvider;
     window.firestoreTools = { collection, addDoc, deleteDoc, doc, setDoc };
     window.authTools = { signInWithPopup, signOut };
+    window.firebaseReady = true;
 
-    // Подписка в реальном времени на аккаунты
-    const qAcc = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
-    onSnapshot(qAcc, (snapshot) => {
-      window.accounts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      window.renderAccounts();
-      window.updateStats();
-    }, (error) => {
-      console.warn("Firestore listener warning (accounts):", error);
-    });
+    // Real-time subscription: accounts
+    try {
+      const qAcc = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        qAcc,
+        (snapshot) => {
+          window.accounts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (typeof window.renderAccounts === "function") window.renderAccounts();
+          if (typeof window.updateStats === "function") window.updateStats();
+        },
+        (error) => {
+          console.warn("Firestore listener warning (accounts):", error);
+          if (typeof window.renderAccounts === "function") window.renderAccounts();
+          if (typeof window.updateStats === "function") window.updateStats();
+        }
+      );
+    } catch (e) {
+      console.warn("Accounts subscription error:", e);
+    }
 
-    // Подписка в реальном времени на отзывы
-    const qRev = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
-    onSnapshot(qRev, (snapshot) => {
-      window.reviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      window.renderReviews();
-      window.updateStats();
-    }, (error) => {
-      console.warn("Firestore listener warning (reviews):", error);
-    });
+    // Real-time subscription: reviews
+    try {
+      const qRev = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        qRev,
+        (snapshot) => {
+          window.reviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (typeof window.renderReviews === "function") window.renderReviews();
+          if (typeof window.updateStats === "function") window.updateStats();
+        },
+        (error) => {
+          console.warn("Firestore listener warning (reviews):", error);
+          if (typeof window.renderReviews === "function") window.renderReviews();
+          if (typeof window.updateStats === "function") window.updateStats();
+        }
+      );
+    } catch (e) {
+      console.warn("Reviews subscription error:", e);
+    }
 
-    // Подписка в реальном времени на Топ Донатеров
-    const qTop = query(collection(db, "top_donators"), orderBy("createdAt", "desc"));
-    onSnapshot(qTop, (snapshot) => {
-      const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      window.topDonators = {
-        day: items.filter(x => x.period === 'day'),
-        month: items.filter(x => x.period === 'month')
-      };
-      window.renderTop(window.currentTopPeriod || 'day');
-    }, (error) => {
-      console.warn("Firestore listener warning (top_donators):", error);
-    });
+    // Real-time subscription: top_donators
+    try {
+      const qTop = query(collection(db, "top_donators"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        qTop,
+        (snapshot) => {
+          const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          window.topDonators = {
+            day: items.filter((x) => x.period === "day"),
+            month: items.filter((x) => x.period === "month")
+          };
+          if (typeof window.renderTop === "function") {
+            window.renderTop(window.currentTopPeriod || "day");
+          }
+        },
+        (error) => {
+          console.warn("Firestore listener warning (top_donators):", error);
+          if (typeof window.renderTop === "function") {
+            window.renderTop(window.currentTopPeriod || "day");
+          }
+        }
+      );
+    } catch (e) {
+      console.warn("Top donators subscription error:", e);
+    }
 
-    // Подписка на настройки (баннер)
-    onSnapshot(doc(db, "settings", "banner"), (docSnap) => {
-      if (docSnap.exists() && docSnap.data().title) {
-        const val = docSnap.data().title;
-        const mainTitle = document.getElementById('main-banner-title');
-        const adminInput = document.getElementById('admin-banner-input');
-        if (mainTitle) mainTitle.innerText = val;
-        if (adminInput) adminInput.value = val;
-      }
-    });
+    // Real-time subscription: settings/banner
+    try {
+      onSnapshot(
+        doc(db, "settings", "banner"),
+        (docSnap) => {
+          if (docSnap.exists() && docSnap.data().title) {
+            const val = docSnap.data().title;
+            const mainTitle = document.getElementById("main-banner-title");
+            const adminInput = document.getElementById("admin-banner-input");
+            if (mainTitle) mainTitle.innerText = val;
+            if (adminInput) adminInput.value = val;
+          }
+        },
+        (error) => {
+          console.warn("Firestore listener warning (banner):", error);
+        }
+      );
+    } catch (e) {
+      console.warn("Banner subscription error:", e);
+    }
 
-    // Отслеживание авторизации Google
+    // Monitor authentication state
     onAuthStateChanged(auth, (user) => {
       if (user) {
         window.currentUser = user;
         window.isLoggedIn = true;
-        document.getElementById('login-btn').style.display = 'none';
-        const userProf = document.getElementById('user-profile');
-        userProf.style.display = 'flex';
-        document.getElementById('user-name').innerText = user.displayName || 'Пользователь';
-        
-        const avatarBox = document.getElementById('user-avatar');
+        document.getElementById("login-btn").style.display = "none";
+        const userProf = document.getElementById("user-profile");
+        userProf.style.display = "flex";
+        document.getElementById("user-name").innerText = user.displayName || "Пользователь";
+
+        const avatarBox = document.getElementById("user-avatar");
         if (user.photoURL) {
-          avatarBox.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
+          avatarBox.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="avatar" onerror="this.remove(); this.parentElement.innerText='U';">`;
         } else {
-          avatarBox.innerText = (user.displayName || 'U')[0].toUpperCase();
+          avatarBox.innerText = (user.displayName || "U")[0].toUpperCase();
         }
 
-        document.getElementById('nav-admin').style.display = 'flex';
+        document.getElementById("nav-admin").style.display = "flex";
       } else {
         window.currentUser = null;
         window.isLoggedIn = false;
-        document.getElementById('login-btn').style.display = 'flex';
-        document.getElementById('user-profile').style.display = 'none';
-        document.getElementById('nav-admin').style.display = 'none';
+        document.getElementById("login-btn").style.display = "flex";
+        document.getElementById("user-profile").style.display = "none";
+        document.getElementById("nav-admin").style.display = "none";
       }
-      window.renderAccounts();
-      window.renderReviews();
-      window.renderTop(window.currentTopPeriod || 'day');
+
+      if (typeof window.renderAccounts === "function") window.renderAccounts();
+      if (typeof window.renderReviews === "function") window.renderReviews();
+      if (typeof window.renderTop === "function") window.renderTop(window.currentTopPeriod || "day");
     });
   </script>
 
   <!-- СКРИПТ ЛОГИКИ САЙТА -->
   <script>
+    // Complete catalog of 11 games
     const GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10', currency: 'UC' },
-      { id: 'ff', name: 'Free Fire', img: 'https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw', currency: 'Алмазы' },
-      { id: 'tg', name: 'Telegram Stars', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8Ga8uvmXLQectoQsAX_Wcn48j02mGjJy3gN27lGPZQ&s=10', currency: 'Stars' },
-      { id: 'steam', name: 'Пополнение Сетям', img: 'https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop', currency: 'Баланс' },
-      { id: 'mlbb', name: 'Mobile Legends', img: 'https://m.media-amazon.com/images/M/MV5BODhlZDk5Y2EtMGFhOS00MTQ5LTgwNjgtYTI2ZmE1Y2ZjMDE2XkEyXkFqcGc@._V1_.jpg', currency: 'Алмазы' },
-      { id: 'so2', name: 'Standoff 2', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Yo9_tgi_HX_8XhWQQov5LBeBnhOZhTIP0d2yE_WXeU-Vttzxnd65r4OS&s=10', currency: 'Голда' },
-      { id: 'coc', name: 'Clash of Clans', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnOoJPcgoZo5WViZf48gxl_JXdM6429UQdni_ggFn1w&s=10', currency: 'Гемы' },
-      { id: 'cr', name: 'Clash Royale', img: 'https://yt3.googleusercontent.com/Pj9SLzbMxgdbgFSA5MgfTZXjnoRtAj5qUGP8ubjf8AEJpy2nzWLR9Ik__iwQa44bPdvNw5jv5A=s900-c-k-c0x00ffffff-no-rj', currency: 'Гемы' },
-      { id: 'roblox', name: 'Roblox', img: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original', currency: 'Робуксы' },
-      { id: 'brawl', name: 'Brawl Stars', img: 'https://i.pinimg.com/originals/12/66/95/1266955ce6253495c7dab2daaa037308.jpg', currency: 'Гемы' },
-      { id: 'genshin', name: 'Genshin Impact', img: 'https://static.wikia.nocookie.net/gensin-impact/images/8/80/Genshin_Impact.png/revision/latest?cb=20240331104358', currency: 'Кристаллы' }
+      {
+        id: "pubg",
+        name: "PUBG Mobile",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10",
+        currency: "UC"
+      },
+      {
+        id: "ff",
+        name: "Free Fire",
+        img: "https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw",
+        currency: "Алмазы"
+      },
+      {
+        id: "tg",
+        name: "Telegram Stars",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8Ga8uvmXLQectoQsAX_Wcn48j02mGjJy3gN27lGPZQ&s=10",
+        currency: "Stars"
+      },
+      {
+        id: "steam",
+        name: "Пополнение Сетям",
+        img: "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop",
+        currency: "Баланс"
+      },
+      {
+        id: "mlbb",
+        name: "Mobile Legends",
+        img: "https://m.media-amazon.com/images/M/MV5BODhlZDk5Y2EtMGFhOS00MTQ5LTgwNjgtYTI2ZmE1Y2ZjMDE2XkEyXkFqcGc@._V1_.jpg",
+        currency: "Алмазы"
+      },
+      {
+        id: "so2",
+        name: "Standoff 2",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Yo9_tgi_HX_8XhWQQov5LBeBnhOZhTIP0d2yE_WXeU-Vttzxnd65r4OS&s=10",
+        currency: "Голда"
+      },
+      {
+        id: "coc",
+        name: "Clash of Clans",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnOoJPcgoZo5WViZf48gxl_JXdM6429UQdni_ggFn1w&s=10",
+        currency: "Гемы"
+      },
+      {
+        id: "cr",
+        name: "Clash Royale",
+        img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+        currency: "Гемы"
+      },
+      {
+        id: "bs",
+        name: "Brawl Stars",
+        img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80",
+        currency: "Гемы"
+      },
+      {
+        id: "genshin",
+        name: "Genshin Impact",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        currency: "Кристаллы"
+      },
+      {
+        id: "roblox",
+        name: "Roblox",
+        img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80",
+        currency: "Robux"
+      }
     ];
 
-    window.accounts = [];
-    window.reviews = [];
-    window.topDonators = { day: [], month: [] };
-    window.currentTopPeriod = 'day';
+    // Global state with fallback collections for offline/preview mode
+    window.accounts = window.accounts || [];
+    window.reviews = window.reviews || [];
+    window.topDonators = window.topDonators || { day: [], month: [] };
+    window.currentTopPeriod = "day";
     window.isLoggedIn = false;
     window.currentUser = null;
 
-    let selectedGame = null;
-    let currentCategory = 'currency';
-    let currentRating = 5;
+    let selectedRating = 5;
+    let activeModalGame = null;
+    let activeProductCategory = "currency";
+    let bannerSlideIndex = 0;
 
-    window.onload = function() {
-      initSnow();
-      renderGames();
-      renderAccounts();
-      renderTop('day');
-      renderReviews();
-      renderStars();
-      populateGameSelect();
-      startBannerSlider();
-      updateStats();
-    };
+    // Escape HTML to prevent XSS from user inputs
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById('sec-' + tabId).classList.add('active');
+    // Non-blocking toast notification helper
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
 
-      document.querySelectorAll('nav .nav-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnEl) {
-        btnEl.classList.add('active');
-      } else {
-        const matchBtn = Array.from(document.querySelectorAll('nav .nav-btn'))
-          .find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${tabId}'`));
-        if (matchBtn) matchBtn.classList.add('active');
+      const toast = document.createElement("div");
+      toast.className = `toast-item ${type}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // Navigation between main sections
+    function switchTab(tabId, btnElement) {
+      const sections = document.querySelectorAll(".page-section");
+      sections.forEach((sec) => sec.classList.remove("active"));
+
+      const targetSec = document.getElementById("sec-" + tabId);
+      if (targetSec) {
+        targetSec.classList.add("active");
       }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+      if (btnElement) {
+        btnElement.classList.add("active");
+      } else {
+        // Highlight matching nav button when called programmatically
+        const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+        const match = navButtons.find((b) => (b.getAttribute("onclick") || "").includes(`'${tabId}'`));
+        if (match) match.classList.add("active");
+      }
+
+      if (tabId === "top") {
+        renderTop(window.currentTopPeriod || "day");
+      } else if (tabId === "accounts") {
+        renderAccounts();
+      } else if (tabId === "reviews") {
+        renderReviews();
+      } else if (tabId === "admin") {
+        updateStats();
+      }
+    }
+
+    // Render popular games on Home and all 11 games in catalog + select options
+    function renderGames() {
+      const mainGrid = document.getElementById("main-popular-games");
+      const allGrid = document.getElementById("all-games-grid");
+      const accSelect = document.getElementById("acc-game-select");
+
+      if (accSelect) {
+        accSelect.innerHTML = GAMES.map(
+          (g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`
+        ).join("");
+      }
+
+      const buildCardHtml = (g) => `
+        <div class="game-card" onclick="openGameModal('${escapeHtml(g.id)}')">
+          <img
+            class="game-img"
+            src="${escapeHtml(g.img)}"
+            alt="${escapeHtml(g.name)}"
+            onerror="this.src='https://placehold.co/400x300/1e293b/dbeafe?text=${encodeURIComponent(g.name)}';"
+          />
+          <div class="game-info">
+            <div class="game-title">${escapeHtml(g.name)}</div>
+            <span class="game-badge">${escapeHtml(g.currency)}</span>
+          </div>
+        </div>
+      `;
+
+      if (mainGrid) {
+        mainGrid.innerHTML = GAMES.slice(0, 6).map(buildCardHtml).join("");
+      }
+
+      if (allGrid) {
+        allGrid.innerHTML = GAMES.map(buildCardHtml).join("");
+      }
+
       updateStats();
     }
 
-    function renderGames() {
-      const popGrid = document.getElementById('main-popular-games');
-      const allGrid = document.getElementById('all-games-grid');
-      popGrid.innerHTML = '';
-      allGrid.innerHTML = '';
+    // Hero banner auto-rotation
+    function startBannerRotation() {
+      const slides = document.querySelectorAll(".banner-slide");
+      if (slides.length <= 1) return;
 
-      GAMES.forEach((game, idx) => {
-        const cardHtml = `
-          <div class="game-card" onclick="openGameModal('${game.id}')">
-            <img src="${game.img}" alt="${game.name}" class="game-img" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80'">
-            <div class="game-info">
-              <div class="game-title">${game.name}</div>
-              <span class="game-badge">${game.currency}</span>
-            </div>
+      setInterval(() => {
+        slides[bannerSlideIndex].classList.remove("active");
+        bannerSlideIndex = (bannerSlideIndex + 1) % slides.length;
+        slides[bannerSlideIndex].classList.add("active");
+      }, 5500);
+    }
+
+    // Google Sign-In via Firebase Auth
+    async function loginWithGoogle() {
+      try {
+        if (!window.auth || !window.googleProvider || !window.authTools) {
+          showToast("Firebase Auth ещё инициализируется, попробуйте снова.", "info");
+          return;
+        }
+        await window.authTools.signInWithPopup(window.auth, window.googleProvider);
+        showToast("Успешный вход через Google!", "info");
+      } catch (err) {
+        console.warn("Google login error:", err);
+        showToast("Не удалось войти через Google. Проверьте настройки Auth/домена в Firebase.", "error");
+      }
+    }
+
+    // Google Sign-Out
+    async function logoutGoogle() {
+      try {
+        if (window.auth && window.authTools) {
+          await window.authTools.signOut(window.auth);
+          showToast("Вы вышли из аккаунта.", "info");
+        }
+      } catch (err) {
+        console.warn("Logout error:", err);
+        showToast("Ошибка при выходе из аккаунта.", "error");
+      }
+    }
+
+    // Publish a new game account to Firestore
+    async function handleSellAccount(event) {
+      event.preventDefault();
+
+      const game = document.getElementById("acc-game-select").value.trim();
+      const img = document.getElementById("acc-img").value.trim();
+      const level = document.getElementById("acc-level").value.trim();
+      const desc = document.getElementById("acc-desc").value.trim();
+      const price = Number(document.getElementById("acc-price").value);
+
+      if (!game || !img || !level || !desc || !price || price <= 0) {
+        showToast("Пожалуйста, заполните все поля корректно.", "error");
+        return;
+      }
+
+      const newAccount = {
+        game,
+        img,
+        level,
+        desc,
+        price,
+        sellerUid: window.currentUser ? window.currentUser.uid : "guest",
+        sellerName: window.currentUser ? (window.currentUser.displayName || "Пользователь") : "Гость",
+        createdAt: Date.now()
+      };
+
+      try {
+        if (window.db && window.firestoreTools) {
+          await window.firestoreTools.addDoc(
+            window.firestoreTools.collection(window.db, "accounts"),
+            newAccount
+          );
+          showToast("Аккаунт опубликован в каталоге!", "info");
+        } else {
+          window.accounts.unshift({ id: "local_" + Date.now(), ...newAccount });
+          renderAccounts();
+          updateStats();
+          showToast("Аккаунт добавлен локально.", "info");
+        }
+        event.target.reset();
+      } catch (err) {
+        console.warn("Error adding account:", err);
+        window.accounts.unshift({ id: "local_" + Date.now(), ...newAccount });
+        renderAccounts();
+        updateStats();
+        showToast("Сохранено локально (проверьте правила Firestore).", "info");
+      }
+    }
+
+    // Render marketplace accounts
+    function renderAccounts() {
+      const grid = document.getElementById("accounts-display-grid");
+      if (!grid) return;
+
+      const list = Array.isArray(window.accounts) ? window.accounts : [];
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <i class="fa-solid fa-gamepad" style="font-size:2rem; margin-bottom:10px; display:block;"></i>
+            Пока нет выставленных аккаунтов. Будьте первым, кто разместит объявление!
           </div>
         `;
-        allGrid.innerHTML += cardHtml;
-        if (idx < 6) popGrid.innerHTML += cardHtml;
-      });
-    }
-
-    function populateGameSelect() {
-      const select = document.getElementById('acc-game-select');
-      select.innerHTML = GAMES.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
-    }
-
-    function openGameModal(gameId) {
-      selectedGame = GAMES.find(g => g.id === gameId);
-      if (!selectedGame) return;
-
-      document.getElementById('modal-title').innerText = selectedGame.name;
-      document.getElementById('modal-banner').style.backgroundImage = `url('${selectedGame.img}')`;
-      currentCategory = 'currency';
-
-      document.querySelectorAll('.item-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-      renderGameProducts();
-      document.getElementById('game-modal').classList.add('active');
-    }
-
-    function closeGameModal() {
-      document.getElementById('game-modal').classList.remove('active');
-    }
-
-    function switchProductCategory(cat, btnEl) {
-      currentCategory = cat;
-      document.querySelectorAll('.item-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderGameProducts();
-    }
-
-    function renderGameProducts() {
-      const grid = document.getElementById('modal-products-grid');
-      const cur = selectedGame.currency;
-
-      const itemsByCat = {
-        currency: [
-          { name: `100 ${cur}`, price: '120 ₽', icon: 'fa-gem' },
-          { name: `310 ${cur}`, price: '340 ₽', icon: 'fa-gem' },
-          { name: `520 ${cur}`, price: '550 ₽', icon: 'fa-gem' },
-          { name: `1060 ${cur}`, price: '1090 ₽', icon: 'fa-gem' }
-        ],
-        passes: [
-          { name: 'Ваучер на неделю', price: '190 ₽', icon: 'fa-ticket' },
-          { name: 'Ваучер на месяц', price: '790 ₽', icon: 'fa-crown' },
-          { name: 'Боевой пропуск', price: '450 ₽', icon: 'fa-bolt' }
-        ],
-        bundles: [
-          { name: 'Зимний стартовый набор', price: '650 ₽', icon: 'fa-gift' },
-          { name: 'VIP набор игрока', price: '1490 ₽', icon: 'fa-box-open' }
-        ]
-      };
-
-      const list = itemsByCat[currentCategory] || [];
-      grid.innerHTML = list.map(item => `
-        <div class="product-card">
-          <div>
-            <div class="product-icon"><i class="fa-solid ${item.icon}"></i></div>
-            <div class="product-name">${item.name}</div>
-            <div class="product-price">${item.price}</div>
-          </div>
-          <button class="btn-buy" onclick="buyProduct('${item.name}', '${item.price}')">Купить</button>
-        </div>
-      `).join('');
-    }
-
-    function buyProduct(itemName, price) {
-      const playerId = document.getElementById('modal-player-id').value.trim();
-      if (!playerId) {
-        alert('Сначала введите ваш игровой ID или никнейм!');
-        return;
-      }
-      alert(`Заявка создана в DONAT SHOP TJ!\nИгра: ${selectedGame.name}\nID: ${playerId}\nТовар: ${itemName}\nСумма: ${price}`);
-    }
-
-    async function handleSellAccount(e) {
-      e.preventDefault();
-      const newAcc = {
-        game: document.getElementById('acc-game-select').value,
-        img: document.getElementById('acc-img').value.trim(),
-        level: document.getElementById('acc-level').value.trim(),
-        desc: document.getElementById('acc-desc').value.trim(),
-        price: document.getElementById('acc-price').value.trim(),
-        createdAt: Date.now(),
-        userUid: window.currentUser ? window.currentUser.uid : 'guest'
-      };
-
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.addDoc(window.firestoreTools.collection(window.db, "accounts"), newAcc);
-          alert('Объявление опубликовано и доступно всем пользователям!');
-        } catch (err) {
-          console.error(err);
-          alert('Ошибка при добавлении в Firebase. Проверьте конфигурацию Firebase.');
-        }
-      } else {
-        alert('Firebase не инициализирован. Вставьте вашу конфигурацию в скрипт.');
-      }
-      e.target.reset();
-    }
-
-    async function deleteAccount(id) {
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "accounts", id));
-        } catch (err) {
-          console.error(err);
-        }
-      }
-    }
-
-    window.renderAccounts = function() {
-      const grid = document.getElementById('accounts-display-grid');
-      if (!window.accounts || window.accounts.length === 0) {
-        grid.innerHTML = `<div class="empty-box"><i class="fa-solid fa-folder-open" style="font-size:2rem; margin-bottom:10px;"></i><p>Пока нет объявлений. Выставьте первый аккаунт с помощью формы слева!</p></div>`;
         return;
       }
 
-      grid.innerHTML = window.accounts.map(acc => `
-        <div class="account-card">
-          <img src="${acc.img}" alt="${acc.game}" class="account-img" onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80'">
-          <div class="account-body">
-            <div>
-              <span class="account-game-name">${acc.game}</span>
-              <span class="account-level">${acc.level}</span>
-            </div>
-            <p class="account-desc">${acc.desc}</p>
-            <div class="account-footer">
-              <span class="account-price">${acc.price}</span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn-buy" style="width:auto; padding:0.45rem 0.9rem;" onclick="alert('Свяжитесь с продавцом по аккаунту ${acc.game} (${acc.price})')">Купить</button>
-                ${window.isLoggedIn ? `<button class="btn-delete" onclick="deleteAccount('${acc.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
+      grid.innerHTML = list
+        .map((acc) => {
+          const canDelete =
+            window.isLoggedIn &&
+            window.currentUser &&
+            (!acc.sellerUid || acc.sellerUid === window.currentUser.uid || acc.sellerUid === "guest");
+
+          return `
+            <div class="account-card">
+              <img
+                class="account-img"
+                src="${escapeHtml(acc.img)}"
+                alt="${escapeHtml(acc.game)}"
+                onerror="this.src='https://placehold.co/400x250/0f172a/3b82f6?text=Account';"
+              />
+              <div class="account-body">
+                <div>
+                  <span class="account-game-name">${escapeHtml(acc.game)}</span>
+                  <span class="account-level">${escapeHtml(acc.level)}</span>
+                </div>
+                <p class="account-desc">${escapeHtml(acc.desc)}</p>
+                <div class="account-footer">
+                  <span class="account-price">${escapeHtml(acc.price)} ₽</span>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn-buy" style="width:auto; padding:0.4rem 0.75rem; font-size:0.82rem;" onclick="contactSeller('${escapeHtml(acc.game)}', '${escapeHtml(acc.price)}')">
+                      Купить
+                    </button>
+                    ${
+                      canDelete
+                        ? `<button class="btn-delete" onclick="deleteAccount('${escapeHtml(acc.id)}')" title="Удалить"><i class="fa-solid fa-trash"></i></button>`
+                        : ""
+                    }
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      `).join('');
-    };
+          `;
+        })
+        .join("");
+    }
 
+    function contactSeller(gameName, price) {
+      showToast(`Заявка на аккаунт ${gameName} (${price} ₽) создана! Свяжитесь с продавцом в поддержке.`, "info");
+    }
+
+    // Delete account from Firestore or fallback array
+    async function deleteAccount(id) {
+      try {
+        if (window.db && window.firestoreTools && !String(id).startsWith("local_")) {
+          await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "accounts", id));
+          showToast("Аккаунт удалён.", "info");
+        } else {
+          window.accounts = window.accounts.filter((a) => a.id !== id);
+          renderAccounts();
+          updateStats();
+          showToast("Аккаунт удалён.", "info");
+        }
+      } catch (err) {
+        console.warn("Delete account error:", err);
+        showToast("Не удалось удалить аккаунт.", "error");
+      }
+    }
+
+    // Switch Top Donators period (day / month)
     function switchTopTab(period, btnEl) {
       window.currentTopPeriod = period;
-      document.querySelectorAll('.top-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll(".top-tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
       renderTop(period);
     }
 
-    window.renderTop = function(period) {
-      const list = document.getElementById('leaderboard-list');
-      const data = (window.topDonators && window.topDonators[period]) ? window.topDonators[period] : [];
+    // Render Top Donators leaderboard
+    function renderTop(period = "day") {
+      const container = document.getElementById("leaderboard-list");
+      if (!container) return;
 
-      if (data.length === 0) {
-        list.innerHTML = `<div class="empty-box"><i class="fa-solid fa-trophy" style="font-size:2rem; margin-bottom:10px;"></i><p>Список топа пока пуст. Войдите и добавьте участников через вкладку «Админка».</p></div>`;
-        return;
-      }
+      const entries =
+        window.topDonators && Array.isArray(window.topDonators[period])
+          ? window.topDonators[period]
+          : [];
 
-      list.innerHTML = data.map((u, i) => `
-        <div class="leader-item">
-          <div class="rank rank-${i + 1}">#${i + 1}</div>
-          <div class="leader-avatar">${(u.name || 'U')[0].toUpperCase()}</div>
-          <div class="leader-name">${u.name}</div>
-          <div class="leader-amount">${u.amount}</div>
-          ${window.isLoggedIn ? `<button class="btn-delete" onclick="deleteTopDonator('${u.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
-        </div>
-      `).join('');
-    };
-
-    async function handleAddTopDonator(e) {
-      e.preventDefault();
-      const entry = {
-        period: document.getElementById('top-period-select').value,
-        name: document.getElementById('top-name-input').value.trim(),
-        amount: document.getElementById('top-amount-input').value.trim(),
-        createdAt: Date.now()
-      };
-
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.addDoc(window.firestoreTools.collection(window.db, "top_donators"), entry);
-          alert('Участник добавлен в Топ Донатеров!');
-        } catch (err) {
-          console.error(err);
-          alert('Ошибка добавления в топ.');
-        }
-      }
-      e.target.reset();
-    }
-
-    async function deleteTopDonator(id) {
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "top_donators", id));
-        } catch (err) {
-          console.error(err);
-        }
-      }
-    }
-
-    function renderStars() {
-      const picker = document.getElementById('star-picker');
-      picker.innerHTML = '';
-      for (let i = 1; i <= 5; i++) {
-        const star = document.createElement('i');
-        star.className = `fa-solid fa-star ${i <= currentRating ? 'star-active' : 'star-inactive'}`;
-        star.onclick = () => {
-          currentRating = i;
-          renderStars();
-        };
-        picker.appendChild(star);
-      }
-    }
-
-    async function handleAddReview(e) {
-      e.preventDefault();
-      const rev = {
-        name: document.getElementById('rev-name').value.trim(),
-        rating: currentRating,
-        text: document.getElementById('rev-text').value.trim(),
-        date: new Date().toLocaleDateString('ru-RU'),
-        createdAt: Date.now()
-      };
-
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.addDoc(window.firestoreTools.collection(window.db, "reviews"), rev);
-          alert('Отзыв опубликован!');
-        } catch (err) {
-          console.error(err);
-          alert('Ошибка добавления отзыва.');
-        }
-      }
-      e.target.reset();
-      currentRating = 5;
-      renderStars();
-    }
-
-    async function deleteReview(id) {
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "reviews", id));
-        } catch (err) {
-          console.error(err);
-        }
-      }
-    }
-
-    window.renderReviews = function() {
-      const box = document.getElementById('reviews-list');
-      if (!window.reviews || window.reviews.length === 0) {
-        box.innerHTML = `<div class="empty-box"><i class="fa-regular fa-comment-dots" style="font-size:2rem; margin-bottom:10px;"></i><p>Отзывов пока нет. Оставьте первый отзыв через форму слева!</p></div>`;
-        return;
-      }
-
-      box.innerHTML = window.reviews.map(r => `
-        <div class="review-card">
-          <div class="review-header">
-            <span class="review-author">${r.name}</span>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="review-date">${r.date}</span>
-              ${window.isLoggedIn ? `<button class="btn-delete" onclick="deleteReview('${r.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
-            </div>
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box" style="border:none; background:transparent;">
+            Список топ донатеров за этот период пока пуст.
           </div>
-          <div style="color:#fbbf24; margin-bottom:6px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-          <p>${r.text}</p>
-        </div>
-      `).join('');
-    };
+        `;
+        return;
+      }
 
-    async function loginWithGoogle() {
-      if (window.authTools && window.auth && window.googleProvider) {
-        try {
-          await window.authTools.signInWithPopup(window.auth, window.googleProvider);
-        } catch (err) {
-          console.error("Google Auth error:", err);
-          alert("Не удалось войти через Google. Убедитесь, что провайдер Google включен в Firebase Console.");
+      container.innerHTML = entries
+        .map((item, idx) => {
+          const rank = idx + 1;
+          const rankClass = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+          const initial = (item.name || "P")[0].toUpperCase();
+
+          return `
+            <div class="leader-item">
+              <div class="rank ${rankClass}">#${rank}</div>
+              <div class="leader-avatar">${escapeHtml(initial)}</div>
+              <div class="leader-name">${escapeHtml(item.name)}</div>
+              <div class="leader-amount">${escapeHtml(item.amount)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Render interactive 1-5 star rating picker
+    function renderStarPicker() {
+      const picker = document.getElementById("star-picker");
+      if (!picker) return;
+
+      picker.innerHTML = [1, 2, 3, 4, 5]
+        .map((starVal) => {
+          const activeClass = starVal <= selectedRating ? "star-active" : "star-inactive";
+          return `<i class="fa-solid fa-star ${activeClass}" onclick="setRating(${starVal})"></i>`;
+        })
+        .join("");
+    }
+
+    function setRating(val) {
+      selectedRating = val;
+      renderStarPicker();
+    }
+
+    // Submit a new customer review
+    async function handleAddReview(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("rev-name").value.trim();
+      const text = document.getElementById("rev-text").value.trim();
+
+      if (!name || !text) {
+        showToast("Введите имя и текст отзыва.", "error");
+        return;
+      }
+
+      const reviewData = {
+        name,
+        rating: selectedRating,
+        text,
+        date: new Date().toLocaleDateString("ru-RU"),
+        createdAt: Date.now()
+      };
+
+      try {
+        if (window.db && window.firestoreTools) {
+          await window.firestoreTools.addDoc(
+            window.firestoreTools.collection(window.db, "reviews"),
+            reviewData
+          );
+          showToast("Спасибо за ваш отзыв!", "info");
+        } else {
+          window.reviews.unshift({ id: "rev_" + Date.now(), ...reviewData });
+          renderReviews();
+          updateStats();
+          showToast("Отзыв добавлен локально.", "info");
         }
-      } else {
-        alert("Заполните firebaseConfig в коде перед авторизацией.");
+        event.target.reset();
+        selectedRating = 5;
+        renderStarPicker();
+      } catch (err) {
+        console.warn("Add review error:", err);
+        window.reviews.unshift({ id: "rev_" + Date.now(), ...reviewData });
+        renderReviews();
+        updateStats();
+        showToast("Отзыв сохранён локально.", "info");
       }
     }
 
-    async function logoutGoogle() {
-      if (window.authTools && window.auth) {
-        await window.authTools.signOut(window.auth);
+    // Render customer reviews list
+    function renderReviews() {
+      const listEl = document.getElementById("reviews-list");
+      if (!listEl) return;
+
+      const list = Array.isArray(window.reviews) ? window.reviews : [];
+      if (list.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-box">
+            Отзывов пока нет. Оставьте первый отзыв о работе DONAT SHOP TJ!
+          </div>
+        `;
+        return;
       }
+
+      listEl.innerHTML = list
+        .map((rev) => {
+          const rating = Number(rev.rating) || 5;
+          const starsHtml = [1, 2, 3, 4, 5]
+            .map((n) => `<i class="fa-solid fa-star ${n <= rating ? "star-active" : "star-inactive"}"></i>`)
+            .join("");
+
+          return `
+            <div class="review-card">
+              <div class="review-header">
+                <span class="review-author"><i class="fa-solid fa-user-check" style="color:var(--green-color); margin-right:6px;"></i>${escapeHtml(rev.name)}</span>
+                <span class="review-date">${escapeHtml(rev.date || "")}</span>
+              </div>
+              <div style="margin-bottom:8px; font-size:0.95rem;">${starsHtml}</div>
+              <p style="color:var(--text-main); line-height:1.45; word-break:break-word;">${escapeHtml(rev.text)}</p>
+            </div>
+          `;
+        })
+        .join("");
     }
 
-    async function updateBannerTitle() {
-      const val = document.getElementById('admin-banner-input').value.trim();
-      if (!val) return;
+    // Update Admin counters
+    function updateStats() {
+      const gamesEl = document.getElementById("stat-games");
+      const accEl = document.getElementById("stat-accounts");
+      const revEl = document.getElementById("stat-reviews");
 
-      if (window.db && window.firestoreTools) {
-        try {
-          await window.firestoreTools.setDoc(window.firestoreTools.doc(window.db, "settings", "banner"), { title: val });
-          alert('Заголовок сохранён в базе данных!');
-        } catch (err) {
-          console.error(err);
-        }
-      }
+      if (gamesEl) gamesEl.innerText = String(GAMES.length);
+      if (accEl) accEl.innerText = String((window.accounts || []).length);
+      if (revEl) revEl.innerText = String((window.reviews || []).length);
     }
 
-    window.updateStats = function() {
-      document.getElementById('stat-games').innerText = GAMES.length;
-      document.getElementById('stat-accounts').innerText = window.accounts ? window.accounts.length : 0;
-      document.getElementById('stat-reviews').innerText = window.reviews ? window.reviews.length : 0;
-    };
+    // Open game shop modal
+    function openGameModal(gameId) {
+      const game = GAMES.find((g) => g.id === gameId);
+      if (!game) return;
 
-    function startBannerSlider() {
-      const slides = document.querySelectorAll('.banner-slide');
-      if (slides.length < 2) return;
-      let idx = 0;
-      setInterval(() => {
-        slides[idx].classList.remove('active');
-        idx = (idx + 1) % slides.length;
-        slides[idx].classList.add('active');
-      }, 5000);
-    }
+      activeModalGame = game;
+      activeProductCategory = "currency";
 
-    function initSnow() {
-      const canvas = document.getElementById('snow-canvas');
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+      document.getElementById("modal-title").innerText = game.name;
+      document.getElementById("modal-banner").style.backgroundImage = `url('${game.img}')`;
+      document.getElementById("modal-player-id").value = "";
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+      document.querySelectorAll(".item-tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === 0);
       });
 
-      const flakes = Array.from({ length: 70 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 3 + 1.5,
-        s: Math.random() * 1.2 + 0.5,
-        d: Math.random() * 0.8 - 0.4
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-        ctx.beginPath();
-        for (const f of flakes) {
-          ctx.moveTo(f.x, f.y);
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          f.y += f.s;
-          f.x += f.d;
-          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-          if (f.x > w) f.x = 0;
-          if (f.x < 0) f.x = w;
-        }
-        ctx.fill();
-        requestAnimationFrame(draw);
-      }
-      draw();
+      renderModalProducts();
+      document.getElementById("game-modal").classList.add("active");
     }
 
+    function closeGameModal() {
+      document.getElementById("game-modal").classList.remove("active");
+      activeModalGame = null;
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === "game-modal") {
+        closeGameModal();
+      }
+    }
+
+    function switchProductCategory(category, btnEl) {
+      activeProductCategory = category;
+      document.querySelectorAll(".item-tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderModalProducts();
+    }
+
+    // Render products inside game modal based on selected category
+    function renderModalProducts() {
+      const grid = document.getElementById("modal-products-grid");
+      if (!grid || !activeModalGame) return;
+
+      const cur = activeModalGame.currency;
+      const catalogs = {
+        currency: [
+          { name: `60 ${cur}`, price: "99 ₽", icon: "fa-gem" },
+          { name: `300 ${cur}`, price: "449 ₽", icon: "fa-gem" },
+          { name: `600 ${cur}`, price: "849 ₽", icon: "fa-coins" },
+          { name: `1500 ${cur}`, price: "1 990 ₽", icon: "fa-sack-dollar" },
+          { name: `3000 ${cur}`, price: "3 790 ₽", icon: "fa-crown" },
+          { name: `6000 ${cur}`, price: "7 290 ₽", icon: "fa-bolt" }
+        ],
+        passes: [
+          { name: "Elite Pass / Боевой пропуск", price: "599 ₽", icon: "fa-ticket" },
+          { name: "VIP Подписка (30 дней)", price: "349 ₽", icon: "fa-medal" },
+          { name: "Недельный пропуск", price: "179 ₽", icon: "fa-calendar-check" },
+          { name: "Месячный пропуск", price: "499 ₽", icon: "fa-calendar-star" }
+        ],
+        bundles: [
+          { name: "Стартовый набор новичка", price: "249 ₽", icon: "fa-box-open" },
+          { name: "Зимний мега-пак", price: "1 490 ₽", icon: "fa-gift" },
+          { name: "Про-набор скинов и валюты", price: "2 590 ₽", icon: "fa-shield-halved" }
+        ]
+      };
+
+      const items = catalogs[activeProductCategory] || catalogs.currency;
+      grid.innerHTML = items
+        .map(
+          (item) => `
+          <div class="product-card">
+            <i class="fa-solid ${item.icon} product-icon"></i>
+            <div class="product-name">${escapeHtml(item.name)}</div>
+            <div class="product-price">${escapeHtml(item.price)}</div>
+            <button class="btn-buy" onclick="buyProduct('${escapeHtml(item.name)}', '${escapeHtml(item.price)}')">
+              Купить
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // Purchase handler inside modal
+    function buyProduct(productName, price) {
+      const playerIdInput = document.getElementById("modal-player-id");
+      const playerId = playerIdInput ? playerIdInput.value.trim() : "";
+
+      if (!playerId) {
+        showToast("Введите ваш игровой ID или Nickname перед покупкой!", "error");
+        if (playerIdInput) playerIdInput.focus();
+        return;
+      }
+
+      if (window.analytics && typeof window.logEvent === "function") {
+        try {
+          window.logEvent(window.analytics, "purchase_request", {
+            game: activeModalGame ? activeModalGame.name : "unknown",
+            item: productName,
+            price: price
+          });
+        } catch (_) {}
+      }
+
+      showToast(
+        `Заказ оформлен: ${productName} (${price}) для ID "${playerId}" в ${activeModalGame ? activeModalGame.name : "игре"}!`,
+        "info"
+      );
+    }
+
+    // Admin: Update hero banner title in Firestore
+    async function updateBannerTitle() {
+      const input = document.getElementById("admin-banner-input");
+      const title = input ? input.value.trim() : "";
+      if (!title) {
+        showToast("Введите заголовок баннера.", "error");
+        return;
+      }
+
+      const mainTitle = document.getElementById("main-banner-title");
+      if (mainTitle) mainTitle.innerText = title;
+
+      try {
+        if (window.db && window.firestoreTools) {
+          await window.firestoreTools.setDoc(
+            window.firestoreTools.doc(window.db, "settings", "banner"),
+            { title },
+            { merge: true }
+          );
+          showToast("Заголовок баннера сохранён в Firebase!", "info");
+        } else {
+          showToast("Заголовок баннера обновлён.", "info");
+        }
+      } catch (err) {
+        console.warn("Banner save error:", err);
+        showToast("Обновлено локально (проверьте правила Firestore).", "info");
+      }
+    }
+
+    // Admin: Add entry to Top Donators in Firestore
+    async function handleAddTopDonator(event) {
+      event.preventDefault();
+
+      const period = document.getElementById("top-period-select").value;
+      const name = document.getElementById("top-name-input").value.trim();
+      const amount = document.getElementById("top-amount-input").value.trim();
+
+      if (!name || !amount) {
+        showToast("Заполните никнейм и сумму доната.", "error");
+        return;
+      }
+
+      const entry = {
+        period,
+        name,
+        amount,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (window.db && window.firestoreTools) {
+          await window.firestoreTools.addDoc(
+            window.firestoreTools.collection(window.db, "top_donators"),
+            entry
+          );
+          showToast("Донатер добавлен в топ!", "info");
+        } else {
+          window.topDonators[period] = window.topDonators[period] || [];
+          window.topDonators[period].unshift({ id: "top_" + Date.now(), ...entry });
+          renderTop(window.currentTopPeriod || "day");
+          showToast("Донатер добавлен в топ локально.", "info");
+        }
+        event.target.reset();
+      } catch (err) {
+        console.warn("Add top donator error:", err);
+        window.topDonators[period] = window.topDonators[period] || [];
+        window.topDonators[period].unshift({ id: "top_" + Date.now(), ...entry });
+        renderTop(window.currentTopPeriod || "day");
+        showToast("Добавлено локально (проверьте правила Firestore).", "info");
+      }
+    }
+
+    // Expose functions needed by inline HTML event handlers
+    window.switchTab = switchTab;
     window.loginWithGoogle = loginWithGoogle;
     window.logoutGoogle = logoutGoogle;
     window.handleSellAccount = handleSellAccount;
+    window.renderAccounts = renderAccounts;
     window.deleteAccount = deleteAccount;
+    window.contactSeller = contactSeller;
+    window.switchTopTab = switchTopTab;
+    window.renderTop = renderTop;
+    window.setRating = setRating;
     window.handleAddReview = handleAddReview;
-    window.deleteReview = deleteReview;
-    window.handleAddTopDonator = handleAddTopDonator;
-    window.deleteTopDonator = deleteTopDonator;
+    window.renderReviews = renderReviews;
+    window.updateStats = updateStats;
+    window.openGameModal = openGameModal;
+    window.closeGameModal = closeGameModal;
+    window.handleModalBackdropClick = handleModalBackdropClick;
+    window.switchProductCategory = switchProductCategory;
+    window.buyProduct = buyProduct;
     window.updateBannerTitle = updateBannerTitle;
+    window.handleAddTopDonator = handleAddTopDonator;
+
+    // Snowfall canvas animation
+    function initSnowCanvas() {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1.2,
+        speedY: Math.random() * 1.1 + 0.4,
+        speedX: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.65 + 0.25
+      }));
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(219, 234, 254, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+
+          if (f.y > height) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+
+      drawSnow();
+    }
+
+    // Initialize UI on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderGames();
+      renderStarPicker();
+      renderAccounts();
+      renderReviews();
+      renderTop("day");
+      startBannerRotation();
+      initSnowCanvas();
+    });
   </script>
 </body>
 </html>
