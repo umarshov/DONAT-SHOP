@@ -840,7 +840,7 @@
           <span class="ico" id="google-ico"></span>
           <span id="google-user-label">Войти через Google</span>
         </button>
-        <button type="button" class="btn-ghost" onclick="openAdminSiteModal()">
+        <button type="button" class="btn-ghost" id="adm-header-btn" onclick="openAdminSiteModal()" style="display:none;">
           <span class="ico" id="adm-btn-ico"></span> Админ
         </button>
       </div>
@@ -880,7 +880,7 @@
               <button type="button" class="btn-red" onclick="scrollToCatalog()">
                 Перейти в каталог →
               </button>
-              <button type="button" class="btn-ghost" onclick="openAdminSiteModal()">
+              <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
                 🖼 Реклама и товары
               </button>
             </div>
@@ -988,6 +988,22 @@
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🏆 Топ донатеры</div>
+          </div>
+          <div id="admin-donator-form-wrap" style="display:none;">
+            <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров (только админ)</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Имя / Ник игрока</label>
+                  <input type="text" id="don-name" class="input-dark" placeholder="Ник игрока" required>
+                </div>
+                <div>
+                  <label class="label-dark">Сумма доната</label>
+                  <input type="text" id="don-amount" class="input-dark" placeholder="500 TJS" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-red">+ Добавить донатера</button>
+            </form>
           </div>
           <div class="cards-grid-2" id="donators-list"></div>
         </section>
@@ -1119,17 +1135,21 @@
       <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
       <h2 style="font-size:1.25rem; font-weight:900;">Вход через Google</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-        Войдите через аккаунт Google. Полный ник формируется автоматически из профиля Google.
+        Войдите в свой аккаунт Google. Полный ник формируется из профиля Google.
       </p>
       <div id="gsi-button-container" style="margin-top:0.85rem;"></div>
       <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(248,113,113,0.2);">
-        <div class="label-dark">Подтвердить профиль Google (если кнопка Google не открылась в локальном окне):</div>
+        <div class="label-dark">Вход в аккаунт Google:</div>
+        <div style="margin-bottom:8px;">
+          <label class="label-dark">Google Email</label>
+          <input type="email" id="g-email-input" class="input-dark" placeholder="name@gmail.com" required>
+        </div>
         <div style="margin-bottom:8px;">
           <label class="label-dark">Google Client ID (опционально)</label>
           <input type="text" id="g-client-id" class="input-dark" placeholder="xxxx.apps.googleusercontent.com">
         </div>
         <button type="button" class="btn-red" style="width:100%;" onclick="continueWithGoogleProfile()">
-          Продолжить с аккаунтом Google
+          Продолжить через Google
         </button>
         <button type="button" class="btn-ghost" style="width:100%; margin-top:6px;" onclick="logoutGoogleProfile()">
           Выйти из Google
@@ -1165,6 +1185,7 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
+    const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
 
     const SVG_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M5 18l-2-9 5.5 3.5L12 6l3.5 6.5L21 9l-2 9H5zm0 2h14v1.5H5V20z"/></svg>',
@@ -1195,7 +1216,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v1';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v2';
     const DEFAULT_BANNER_PHOTO = 'file:///C:/Users/akhme/Pictures/8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
     const FALLBACK_BANNER_PHOTO = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
 
@@ -1316,7 +1337,19 @@
     }
 
     function isAdminSession() {
-      return Boolean(state.googleUser && state.googleUser.isAdmin);
+      const email = (state.googleUser && state.googleUser.email || '').trim().toLowerCase();
+      return email === ADMIN_GOOGLE_EMAIL;
+    }
+
+    function syncAdminUiVisibility() {
+      const adminOk = isAdminSession();
+      const hdrBtn = document.getElementById('adm-header-btn');
+      const banBtn = document.getElementById('banner-admin-btn');
+      const donForm = document.getElementById('admin-donator-form-wrap');
+      if (hdrBtn) hdrBtn.style.display = adminOk ? 'inline-flex' : 'none';
+      if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
+      if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
+      if (!adminOk) closeAdminSiteModal();
     }
 
     function switchTopSection(sec) {
@@ -1359,6 +1392,7 @@
     }
 
     function handleBannerFile(e) {
+      if (!isAdminSession()) return;
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1372,6 +1406,7 @@
     }
 
     function saveBannerSettings() {
+      if (!isAdminSession()) return;
       const urlVal = document.getElementById('banner-url-input').value.trim();
       const titleVal = document.getElementById('banner-title-input').value.trim();
       const descVal = document.getElementById('banner-desc-input').value.trim();
@@ -1445,7 +1480,7 @@
       if (!game) return;
       currentModalGame = game;
       currentSubcat = 'Все';
-      currentModalTab = game.items.length ? 'ITEMS' : 'ADMIN';
+      currentModalTab = 'ITEMS';
       document.getElementById('modal-title').textContent = game.name;
       renderModal();
       document.getElementById('game-modal').classList.add('open');
@@ -1457,6 +1492,9 @@
 
     function renderModal() {
       if (!currentModalGame) return;
+      const adminOk = isAdminSession();
+      if (!adminOk && currentModalTab === 'ADMIN') currentModalTab = 'ITEMS';
+
       const cats = Array.from(new Set(['Все', ...(currentModalGame.subcats || []), ...currentModalGame.items.map(i => i.cat).filter(Boolean)]));
       document.getElementById('modal-subcats').innerHTML = cats.map(c => `
         <button type="button" class="tab-btn ${currentSubcat === c ? 'active' : ''}" onclick="setSubcat('${escapeHtml(c)}')">${escapeHtml(c)}</button>
@@ -1466,13 +1504,15 @@
         <button type="button" class="tab-btn ${currentModalTab === 'ITEMS' ? 'active' : ''}" onclick="setModalTab('ITEMS')">
           Товары (${currentModalGame.items.length})
         </button>
-        <button type="button" class="tab-btn ${currentModalTab === 'ADMIN' ? 'active' : ''}" onclick="setModalTab('ADMIN')">
-          + Админ: + Товар
-        </button>
+        ${adminOk ? `
+          <button type="button" class="tab-btn ${currentModalTab === 'ADMIN' ? 'active' : ''}" onclick="setModalTab('ADMIN')">
+            + Админ: + Товар
+          </button>
+        ` : ''}
       `;
 
       const grid = document.getElementById('modal-items-grid');
-      if (currentModalTab === 'ADMIN') {
+      if (currentModalTab === 'ADMIN' && adminOk) {
         grid.innerHTML = `
           <div class="admin-panel-box" style="grid-column: 1 / -1;">
             <div style="font-weight:800; margin-bottom:8px;">Добавить товар в «${escapeHtml(currentModalGame.name)}»</div>
@@ -1506,7 +1546,7 @@
 
       const visibleItems = currentModalGame.items.filter(it => currentSubcat === 'Все' || it.cat === currentSubcat);
       if (!visibleItems.length) {
-        grid.innerHTML = '<div class="empty-msg">В этой категории пока нет товаров. Нажмите «+ Админ: + Товар».</div>';
+        grid.innerHTML = '<div class="empty-msg">В этой категории пока нет товаров.</div>';
         return;
       }
 
@@ -1521,7 +1561,7 @@
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem;" onclick="openSupportLink(0)">TG #1</button>
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem; background:#0284c7; box-shadow:none;" onclick="openSupportLink(1)">TG #2</button>
-              <button type="button" class="tab-btn" onclick="deleteModalItem(${realIdx})" title="Удалить">&times;</button>
+              ${adminOk ? `<button type="button" class="tab-btn" onclick="deleteModalItem(${realIdx})" title="Удалить">&times;</button>` : ''}
             </div>
           </div>
         `;
@@ -1534,13 +1574,14 @@
     }
 
     function setModalTab(t) {
+      if (t === 'ADMIN' && !isAdminSession()) return;
       currentModalTab = t;
       renderModal();
     }
 
     function addModalItem(e) {
       e.preventDefault();
-      if (!currentModalGame) return;
+      if (!isAdminSession() || !currentModalGame) return;
       const cat = document.getElementById('m-cat').value.trim() || 'Основное';
       const name = document.getElementById('m-name').value.trim();
       const price = document.getElementById('m-price').value.trim();
@@ -1555,7 +1596,7 @@
     }
 
     function deleteModalItem(idx) {
-      if (!currentModalGame) return;
+      if (!isAdminSession() || !currentModalGame) return;
       currentModalGame.items.splice(idx, 1);
       saveState();
       renderGamesGrid();
@@ -1563,6 +1604,7 @@
     }
 
     function openAdminSiteModal() {
+      if (!isAdminSession()) return;
       const sel = document.getElementById('panel-item-game');
       sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
       applyBanner();
@@ -1575,6 +1617,7 @@
 
     function addAdminItemFromPanel(e) {
       e.preventDefault();
+      if (!isAdminSession()) return;
       const gameId = document.getElementById('panel-item-game').value;
       const cat = document.getElementById('panel-item-cat').value.trim() || 'Основное';
       const name = document.getElementById('panel-item-name').value.trim();
@@ -1589,6 +1632,31 @@
       openGame(g.id);
     }
 
+    function buildGoogleNicknameFromEmail(email, givenName) {
+      if (givenName && givenName.trim()) return givenName.trim();
+      const localPart = (email || 'player').split('@')[0] || 'player';
+      return localPart.replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function setGoogleSession(email, fullName, picture) {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanEmail) return;
+      const isAdmin = cleanEmail === ADMIN_GOOGLE_EMAIL;
+      state.googleUser = {
+        fullName: fullName || buildGoogleNicknameFromEmail(cleanEmail, ''),
+        email: cleanEmail,
+        picture: picture || '',
+        isAdmin
+      };
+      saveLocalState();
+      updateGoogleLabel();
+      syncAdminUiVisibility();
+      renderAccountsList();
+      renderDonatorsList();
+      renderModal();
+      closeGoogleModal();
+    }
+
     function decodeJwtPayload(token) {
       try {
         const part = token.split('.')[1];
@@ -1601,16 +1669,9 @@
 
     function handleGoogleCredentialResponse(response) {
       const data = decodeJwtPayload(response.credential);
-      if (!data) return;
-      const fullName = data.name || data.email || 'Google User';
-      const email = data.email || '';
-      const picture = data.picture || '';
-      const isAdmin = email.toLowerCase().includes('admin');
-      state.googleUser = { fullName, email, picture, isAdmin };
-      saveLocalState();
-      updateGoogleLabel();
-      renderAccountsList();
-      closeGoogleModal();
+      if (!data || !data.email) return;
+      const fullName = buildGoogleNicknameFromEmail(data.email, data.name || '');
+      setGoogleSession(data.email, fullName, data.picture || '');
     }
 
     function initGoogleSignInButton() {
@@ -1636,6 +1697,7 @@
 
     function continueWithGoogleProfile() {
       const clientId = document.getElementById('g-client-id').value.trim();
+      const emailInput = document.getElementById('g-email-input').value.trim();
       if (clientId) {
         state.googleClientId = clientId;
         initGoogleSignInButton();
@@ -1651,15 +1713,9 @@
                 headers: { Authorization: 'Bearer ' + tokenResp.access_token }
               });
               const profile = await res.json();
-              const fullName = profile.name || profile.email || 'Google Account';
-              const email = profile.email || '';
-              const picture = profile.picture || '';
-              const isAdmin = email.toLowerCase().includes('admin');
-              state.googleUser = { fullName, email, picture, isAdmin };
-              saveLocalState();
-              updateGoogleLabel();
-              renderAccountsList();
-              closeGoogleModal();
+              if (profile && profile.email) {
+                setGoogleSession(profile.email, buildGoogleNicknameFromEmail(profile.email, profile.name || ''), profile.picture || '');
+              }
             } catch {}
           }
         });
@@ -1667,30 +1723,24 @@
         return;
       }
 
-      if (!state.googleUser) {
-        state.googleUser = {
-          fullName: 'Google User',
-          email: 'google.account@gmail.com',
-          picture: '',
-          isAdmin: false
-        };
-        saveLocalState();
-      }
-      updateGoogleLabel();
-      renderAccountsList();
-      closeGoogleModal();
+      if (!emailInput) return;
+      setGoogleSession(emailInput, buildGoogleNicknameFromEmail(emailInput, ''), '');
     }
 
     function logoutGoogleProfile() {
       state.googleUser = null;
       saveLocalState();
       updateGoogleLabel();
+      syncAdminUiVisibility();
       renderAccountsList();
+      renderDonatorsList();
+      renderModal();
       closeGoogleModal();
     }
 
     function openGoogleModal() {
       document.getElementById('g-client-id').value = state.googleClientId || '';
+      document.getElementById('g-email-input').value = (state.googleUser && state.googleUser.email) || '';
       initGoogleSignInButton();
       document.getElementById('google-modal').classList.add('open');
     }
@@ -1723,11 +1773,11 @@
 
     function addAccountListing(e) {
       e.preventDefault();
-      if (!state.googleUser || !state.googleUser.fullName) {
+      if (!state.googleUser || !state.googleUser.email) {
         openGoogleModal();
         return;
       }
-      const sellerEmail = state.googleUser.email || '';
+      const sellerEmail = state.googleUser.email;
       const sellerName = state.googleUser.fullName;
       const game = document.getElementById('acc-game').value;
       const level = document.getElementById('acc-level').value.trim();
@@ -1753,7 +1803,8 @@
 
     function canModifyAccount(acc) {
       if (isAdminSession()) return true;
-      return Boolean(state.googleUser && state.googleUser.fullName && state.googleUser.fullName === acc.sellerName);
+      const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
+      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase());
     }
 
     function editAccountListing(id) {
@@ -1806,7 +1857,11 @@
 
     function addReview(e) {
       e.preventDefault();
-      const author = (state.googleUser && state.googleUser.fullName) ? state.googleUser.fullName : 'Google User';
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const author = state.googleUser.fullName;
       const rating = document.getElementById('rev-rating').value;
       const text = document.getElementById('rev-text').value.trim();
       if (!text) return;
@@ -1833,15 +1888,38 @@
       `).join('');
     }
 
+    function addDonatorEntry(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const name = document.getElementById('don-name').value.trim();
+      const amount = document.getElementById('don-amount').value.trim();
+      if (!name || !amount) return;
+      state.donators.push({ name, amount });
+      saveState();
+      renderDonatorsList();
+      e.target.reset();
+    }
+
+    function deleteDonatorEntry(idx) {
+      if (!isAdminSession()) return;
+      state.donators.splice(idx, 1);
+      saveState();
+      renderDonatorsList();
+    }
+
     function renderDonatorsList() {
       const box = document.getElementById('donators-list');
+      const adminOk = isAdminSession();
       if (!state.donators.length) {
         box.innerHTML = '<div class="empty-msg">Список топ-донатеров пока пуст.</div>';
         return;
       }
       box.innerHTML = state.donators.map((d, idx) => `
         <div class="market-card">
-          <div style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</span>
+            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+          </div>
           <div class="item-price">${escapeHtml(d.amount)}</div>
         </div>
       `).join('');
@@ -1863,6 +1941,7 @@
 
     function renderAll() {
       updateGoogleLabel();
+      syncAdminUiVisibility();
       applyBanner();
       renderLeftCategories();
       renderGamesGrid();
