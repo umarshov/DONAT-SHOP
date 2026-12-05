@@ -1768,9 +1768,8 @@
     }
 
     function isAdminSession() {
-      const email = (state.googleUser && state.googleUser.email || '').trim().toLowerCase();
-      return email === ADMIN_GOOGLE_EMAIL;
-    }
+  return window.__FIREBASE_IS_ADMIN__ === true;
+}
 
     function syncAdminUiVisibility() {
       const adminOk = isAdminSession();
