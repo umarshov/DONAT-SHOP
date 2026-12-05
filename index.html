@@ -24,6 +24,31 @@
       --text-muted: #b8a9d9;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', 'Roboto', sans-serif;
+    }
+
+    body {
+      background: #080414;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .logo,
+    .nav-btn,
+    button {
+      user-select: none;
+    }
+
+    /* Дальше идут остальные стили: .bg-aurora-layer, header и т.д. */
+    
     * {
       box-sizing: border-box;
       margin: 0;
