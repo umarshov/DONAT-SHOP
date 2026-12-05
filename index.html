@@ -7,69 +7,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-  .account-actions-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      flex-wrap: wrap;
-    }
-
-    .btn-owner-edit {
-      background: rgba(59, 130, 246, 0.2);
-      border: 1px solid var(--accent-blue);
-      color: var(--ice-blue);
-      padding: 0.36rem 0.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .btn-owner-edit:hover {
-      background: var(--accent-blue);
-      color: var(--white);
-    }
-
-    .btn-view-acc {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      color: var(--green-color);
-      padding: 0.36rem 0.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .btn-view-acc:hover {
-      background: var(--green-color);
-      color: #070b19;
-    }
-
-    .acc-comment-item {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .acc-comment-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .acc-comment-author {
-      color: var(--ice-blue);
-      font-weight: 700;
-    }
   <style>
     :root {
       --primary-blue: #1e40af;
@@ -627,6 +564,70 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-owner-edit {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--accent-blue);
+      color: var(--ice-blue);
+      padding: 0.36rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn-owner-edit:hover {
+      background: var(--accent-blue);
+      color: var(--white);
+    }
+
+    .btn-view-acc {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: var(--green-color);
+      padding: 0.36rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn-view-acc:hover {
+      background: var(--green-color);
+      color: #070b19;
+    }
+
+    .account-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .acc-comment-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .acc-comment-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .acc-comment-author {
+      color: var(--ice-blue);
       font-weight: 700;
     }
 
@@ -1551,7 +1552,7 @@
   <!-- МОДАЛЬНОЕ ОКНО ИГРЫ -->
   <div class="modal-overlay" id="game-modal">
     <div class="modal-game-box">
-      <button class="modal-close" onclick="closeGameModal()">&times;</button>
+      <button type="button" class="modal-close" onclick="closeGameModal()">&times;</button>
       <div class="modal-header-banner" id="modal-banner">
         <div class="modal-game-title" id="modal-title">Название Игры</div>
       </div>
@@ -1566,6 +1567,44 @@
 
         <div class="item-tabs" id="modal-categories-tabs"></div>
         <div class="products-grid" id="modal-products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ АККАУНТА И КОММЕНТАРИЕВ -->
+  <div class="modal-overlay" id="account-modal">
+    <div class="modal-game-box">
+      <button type="button" class="modal-close" onclick="closeAccountModal()">&times;</button>
+      <div class="modal-header-banner" id="acc-modal-banner">
+        <div class="modal-game-title" id="acc-modal-title">Аккаунт</div>
+      </div>
+      <div class="modal-content-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+          <div>
+            <span class="account-level" style="float:none; margin-right:8px;" id="acc-modal-level">LVL</span>
+            <span class="account-price" id="acc-modal-price">0 TJS</span>
+          </div>
+          <a href="#" id="acc-modal-buy-link" target="_blank" rel="noopener noreferrer" class="btn-buy" style="width:auto; padding:0.5rem 1rem;">
+            <i class="fa-brands fa-telegram"></i> Купить аккаунт
+          </a>
+        </div>
+
+        <p id="acc-modal-desc" style="color:var(--ice-blue); margin-bottom:1.4rem; line-height:1.5;"></p>
+
+        <h3 style="margin-bottom:0.8rem; font-size:1.05rem;"><i class="fa-solid fa-comments"></i> Комментарии покупателей</h3>
+        <form onsubmit="handleAddAccountComment(event)" style="margin-bottom:1rem;">
+          <div class="form-group">
+            <input type="text" id="acc-comment-author" placeholder="Ваше имя (или ник)" required>
+          </div>
+          <div class="form-group">
+            <textarea id="acc-comment-text" rows="2" placeholder="Напишите вопрос или комментарий об аккаунте..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" style="background:var(--accent-blue); color:#fff;">
+            <i class="fa-solid fa-paper-plane"></i> Оставить комментарий
+          </button>
+        </form>
+
+        <div id="acc-comments-list"></div>
       </div>
     </div>
   </div>
@@ -1640,6 +1679,7 @@
       collection, 
       addDoc, 
       deleteDoc, 
+      updateDoc,
       doc, 
       onSnapshot, 
       setDoc, 
@@ -1678,7 +1718,7 @@
     window.db = db;
     window.auth = auth;
     window.googleProvider = googleProvider;
-    window.firestoreTools = { collection, addDoc, deleteDoc, doc, setDoc };
+    window.firestoreTools = { collection, addDoc, deleteDoc, updateDoc, doc, setDoc };
     window.authTools = { signInWithPopup, signOut };
 
     const ADMIN_EMAIL = "akhmedhalimov649@gmail.com";
@@ -1978,6 +2018,8 @@
     window.activeGameModalId = null;
     window.activeModalCategory = null;
     window.currentSearchQuery = '';
+    window.activeAccountId = null;
+    window.accountCommentsUnsub = null;
 
     function rebuildGamesList() {
       const extra = (window.dbGames || []).map(g => ({
@@ -2280,43 +2322,6 @@
       document.getElementById('game-modal').classList.remove('active');
     }
 
-    function renderAccounts() {
-      const grid = document.getElementById('accounts-display-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      if (!window.accounts || window.accounts.length === 0) {
-        grid.innerHTML = `<div class="empty-box">Пока нет объявлений о продаже аккаунтов. Будьте первым!</div>`;
-        return;
-      }
-
-      window.accounts.forEach(acc => {
-        const canDelete = window.isAdmin || (window.currentUser && acc.userId === window.currentUser.uid);
-        const delBtn = canDelete ? `<button type="button" class="btn-delete" onclick="deleteAccount('${acc.id}')"><i class="fa-solid fa-trash"></i> Удалить</button>` : '';
-
-        const buyMsg = encodeURIComponent(`Здравствуйте! Хочу купить аккаунт ${acc.gameName} (Ранг: ${acc.level}) за ${acc.price} TJS.`);
-        const buyUrl = `https://t.me/protocol_x7?text=${buyMsg}`;
-
-        grid.innerHTML += `
-          <div class="account-card">
-            <img src="${acc.img}" class="account-img" alt="acc">
-            <div class="account-body">
-              <div>
-                <span class="account-game-name">${escapeHtml(acc.gameName)}</span>
-                <span class="account-level">${escapeHtml(acc.level)}</span>
-              </div>
-              <div class="account-desc">${escapeHtml(acc.desc)}</div>
-              <div class="account-footer">
-                <div class="account-price">${acc.price} TJS</div>
-                ${delBtn}
-                <a href="${buyUrl}" target="_blank" rel="noopener noreferrer" class="btn-buy" style="width:auto; padding:0.4rem 0.8rem;"><i class="fa-brands fa-telegram"></i> Купить</a>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
     function renderTournaments() {
       const grid = document.getElementById('tournaments-display-grid');
       if (!grid) return;
@@ -2533,6 +2538,14 @@
     }
 
     async function deleteAccount(id) {
+      const acc = (window.accounts || []).find(a => a.id === id);
+      const canManage = Boolean(
+        window.isAdmin || (window.currentUser && acc && acc.userId === window.currentUser.uid)
+      );
+      if (!canManage) {
+        alert("Удалять этот аккаунт может только его владелец или администратор.");
+        return;
+      }
       if (confirm("Удалить этот аккаунт?")) {
         await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "accounts", id));
       }
@@ -2728,6 +2741,198 @@
       }
     }
 
+    // АККАУНТЫ: ЗАЩИТА ПРАВ ВЛАДЕЛЬЦА/АДМИНА И КОММЕНТАРИИ ПОКУПАТЕЛЕЙ
+    function renderAccounts() {
+      const grid = document.getElementById('accounts-display-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (!window.accounts || window.accounts.length === 0) {
+        grid.innerHTML = `<div class="empty-box">Пока нет объявлений о продаже аккаунтов. Будьте первым!</div>`;
+        return;
+      }
+
+      window.accounts.forEach(acc => {
+        const canManage = Boolean(
+          window.isAdmin || (window.currentUser && acc.userId === window.currentUser.uid)
+        );
+
+        const manageButtons = canManage
+          ? `
+            <button type="button" class="btn-owner-edit" onclick="editAccountOwner('${acc.id}')"><i class="fa-solid fa-pen"></i> Изменить</button>
+            <button type="button" class="btn-delete" onclick="deleteAccount('${acc.id}')"><i class="fa-solid fa-trash"></i> Удалить</button>
+          `
+          : '';
+
+        const buyMsg = encodeURIComponent(`Здравствуйте! Хочу купить аккаунт ${acc.gameName} (Ранг: ${acc.level}) за ${acc.price} TJS.`);
+        const buyUrl = `https://t.me/protocol_x7?text=${buyMsg}`;
+
+        grid.innerHTML += `
+          <div class="account-card">
+            <img src="${acc.img}" class="account-img" alt="acc" onclick="openAccountModal('${acc.id}')" style="cursor:pointer;">
+            <div class="account-body">
+              <div>
+                <span class="account-game-name">${escapeHtml(acc.gameName)}</span>
+                <span class="account-level">${escapeHtml(acc.level)}</span>
+              </div>
+              <div class="account-desc">${escapeHtml(acc.desc)}</div>
+              <div class="account-price" style="margin-bottom:8px;">${acc.price} TJS</div>
+              <div class="account-actions-row">
+                <button type="button" class="btn-view-acc" onclick="openAccountModal('${acc.id}')"><i class="fa-solid fa-comment"></i> Открыть / Комменты</button>
+                <a href="${buyUrl}" target="_blank" rel="noopener noreferrer" class="btn-buy" style="width:auto; padding:0.4rem 0.75rem;"><i class="fa-brands fa-telegram"></i> Купить</a>
+              </div>
+              ${manageButtons ? `<div style="display:flex; gap:6px; margin-top:8px; justify-content:flex-end;">${manageButtons}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    async function editAccountOwner(accId) {
+      const acc = (window.accounts || []).find(a => a.id === accId);
+      if (!acc) return;
+
+      const canManage = Boolean(
+        window.isAdmin || (window.currentUser && acc.userId === window.currentUser.uid)
+      );
+      if (!canManage) {
+        alert("Изменять этот аккаунт может только его владелец или администратор.");
+        return;
+      }
+
+      const newLevel = prompt("Новый уровень / ранг:", acc.level);
+      if (newLevel === null) return;
+      const newDesc = prompt("Новое описание аккаунта:", acc.desc);
+      if (newDesc === null) return;
+      const newPriceRaw = prompt("Новая цена (TJS):", acc.price);
+      if (newPriceRaw === null) return;
+
+      const newPrice = Number(newPriceRaw);
+      if (!newLevel.trim() || !newDesc.trim() || !newPrice || newPrice <= 0) {
+        alert("Проверьте введённые данные.");
+        return;
+      }
+
+      try {
+        await window.firestoreTools.updateDoc(
+          window.firestoreTools.doc(window.db, "accounts", accId),
+          {
+            level: newLevel.trim(),
+            desc: newDesc.trim(),
+            price: newPrice
+          }
+        );
+        alert("Аккаунт обновлён!");
+      } catch (err) {
+        alert("Ошибка изменения: " + err.message);
+      }
+    }
+
+    function openAccountModal(accId) {
+      const acc = (window.accounts || []).find(a => a.id === accId);
+      if (!acc) return;
+
+      window.activeAccountId = accId;
+      document.getElementById('acc-modal-title').innerText = acc.gameName;
+      document.getElementById('acc-modal-banner').style.backgroundImage = `url('${acc.img}')`;
+      document.getElementById('acc-modal-level').innerText = acc.level;
+      document.getElementById('acc-modal-price').innerText = `${acc.price} TJS`;
+      document.getElementById('acc-modal-desc').innerText = acc.desc;
+
+      if (window.currentUser && window.currentUser.displayName) {
+        const authInp = document.getElementById('acc-comment-author');
+        if (authInp && !authInp.value) authInp.value = window.currentUser.displayName;
+      }
+
+      const buyMsg = encodeURIComponent(`Здравствуйте! Хочу купить аккаунт ${acc.gameName} (Ранг: ${acc.level}) за ${acc.price} TJS.`);
+      document.getElementById('acc-modal-buy-link').href = `https://t.me/protocol_x7?text=${buyMsg}`;
+
+      document.getElementById('account-modal').classList.add('active');
+      subscribeAccountComments(accId);
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-modal').classList.remove('active');
+      window.activeAccountId = null;
+      if (window.accountCommentsUnsub) {
+        window.accountCommentsUnsub();
+        window.accountCommentsUnsub = null;
+      }
+    }
+
+    function subscribeAccountComments(accId) {
+      if (window.accountCommentsUnsub) {
+        window.accountCommentsUnsub();
+      }
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js").then(({ collection, query, orderBy, onSnapshot }) => {
+        const q = query(collection(window.db, "accounts", accId, "comments"), orderBy("createdAt", "desc"));
+        window.accountCommentsUnsub = onSnapshot(q, (snap) => {
+          const comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAccountComments(comments);
+        });
+      });
+    }
+
+    function renderAccountComments(comments) {
+      const box = document.getElementById('acc-comments-list');
+      if (!box) return;
+      if (!comments || comments.length === 0) {
+        box.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem;">Комментариев пока нет. Задайте вопрос первым!</div>`;
+        return;
+      }
+
+      box.innerHTML = comments.map(c => {
+        const canDel = Boolean(
+          window.isAdmin || (window.currentUser && c.userId && c.userId === window.currentUser.uid)
+        );
+        const delBtn = canDel
+          ? `<button type="button" class="btn-delete" style="padding:2px 6px;" onclick="deleteAccountComment('${c.id}')">&times;</button>`
+          : '';
+
+        return `
+          <div class="acc-comment-item">
+            <div class="acc-comment-head">
+              <span class="acc-comment-author">${escapeHtml(c.author)}</span>
+              <span>${escapeHtml(c.date || '')} ${delBtn}</span>
+            </div>
+            <div style="font-size:0.88rem; color:var(--ice-blue);">${escapeHtml(c.text)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleAddAccountComment(e) {
+      e.preventDefault();
+      if (!window.activeAccountId) return;
+
+      const author = (document.getElementById('acc-comment-author')?.value || '').trim();
+      const text = (document.getElementById('acc-comment-text')?.value || '').trim();
+      if (!author || !text) return;
+
+      try {
+        await window.firestoreTools.addDoc(
+          window.firestoreTools.collection(window.db, "accounts", window.activeAccountId, "comments"),
+          {
+            author,
+            text,
+            userId: window.currentUser ? window.currentUser.uid : null,
+            date: new Date().toLocaleDateString('ru-RU'),
+            createdAt: Date.now()
+          }
+        );
+        document.getElementById('acc-comment-text').value = '';
+      } catch (err) {
+        alert("Ошибка отправки комментария: " + err.message);
+      }
+    }
+
+    async function deleteAccountComment(commentId) {
+      if (!window.activeAccountId) return;
+      await window.firestoreTools.deleteDoc(
+        window.firestoreTools.doc(window.db, "accounts", window.activeAccountId, "comments", commentId)
+      );
+    }
+
     // АНИМАЦИЯ СНЕГА
     function initSnow() {
       const canvas = document.getElementById('snow-canvas');
@@ -2773,22 +2978,6 @@
     }
 
     window.onload = init;
-    if (window.activeGameModalId) {
-        window.renderModalProducts(window.activeGameModalId, window.activeModalCategory);
-      }
-    });
-  </script>
-
-  <!-- НИЖНИЙ ОБЫЧНЫЙ СКРИПТ -->
-  <script>
-    // ... остальные функции ...
-
-    // ВСТАВИТЬ СЮДА (перед window.onload = init;):
-    window.activeAccountId = null;
-    window.accountCommentsUnsub = null;
-    // ... новая renderAccounts(), editAccountOwner(), openAccountModal() и т.д. ...
-
-    window.onload = init;
     window.switchTab = switchTab;
     window.openGameModal = openGameModal;
     window.closeGameModal = closeGameModal;
@@ -2826,43 +3015,11 @@
     window.renderTournaments = renderTournaments;
     window.renderModalProducts = renderModalProducts;
     window.renderModalCategories = renderModalCategories;
+    window.editAccountOwner = editAccountOwner;
+    window.openAccountModal = openAccountModal;
+    window.closeAccountModal = closeAccountModal;
+    window.handleAddAccountComment = handleAddAccountComment;
+    window.deleteAccountComment = deleteAccountComment;
   </script>
-<!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ АККАУНТА И КОММЕНТАРИЕВ -->
-  <div class="modal-overlay" id="account-modal">
-    <div class="modal-game-box">
-      <button type="button" class="modal-close" onclick="closeAccountModal()">&times;</button>
-      <div class="modal-header-banner" id="acc-modal-banner">
-        <div class="modal-game-title" id="acc-modal-title">Аккаунт</div>
-      </div>
-      <div class="modal-content-body">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
-          <div>
-            <span class="account-level" style="float:none; margin-right:8px;" id="acc-modal-level">LVL</span>
-            <span class="account-price" id="acc-modal-price">0 TJS</span>
-          </div>
-          <a href="#" id="acc-modal-buy-link" target="_blank" rel="noopener noreferrer" class="btn-buy" style="width:auto; padding:0.5rem 1rem;">
-            <i class="fa-brands fa-telegram"></i> Купить аккаунт
-          </a>
-        </div>
-
-        <p id="acc-modal-desc" style="color:var(--ice-blue); margin-bottom:1.4rem; line-height:1.5;"></p>
-
-        <h3 style="margin-bottom:0.8rem; font-size:1.05rem;"><i class="fa-solid fa-comments"></i> Комментарии покупателей</h3>
-        <form onsubmit="handleAddAccountComment(event)" style="margin-bottom:1rem;">
-          <div class="form-group">
-            <input type="text" id="acc-comment-author" placeholder="Ваше имя (или ник)" required>
-          </div>
-          <div class="form-group">
-            <textarea id="acc-comment-text" rows="2" placeholder="Напишите вопрос или комментарий об аккаунте..." required></textarea>
-          </div>
-          <button type="submit" class="btn-submit" style="background:var(--accent-blue); color:#fff;">
-            <i class="fa-solid fa-paper-plane"></i> Оставить комментарий
-          </button>
-        </form>
-
-        <div id="acc-comments-list"></div>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
