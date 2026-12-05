@@ -626,6 +626,31 @@
     .sub-view { display: none; }
     .sub-view.active { display: block; }
 
+    /* ПОЛНОЦЕННАЯ СТРАНИЦА ИГРЫ С КАТЕГОРИЯМИ И ТОВАРАМИ */
+    .game-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(248, 113, 113, 0.25);
+    }
+
+    .game-page-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-page-hero img {
+      width: 66px;
+      height: 66px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--red-border);
+    }
+
     .cards-grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -705,9 +730,9 @@
       background: rgba(30, 12, 18, 0.9);
       border: 1px solid rgba(248, 113, 113, 0.25);
       color: var(--text-muted);
-      padding: 0.4rem 0.75rem;
+      padding: 0.42rem 0.78rem;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -723,15 +748,15 @@
 
     .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.9rem;
     }
 
     .item-box {
       background: rgba(25, 10, 16, 0.95);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      border-radius: 12px;
-      padding: 0.8rem;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 13px;
+      padding: 0.85rem;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -740,7 +765,7 @@
 
     .item-box img {
       width: 100%;
-      height: 92px;
+      height: 100px;
       object-fit: cover;
       border-radius: 8px;
       background: #0e0508;
@@ -749,7 +774,7 @@
     .item-price {
       color: #4ade80;
       font-weight: 900;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
     }
 
     .admin-panel-box {
@@ -896,7 +921,6 @@
     <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
-        <!-- АВТОМАТИЧЕСКАЯ КАРУСЕЛЬ РЕКЛАМЫ -->
         <section class="ad-carousel-card" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
           <div class="ad-media-stage" id="ad-media-stage"></div>
           <div class="ad-bottom-bar">
@@ -943,6 +967,26 @@
               <div class="perk-desc">Обновления каталога</div>
             </div>
           </div>
+        </section>
+      </div>
+
+      <!-- СТРАНИЦА ВЫБРАННОЙ ИГРЫ С КАТЕГОРИЯМИ И ТОВАРАМИ -->
+      <div class="sub-view" id="view-GAME">
+        <section class="section-box">
+          <div class="game-page-header">
+            <div class="game-page-hero">
+              <img id="game-page-img" src="" alt="">
+              <div>
+                <h2 id="game-page-title" style="font-size:1.35rem; font-weight:900;">Игра</h2>
+                <div id="game-page-sub" style="font-size:0.8rem; color:var(--text-muted);"></div>
+              </div>
+            </div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Назад к играм</button>
+          </div>
+
+          <div class="tabs-bar" id="game-page-cats"></div>
+          <div id="game-page-admin-wrap" style="display:none;"></div>
+          <div class="items-grid" id="game-page-items"></div>
         </section>
       </div>
 
@@ -1078,17 +1122,6 @@
         </button>
       </div>
     </aside>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ИГРЫ -->
-  <div class="modal-backdrop" id="game-modal" onclick="if (event.target === this) closeGameModal()">
-    <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeGameModal()">&times;</button>
-      <h2 id="modal-title" style="font-size:1.4rem; font-weight:900;">Игра</h2>
-      <div class="tabs-bar" id="modal-subcats"></div>
-      <div class="tabs-bar" id="modal-tabs" style="margin-top:0;"></div>
-      <div class="items-grid" id="modal-items-grid"></div>
-    </div>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО АДМИНА -->
@@ -1277,7 +1310,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v6';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v7';
 
     const DEFAULT_ADS = [
       {
@@ -1305,32 +1338,161 @@
     }
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Prime', badge: 'UC', sign: 'UC', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'UC', 'Prime'], items: [] },
-      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры', badge: 'FF', sign: '💎', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Алмазы', 'Ваучеры'], items: [] },
-      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Пропуск'], items: [] },
-      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Robux', 'Ваучеры'], items: [] },
-      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Gold', 'Pass'], items: [] },
-      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Баланс', 'Ваучеры'], items: [] },
-      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Звёзды'], items: [] },
-      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Алмазы', 'Ваучеры'], items: [] },
-      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Pass'], items: [] },
-      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Pass'], items: [] },
-      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Облигации'], items: [] },
-      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Золото'], items: [] },
-      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Монеты'], items: [] },
-      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Кристаллы', 'Луна'], items: [] }
+      {
+        id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Prime', badge: 'UC', sign: 'UC',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'UC', 'Prime'],
+        items: [
+          { cat: 'UC', name: '60 UC', price: '12 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'UC', name: '325 UC', price: '55 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'UC', name: '660 UC', price: '108 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Prime', name: 'Prime Plus (30 дн.)', price: '105 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры', badge: 'FF', sign: '💎',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Алмазы', 'Ваучеры'],
+        items: [
+          { cat: 'Алмазы', name: '100 Алмазов', price: '13 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Алмазы', name: '310 Алмазов', price: '36 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Ваучеры', name: 'Недельный ваучер', price: '22 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Ваучеры', name: 'Месячный ваучер', price: '98 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎',
+        img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Гемы', 'Пропуск'],
+        items: [
+          { cat: 'Гемы', name: '500 Гемов', price: '58 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Пропуск', name: 'Золотой пропуск', price: '79 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$',
+        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Robux', 'Ваучеры'],
+        items: [
+          { cat: 'Robux', name: '400 Robux', price: '62 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Ваучеры', name: '800 Robux', price: '118 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡',
+        img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Gold', 'Pass'],
+        items: [
+          { cat: 'Gold', name: '100 Gold', price: '18 TJS', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Pass', name: '500 Gold', price: '84 TJS', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳',
+        img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Баланс', 'Ваучеры'],
+        items: [
+          { cat: 'Баланс', name: 'Пополнение $5', price: '60 TJS', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Ваучеры', name: 'Пополнение $10', price: '119 TJS', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐',
+        img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Звёзды'],
+        items: [
+          { cat: 'Звёзды', name: '100 Stars', price: '21 TJS', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Звёзды', name: '500 Stars', price: '99 TJS', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎',
+        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Алмазы', 'Ваучеры'],
+        items: [
+          { cat: 'Алмазы', name: '86 Алмазов', price: '17 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Ваучеры', name: '172 Алмаза', price: '33 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎',
+        img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Гемы', 'Pass'],
+        items: [
+          { cat: 'Гемы', name: '30 Гемов', price: '24 TJS', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Pass', name: 'Brawl Pass Plus', price: '115 TJS', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Гемы', 'Pass'],
+        items: [
+          { cat: 'Гемы', name: '500 Гемов', price: '58 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Pass', name: 'Diamond Pass', price: '135 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Облигации'],
+        items: [
+          { cat: 'Облигации', name: '60 Облигаций', price: '14 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Облигации', name: '300 Облигаций', price: '59 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡',
+        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Золото'],
+        items: [
+          { cat: 'Золото', name: '100 Золота', price: '15 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Золото', name: '530 Золота', price: '68 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙',
+        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Монеты'],
+        items: [
+          { cat: 'Монеты', name: '100 Монет', price: '14 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Монеты', name: '500 Монет', price: '64 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' }
+        ]
+      },
+      {
+        id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75',
+        subcats: ['Все', 'Кристаллы', 'Луна'],
+        items: [
+          { cat: 'Кристаллы', name: '60 Кристаллов', price: '13 TJS', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=70' },
+          { cat: 'Луна', name: 'Благословение полой луны', price: '58 TJS', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=70' }
+        ]
+      }
     ];
 
     function normalizeState(raw) {
       const adsList = Array.isArray(raw && raw.ads) && raw.ads.length
         ? raw.ads.slice(0, MAX_ADS)
         : DEFAULT_ADS.slice();
+
+      const mergedGames = DEFAULT_GAMES.map(defGame => {
+        const found = Array.isArray(raw && raw.games)
+          ? raw.games.find(x => x.id === defGame.id)
+          : null;
+        if (!found) return { ...defGame, items: defGame.items.slice() };
+        const items = Array.isArray(found.items) && found.items.length
+          ? found.items
+          : defGame.items.slice();
+        return {
+          ...defGame,
+          ...found,
+          subcats: Array.isArray(found.subcats) && found.subcats.length ? found.subcats : defGame.subcats.slice(),
+          items
+        };
+      });
+
       return {
-        games: Array.isArray(raw && raw.games) ? raw.games.map(g => ({
-          ...g,
-          subcats: Array.isArray(g.subcats) ? g.subcats : ['Все'],
-          items: Array.isArray(g.items) ? g.items : []
-        })) : DEFAULT_GAMES.map(g => ({ ...g, items: [] })),
+        games: mergedGames,
         ads: adsList,
         reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
         accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
@@ -1397,9 +1559,8 @@
     let adTimerId = null;
     let adHovered = false;
     let selectedGameId = 'ALL';
-    let currentModalGame = null;
-    let currentSubcat = 'Все';
-    let currentModalTab = 'ITEMS';
+    let currentGamePageId = null;
+    let currentGameCat = 'Все';
 
     function escapeHtml(v) {
       return String(v ?? '')
@@ -1423,6 +1584,7 @@
       if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
       if (!adminOk) closeAdminSiteModal();
+      renderGamePage();
     }
 
     function switchTopSection(sec) {
@@ -1432,6 +1594,7 @@
       document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + sec) || document.getElementById('view-MAIN');
       target.classList.add('active');
+      if (sec === 'GAME') renderGamePage();
       if (sec === 'ACCOUNTS') renderAccountsList();
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
@@ -1585,7 +1748,7 @@
         </div>
       `;
       const itemsHtml = state.games.map(g => `
-        <div class="cat-item ${selectedGameId === g.id ? 'active' : ''}" onclick="filterByCategory('${escapeHtml(g.id)}')">
+        <div class="cat-item ${selectedGameId === g.id ? 'active' : ''}" onclick="openGame('${escapeHtml(g.id)}')">
           <span class="cat-item-left">
             <span class="cat-icon-badge">${escapeHtml(g.sign || '🎮')}</span>
             ${escapeHtml(g.name)}
@@ -1636,129 +1799,115 @@
     function openGame(id) {
       const game = state.games.find(x => x.id === id);
       if (!game) return;
-      currentModalGame = game;
-      currentSubcat = 'Все';
-      currentModalTab = 'ITEMS';
-      document.getElementById('modal-title').textContent = game.name;
-      renderModal();
-      document.getElementById('game-modal').classList.add('open');
+      currentGamePageId = game.id;
+      currentGameCat = 'Все';
+      switchTopSection('GAME');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeGameModal() {
-      document.getElementById('game-modal').classList.remove('open');
-    }
-
-    function renderModal() {
-      if (!currentModalGame) return;
+    function renderGamePage() {
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
       const adminOk = isAdminSession();
-      if (!adminOk && currentModalTab === 'ADMIN') currentModalTab = 'ITEMS';
 
-      const cats = Array.from(new Set(['Все', ...(currentModalGame.subcats || []), ...currentModalGame.items.map(i => i.cat).filter(Boolean)]));
-      document.getElementById('modal-subcats').innerHTML = cats.map(c => `
-        <button type="button" class="tab-btn ${currentSubcat === c ? 'active' : ''}" onclick="setSubcat('${escapeHtml(c)}')">${escapeHtml(c)}</button>
+      document.getElementById('game-page-img').src = game.img;
+      document.getElementById('game-page-img').alt = game.name;
+      document.getElementById('game-page-title').textContent = game.name;
+      document.getElementById('game-page-sub').textContent = game.sub;
+
+      const cats = Array.from(new Set(['Все', ...(game.subcats || []), ...game.items.map(i => i.cat).filter(Boolean)]));
+      document.getElementById('game-page-cats').innerHTML = cats.map(c => `
+        <button type="button" class="tab-btn ${currentGameCat === c ? 'active' : ''}" onclick="setGamePageCat('${escapeHtml(c)}')">${escapeHtml(c)}</button>
       `).join('');
 
-      document.getElementById('modal-tabs').innerHTML = `
-        <button type="button" class="tab-btn ${currentModalTab === 'ITEMS' ? 'active' : ''}" onclick="setModalTab('ITEMS')">
-          Товары (${currentModalGame.items.length})
-        </button>
-        ${adminOk ? `
-          <button type="button" class="tab-btn ${currentModalTab === 'ADMIN' ? 'active' : ''}" onclick="setModalTab('ADMIN')">
-            + Админ: + Товар
-          </button>
-        ` : ''}
-      `;
-
-      const grid = document.getElementById('modal-items-grid');
-      if (currentModalTab === 'ADMIN' && adminOk) {
-        grid.innerHTML = `
-          <div class="admin-panel-box" style="grid-column: 1 / -1;">
-            <div style="font-weight:800; margin-bottom:8px;">Добавить товар в «${escapeHtml(currentModalGame.name)}»</div>
-            <form onsubmit="addModalItem(event)">
-              <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Категория (Ваучеры / Алмазы / UC / Prime / др.)</label>
-                  <input type="text" id="m-cat" class="input-dark" value="${escapeHtml(currentSubcat === 'Все' ? (currentModalGame.subcats[1] || 'Основное') : currentSubcat)}" required>
-                </div>
-                <div>
-                  <label class="label-dark">Название товара</label>
-                  <input type="text" id="m-name" class="input-dark" placeholder="Например: 60 UC / Ваучер" required>
-                </div>
+      const adminWrap = document.getElementById('game-page-admin-wrap');
+      if (adminOk) {
+        adminWrap.style.display = 'block';
+        adminWrap.innerHTML = `
+          <form onsubmit="addGamePageItem(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар в «${escapeHtml(game.name)}»</div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Категория товара</label>
+                <input type="text" id="gp-cat" class="input-dark" value="${escapeHtml(currentGameCat === 'Все' ? (game.subcats[1] || 'Основное') : currentGameCat)}" required>
               </div>
-              <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Цена (TJS)</label>
-                  <input type="text" id="m-price" class="input-dark" placeholder="15 TJS" required>
-                </div>
-                <div>
-                  <label class="label-dark">Ссылка на фото товара</label>
-                  <input type="url" id="m-img" class="input-dark" placeholder="https://...">
-                </div>
+              <div>
+                <label class="label-dark">Название товара</label>
+                <input type="text" id="gp-name" class="input-dark" placeholder="Например: 60 UC / 100 Алмазов" required>
               </div>
-              <button type="submit" class="btn-red">✓ Сохранить товар</button>
-            </form>
-          </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Цена (TJS)</label>
+                <input type="text" id="gp-price" class="input-dark" placeholder="15 TJS" required>
+              </div>
+              <div>
+                <label class="label-dark">Ссылка на фото товара</label>
+                <input type="url" id="gp-img" class="input-dark" placeholder="https://...">
+              </div>
+            </div>
+            <button type="submit" class="btn-red">+ Добавить товар</button>
+          </form>
         `;
-        return;
+      } else {
+        adminWrap.style.display = 'none';
+        adminWrap.innerHTML = '';
       }
 
-      const visibleItems = currentModalGame.items.filter(it => currentSubcat === 'Все' || it.cat === currentSubcat);
+      const visibleItems = game.items.filter(it => currentGameCat === 'Все' || it.cat === currentGameCat);
+      const grid = document.getElementById('game-page-items');
       if (!visibleItems.length) {
         grid.innerHTML = '<div class="empty-msg">В этой категории пока нет товаров.</div>';
         return;
       }
 
       grid.innerHTML = visibleItems.map(it => {
-        const realIdx = currentModalGame.items.indexOf(it);
+        const realIdx = game.items.indexOf(it);
         return `
           <div class="item-box">
             ${it.img ? `<img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.name)}">` : ''}
             <span style="font-size:0.7rem; color:#fca5a5; font-weight:700;">${escapeHtml(it.cat || '')}</span>
-            <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(it.name)}</div>
+            <div style="font-weight:800; font-size:0.94rem;">${escapeHtml(it.name)}</div>
             <div class="item-price">${escapeHtml(it.price)}</div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;">
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem;" onclick="openSupportLink(0)">TG #1</button>
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem; background:#0284c7; box-shadow:none;" onclick="openSupportLink(1)">TG #2</button>
-              ${adminOk ? `<button type="button" class="tab-btn" onclick="deleteModalItem(${realIdx})" title="Удалить">&times;</button>` : ''}
+              ${adminOk ? `<button type="button" class="tab-btn" onclick="deleteGamePageItem(${realIdx})" title="Удалить">&times;</button>` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function setSubcat(c) {
-      currentSubcat = c;
-      renderModal();
+    function setGamePageCat(c) {
+      currentGameCat = c;
+      renderGamePage();
     }
 
-    function setModalTab(t) {
-      if (t === 'ADMIN' && !isAdminSession()) return;
-      currentModalTab = t;
-      renderModal();
-    }
-
-    function addModalItem(e) {
+    function addGamePageItem(e) {
       e.preventDefault();
-      if (!isAdminSession() || !currentModalGame) return;
-      const cat = document.getElementById('m-cat').value.trim() || 'Основное';
-      const name = document.getElementById('m-name').value.trim();
-      const price = document.getElementById('m-price').value.trim();
-      const img = document.getElementById('m-img').value.trim();
+      if (!isAdminSession()) return;
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
+      const cat = document.getElementById('gp-cat').value.trim() || 'Основное';
+      const name = document.getElementById('gp-name').value.trim();
+      const price = document.getElementById('gp-price').value.trim();
+      const img = document.getElementById('gp-img').value.trim();
       if (!name || !price) return;
-      currentModalGame.items.push({ cat, name, price, img });
+      game.items.push({ cat, name, price, img });
       saveState();
       renderGamesGrid();
-      currentSubcat = 'Все';
-      currentModalTab = 'ITEMS';
-      renderModal();
+      renderGamePage();
     }
 
-    function deleteModalItem(idx) {
-      if (!isAdminSession() || !currentModalGame) return;
-      currentModalGame.items.splice(idx, 1);
+    function deleteGamePageItem(idx) {
+      if (!isAdminSession()) return;
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
+      game.items.splice(idx, 1);
       saveState();
       renderGamesGrid();
-      renderModal();
+      renderGamePage();
     }
 
     function openAdminSiteModal() {
@@ -1810,7 +1959,6 @@
       syncAdminUiVisibility();
       renderAccountsList();
       renderDonatorsList();
-      renderModal();
       if (!silent) closeGoogleModal();
     };
 
@@ -1830,7 +1978,6 @@
       syncAdminUiVisibility();
       renderAccountsList();
       renderDonatorsList();
-      renderModal();
       closeGoogleModal();
     }
 
