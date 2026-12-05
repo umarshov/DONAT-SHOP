@@ -1030,6 +1030,17 @@
       color: white;
     }
 
+    .item-tab-btn.admin-tab-btn {
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px dashed var(--neon-pink);
+      color: #f472b6;
+    }
+
+    .item-tab-btn.admin-tab-btn.active {
+      background: linear-gradient(90deg, #ec4899, #a855f7);
+      color: white;
+    }
+
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -1076,6 +1087,25 @@
     }
 
     .btn-buy:hover { filter: brightness(1.1); }
+
+    .admin-add-card {
+      grid-column: 1 / -1;
+      background: rgba(30, 12, 68, 0.9);
+      border: 1px dashed var(--neon-pink);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .admin-add-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f472b6;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     footer {
       background: rgba(9, 4, 22, 0.95);
@@ -1481,32 +1511,161 @@
   </footer>
 
   <script>
-    // Добавляй игры и свои товары сюда:
-    // Пример:
-    // {
-    //   id: 'game-1',
-    //   name: 'Название игры',
-    //   img: 'https://...',
-    //   categories: ['Категория 1'],
-    //   items: [
-    //     { name: 'Название товара', price: '0 TJS', cat: 'Категория 1', icon: 'fa-gem' }
-    //   ]
-    // }
-    const GAMES_DATA = [];
-
-    const TOURNAMENTS_DATA = [];
-
-    const TOP_DATA = {
-      month: [],
-      all: []
-    };
+    // Массив из 14 игр с качественными обложками:
+    const DEFAULT_GAMES_DATA = [
+      {
+        id: 'pubg',
+        name: 'PUBG Mobile',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=75',
+        categories: ['UC', 'Royale Pass'],
+        items: [
+          { name: '60 UC', price: '14 TJS', cat: 'UC', icon: 'fa-coins' },
+          { name: '325 UC', price: '68 TJS', cat: 'UC', icon: 'fa-coins' },
+          { name: 'Royale Pass', price: '115 TJS', cat: 'Royale Pass', icon: 'fa-crown' }
+        ]
+      },
+      {
+        id: 'freefire',
+        name: 'Free Fire',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=75',
+        categories: ['Алмазы', 'Пропуск'],
+        items: [
+          { name: '100 Алмазов', price: '18 TJS', cat: 'Алмазы', icon: 'fa-gem' },
+          { name: '520 Алмазов', price: '85 TJS', cat: 'Алмазы', icon: 'fa-gem' },
+          { name: 'Боевой пропуск', price: '65 TJS', cat: 'Пропуск', icon: 'fa-ticket' }
+        ]
+      },
+      {
+        id: 'coc',
+        name: 'Clash of Clans',
+        img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=75',
+        categories: ['Гемы', 'Золотой пропуск'],
+        items: [
+          { name: '500 Гемов', price: '65 TJS', cat: 'Гемы', icon: 'fa-gem' },
+          { name: 'Gold Pass', price: '85 TJS', cat: 'Золотой пропуск', icon: 'fa-crown' }
+        ]
+      },
+      {
+        id: 'roblox',
+        name: 'Roblox',
+        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=75',
+        categories: ['Robux'],
+        items: [
+          { name: '400 Robux', price: '60 TJS', cat: 'Robux', icon: 'fa-cube' },
+          { name: '800 Robux', price: '110 TJS', cat: 'Robux', icon: 'fa-cubes' }
+        ]
+      },
+      {
+        id: 'standoff2',
+        name: 'Standoff 2',
+        img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=75',
+        categories: ['Gold'],
+        items: [
+          { name: '100 Gold', price: '19 TJS', cat: 'Gold', icon: 'fa-coins' },
+          { name: '500 Gold', price: '90 TJS', cat: 'Gold', icon: 'fa-coins' }
+        ]
+      },
+      {
+        id: 'steam',
+        name: 'Пополнение Steam',
+        img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=75',
+        categories: ['Баланс'],
+        items: [
+          { name: '$5 на баланс', price: '65 TJS', cat: 'Баланс', icon: 'fa-wallet' },
+          { name: '$10 на баланс', price: '125 TJS', cat: 'Баланс', icon: 'fa-wallet' }
+        ]
+      },
+      {
+        id: 'tgstars',
+        name: 'Telegram Stars',
+        img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=800&q=75',
+        categories: ['Звёзды'],
+        items: [
+          { name: '50 Stars', price: '18 TJS', cat: 'Звёзды', icon: 'fa-star' },
+          { name: '150 Stars', price: '50 TJS', cat: 'Звёзды', icon: 'fa-star' }
+        ]
+      },
+      {
+        id: 'mlbb',
+        name: 'Mobile Legends',
+        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=75',
+        categories: ['Алмазы'],
+        items: [
+          { name: '86 Алмазов', price: '21 TJS', cat: 'Алмазы', icon: 'fa-gem' },
+          { name: '172 Алмазов', price: '41 TJS', cat: 'Алмазы', icon: 'fa-gem' }
+        ]
+      },
+      {
+        id: 'brawlstars',
+        name: 'Brawl Stars',
+        img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=800&q=75',
+        categories: ['Гемы', 'Brawl Pass'],
+        items: [
+          { name: '30 Гемов', price: '25 TJS', cat: 'Гемы', icon: 'fa-gem' },
+          { name: 'Brawl Pass Plus', price: '120 TJS', cat: 'Brawl Pass', icon: 'fa-ticket' }
+        ]
+      },
+      {
+        id: 'clashroyale',
+        name: 'Clash Royale',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=75',
+        categories: ['Гемы', 'Pass Royale'],
+        items: [
+          { name: '80 Гемов', price: '16 TJS', cat: 'Гемы', icon: 'fa-gem' },
+          { name: 'Pass Royale', price: '75 TJS', cat: 'Pass Royale', icon: 'fa-crown' }
+        ]
+      },
+      {
+        id: 'arenabreakout',
+        name: 'Arena Breakout',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=75',
+        categories: ['Облигации'],
+        items: [
+          { name: '60 Облигаций', price: '15 TJS', cat: 'Облигации', icon: 'fa-coins' },
+          { name: '310 Облигаций', price: '70 TJS', cat: 'Облигации', icon: 'fa-coins' }
+        ]
+      },
+      {
+        id: 'bloodstrike',
+        name: 'Blood Strike',
+        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=75',
+        categories: ['Золото'],
+        items: [
+          { name: '100 Gold', price: '17 TJS', cat: 'Золото', icon: 'fa-coins' },
+          { name: '500 Gold', price: '80 TJS', cat: 'Золото', icon: 'fa-coins' }
+        ]
+      },
+      {
+        id: 'supersus',
+        name: 'Super Sus',
+        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=75',
+        categories: ['Золотые монеты'],
+        items: [
+          { name: '100 Монет', price: '18 TJS', cat: 'Золотые монеты', icon: 'fa-coins' }
+        ]
+      },
+      {
+        id: 'genshin',
+        name: 'Кристаллы Genshin Impact',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=75',
+        categories: ['Кристаллы', 'Благословение'],
+        items: [
+          { name: '60 Кристаллов', price: '15 TJS', cat: 'Кристаллы', icon: 'fa-gem' },
+          { name: '300+30 Кристаллов', price: '68 TJS', cat: 'Кристаллы', icon: 'fa-gem' },
+          { name: 'Благословение полой луны', price: '65 TJS', cat: 'Благословение', icon: 'fa-moon' }
+        ]
+      }
+    ];
 
     const STORAGE_KEYS = {
-      accounts: 'donat_shop_tj_accounts_v3',
-      reviews: 'donat_shop_tj_reviews_v3',
-      notes: 'donat_shop_tj_notes_v3',
-      user: 'donat_shop_tj_user_v3'
+      games: 'donat_shop_tj_custom_games_v4',
+      accounts: 'donat_shop_tj_accounts_v4',
+      reviews: 'donat_shop_tj_reviews_v4',
+      notes: 'donat_shop_tj_notes_v4',
+      user: 'donat_shop_tj_user_v4'
     };
+
+    let GAMES_DATA = loadJson(STORAGE_KEYS.games, DEFAULT_GAMES_DATA);
 
     let selectedRating = 5;
     let activeGame = null;
@@ -1535,7 +1694,7 @@
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch {
-        // Игнорируем ошибку хранилища
+        // Игнорируем ошибки квоты
       }
     }
 
@@ -1617,7 +1776,7 @@
       const container = document.getElementById(containerId);
       if (!container) return;
       if (!GAMES_DATA.length) {
-        container.innerHTML = '<div class="empty-box">Игры и товары ещё не добавлены в GAMES_DATA.</div>';
+        container.innerHTML = '<div class="empty-box">Игры ещё не добавлены.</div>';
         return;
       }
       container.innerHTML = GAMES_DATA.map(game => `
@@ -1684,35 +1843,83 @@
       document.getElementById('modal-banner').style.backgroundImage = game.img ? `url('${game.img}')` : 'none';
       document.getElementById('modal-game-title').textContent = game.name;
 
-      const cats = ['Все', ...(game.categories || [])];
-      const tabsEl = document.getElementById('modal-category-tabs');
-      tabsEl.innerHTML = cats.map((cat, idx) => `
-        <button type="button" class="item-tab-btn ${idx === 0 ? 'active' : ''}" onclick="selectModalCategory('${escapeHtml(cat)}', this)">
-          ${escapeHtml(cat)}
-        </button>
-      `).join('');
-
+      renderCategoryTabs();
       renderModalProducts();
       document.getElementById('game-modal').classList.add('active');
     }
 
+    function renderCategoryTabs() {
+      if (!activeGame) return;
+      const cats = ['Все', ...(activeGame.categories || [])];
+      const tabsEl = document.getElementById('modal-category-tabs');
+      tabsEl.innerHTML = cats.map(cat => `
+        <button type="button" class="item-tab-btn ${activeCategory === cat ? 'active' : ''}" onclick="selectModalCategory('${escapeHtml(cat)}', this)">
+          ${escapeHtml(cat)}
+        </button>
+      `).join('') + `
+        <button type="button" class="item-tab-btn admin-tab-btn ${activeCategory === 'ADMIN_ADD' ? 'active' : ''}" onclick="selectModalCategory('ADMIN_ADD', this)">
+          <i class="fa-solid fa-plus"></i> Добавить товар (Админ)
+        </button>
+      `;
+    }
+
     function selectModalCategory(cat, btn) {
       activeCategory = cat;
-      document.querySelectorAll('#modal-category-tabs .item-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      renderCategoryTabs();
       renderModalProducts();
     }
 
     function renderModalProducts() {
       if (!activeGame) return;
       const grid = document.getElementById('modal-products-grid');
+
+      if (activeCategory === 'ADMIN_ADD') {
+        grid.innerHTML = `
+          <div class="admin-add-card">
+            <div class="admin-add-title"><i class="fa-solid fa-circle-plus"></i> Панель администратора: Добавить товар в «${escapeHtml(activeGame.name)}»</div>
+            <form onsubmit="adminAddProduct(event)">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">Название товара</label>
+                  <input type="text" id="new-prod-name" placeholder="Например: 100 Алмазов" required style="width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(168,85,247,0.4); background:#0d0621; color:#fff;">
+                </div>
+                <div>
+                  <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">Цена (например: 25 TJS)</label>
+                  <input type="text" id="new-prod-price" placeholder="25 TJS" required style="width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(168,85,247,0.4); background:#0d0621; color:#fff;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div>
+                  <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">Категория</label>
+                  <input type="text" id="new-prod-cat" placeholder="Например: Алмазы" required style="width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(168,85,247,0.4); background:#0d0621; color:#fff;">
+                </div>
+                <div>
+                  <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">Иконка (FontAwesome)</label>
+                  <select id="new-prod-icon" style="width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(168,85,247,0.4); background:#0d0621; color:#fff;">
+                    <option value="fa-gem">Кристалл / Алмаз (fa-gem)</option>
+                    <option value="fa-coins">Монеты / Gold (fa-coins)</option>
+                    <option value="fa-ticket">Пропуск / Pass (fa-ticket)</option>
+                    <option value="fa-crown">Корона (fa-crown)</option>
+                    <option value="fa-star">Звезда (fa-star)</option>
+                    <option value="fa-wallet">Кошелёк (fa-wallet)</option>
+                    <option value="fa-cube">Куб / Robux (fa-cube)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Сохранить товар</button>
+            </form>
+          </div>
+        `;
+        return;
+      }
+
       const items = activeGame.items || [];
       const list = activeCategory === 'Все'
         ? items
         : items.filter(i => i.cat === activeCategory);
 
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-box">В этой игре пока нет добавленных товаров.</div>';
+        grid.innerHTML = '<div class="empty-box">В этой категории пока нет товаров. Добавьте их во вкладке Админа.</div>';
         return;
       }
 
@@ -1724,6 +1931,30 @@
           <button type="button" class="btn-buy" onclick="orderItem('${escapeHtml(item.name)}', '${escapeHtml(item.price)}')">Купить</button>
         </div>
       `).join('');
+    }
+
+    function adminAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const price = document.getElementById('new-prod-price').value.trim();
+      const cat = document.getElementById('new-prod-cat').value.trim();
+      const icon = document.getElementById('new-prod-icon').value;
+
+      if (!name || !price || !cat || !activeGame) return;
+
+      if (!activeGame.items) activeGame.items = [];
+      if (!activeGame.categories) activeGame.categories = [];
+
+      activeGame.items.push({ name, price, cat, icon });
+      if (!activeGame.categories.includes(cat)) {
+        activeGame.categories.push(cat);
+      }
+
+      saveJson(STORAGE_KEYS.games, GAMES_DATA);
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderModalProducts();
+      alert(`Товар «${name}» успешно добавлен в категорию «${cat}»!`);
     }
 
     function orderItem(itemName, price) {
@@ -1798,27 +2029,7 @@
     function renderTournaments() {
       const grid = document.getElementById('tournaments-grid');
       if (!grid) return;
-      if (!TOURNAMENTS_DATA.length) {
-        grid.innerHTML = '<div class="empty-box">Активных турниров пока нет.</div>';
-        return;
-      }
-      grid.innerHTML = TOURNAMENTS_DATA.map(t => `
-        <div class="tournament-card">
-          <img class="tournament-img" src="${escapeHtml(t.img)}" alt="${escapeHtml(t.title)}" loading="lazy">
-          <div class="tournament-body">
-            <div>
-              <span class="tournament-game-name">${escapeHtml(t.game)}</span>
-              <span class="tournament-badge">Открыто</span>
-            </div>
-            <h3 style="margin-top:6px; font-size:1.05rem;">${escapeHtml(t.title)}</h3>
-            <p class="tournament-desc">${escapeHtml(t.desc)}</p>
-            <div class="tournament-footer">
-              <span class="tournament-prize">${escapeHtml(t.prize)}</span>
-              <button type="button" class="btn-buy" style="width:auto; padding:0.42rem 0.85rem;" onclick="alert('Заявка на турнир «${escapeHtml(t.title)}» отправлена!')">Участвовать</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
+      grid.innerHTML = '<div class="empty-box">Активных турниров пока нет.</div>';
     }
 
     function renderLeaderboard(period, btn) {
@@ -1827,23 +2038,7 @@
         btn.classList.add('active');
       }
       const list = document.getElementById('leaderboard-list');
-      const rows = TOP_DATA[period] || [];
-      if (!rows.length) {
-        list.innerHTML = '<div class="empty-box">Список топа пока пуст.</div>';
-        return;
-      }
-      list.innerHTML = rows.map((row, idx) => {
-        const rank = idx + 1;
-        const rankClass = rank <= 3 ? `rank-${rank}` : '';
-        return `
-          <div class="leader-item">
-            <div class="rank ${rankClass}">#${rank}</div>
-            <div class="leader-avatar">${escapeHtml(row.name.charAt(0))}</div>
-            <div class="leader-name">${escapeHtml(row.name)}</div>
-            <div class="leader-amount">${escapeHtml(row.amount)}</div>
-          </div>
-        `;
-      }).join('');
+      list.innerHTML = '<div class="empty-box">Список топа пока пуст.</div>';
     }
 
     function setRating(val) {
