@@ -340,7 +340,6 @@
       gap: 1.1rem;
     }
 
-    /* КАРУСЕЛЬ РЕКЛАМЫ (4–5 БЛОКОВ: ФОТО И ВИДЕО) */
     .ad-carousel-card {
       position: relative;
       border-radius: 18px;
@@ -366,6 +365,12 @@
       object-fit: cover;
       border: 0;
       display: block;
+      animation: adFadeIn 0.45s ease;
+    }
+
+    @keyframes adFadeIn {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .ad-bottom-bar {
@@ -891,8 +896,8 @@
     <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
-        <!-- КАРУСЕЛЬ РЕКЛАМЫ (ДО 5 БЛОКОВ: ФОТО И ВИДЕО ПО ССЫЛКЕ) -->
-        <section class="ad-carousel-card">
+        <!-- АВТОМАТИЧЕСКАЯ КАРУСЕЛЬ РЕКЛАМЫ -->
+        <section class="ad-carousel-card" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
           <div class="ad-media-stage" id="ad-media-stage"></div>
           <div class="ad-bottom-bar">
             <div class="ad-title-text" id="ad-slide-title">Реклама #1</div>
@@ -1272,7 +1277,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v5';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v6';
 
     const DEFAULT_ADS = [
       {
@@ -1389,6 +1394,8 @@
 
     let state = loadLocalState();
     let activeAdIndex = 0;
+    let adTimerId = null;
+    let adHovered = false;
     let selectedGameId = 'ALL';
     let currentModalGame = null;
     let currentSubcat = 'Все';
@@ -1474,18 +1481,39 @@
     function selectAdSlide(idx) {
       activeAdIndex = idx;
       renderAdCarousel();
+      restartAdAutoPlay();
     }
 
     function prevAdSlide() {
       const len = state.ads.length || 1;
       activeAdIndex = (activeAdIndex - 1 + len) % len;
       renderAdCarousel();
+      restartAdAutoPlay();
     }
 
     function nextAdSlide() {
       const len = state.ads.length || 1;
       activeAdIndex = (activeAdIndex + 1) % len;
       renderAdCarousel();
+    }
+
+    function pauseAdAutoPlay(paused) {
+      adHovered = Boolean(paused);
+    }
+
+    function startAdAutoPlay() {
+      if (adTimerId) clearInterval(adTimerId);
+      adTimerId = setInterval(() => {
+        if (adHovered) return;
+        const len = state.ads ? state.ads.length : 0;
+        if (len > 1) {
+          nextAdSlide();
+        }
+      }, 5000);
+    }
+
+    function restartAdAutoPlay() {
+      startAdAutoPlay();
     }
 
     function renderAdminAdsList() {
@@ -1533,6 +1561,7 @@
       saveState();
       renderAdCarousel();
       renderAdminAdsList();
+      restartAdAutoPlay();
       e.target.reset();
     }
 
@@ -1544,6 +1573,7 @@
       saveState();
       renderAdCarousel();
       renderAdminAdsList();
+      restartAdAutoPlay();
     }
 
     function renderLeftCategories() {
@@ -2020,6 +2050,7 @@
     mountStaticIcons();
     initSnow();
     renderAll();
+    startAdAutoPlay();
     loadFromFirebase();
   </script>
 </body>
