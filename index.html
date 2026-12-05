@@ -2773,6 +2773,22 @@
     }
 
     window.onload = init;
+    if (window.activeGameModalId) {
+        window.renderModalProducts(window.activeGameModalId, window.activeModalCategory);
+      }
+    });
+  </script>
+
+  <!-- НИЖНИЙ ОБЫЧНЫЙ СКРИПТ -->
+  <script>
+    // ... остальные функции ...
+
+    // ВСТАВИТЬ СЮДА (перед window.onload = init;):
+    window.activeAccountId = null;
+    window.accountCommentsUnsub = null;
+    // ... новая renderAccounts(), editAccountOwner(), openAccountModal() и т.д. ...
+
+    window.onload = init;
     window.switchTab = switchTab;
     window.openGameModal = openGameModal;
     window.closeGameModal = closeGameModal;
