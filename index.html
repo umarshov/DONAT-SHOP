@@ -680,7 +680,7 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 1rem;
     }
 
@@ -697,9 +697,22 @@
       position: relative;
     }
 
+    .product-img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0f172a;
+      display: block;
+    }
+
     .product-icon {
-      font-size: 2rem;
+      font-size: 2.2rem;
       color: var(--green-color);
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .product-name { font-weight: 700; font-size: 1rem; }
@@ -731,6 +744,24 @@
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 1.5rem;
+    }
+
+    .photo-preview-box {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px dashed #334155;
+    }
+
+    .photo-preview-box img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
     }
 
     footer {
@@ -775,8 +806,6 @@
         <button class="nav-btn" onclick="switchTab('tournaments', this)"><i class="fa-solid fa-trophy" style="color:var(--red-color);"></i> Турниры</button>
         <button class="nav-btn" onclick="switchTab('top', this)"><i class="fa-solid fa-medal"></i> Топ</button>
         <button class="nav-btn" onclick="switchTab('reviews', this)"><i class="fa-solid fa-star"></i> Отзывы</button>
-        <a href="https://t.me/protocol_x7" target="_blank" class="nav-btn tg-nav-btn"><i class="fa-brands fa-telegram"></i> Тех поддержка 1</a>
-        <a href="https://t.me/Chel_ovek_01" target="_blank" class="nav-btn tg-nav-btn"><i class="fa-brands fa-telegram"></i> Тех поддержка 2</a>
         <button class="nav-btn" id="nav-admin" style="display:none; background:var(--red-color); color:white;" onclick="switchTab('admin', this)"><i class="fa-solid fa-user-shield"></i> Админка</button>
       </nav>
 
@@ -840,8 +869,13 @@
               <select id="acc-game-select" required></select>
             </div>
             <div class="form-group">
-              <label>Ссылка на фото аккаунта</label>
-              <input type="url" id="acc-img" placeholder="https://..." required>
+              <label>Фото аккаунта (ссылка или из галереи)</label>
+              <input type="url" id="acc-img" placeholder="https://..." oninput="previewImageUrl(this.value, 'acc-preview-box', 'acc-preview-img')">
+              <input type="file" id="acc-img-file" accept="image/*" style="margin-top:8px;" onchange="handleFileInput(this, 'acc-img', 'acc-preview-box', 'acc-preview-img')">
+              <div class="photo-preview-box" id="acc-preview-box">
+                <img id="acc-preview-img" src="" alt="preview">
+                <span style="font-size:0.8rem; color:var(--ice-blue);">Предпросмотр фото</span>
+              </div>
             </div>
             <div class="form-group">
               <label>Уровень / Ранг</label>
@@ -924,16 +958,21 @@
               <select id="admin-prod-cat" required></select>
             </div>
             <div class="form-group">
-              <label>Название товара</label>
-              <input type="text" id="admin-prod-name" placeholder="Например: 100 Алмазов" required>
+              <label>Название товара (UC, Ваучер, Алмазы и т.д.)</label>
+              <input type="text" id="admin-prod-name" placeholder="Например: 325 UC / Ваучер / 310 Алмазов" required>
             </div>
             <div class="form-group">
               <label>Цена (TJS / сомони)</label>
-              <input type="number" id="admin-prod-price" placeholder="15" required>
+              <input type="number" id="admin-prod-price" placeholder="35" required>
             </div>
             <div class="form-group">
-              <label>Иконка FontAwesome (необязательно)</label>
-              <input type="text" id="admin-prod-icon" placeholder="fa-gem">
+              <label>Фото товара (ссылка или из галереи)</label>
+              <input type="url" id="admin-prod-img" placeholder="https://..." oninput="previewImageUrl(this.value, 'prod-preview-box', 'prod-preview-img')">
+              <input type="file" id="admin-prod-img-file" accept="image/*" style="margin-top:8px;" onchange="handleFileInput(this, 'admin-prod-img', 'prod-preview-box', 'prod-preview-img')">
+              <div class="photo-preview-box" id="prod-preview-box">
+                <img id="prod-preview-img" src="" alt="preview">
+                <span style="font-size:0.8rem; color:var(--ice-blue);">Фото товара</span>
+              </div>
             </div>
             <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Сохранить Товар</button>
           </form>
@@ -949,11 +988,11 @@
             </div>
             <div class="form-group">
               <label>ID категории (англ)</label>
-              <input type="text" id="admin-cat-id" placeholder="например: custom_pass" required>
+              <input type="text" id="admin-cat-id" placeholder="например: uc_packs / vouchers" required>
             </div>
             <div class="form-group">
               <label>Название категории</label>
-              <input type="text" id="admin-cat-title" placeholder="например: Особые пропуска" required>
+              <input type="text" id="admin-cat-title" placeholder="например: UC / Ваучеры / Алмазы" required>
             </div>
             <button type="submit" class="btn-submit" style="background:var(--accent-blue); color:white;"><i class="fa-solid fa-plus"></i> Добавить Категорию</button>
           </form>
@@ -972,8 +1011,13 @@
               <input type="text" id="admin-tourn-title" placeholder="Free Fire Solo Cup" required>
             </div>
             <div class="form-group">
-              <label>Картинка (URL)</label>
-              <input type="url" id="admin-tourn-img" placeholder="https://..." required>
+              <label>Картинка турнира (ссылка или из галереи)</label>
+              <input type="url" id="admin-tourn-img" placeholder="https://..." oninput="previewImageUrl(this.value, 'tourn-preview-box', 'tourn-preview-img')">
+              <input type="file" id="admin-tourn-img-file" accept="image/*" style="margin-top:8px;" onchange="handleFileInput(this, 'admin-tourn-img', 'tourn-preview-box', 'tourn-preview-img')">
+              <div class="photo-preview-box" id="tourn-preview-box">
+                <img id="tourn-preview-img" src="" alt="preview">
+                <span style="font-size:0.8rem; color:var(--ice-blue);">Фото турнира</span>
+              </div>
             </div>
             <div class="form-group">
               <label>Призовой фонд (TJS)</label>
@@ -1046,6 +1090,7 @@
     </div>
   </div>
 
+  <!-- НИЖНИЙ БЛОК БЕЗ ИЗМЕНЕНИЙ -->
   <footer>
     <div class="footer-links">
       <a href="https://t.me/protocol_x7" target="_blank" class="nav-btn tg-nav-btn"><i class="fa-brands fa-telegram"></i> Тех поддержка 1</a>
@@ -1111,7 +1156,6 @@
     onSnapshot(qAcc, (snapshot) => {
       window.accounts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       window.renderAccounts();
-      window.updateStats();
     }, (err) => console.warn(err));
 
     // Слушатель отзывов
@@ -1119,7 +1163,6 @@
     onSnapshot(qRev, (snapshot) => {
       window.reviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       window.renderReviews();
-      window.updateStats();
     }, (err) => console.warn(err));
 
     // Слушатель топа
@@ -1140,7 +1183,7 @@
       window.renderTournaments();
     }, (err) => console.warn(err));
 
-    // Слушатель динамических товаров Firestore
+    // Слушатель товаров Firestore (добавляются админом)
     const qProd = query(collection(db, "custom_products"), orderBy("createdAt", "desc"));
     onSnapshot(qProd, (snapshot) => {
       window.dbProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1149,10 +1192,11 @@
       }
     }, (err) => console.warn(err));
 
-    // Слушатель динамических категорий Firestore
+    // Слушатель категорий Firestore
     const qCats = query(collection(db, "custom_categories"), orderBy("createdAt", "asc"));
     onSnapshot(qCats, (snapshot) => {
       window.dbCategories = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      window.updateAdminCategoryOptions();
       if (window.activeGameModalId) {
         window.renderModalCategories(window.activeGameModalId);
       }
@@ -1205,6 +1249,9 @@
       window.renderReviews();
       window.renderTop(window.currentTopPeriod || 'day');
       window.renderTournaments();
+      if (window.activeGameModalId) {
+        window.renderModalProducts(window.activeGameModalId, window.activeModalCategory);
+      }
     });
   </script>
 
@@ -1215,37 +1262,20 @@
         id: 'ff', 
         name: 'Free Fire', 
         img: 'https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw', 
-        currency: 'Алмазы',
+        currency: 'Алмазы / Ваучеры',
         categories: [
-          { id: 'currency', name: 'Алмазы' },
-          { id: 'passes', name: 'Ваучеры и Пропуска' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '100+10 Алмазов', price: 12, icon: 'fa-gem' },
-          { cat: 'currency', name: '310+31 Алмазов', price: 35, icon: 'fa-gem' },
-          { cat: 'currency', name: '520+52 Алмазов', price: 58, icon: 'fa-gem' },
-          { cat: 'currency', name: '1060+106 Алмазов', price: 115, icon: 'fa-gem' },
-          { cat: 'currency', name: '2180+218 Алмазов', price: 230, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Недельный Ваучер', price: 22, icon: 'fa-id-card' },
-          { cat: 'passes', name: 'Месячный Ваучер', price: 95, icon: 'fa-crown' }
+          { id: 'diamonds', name: 'Алмазы' },
+          { id: 'vouchers', name: 'Ваучеры и Пропуска' }
         ]
       },
       { 
         id: 'pubg', 
         name: 'PUBG Mobile', 
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10', 
-        currency: 'UC',
+        currency: 'UC / Прайм',
         categories: [
-          { id: 'currency', name: 'UC Валюта' },
-          { id: 'passes', name: 'RP & Прайм' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '60 UC', price: 11, icon: 'fa-coins' },
-          { cat: 'currency', name: '325 UC', price: 52, icon: 'fa-coins' },
-          { cat: 'currency', name: '660 UC', price: 102, icon: 'fa-coins' },
-          { cat: 'currency', name: '1800 UC', price: 260, icon: 'fa-coins' },
-          { cat: 'passes', name: 'Royale Pass', price: 110, icon: 'fa-shield-halved' },
-          { cat: 'passes', name: 'Prime Plus (Месяц)', price: 90, icon: 'fa-star' }
+          { id: 'uc', name: 'UC Валюта' },
+          { id: 'passes', name: 'RP и Прайм' }
         ]
       },
       { 
@@ -1254,16 +1284,8 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8Ga8uvmXLQectoQsAX_Wcn48j02mGjJy3gN27lGPZQ&s=10', 
         currency: 'Stars',
         categories: [
-          { id: 'currency', name: 'Звезды (Stars)' },
-          { id: 'passes', name: 'Telegram Premium' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '50 Stars', price: 14, icon: 'fa-star' },
-          { cat: 'currency', name: '100 Stars', price: 26, icon: 'fa-star' },
-          { cat: 'currency', name: '250 Stars', price: 62, icon: 'fa-star' },
-          { cat: 'currency', name: '500 Stars', price: 120, icon: 'fa-star' },
-          { cat: 'passes', name: 'Premium 3 Месяца', price: 140, icon: 'fa-paper-plane' },
-          { cat: 'passes', name: 'Premium 1 Год', price: 390, icon: 'fa-paper-plane' }
+          { id: 'stars', name: 'Звезды (Stars)' },
+          { id: 'premium', name: 'Telegram Premium' }
         ]
       },
       { 
@@ -1272,11 +1294,7 @@
         img: 'https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop', 
         currency: 'Баланс',
         categories: [
-          { id: 'currency', name: 'Пополнение кошелька' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '100 $ Баланса', price: 110, icon: 'fa-wallet' },
-          { cat: 'currency', name: '500 $ Баланса', price: 540, icon: 'fa-wallet' }
+          { id: 'balance', name: 'Пополнение кошелька' }
         ]
       },
       { 
@@ -1285,14 +1303,8 @@
         img: 'https://m.media-amazon.com/images/M/MV5BODhlZDk5Y2EtMGFhOS00MTQ5LTgwNjgtYTI2ZmE1Y2ZjMDE2XkEyXkFqcGc@._V1_.jpg', 
         currency: 'Алмазы',
         categories: [
-          { id: 'currency', name: 'Алмазы MLBB' },
-          { id: 'passes', name: 'Пропуска & Пропуск Звезд' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '86 Алмазов', price: 16, icon: 'fa-gem' },
-          { cat: 'currency', name: '172 Алмаза', price: 32, icon: 'fa-gem' },
-          { cat: 'currency', name: '706 Алмазов', price: 125, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Звездный участник (Starlight)', price: 45, icon: 'fa-crown' }
+          { id: 'diamonds', name: 'Алмазы MLBB' },
+          { id: 'passes', name: 'Пропуска' }
         ]
       },
       { 
@@ -1301,14 +1313,8 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Yo9_tgi_HX_8XhWQQov5LBeBnhOZhTIP0d2yE_WXeU-Vttzxnd65r4OS&s=10', 
         currency: 'Голда',
         categories: [
-          { id: 'currency', name: 'Голда Standoff' },
+          { id: 'gold', name: 'Голда Standoff' },
           { id: 'passes', name: 'Battle Pass' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '100 Gold', price: 15, icon: 'fa-coins' },
-          { cat: 'currency', name: '500 Gold', price: 70, icon: 'fa-coins' },
-          { cat: 'currency', name: '1000 Gold', price: 135, icon: 'fa-coins' },
-          { cat: 'passes', name: 'Gold Pass', price: 85, icon: 'fa-ticket' }
         ]
       },
       { 
@@ -1317,27 +1323,18 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnOoJPcgoZo5WViZf48gxl_JXdM6429UQdni_ggFn1w&s=10', 
         currency: 'Гемы',
         categories: [
-          { id: 'currency', name: 'Гемы (Gems)' },
+          { id: 'gems', name: 'Гемы' },
           { id: 'passes', name: 'Золотой пропуск' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '500 Гемов', price: 55, icon: 'fa-gem' },
-          { cat: 'currency', name: '1200 Гемов', price: 110, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Gold Pass', price: 65, icon: 'fa-shield-cat' }
         ]
       },
       { 
         id: 'cr', 
         name: 'Clash Royale', 
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRujAyr7s3Vw_5NfG3-Nl-46E1N-G5S_N2u1Q&s=10', 
-        currency: 'Гемы',
+        currency: 'Кристаллы',
         categories: [
-          { id: 'currency', name: 'Кристаллы' },
+          { id: 'gems', name: 'Кристаллы' },
           { id: 'passes', name: 'Pass Royale' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '500 Кристаллов', price: 55, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Pass Royale Gold', price: 65, icon: 'fa-crown' }
         ]
       },
       { 
@@ -1346,14 +1343,8 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMwV1u8p5C6Z2Z6d914Z0Q78O3uR-w110U5A&s=10', 
         currency: 'Гемы',
         categories: [
-          { id: 'currency', name: 'Гемы Brawl Stars' },
+          { id: 'gems', name: 'Гемы Brawl Stars' },
           { id: 'passes', name: 'Brawl Pass' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '30 Гемов', price: 22, icon: 'fa-gem' },
-          { cat: 'currency', name: '80 Гемов', price: 55, icon: 'fa-gem' },
-          { cat: 'currency', name: '170 Гемов', price: 110, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Brawl Pass Plus', price: 105, icon: 'fa-bolt' }
         ]
       },
       { 
@@ -1362,13 +1353,8 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW8-X99r1K_fQ63J_Jk79E2hQ7g6w08R8_gA&s=10', 
         currency: 'Кристаллы',
         categories: [
-          { id: 'currency', name: 'Кристаллы Сотворения' },
+          { id: 'crystals', name: 'Кристаллы Сотворения' },
           { id: 'passes', name: 'Благословение Луны' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '300+30 Кристаллов', price: 55, icon: 'fa-gem' },
-          { cat: 'currency', name: '980+110 Кристаллов', price: 160, icon: 'fa-gem' },
-          { cat: 'passes', name: 'Благословение полой луны', price: 55, icon: 'fa-moon' }
         ]
       },
       { 
@@ -1377,12 +1363,7 @@
         img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0V6E6z3W49uN4J-83K054yY79S2_G09489Q&s=10', 
         currency: 'Робуксы',
         categories: [
-          { id: 'currency', name: 'Робуксы (Robux)' }
-        ],
-        defaultProducts: [
-          { cat: 'currency', name: '400 Robux', price: 55, icon: 'fa-cube' },
-          { cat: 'currency', name: '800 Robux', price: 105, icon: 'fa-cube' },
-          { cat: 'currency', name: '2000 Robux', price: 250, icon: 'fa-cube' }
+          { id: 'robux', name: 'Робуксы (Robux)' }
         ]
       }
     ];
@@ -1395,7 +1376,7 @@
     window.topDonators = { day: [], month: [] };
     window.currentRating = 5;
     window.activeGameModalId = null;
-    window.activeModalCategory = 'currency';
+    window.activeModalCategory = null;
 
     function init() {
       renderGames();
@@ -1419,6 +1400,39 @@
       if (targetSec) targetSec.classList.add('active');
 
       if (btn) btn.classList.add('active');
+    }
+
+    function previewImageUrl(url, boxId, imgId) {
+      const box = document.getElementById(boxId);
+      const img = document.getElementById(imgId);
+      if (!box || !img) return;
+      if (url && url.trim().length > 0) {
+        img.src = url.trim();
+        box.style.display = 'flex';
+      } else {
+        img.src = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function handleFileInput(inputEl, targetUrlInputId, boxId, imgId) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      if (file.size > 750 * 1024) {
+        alert("Выберите фото размером до 750 КБ или вставьте прямую ссылку на картинку.");
+        inputEl.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const dataUrl = event.target.result;
+        const urlInput = document.getElementById(targetUrlInputId);
+        if (urlInput) urlInput.value = dataUrl;
+        previewImageUrl(dataUrl, boxId, imgId);
+      };
+      reader.readAsDataURL(file);
     }
 
     function renderGames() {
@@ -1461,8 +1475,11 @@
     }
 
     function updateAdminCategoryOptions() {
-      const gameId = document.getElementById('admin-prod-game').value;
+      const gameIdEl = document.getElementById('admin-prod-game');
       const catSelect = document.getElementById('admin-prod-cat');
+      if (!gameIdEl || !catSelect) return;
+
+      const gameId = gameIdEl.value;
       const game = GAMES.find(g => g.id === gameId);
 
       let cats = [...(game ? game.categories : [])];
@@ -1477,6 +1494,7 @@
       if (!game) return;
 
       window.activeGameModalId = gameId;
+      window.activeModalCategory = null;
       document.getElementById('modal-title').innerText = game.name;
       document.getElementById('modal-banner').style.backgroundImage = `url('${game.img}')`;
       
@@ -1498,7 +1516,7 @@
       tabsBox.innerHTML = '';
 
       if (cats.length > 0) {
-        if (!cats.some(c => c.id === window.activeModalCategory)) {
+        if (!window.activeModalCategory || !cats.some(c => c.id === window.activeModalCategory)) {
           window.activeModalCategory = cats[0].id;
         }
 
@@ -1524,33 +1542,26 @@
       grid.innerHTML = '';
 
       const game = GAMES.find(g => g.id === gameId);
-      let products = [];
-
-      if (game && game.defaultProducts) {
-        products = game.defaultProducts.filter(p => p.cat === categoryId);
-      }
-
-      if (window.dbProducts) {
-        const customProds = window.dbProducts.filter(p => p.gameId === gameId && p.cat === categoryId);
-        products = [...products, ...customProds];
-      }
+      const products = (window.dbProducts || []).filter(p => p.gameId === gameId && p.cat === categoryId);
 
       if (products.length === 0) {
-        grid.innerHTML = `<div class="empty-box" style="grid-column: 1/-1;">Товаров в этой категории пока нет.</div>`;
+        grid.innerHTML = `<div class="empty-box" style="grid-column: 1/-1;">Товаров пока нет. Администратор может добавить их в разделе «Админка».</div>`;
         return;
       }
 
       products.forEach(p => {
-        const iconClass = p.icon || 'fa-gem';
         const deleteBtnHtml = (window.isAdmin && p.id) ? `<button class="btn-delete" style="position:absolute; top:6px; right:6px; padding:2px 6px;" onclick="deleteProductDb('${p.id}')">×</button>` : '';
-        
-        const buyMsg = encodeURIComponent(`Здравствуйте! Хочу купить товар: ${p.name} (${game.name}) за ${p.price} TJS.`);
+        const visualHtml = p.img
+          ? `<img src="${p.img}" class="product-img" alt="${p.name}">`
+          : `<div class="product-icon"><i class="fa-solid ${p.icon || 'fa-gem'}"></i></div>`;
+
+        const buyMsg = encodeURIComponent(`Здравствуйте! Хочу купить товар: ${p.name} (${game ? game.name : gameId}) за ${p.price} TJS.`);
         const buyUrl = `https://t.me/protocol_x7?text=${buyMsg}`;
 
         grid.innerHTML += `
           <div class="product-card">
             ${deleteBtnHtml}
-            <i class="fa-solid ${iconClass} product-icon"></i>
+            ${visualHtml}
             <div class="product-name">${p.name}</div>
             <div class="product-price">${p.price} TJS</div>
             <a href="${buyUrl}" target="_blank" class="btn-buy"><i class="fa-brands fa-telegram"></i> Купить</a>
@@ -1709,12 +1720,6 @@
       }
     }
 
-    function updateStats() {
-      document.getElementById('stat-games').innerText = GAMES.length;
-      document.getElementById('stat-accounts').innerText = window.accounts ? window.accounts.length : 0;
-      document.getElementById('stat-reviews').innerText = window.reviews ? window.reviews.length : 0;
-    }
-
     // ХЕНДЛЕРЫ FIREBASE
     async function loginWithGoogle() {
       try {
@@ -1735,8 +1740,13 @@
         return;
       }
 
+      const img = document.getElementById('acc-img').value.trim();
+      if (!img) {
+        alert("Добавьте ссылку на фото или выберите фото из галереи!");
+        return;
+      }
+
       const gameName = document.getElementById('acc-game-select').value;
-      const img = document.getElementById('acc-img').value;
       const level = document.getElementById('acc-level').value;
       const desc = document.getElementById('acc-desc').value;
       const price = Number(document.getElementById('acc-price').value);
@@ -1749,6 +1759,7 @@
           createdAt: Date.now()
         });
         e.target.reset();
+        previewImageUrl('', 'acc-preview-box', 'acc-preview-img');
         alert("Аккаунт успешно выставлен на продажу!");
       } catch (err) {
         alert("Ошибка добавления аккаунта: " + err.message);
@@ -1796,14 +1807,15 @@
       const cat = document.getElementById('admin-prod-cat').value;
       const name = document.getElementById('admin-prod-name').value;
       const price = Number(document.getElementById('admin-prod-price').value);
-      const icon = document.getElementById('admin-prod-icon').value || 'fa-gem';
+      const img = document.getElementById('admin-prod-img').value.trim();
 
       try {
         await window.firestoreTools.addDoc(window.firestoreTools.collection(window.db, "custom_products"), {
-          gameId, cat, name, price, icon,
+          gameId, cat, name, price, img,
           createdAt: Date.now()
         });
         e.target.reset();
+        previewImageUrl('', 'prod-preview-box', 'prod-preview-img');
         alert("Товар успешно добавлен!");
       } catch (err) {
         alert("Ошибка добавления товара: " + err.message);
@@ -1841,9 +1853,14 @@
       e.preventDefault();
       if (!window.isAdmin) return;
 
+      const img = document.getElementById('admin-tourn-img').value.trim();
+      if (!img) {
+        alert("Добавьте ссылку на картинку турнира или выберите фото из галереи!");
+        return;
+      }
+
       const gameName = document.getElementById('admin-tourn-game').value;
       const title = document.getElementById('admin-tourn-title').value;
-      const img = document.getElementById('admin-tourn-img').value;
       const prize = document.getElementById('admin-tourn-prize').value;
       const date = document.getElementById('admin-tourn-date').value;
       const link = document.getElementById('admin-tourn-link').value;
@@ -1854,6 +1871,7 @@
           createdAt: Date.now()
         });
         e.target.reset();
+        previewImageUrl('', 'tourn-preview-box', 'tourn-preview-img');
         alert("Турнир успешно добавлен!");
       } catch (err) {
         alert("Ошибка добавления турнира: " + err.message);
@@ -1968,13 +1986,14 @@
     window.handleAddTopDonator = handleAddTopDonator;
     window.deleteTopDonator = deleteTopDonator;
     window.updateAdminCategoryOptions = updateAdminCategoryOptions;
+    window.previewImageUrl = previewImageUrl;
+    window.handleFileInput = handleFileInput;
     window.renderAccounts = renderAccounts;
     window.renderReviews = renderReviews;
     window.renderTop = renderTop;
     window.renderTournaments = renderTournaments;
     window.renderModalProducts = renderModalProducts;
     window.renderModalCategories = renderModalCategories;
-    window.updateStats = updateStats;
   </script>
 </body>
 </html>
