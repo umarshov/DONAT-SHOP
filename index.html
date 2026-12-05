@@ -212,6 +212,28 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 0.44rem 0.82rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.22s;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background: rgba(34, 197, 94, 0.28);
+      color: #ffffff;
     }
 
     .btn-google {
@@ -697,7 +719,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .account-img, .tournament-img {
+    .tournament-img {
       width: 100%;
       height: 150px;
       object-fit: cover;
@@ -1186,6 +1208,9 @@
       </nav>
 
       <div class="auth-area">
+        <button type="button" class="btn-download" onclick="downloadSiteHtml()">
+          <i class="fa-solid fa-download"></i> Скачать HTML
+        </button>
         <button type="button" class="btn-google" id="login-btn" onclick="loginWithGoogle()">
           <i class="fa-solid fa-right-to-bracket" style="color:#c084fc;"></i> Войти
         </button>
@@ -1456,8 +1481,8 @@
   </footer>
 
   <script>
-    // Заполняй игры и свои товары здесь:
-    // Пример структуры:
+    // Добавляй игры и свои товары сюда:
+    // Пример:
     // {
     //   id: 'game-1',
     //   name: 'Название игры',
@@ -1469,7 +1494,6 @@
     // }
     const GAMES_DATA = [];
 
-    // При необходимости добавь турниры и рейтинг сюда:
     const TOURNAMENTS_DATA = [];
 
     const TOP_DATA = {
@@ -1478,10 +1502,10 @@
     };
 
     const STORAGE_KEYS = {
-      accounts: 'donat_shop_tj_accounts_v2',
-      reviews: 'donat_shop_tj_reviews_v2',
-      notes: 'donat_shop_tj_notes_v2',
-      user: 'donat_shop_tj_user_v2'
+      accounts: 'donat_shop_tj_accounts_v3',
+      reviews: 'donat_shop_tj_reviews_v3',
+      notes: 'donat_shop_tj_notes_v3',
+      user: 'donat_shop_tj_user_v3'
     };
 
     let selectedRating = 5;
@@ -1513,6 +1537,19 @@
       } catch {
         // Игнорируем ошибку хранилища
       }
+    }
+
+    function downloadSiteHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'donat-shop-tj.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function switchTab(tabId, clickedBtn) {
@@ -1580,7 +1617,7 @@
       const container = document.getElementById(containerId);
       if (!container) return;
       if (!GAMES_DATA.length) {
-        container.innerHTML = '<div class="empty-box">Товары и игры ещё не добавлены в GAMES_DATA.</div>';
+        container.innerHTML = '<div class="empty-box">Игры и товары ещё не добавлены в GAMES_DATA.</div>';
         return;
       }
       container.innerHTML = GAMES_DATA.map(game => `
