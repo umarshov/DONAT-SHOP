@@ -340,49 +340,76 @@
       gap: 1.1rem;
     }
 
-    .hero-showcase {
+    /* КАРУСЕЛЬ РЕКЛАМЫ (4–5 БЛОКОВ: ФОТО И ВИДЕО) */
+    .ad-carousel-card {
       position: relative;
-      min-height: 295px;
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
-      background-color: #16070d;
-      padding: 1.2rem 1.4rem;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
+      background: #14070d;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
-    .hero-bg-img {
-      position: absolute;
-      inset: 0;
+    .ad-media-stage {
+      position: relative;
+      width: 100%;
+      height: 295px;
+      background: #1a0910;
+      overflow: hidden;
+    }
+
+    .ad-media-stage img,
+    .ad-media-stage video,
+    .ad-media-stage iframe {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      z-index: 0;
+      border: 0;
       display: block;
     }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10, 4, 14, 0.06) 0%, rgba(10, 4, 14, 0.14) 62%, rgba(10, 4, 14, 0.78) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
+    .ad-bottom-bar {
+      padding: 0.75rem 1rem;
+      background: rgba(16, 7, 12, 0.95);
+      border-top: 1px solid rgba(248, 113, 113, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .ad-title-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .ad-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ad-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 4px;
+    }
+
+    .ad-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+
+    .ad-dot.active {
+      background: #ef4444;
+      transform: scale(1.2);
     }
 
     .section-box {
@@ -762,6 +789,19 @@
       font-size: 0.86rem;
     }
 
+    .ad-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(14, 6, 10, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
     footer {
       max-width: 1440px;
       margin: 0 auto 1.5rem;
@@ -784,7 +824,7 @@
       .main-shell { grid-template-columns: 1fr; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
-      .hero-showcase { min-height: 220px; }
+      .ad-media-stage { height: 220px; }
     }
   </style>
 </head>
@@ -851,16 +891,20 @@
     <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
-        <section class="hero-showcase" id="promo-banner">
-          <img id="banner-bg-img" class="hero-bg-img" src="" alt="DONAT SHOP TJ">
-          <div class="hero-overlay"></div>
-          <div class="hero-content">
-            <button type="button" class="btn-red" onclick="scrollToCatalog()">
-              Перейти в каталог →
-            </button>
-            <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
-              🖼 Реклама и товары
-            </button>
+        <!-- КАРУСЕЛЬ РЕКЛАМЫ (ДО 5 БЛОКОВ: ФОТО И ВИДЕО ПО ССЫЛКЕ) -->
+        <section class="ad-carousel-card">
+          <div class="ad-media-stage" id="ad-media-stage"></div>
+          <div class="ad-bottom-bar">
+            <div class="ad-title-text" id="ad-slide-title">Реклама #1</div>
+            <div class="ad-controls-row">
+              <button type="button" class="btn-ghost" onclick="prevAdSlide()">‹</button>
+              <div class="ad-dots" id="ad-dots"></div>
+              <button type="button" class="btn-ghost" onclick="nextAdSlide()">›</button>
+              <button type="button" class="btn-red" onclick="scrollToCatalog()">Каталог →</button>
+              <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
+                🖼 Реклама и товары
+              </button>
+            </div>
           </div>
         </section>
 
@@ -1049,18 +1093,34 @@
       <h2 style="font-size:1.35rem; font-weight:900;">⚙ Панель администратора</h2>
 
       <div class="admin-panel-box" style="margin-top:0.9rem;">
-        <div style="font-weight:800; margin-bottom:8px;">🖼 Рекламный баннер (фото по ссылке или из галереи)</div>
-        <div class="form-row-2">
-          <div>
-            <label class="label-dark">Ссылка на фото баннера</label>
-            <input type="text" id="banner-url-input" class="input-dark" placeholder="https://... или файл">
+        <div style="font-weight:800; margin-bottom:8px;">🎬 Рекламы (до 5 штук — фото или видео по ссылке)</div>
+        <form onsubmit="addPromoAd(event)">
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Тип рекламы</label>
+              <select id="ad-type-input" class="input-dark">
+                <option value="image">Фото по ссылке / галерее</option>
+                <option value="video">Видео по ссылке (MP4 / YouTube / VK)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-dark">Название / подпись рекламы</label>
+              <input type="text" id="ad-title-input" class="input-dark" placeholder="Например: Акция Free Fire" required>
+            </div>
           </div>
-          <div>
-            <label class="label-dark">Загрузить фото из галереи</label>
-            <input type="file" id="banner-file-input" class="input-dark" accept="image/*" onchange="handleBannerFile(event)">
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Ссылка на фото или видео</label>
+              <input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required>
+            </div>
+            <div>
+              <label class="label-dark">Или загрузить фото из галереи</label>
+              <input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)">
+            </div>
           </div>
-        </div>
-        <button type="button" class="btn-red" onclick="saveBannerSettings()">✓ Сохранить рекламу</button>
+          <button type="submit" class="btn-red">+ Добавить рекламу (макс. 5)</button>
+        </form>
+        <div id="admin-ads-list" style="margin-top:0.6rem;"></div>
       </div>
 
       <div class="admin-panel-box">
@@ -1180,6 +1240,7 @@
   <script>
     const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
     const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
+    const MAX_ADS = 5;
 
     const SVG_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M5 18l-2-9 5.5 3.5L12 6l3.5 6.5L21 9l-2 9H5zm0 2h14v1.5H5V20z"/></svg>',
@@ -1211,8 +1272,22 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v4';
-    const HERO_BANNER_IMAGE = '8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v5';
+
+    const DEFAULT_ADS = [
+      {
+        id: 'ad_1',
+        type: 'image',
+        title: 'DONAT SHOP TJ — Быстрый донат по всем играм',
+        url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85'
+      },
+      {
+        id: 'ad_2',
+        type: 'image',
+        title: 'Free Fire & PUBG Mobile — Мгновенное зачисление',
+        url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=85'
+      }
+    ];
 
     const _TG_SUPPORT = [
       atob('cHJvdG9jb2xfeDc='),
@@ -1242,13 +1317,16 @@
     ];
 
     function normalizeState(raw) {
+      const adsList = Array.isArray(raw && raw.ads) && raw.ads.length
+        ? raw.ads.slice(0, MAX_ADS)
+        : DEFAULT_ADS.slice();
       return {
         games: Array.isArray(raw && raw.games) ? raw.games.map(g => ({
           ...g,
           subcats: Array.isArray(g.subcats) ? g.subcats : ['Все'],
           items: Array.isArray(g.items) ? g.items : []
         })) : DEFAULT_GAMES.map(g => ({ ...g, items: [] })),
-        bannerImg: (raw && raw.bannerImg) || HERO_BANNER_IMAGE,
+        ads: adsList,
         reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
         accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
         donators: Array.isArray(raw && raw.donators) ? raw.donators : [],
@@ -1273,7 +1351,7 @@
     async function syncToFirebase() {
       const payload = {
         games: state.games,
-        bannerImg: state.bannerImg,
+        ads: state.ads,
         reviews: state.reviews,
         accounts: state.accounts,
         donators: state.donators
@@ -1296,7 +1374,6 @@
           state = normalizeState({
             ...state,
             ...remote,
-            bannerImg: remote.bannerImg || state.bannerImg || HERO_BANNER_IMAGE,
             googleUser: state.googleUser
           });
           saveLocalState();
@@ -1311,6 +1388,7 @@
     }
 
     let state = loadLocalState();
+    let activeAdIndex = 0;
     let selectedGameId = 'ALL';
     let currentModalGame = null;
     let currentSubcat = 'Все';
@@ -1357,40 +1435,115 @@
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function applyBanner() {
-      const imgEl = document.getElementById('banner-bg-img');
-      const currentImg = state.bannerImg || HERO_BANNER_IMAGE;
-      imgEl.onerror = () => {
-        if (imgEl.getAttribute('src') !== HERO_BANNER_IMAGE) {
-          imgEl.src = HERO_BANNER_IMAGE;
-        }
-      };
-      imgEl.src = currentImg;
-      const inp = document.getElementById('banner-url-input');
-      if (inp) inp.value = currentImg;
+    function toEmbedVideoUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1`;
+      return url;
     }
 
-    function handleBannerFile(e) {
+    function isDirectVideoFile(rawUrl) {
+      return /\.(mp4|webm|ogg)(\?|#|$)/i.test((rawUrl || '').trim());
+    }
+
+    function renderAdCarousel() {
+      const ads = state.ads && state.ads.length ? state.ads : DEFAULT_ADS;
+      if (activeAdIndex >= ads.length) activeAdIndex = 0;
+      const current = ads[activeAdIndex];
+      const stage = document.getElementById('ad-media-stage');
+      const titleEl = document.getElementById('ad-slide-title');
+      const dotsEl = document.getElementById('ad-dots');
+
+      titleEl.textContent = current.title || `Реклама #${activeAdIndex + 1}`;
+
+      if (current.type === 'video') {
+        if (isDirectVideoFile(current.url)) {
+          stage.innerHTML = `<video src="${escapeHtml(current.url)}" autoplay muted loop controls playsinline></video>`;
+        } else {
+          stage.innerHTML = `<iframe src="${escapeHtml(toEmbedVideoUrl(current.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        }
+      } else {
+        stage.innerHTML = `<img src="${escapeHtml(current.url)}" alt="${escapeHtml(current.title || 'Реклама')}">`;
+      }
+
+      dotsEl.innerHTML = ads.map((_, idx) => `
+        <button type="button" class="ad-dot ${idx === activeAdIndex ? 'active' : ''}" onclick="selectAdSlide(${idx})"></button>
+      `).join('');
+    }
+
+    function selectAdSlide(idx) {
+      activeAdIndex = idx;
+      renderAdCarousel();
+    }
+
+    function prevAdSlide() {
+      const len = state.ads.length || 1;
+      activeAdIndex = (activeAdIndex - 1 + len) % len;
+      renderAdCarousel();
+    }
+
+    function nextAdSlide() {
+      const len = state.ads.length || 1;
+      activeAdIndex = (activeAdIndex + 1) % len;
+      renderAdCarousel();
+    }
+
+    function renderAdminAdsList() {
+      const box = document.getElementById('admin-ads-list');
+      if (!box) return;
+      if (!state.ads.length) {
+        box.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">Реклам пока нет.</div>';
+        return;
+      }
+      box.innerHTML = state.ads.map((ad, idx) => `
+        <div class="ad-list-item">
+          <span><strong>#${idx + 1} [${ad.type === 'video' ? 'ВИДЕО' : 'ФОТО'}]</strong> ${escapeHtml(ad.title)}</span>
+          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem;" onclick="deletePromoAd(${idx})">Удалить</button>
+        </div>
+      `).join('');
+    }
+
+    function handleAdFileUpload(e) {
       if (!isAdminSession()) return;
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        state.bannerImg = reader.result;
-        document.getElementById('banner-url-input').value = reader.result;
-        saveState();
-        applyBanner();
+        document.getElementById('ad-type-input').value = 'image';
+        document.getElementById('ad-url-input').value = reader.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function saveBannerSettings() {
+    function addPromoAd(e) {
+      e.preventDefault();
       if (!isAdminSession()) return;
-      const urlVal = document.getElementById('banner-url-input').value.trim();
-      state.bannerImg = urlVal || HERO_BANNER_IMAGE;
+      if (state.ads.length >= MAX_ADS) return;
+      const type = document.getElementById('ad-type-input').value;
+      const title = document.getElementById('ad-title-input').value.trim();
+      const url = document.getElementById('ad-url-input').value.trim();
+      if (!title || !url) return;
+      state.ads.push({
+        id: 'ad_' + Date.now(),
+        type,
+        title,
+        url
+      });
+      activeAdIndex = state.ads.length - 1;
       saveState();
-      applyBanner();
-      closeAdminSiteModal();
+      renderAdCarousel();
+      renderAdminAdsList();
+      e.target.reset();
+    }
+
+    function deletePromoAd(idx) {
+      if (!isAdminSession()) return;
+      if (state.ads.length <= 1) return;
+      state.ads.splice(idx, 1);
+      if (activeAdIndex >= state.ads.length) activeAdIndex = 0;
+      saveState();
+      renderAdCarousel();
+      renderAdminAdsList();
     }
 
     function renderLeftCategories() {
@@ -1582,7 +1735,7 @@
       if (!isAdminSession()) return;
       const sel = document.getElementById('panel-item-game');
       sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
-      applyBanner();
+      renderAdminAdsList();
       document.getElementById('admin-modal').classList.add('open');
     }
 
@@ -1854,7 +2007,8 @@
     function renderAll() {
       updateGoogleLabel();
       syncAdminUiVisibility();
-      applyBanner();
+      renderAdCarousel();
+      renderAdminAdsList();
       renderLeftCategories();
       renderGamesGrid();
       populateAccountGameSelect();
