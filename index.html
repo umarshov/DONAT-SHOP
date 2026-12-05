@@ -322,6 +322,21 @@
       transform: translateY(-1px);
     }
 
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      border: 1px solid rgba(187, 247, 208, 0.4);
+      border-radius: 9px;
+      padding: 0.48rem 0.82rem;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
     .btn-ghost {
       background: rgba(16, 8, 14, 0.86);
       color: #ffffff;
@@ -838,6 +853,14 @@
       margin-top: 6px;
     }
 
+    .pay-summary-box {
+      background: rgba(28, 11, 18, 0.96);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
     footer {
       width: 100%;
       max-width: none;
@@ -997,6 +1020,17 @@
         </section>
       </div>
 
+      <!-- СТРАНИЦА МОИХ ПОКУПОК / ЗАКАЗОВ -->
+      <div class="sub-view" id="view-ORDERS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">🧾 Оплаченные заказы и чеки</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+          <div class="cards-grid-2" id="orders-list"></div>
+        </section>
+      </div>
+
       <div class="sub-view" id="view-REVIEWS">
         <section class="section-box">
           <div class="section-top">
@@ -1098,6 +1132,9 @@
           <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
             🎮 Аккаунты игроков
           </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
+            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
+          </button>
           <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
             <span class="ico" id="side-google-ico"></span> Google-аккаунт
           </button>
@@ -1114,6 +1151,10 @@
           <span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span>
           <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
         </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
+          <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
+        </div>
       </div>
 
       <div class="tg-card-box">
@@ -1129,6 +1170,51 @@
         </button>
       </div>
     </aside>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ ТОВАРА ИЛИ АККАУНТА НА САЙТЕ -->
+  <div class="modal-backdrop" id="checkout-modal" onclick="if (event.target === this) closeCheckoutModal()">
+    <div class="modal-card" style="max-width:480px;">
+      <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
+      <h2 style="font-size:1.3rem; font-weight:900;">💳 Оплата на сайте</h2>
+
+      <div class="pay-summary-box" style="margin-top:0.85rem;">
+        <div id="pay-item-kind" style="font-size:0.72rem; color:#fca5a5; font-weight:700;">ТОВАР</div>
+        <div id="pay-item-title" style="font-size:1.05rem; font-weight:900; margin-top:2px;"></div>
+        <div id="pay-item-price" class="item-price" style="margin-top:4px;"></div>
+      </div>
+
+      <form id="pay-form" onsubmit="submitSitePayment(event)">
+        <div style="margin-bottom:9px;">
+          <label class="label-dark" id="pay-target-label">ID игрока / ник в игре</label>
+          <input type="text" id="pay-target-id" class="input-dark" placeholder="Например: 5123456789" required>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="label-dark">Способ оплаты</label>
+            <select id="pay-method" class="input-dark" onchange="updatePaymentDetails()">
+              <option value="Alif Mobi">Alif Mobi</option>
+              <option value="Dushanbe City">Dushanbe City</option>
+              <option value="DC Next">DC Next</option>
+              <option value="Карта Visa / Mastercard">Карта Visa / Mastercard</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-dark">Телефон / контакт для чека</label>
+            <input type="text" id="pay-phone" class="input-dark" placeholder="+992 90 000 00 00" required>
+          </div>
+        </div>
+
+        <div id="pay-method-hint" style="font-size:0.76rem; color:#fde047; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:10px;"></div>
+
+        <button type="submit" class="btn-green" style="width:100%; padding:0.65rem 0.9rem; font-size:0.9rem;">
+          ✓ Оплатить заказ
+        </button>
+      </form>
+
+      <div id="pay-receipt-box" style="display:none; margin-top:0.85rem;"></div>
+    </div>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО АДМИНА -->
@@ -1317,7 +1403,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v8';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v10';
 
     const DEFAULT_ADS = [
       {
@@ -1345,136 +1431,20 @@
     }
 
     const DEFAULT_GAMES = [
-      {
-        id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Prime', badge: 'UC', sign: 'UC',
-        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'UC', 'Prime'],
-        items: [
-          { cat: 'UC', name: '60 UC', price: '12 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'UC', name: '325 UC', price: '55 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'UC', name: '660 UC', price: '108 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Prime', name: 'Prime Plus (30 дн.)', price: '105 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры', badge: 'FF', sign: '💎',
-        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Алмазы', 'Ваучеры'],
-        items: [
-          { cat: 'Алмазы', name: '100 Алмазов', price: '13 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Алмазы', name: '310 Алмазов', price: '36 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Ваучеры', name: 'Недельный ваучер', price: '22 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Ваучеры', name: 'Месячный ваучер', price: '98 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎',
-        img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Гемы', 'Пропуск'],
-        items: [
-          { cat: 'Гемы', name: '500 Гемов', price: '58 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Пропуск', name: 'Золотой пропуск', price: '79 TJS', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$',
-        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Robux', 'Ваучеры'],
-        items: [
-          { cat: 'Robux', name: '400 Robux', price: '62 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Ваучеры', name: '800 Robux', price: '118 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡',
-        img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Gold', 'Pass'],
-        items: [
-          { cat: 'Gold', name: '100 Gold', price: '18 TJS', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Pass', name: '500 Gold', price: '84 TJS', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳',
-        img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Баланс', 'Ваучеры'],
-        items: [
-          { cat: 'Баланс', name: 'Пополнение $5', price: '60 TJS', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Ваучеры', name: 'Пополнение $10', price: '119 TJS', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐',
-        img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Звёзды'],
-        items: [
-          { cat: 'Звёзды', name: '100 Stars', price: '21 TJS', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Звёзды', name: '500 Stars', price: '99 TJS', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎',
-        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Алмазы', 'Ваучеры'],
-        items: [
-          { cat: 'Алмазы', name: '86 Алмазов', price: '17 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Ваучеры', name: '172 Алмаза', price: '33 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎',
-        img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Гемы', 'Pass'],
-        items: [
-          { cat: 'Гемы', name: '30 Гемов', price: '24 TJS', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Pass', name: 'Brawl Pass Plus', price: '115 TJS', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎',
-        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Гемы', 'Pass'],
-        items: [
-          { cat: 'Гемы', name: '500 Гемов', price: '58 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Pass', name: 'Diamond Pass', price: '135 TJS', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯',
-        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Облигации'],
-        items: [
-          { cat: 'Облигации', name: '60 Облигаций', price: '14 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Облигации', name: '300 Облигаций', price: '59 TJS', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡',
-        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Золото'],
-        items: [
-          { cat: 'Золото', name: '100 Золота', price: '15 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Золото', name: '530 Золота', price: '68 TJS', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙',
-        img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Монеты'],
-        items: [
-          { cat: 'Монеты', name: '100 Монет', price: '14 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Монеты', name: '500 Монет', price: '64 TJS', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=70' }
-        ]
-      },
-      {
-        id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦',
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75',
-        subcats: ['Все', 'Кристаллы', 'Луна'],
-        items: [
-          { cat: 'Кристаллы', name: '60 Кристаллов', price: '13 TJS', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=70' },
-          { cat: 'Луна', name: 'Благословение полой луны', price: '58 TJS', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=70' }
-        ]
-      }
+      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Prime', badge: 'UC', sign: 'UC', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'UC', 'Prime'], items: [] },
+      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры', badge: 'FF', sign: '💎', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Алмазы', 'Ваучеры'], items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Пропуск'], items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Robux', 'Ваучеры'], items: [] },
+      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Gold', 'Pass'], items: [] },
+      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Баланс', 'Ваучеры'], items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://images.unsplash.com/photo-1614680376593-902f749f7edc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Звёзды'], items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Алмазы', 'Ваучеры'], items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎', img: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Pass'], items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Гемы', 'Pass'], items: [] },
+      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Облигации'], items: [] },
+      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Золото'], items: [] },
+      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Монеты'], items: [] },
+      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Кристаллы', 'Луна'], items: [] }
     ];
 
     function normalizeState(raw) {
@@ -1486,15 +1456,12 @@
         const found = Array.isArray(raw && raw.games)
           ? raw.games.find(x => x.id === defGame.id)
           : null;
-        if (!found) return { ...defGame, items: defGame.items.slice() };
-        const items = Array.isArray(found.items) && found.items.length
-          ? found.items
-          : defGame.items.slice();
+        if (!found) return { ...defGame, items: [] };
         return {
           ...defGame,
           ...found,
           subcats: Array.isArray(found.subcats) && found.subcats.length ? found.subcats : defGame.subcats.slice(),
-          items
+          items: Array.isArray(found.items) ? found.items : []
         };
       });
 
@@ -1504,6 +1471,7 @@
         reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
         accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
         donators: Array.isArray(raw && raw.donators) ? raw.donators : [],
+        orders: Array.isArray(raw && raw.orders) ? raw.orders : [],
         googleUser: (raw && raw.googleUser) || null
       };
     }
@@ -1528,7 +1496,8 @@
         ads: state.ads,
         reviews: state.reviews,
         accounts: state.accounts,
-        donators: state.donators
+        donators: state.donators,
+        orders: state.orders
       };
       try {
         await fetch(FIREBASE_DB_URL, {
@@ -1568,6 +1537,7 @@
     let selectedGameId = 'ALL';
     let currentGamePageId = null;
     let currentGameCat = 'Все';
+    let pendingOrderItem = null;
 
     function escapeHtml(v) {
       return String(v ?? '')
@@ -1592,6 +1562,7 @@
       if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
       if (!adminOk) closeAdminSiteModal();
       renderGamePage();
+      renderOrdersList();
     }
 
     function switchTopSection(sec) {
@@ -1605,11 +1576,159 @@
       if (sec === 'ACCOUNTS') renderAccountsList();
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
+      if (sec === 'ORDERS') renderOrdersList();
     }
 
     function scrollToCatalog() {
       const el = document.getElementById('catalog-section');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCheckoutModal(orderPayload) {
+      pendingOrderItem = orderPayload;
+      document.getElementById('pay-item-kind').textContent = orderPayload.kindLabel;
+      document.getElementById('pay-item-title').textContent = orderPayload.title;
+      document.getElementById('pay-item-price').textContent = orderPayload.price;
+      document.getElementById('pay-target-label').textContent = orderPayload.isAccount
+        ? 'Ваш контакт / ID для передачи аккаунта'
+        : 'ID игрока / ник в игре';
+      document.getElementById('pay-target-id').value = '';
+      document.getElementById('pay-phone').value = '';
+      document.getElementById('pay-form').style.display = 'block';
+      document.getElementById('pay-receipt-box').style.display = 'none';
+      document.getElementById('pay-receipt-box').innerHTML = '';
+      updatePaymentDetails();
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.remove('open');
+      pendingOrderItem = null;
+    }
+
+    function updatePaymentDetails() {
+      const method = document.getElementById('pay-method').value;
+      const hint = document.getElementById('pay-method-hint');
+      if (method === 'Alif Mobi') {
+        hint.textContent = 'Оплата через Alif Mobi: после нажатия «Оплатить заказ» заказ зафиксируется в системе и откроется чек.';
+      } else if (method === 'Dushanbe City') {
+        hint.textContent = 'Оплата через Dushanbe City: заказ будет сохранён в истории покупок с номером чека.';
+      } else if (method === 'DC Next') {
+        hint.textContent = 'Оплата через DC Next: мгновенное оформление заявки с сохранением чека.';
+      } else {
+        hint.textContent = 'Оплата банковской картой: заявка оформляется на сайте с выдачей чека.';
+      }
+    }
+
+    function submitSitePayment(e) {
+      e.preventDefault();
+      if (!pendingOrderItem) return;
+      const targetId = document.getElementById('pay-target-id').value.trim();
+      const method = document.getElementById('pay-method').value;
+      const phone = document.getElementById('pay-phone').value.trim();
+      if (!targetId || !phone) return;
+
+      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
+      const buyerEmail = (state.googleUser && state.googleUser.email) || '';
+      const buyerName = (state.googleUser && state.googleUser.fullName) || 'Покупатель';
+
+      const newOrder = {
+        id: 'ord_' + Date.now(),
+        receiptCode,
+        kindLabel: pendingOrderItem.kindLabel,
+        title: pendingOrderItem.title,
+        price: pendingOrderItem.price,
+        targetId,
+        method,
+        phone,
+        buyerEmail,
+        buyerName,
+        status: 'Оплачено',
+        createdAt: new Date().toLocaleString('ru-RU')
+      };
+
+      state.orders.unshift(newOrder);
+      saveState();
+      updateOrderCounters();
+      renderOrdersList();
+
+      document.getElementById('pay-form').style.display = 'none';
+      const recBox = document.getElementById('pay-receipt-box');
+      recBox.style.display = 'block';
+      recBox.innerHTML = `
+        <div class="pay-summary-box" style="border-color:rgba(74,222,128,0.55); background:rgba(20,83,45,0.28);">
+          <div style="font-weight:900; color:#4ade80; font-size:1rem;">✓ Заказ оплачен на сайте</div>
+          <div style="font-size:0.82rem; margin-top:6px;">Чек: <strong>${escapeHtml(receiptCode)}</strong></div>
+          <div style="font-size:0.82rem;">Товар: <strong>${escapeHtml(newOrder.title)}</strong> (${escapeHtml(newOrder.price)})</div>
+          <div style="font-size:0.82rem;">ID / Контакт: <strong>${escapeHtml(targetId)}</strong></div>
+          <div style="font-size:0.82rem;">Способ оплаты: <strong>${escapeHtml(method)}</strong></div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-red" style="flex:1;" onclick="closeCheckoutModal(); switchTopSection('ORDERS');">Мои покупки</button>
+            <button type="button" class="btn-ghost" style="flex:1;" onclick="closeCheckoutModal()">Закрыть</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateOrderCounters() {
+      const total = state.orders.length;
+      const sideBadge = document.getElementById('side-orders-badge');
+      const statOrders = document.getElementById('stat-orders-count');
+      if (sideBadge) sideBadge.textContent = String(total);
+      if (statOrders) statOrders.textContent = String(total);
+    }
+
+    function renderOrdersList() {
+      updateOrderCounters();
+      const box = document.getElementById('orders-list');
+      if (!box) return;
+      const adminOk = isAdminSession();
+      const myEmail = ((state.googleUser && state.googleUser.email) || '').toLowerCase();
+      const list = adminOk
+        ? state.orders
+        : state.orders.filter(o => myEmail && o.buyerEmail && o.buyerEmail.toLowerCase() === myEmail);
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Оплаченных заказов пока нет.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(o => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight:900; color:#fde047;">Чек ${escapeHtml(o.receiptCode)}</span>
+            <span style="font-size:0.72rem; color:#4ade80; font-weight:800;">${escapeHtml(o.status)}</span>
+          </div>
+          <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(o.title)}</div>
+          <div class="item-price">${escapeHtml(o.price)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">ID / Контакт: ${escapeHtml(o.targetId)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">Оплата: ${escapeHtml(o.method)} · ${escapeHtml(o.phone)}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.buyerName)} · ${escapeHtml(o.createdAt)}</div>
+        </div>
+      `).join('');
+    }
+
+    function buyGameItem(gameId, realIdx) {
+      const game = state.games.find(x => x.id === gameId);
+      const item = game && game.items && game.items[realIdx];
+      if (!game || !item) return;
+      openCheckoutModal({
+        isAccount: false,
+        kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
+        title: `${game.name} — ${item.name}`,
+        price: item.price
+      });
+    }
+
+    function buyAccountItem(accId) {
+      const acc = state.accounts.find(x => x.id === accId);
+      if (!acc) return;
+      openCheckoutModal({
+        isAccount: true,
+        kindLabel: 'ПРОДАЖА АККАУНТА',
+        title: `${acc.game} (${acc.level})`,
+        price: acc.price
+      });
     }
 
     function toEmbedVideoUrl(rawUrl) {
@@ -1864,7 +1983,7 @@
       const visibleItems = game.items.filter(it => currentGameCat === 'Все' || it.cat === currentGameCat);
       const grid = document.getElementById('game-page-items');
       if (!visibleItems.length) {
-        grid.innerHTML = '<div class="empty-msg">В этой категории пока нет товаров.</div>';
+        grid.innerHTML = '<div class="empty-msg">Товаров пока нет.</div>';
         return;
       }
 
@@ -1876,9 +1995,10 @@
             <span style="font-size:0.7rem; color:#fca5a5; font-weight:700;">${escapeHtml(it.cat || '')}</span>
             <div style="font-weight:800; font-size:0.94rem;">${escapeHtml(it.name)}</div>
             <div class="item-price">${escapeHtml(it.price)}</div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;">
-              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem;" onclick="openSupportLink(0)">TG #1</button>
-              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.74rem; background:#0284c7; box-shadow:none;" onclick="openSupportLink(1)">TG #2</button>
+            <div style="display:flex; gap:5px; align-items:center; margin-top:2px;">
+              <button type="button" class="btn-red" style="flex:1; padding:0.42rem; font-size:0.78rem;" onclick="buyGameItem('${escapeHtml(game.id)}', ${realIdx})">
+                Купить
+              </button>
               ${adminOk ? `<button type="button" class="tab-btn" onclick="deleteGamePageItem(${realIdx})" title="Удалить">&times;</button>` : ''}
             </div>
           </div>
@@ -2092,8 +2212,9 @@
             <div class="item-price">${escapeHtml(acc.price)}</div>
             <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-              <button type="button" class="btn-red" style="flex:1; padding:0.36rem; font-size:0.74rem;" onclick="openSupportLink(0)">Купить TG #1</button>
-              <button type="button" class="btn-red" style="flex:1; padding:0.36rem; font-size:0.74rem; background:#0284c7; box-shadow:none;" onclick="openSupportLink(1)">Купить TG #2</button>
+              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
+                Купить
+              </button>
               ${owner ? `
                 <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить">✎</button>
                 <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить">🗑</button>
@@ -2199,6 +2320,7 @@
       renderAccountsList();
       renderReviewsList();
       renderDonatorsList();
+      renderOrdersList();
     }
 
     mountStaticIcons();
