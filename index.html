@@ -1195,7 +1195,7 @@
       <div class="sub-view" id="view-ORDERS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">🧾 Мои заявки и чеки</div>
+            <div class="section-heading">🧾 Оплаченные заказы и чеки</div>
             <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
           <div class="cards-grid-2" id="orders-list"></div>
@@ -1323,7 +1323,7 @@
           <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
         </div>
         <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Всего заявок</span>
+          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
           <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
         </div>
       </div>
@@ -1381,7 +1381,7 @@
         <div id="pay-method-hint" style="font-size:0.76rem; color:#fde047; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:10px;"></div>
 
         <button type="submit" class="btn-green" style="width:100%; padding:0.65rem 0.9rem; font-size:0.9rem;">
-          Создать заявку
+          ✓ Оплатить заказ
         </button>
       </form>
 
@@ -1485,7 +1485,7 @@
     <div>Оплата: Душанбе Сити · Алиф Моби · Эсхата · Амонатбонк · Карта</div>
   </footer>
 
-  <!-- Firebase Auth + публичный каталог + защищённые заявки -->
+  <!-- Firebase Auth Google + Realtime Database (real-time синхронизация для всех) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
@@ -1514,115 +1514,51 @@
       measurementId: "G-0JXGSMXLPK"
     };
 
-    const ADMIN_EMAIL = "akhmedhalimov649@gmail.com";
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch {}
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+    provider.setCustomParameters({ prompt: 'select_account' });
     const db = getDatabase(app);
-    const siteStateRef = ref(db, "siteState");
-    let ordersUnsubscribe = null;
+    const siteStateRef = ref(db, 'siteState');
 
     window.__FIREBASE_SAVE_STATE__ = async function (payload) {
-      const user = auth.currentUser;
-      if (!user || !user.emailVerified || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-        throw new Error("Только подтверждённый аккаунт администратора может менять каталог.");
-      }
-      await set(siteStateRef, payload);
-    };
-
-    window.__FIREBASE_CREATE_ORDER__ = async function (order) {
-      const user = auth.currentUser;
-      if (!user || !user.emailVerified || !order || !order.id) {
-        throw new Error("Войдите через подтверждённый Google-аккаунт.");
-      }
-      const savedOrder = {
-        ...order,
-        buyerUid: user.uid,
-        buyerEmail: user.email || "",
-        buyerName: user.displayName || order.buyerName || "Покупатель"
-      };
-      await set(ref(db, "orders/" + user.uid + "/" + order.id), savedOrder);
-      return savedOrder;
-    };
-
-    window.__FIREBASE_SET_ORDER_STATUS__ = async function (buyerUid, orderId, status) {
-      const user = auth.currentUser;
-      if (!user || !user.emailVerified || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-        throw new Error("Изменять статус заказа может только администратор.");
-      }
-      await set(ref(db, "orders/" + buyerUid + "/" + orderId + "/status"), status);
+      try {
+        await set(siteStateRef, payload);
+      } catch {}
     };
 
     onValue(siteStateRef, (snap) => {
       if (!snap.exists()) return;
       const remote = snap.val();
-      if (remote && typeof window.__FIREBASE_APPLY_REMOTE__ === "function") {
+      if (remote && typeof window.__FIREBASE_APPLY_REMOTE__ === 'function') {
         window.__FIREBASE_APPLY_REMOTE__(remote);
       }
     });
 
     window.__FIREBASE_GOOGLE_SIGNIN__ = async function () {
-      const statusEl = document.getElementById("google-auth-status");
+      const statusEl = document.getElementById('google-auth-status');
       try {
-        if (statusEl) statusEl.textContent = "";
+        if (statusEl) statusEl.textContent = '';
         const cred = await signInWithPopup(auth, provider);
         const u = cred.user;
-        if (u && u.email && typeof window.applyGoogleAccount === "function") {
-          window.applyGoogleAccount(u.email, u.displayName || "", u.photoURL || "");
+        if (u && u.email) {
+          window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '');
         }
       } catch (err) {
-        console.error("Google sign-in error:", err);
         if (statusEl) {
-          statusEl.textContent = "Не удалось войти. Проверьте Google в Firebase Authentication и авторизованные домены.";
+          statusEl.textContent = 'Откройте сайт по ссылке http/https или проверьте Google-вход в Firebase Auth.';
         }
       }
     };
 
     window.__FIREBASE_GOOGLE_SIGNOUT__ = async function () {
-      try { await signOut(auth); } catch (err) { console.error("Sign-out error:", err); }
+      try { await signOut(auth); } catch {}
     };
 
-    onAuthStateChanged(auth, (user) => {
-      window.__FIREBASE_UID__ = user ? user.uid : null;
-      window.__FIREBASE_EMAIL__ = user && user.email ? user.email.toLowerCase() : "";
-      window.__FIREBASE_IS_ADMIN__ = Boolean(
-        user && user.emailVerified && window.__FIREBASE_EMAIL__ === ADMIN_EMAIL
-      );
-
-      if (ordersUnsubscribe) {
-        ordersUnsubscribe();
-        ordersUnsubscribe = null;
-      }
-
-      if (window.__FIREBASE_IS_ADMIN__) {
-        set(ref(db, "siteState/orders"), null).catch(err => {
-          console.warn("Could not remove old public orders:", err);
-        });
-      }
-
-      if (user) {
-        const ordersRef = window.__FIREBASE_IS_ADMIN__
-          ? ref(db, "orders")
-          : ref(db, "orders/" + user.uid);
-
-        ordersUnsubscribe = onValue(ordersRef, (snap) => {
-          if (typeof window.__FIREBASE_APPLY_ORDERS__ === "function") {
-            window.__FIREBASE_APPLY_ORDERS__(snap.val() || {}, window.__FIREBASE_IS_ADMIN__);
-          }
-        }, (err) => {
-          console.error("Orders read error:", err);
-          if (typeof window.__FIREBASE_ORDERS_ERROR__ === "function") {
-            window.__FIREBASE_ORDERS_ERROR__();
-          }
-        });
-      } else if (typeof window.__FIREBASE_APPLY_ORDERS__ === "function") {
-        window.__FIREBASE_APPLY_ORDERS__({}, false);
-      }
-
-      if (user && user.email && typeof window.applyGoogleAccount === "function") {
-        window.applyGoogleAccount(user.email, user.displayName || "", user.photoURL || "", true);
+    onAuthStateChanged(auth, (u) => {
+      if (u && u.email) {
+        window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '', true);
       }
     });
   </script>
@@ -1759,24 +1695,24 @@
         games: state.games,
         ads: state.ads,
         reviews: state.reviews,
-        accounts: state.accounts.map(acc => {
-          const publicAccount = { ...acc };
-          delete publicAccount.sellerEmail;
-          return publicAccount;
-        }),
-        donators: state.donators
+        accounts: state.accounts,
+        donators: state.donators,
+        orders: state.orders
       };
     }
 
     async function syncToFirebase() {
-      if (!window.__FIREBASE_IS_ADMIN__ || typeof window.__FIREBASE_SAVE_STATE__ !== "function") {
-        return;
+      const payload = buildSharedPayload();
+      if (typeof window.__FIREBASE_SAVE_STATE__ === 'function') {
+        await window.__FIREBASE_SAVE_STATE__(payload);
       }
       try {
-        await window.__FIREBASE_SAVE_STATE__(buildSharedPayload());
-      } catch (err) {
-        console.error("Не удалось сохранить публичные данные сайта:", err);
-      }
+        await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
     }
 
     window.__FIREBASE_APPLY_REMOTE__ = function (remote) {
@@ -1784,7 +1720,6 @@
       state = normalizeState({
         ...state,
         ...remote,
-        orders: state.orders,
         googleUser: state.googleUser
       });
       if (currentGamePageId) {
@@ -1824,48 +1759,6 @@
     let selectedBankMethod = 'Душанбе Сити';
     let pendingOrderItem = null;
 
-    function normalizeFirebaseOrders(raw, isAdmin) {
-      const rows = [];
-      if (!raw || typeof raw !== "object") return rows;
-
-      if (isAdmin) {
-        Object.keys(raw).forEach(uid => {
-          const userOrders = raw[uid];
-          if (!userOrders || typeof userOrders !== "object") return;
-          Object.keys(userOrders).forEach(orderId => {
-            const order = userOrders[orderId];
-            if (order && typeof order === "object") {
-              rows.push({ ...order, buyerUid: order.buyerUid || uid, id: order.id || orderId });
-            }
-          });
-        });
-      } else {
-        Object.keys(raw).forEach(orderId => {
-          const order = raw[orderId];
-          if (order && typeof order === "object") {
-            rows.push({ ...order, id: order.id || orderId });
-          }
-        });
-      }
-
-      return rows.sort((a, b) => (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0));
-    }
-
-    window.__FIREBASE_APPLY_ORDERS__ = function(raw, isAdmin) {
-      state.orders = normalizeFirebaseOrders(raw, isAdmin);
-      saveLocalState();
-      updateOrderCounters();
-      renderOrdersList();
-    };
-
-    window.__FIREBASE_ORDERS_ERROR__ = function() {
-      const box = document.getElementById("orders-list");
-      if (box) {
-        box.innerHTML = '<div class="empty-msg">Не удалось загрузить заявки. Проверьте правила Firebase Realtime Database.</div>';
-      }
-    };
-
-
     function escapeHtml(v) {
       return String(v ?? '')
         .replace(/&/g, '&amp;')
@@ -1875,7 +1768,8 @@
     }
 
     function isAdminSession() {
-      return window.__FIREBASE_IS_ADMIN__ === true;
+      const email = (state.googleUser && state.googleUser.email || '').trim().toLowerCase();
+      return email === ADMIN_GOOGLE_EMAIL;
     }
 
     function syncAdminUiVisibility() {
@@ -1936,37 +1830,23 @@
     function updatePaymentDetails() {
       const method = document.getElementById('pay-method').value;
       const hint = document.getElementById('pay-method-hint');
-      hint.textContent = `Способ оплаты: ${method}. После отправки создастся заявка, администратор проверит оплату.`;
+      hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
     }
 
-    async function submitSitePayment(e) {
+    function submitSitePayment(e) {
       e.preventDefault();
       if (!pendingOrderItem) return;
+      const targetId = document.getElementById('pay-target-id').value.trim();
+      const method = document.getElementById('pay-method').value;
+      const phone = document.getElementById('pay-phone').value.trim();
+      if (!targetId || !phone) return;
 
-      if (!window.__FIREBASE_UID__ || typeof window.__FIREBASE_CREATE_ORDER__ !== "function") {
-        alert("Сначала войдите через Google.");
-        openGoogleModal();
-        return;
-      }
+      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
+      const buyerEmail = (state.googleUser && state.googleUser.email) || '';
+      const buyerName = (state.googleUser && state.googleUser.fullName) || 'Покупатель';
 
-      const targetId = document.getElementById("pay-target-id").value.trim();
-      const method = document.getElementById("pay-method").value;
-      const phone = document.getElementById("pay-phone").value.trim();
-      if (!targetId || !phone) {
-        alert("Заполните все поля.");
-        return;
-      }
-
-      const submitButton = document.querySelector("#pay-form button[type='submit']");
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "Сохраняем заявку...";
-      }
-
-      const receiptCode = "TJ-" + Date.now().toString(36).toUpperCase() + "-" +
-        Math.floor(100 + Math.random() * 900);
       const newOrder = {
-        id: "ord_" + Date.now(),
+        id: 'ord_' + Date.now(),
         receiptCode,
         kindLabel: pendingOrderItem.kindLabel,
         title: pendingOrderItem.title,
@@ -1974,44 +1854,33 @@
         targetId,
         method,
         phone,
-        buyerEmail: (state.googleUser && state.googleUser.email) || "",
-        buyerName: (state.googleUser && state.googleUser.fullName) || "Покупатель",
-        status: "Ожидает подтверждения",
-        createdAt: new Date().toLocaleString("ru-RU"),
-        createdAtMs: Date.now()
+        buyerEmail,
+        buyerName,
+        status: 'Оплачено',
+        createdAt: new Date().toLocaleString('ru-RU')
       };
 
-      try {
-        const savedOrder = await window.__FIREBASE_CREATE_ORDER__(newOrder);
-        state.orders = [savedOrder, ...state.orders.filter(o => o.id !== savedOrder.id)];
-        saveLocalState();
-        updateOrderCounters();
-        renderOrdersList();
+      state.orders.unshift(newOrder);
+      saveState();
+      updateOrderCounters();
+      renderOrdersList();
 
-        document.getElementById("pay-form").style.display = "none";
-        const recBox = document.getElementById("pay-receipt-box");
-        recBox.style.display = "block";
-        recBox.innerHTML =
-          '<div class="pay-summary-box">' +
-            '<div style="font-weight:900;color:#facc15;">✓ Заявка создана</div>' +
-            '<div style="margin-top:7px;">Номер: <strong>' + escapeHtml(receiptCode) + '</strong></div>' +
-            '<div>Товар: ' + escapeHtml(savedOrder.title) + '</div>' +
-            '<div>Цена: ' + escapeHtml(savedOrder.price) + '</div>' +
-            '<div>ID / Контакт: ' + escapeHtml(targetId) + '</div>' +
-            '<div>Способ оплаты: ' + escapeHtml(method) + '</div>' +
-            '<div style="color:#facc15;margin-top:8px;">Статус: Ожидает подтверждения</div>' +
-            '<p style="font-size:0.8rem;margin-top:9px;">Оплата автоматически не проводится. Заявка сохранена, администратор проверит оплату.</p>' +
-            '<button type="button" class="btn-red" style="width:100%;margin-top:10px;" onclick="closeCheckoutModal();switchTopSection(\\'ORDERS\\')">Мои заявки</button>' +
-          '</div>';
-      } catch (err) {
-        console.error("Order save error:", err);
-        alert("Не удалось сохранить заявку. Проверьте правила Firebase Realtime Database и попробуйте снова.");
-      } finally {
-        if (submitButton && document.getElementById("pay-form").style.display !== "none") {
-          submitButton.disabled = false;
-          submitButton.textContent = "Создать заявку";
-        }
-      }
+      document.getElementById('pay-form').style.display = 'none';
+      const recBox = document.getElementById('pay-receipt-box');
+      recBox.style.display = 'block';
+      recBox.innerHTML = `
+        <div class="pay-summary-box" style="border-color:rgba(74,222,128,0.55); background:rgba(20,83,45,0.28);">
+          <div style="font-weight:900; color:#4ade80; font-size:1rem;">✓ Заказ оплачен на сайте</div>
+          <div style="font-size:0.82rem; margin-top:6px;">Чек: <strong>${escapeHtml(receiptCode)}</strong></div>
+          <div style="font-size:0.82rem;">Товар: <strong>${escapeHtml(newOrder.title)}</strong> (${escapeHtml(newOrder.price)})</div>
+          <div style="font-size:0.82rem;">ID / Контакт: <strong>${escapeHtml(targetId)}</strong></div>
+          <div style="font-size:0.82rem;">Способ оплаты: <strong>${escapeHtml(method)}</strong></div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-red" style="flex:1;" onclick="closeCheckoutModal(); switchTopSection('ORDERS');">Мои покупки</button>
+            <button type="button" class="btn-ghost" style="flex:1;" onclick="closeCheckoutModal()">Закрыть</button>
+          </div>
+        </div>
+      `;
     }
 
     function updateOrderCounters() {
@@ -2024,55 +1893,32 @@
 
     function renderOrdersList() {
       updateOrderCounters();
-      const box = document.getElementById("orders-list");
+      const box = document.getElementById('orders-list');
       if (!box) return;
-
       const adminOk = isAdminSession();
-      const list = state.orders.slice().sort((a, b) =>
-        (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0)
-      );
+      const myEmail = ((state.googleUser && state.googleUser.email) || '').toLowerCase();
+      const list = adminOk
+        ? state.orders
+        : state.orders.filter(o => myEmail && o.buyerEmail && o.buyerEmail.toLowerCase() === myEmail);
 
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Заявок пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Оплаченных заказов пока нет.</div>';
         return;
       }
 
-      box.innerHTML = list.map(o => {
-        const statusColor = o.status === "Выполнено" || o.status === "Оплата подтверждена"
-          ? "#4ade80"
-          : o.status === "Отклонено" ? "#f87171" : "#facc15";
-        const adminActions = adminOk && o.buyerUid
-          ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-              '<button type="button" class="btn-green" onclick="changeOrderStatus(\\'' + escapeHtml(o.buyerUid) + '\\',\\'' + escapeHtml(o.id) + '\\',\\'Оплата подтверждена\\')">Подтвердить оплату</button>' +
-              '<button type="button" class="btn-ghost" onclick="changeOrderStatus(\\'' + escapeHtml(o.buyerUid) + '\\',\\'' + escapeHtml(o.id) + '\\',\\'Выполнено\\')">Выполнено</button>' +
-              '<button type="button" class="btn-ghost" onclick="changeOrderStatus(\\'' + escapeHtml(o.buyerUid) + '\\',\\'' + escapeHtml(o.id) + '\\',\\'Отклонено\\')">Отклонить</button>' +
-            '</div>'
-          : "";
-
-        return '<div class="market-card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<span style="font-weight:900;color:#fde047;">Заявка ' + escapeHtml(o.receiptCode || o.id) + '</span>' +
-            '<span style="font-size:0.72rem;color:' + statusColor + ';font-weight:800;">' + escapeHtml(o.status) + '</span>' +
-          '</div>' +
-          '<div style="font-weight:800;font-size:0.92rem;">' + escapeHtml(o.title) + '</div>' +
-          '<div class="item-price">' + escapeHtml(o.price) + '</div>' +
-          '<div style="font-size:0.76rem;color:var(--text-muted);">ID / Контакт: ' + escapeHtml(o.targetId) + '</div>' +
-          '<div style="font-size:0.76rem;color:var(--text-muted);">Оплата: ' + escapeHtml(o.method) + ' · ' + escapeHtml(o.phone) + '</div>' +
-          (adminOk ? '<div style="font-size:0.72rem;color:var(--text-muted);">Покупатель: ' + escapeHtml(o.buyerName) + ' · ' + escapeHtml(o.buyerEmail) + '</div>' : '') +
-          '<div style="font-size:0.72rem;color:var(--text-muted);">' + escapeHtml(o.createdAt) + '</div>' +
-          adminActions +
-        '</div>';
-      }).join("");
-    }
-
-    async function changeOrderStatus(buyerUid, orderId, status) {
-      if (!isAdminSession() || typeof window.__FIREBASE_SET_ORDER_STATUS__ !== "function") return;
-      try {
-        await window.__FIREBASE_SET_ORDER_STATUS__(buyerUid, orderId, status);
-      } catch (err) {
-        console.error("Order status update error:", err);
-        alert("Не удалось изменить статус. Проверьте правила Firebase.");
-      }
+      box.innerHTML = list.map(o => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight:900; color:#fde047;">Чек ${escapeHtml(o.receiptCode)}</span>
+            <span style="font-size:0.72rem; color:#4ade80; font-weight:800;">${escapeHtml(o.status)}</span>
+          </div>
+          <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(o.title)}</div>
+          <div class="item-price">${escapeHtml(o.price)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">ID / Контакт: ${escapeHtml(o.targetId)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">Оплата: ${escapeHtml(o.method)} · ${escapeHtml(o.phone)}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.buyerName)} · ${escapeHtml(o.createdAt)}</div>
+        </div>
+      `).join('');
     }
 
     function chooseBankMethod(bankName) {
@@ -2600,7 +2446,7 @@
         img,
         desc,
         sellerName,
-        sellerUid: window.__FIREBASE_UID__ || ""
+        sellerEmail
       });
       saveState();
       renderAccountsList();
@@ -2610,8 +2456,8 @@
 
     function canModifyAccount(acc) {
       if (isAdminSession()) return true;
-      const myUid = window.__FIREBASE_UID__ || "";
-      return Boolean(myUid && acc.sellerUid && myUid === acc.sellerUid);
+      const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
+      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase());
     }
 
     function editAccountListing(id) {
