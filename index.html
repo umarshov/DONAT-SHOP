@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://umarshov.github.io/DONAT-SHOP-TJ/" />
   <title>DONAT SHOP TJ — Игровые валюты, турниры и аккаунты</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -48,7 +49,6 @@
       z-index: 100;
     }
 
-    /* Non-blocking toast alerts */
     .toast-container {
       position: fixed;
       bottom: 20px;
@@ -439,17 +439,6 @@
 
     .btn-submit:hover {
       filter: brightness(1.08);
-    }
-
-    .btn-secondary {
-      background: rgba(59, 130, 246, 0.2);
-      color: var(--white);
-      border: 1px solid var(--accent-blue);
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 700;
     }
 
     .btn-delete {
@@ -878,7 +867,6 @@
       font-size: 0.88rem;
     }
 
-    /* Footer & Telegram Support (handles hidden in visible label text) */
     footer {
       background: rgba(11, 19, 43, 0.95);
       border-top: 2px solid var(--accent-blue);
@@ -1121,7 +1109,6 @@
     <section id="sec-admin" class="page-section">
       <div class="section-title"><i class="fa-solid fa-user-shield"></i> Панель Администратора</div>
       <div class="admin-grid">
-        <!-- Управление категориями -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-layer-group"></i> Категории товаров</h3>
           <form onsubmit="handleAddCategory(event)" style="margin-top:10px;">
@@ -1134,7 +1121,6 @@
           <div class="admin-list" id="admin-categories-list"></div>
         </div>
 
-        <!-- Добавление товаров в игру/категорию -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-tag"></i> Добавить товар в игру</h3>
           <form onsubmit="handleAddProduct(event)" style="margin-top:10px;">
@@ -1163,7 +1149,6 @@
           <div class="admin-list" id="admin-products-list"></div>
         </div>
 
-        <!-- Управление рекламой / баннером -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-rectangle-ad"></i> Управление Рекламой</h3>
           <form onsubmit="updateBannerSettings(event)" style="margin-top:10px;">
@@ -1187,7 +1172,6 @@
           </form>
         </div>
 
-        <!-- Топ Донатеров в TJS -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-trophy"></i> Добавить в Топ Донатеров (TJS)</h3>
           <form onsubmit="handleAddTopDonator(event)" style="margin-top:10px;">
@@ -1210,7 +1194,6 @@
           </form>
         </div>
 
-        <!-- Статистика сайта -->
         <div class="admin-card">
           <h3><i class="fa-solid fa-boxes-stacked"></i> Статистика Сайта</h3>
           <p style="margin-top:12px;">Игр в каталоге: <b id="stat-games">11</b></p>
@@ -1308,7 +1291,6 @@
     }
     window.isAdminUser = isAdminUser;
 
-    // Categories real-time subscription
     try {
       const qCats = query(collection(db, "categories"), orderBy("createdAt", "asc"));
       onSnapshot(
@@ -1326,7 +1308,6 @@
       console.warn("Categories subscription error:", e);
     }
 
-    // Products real-time subscription (starts empty until admin adds goods)
     try {
       const qProds = query(collection(db, "products"), orderBy("createdAt", "desc"));
       onSnapshot(
@@ -1344,7 +1325,6 @@
       console.warn("Products subscription error:", e);
     }
 
-    // Tournaments real-time subscription
     try {
       const qTour = query(collection(db, "tournaments"), orderBy("createdAt", "desc"));
       onSnapshot(
@@ -1363,7 +1343,6 @@
       console.warn("Tournaments subscription error:", e);
     }
 
-    // Accounts real-time subscription
     try {
       const qAcc = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
       onSnapshot(
@@ -1382,7 +1361,6 @@
       console.warn("Accounts subscription error:", e);
     }
 
-    // Reviews real-time subscription
     try {
       const qRev = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
       onSnapshot(
@@ -1401,7 +1379,6 @@
       console.warn("Reviews subscription error:", e);
     }
 
-    // Top donators real-time subscription
     try {
       const qTop = query(collection(db, "top_donators"), orderBy("createdAt", "desc"));
       onSnapshot(
@@ -1427,7 +1404,6 @@
       console.warn("Top donators subscription error:", e);
     }
 
-    // Banner settings real-time subscription
     try {
       onSnapshot(
         doc(db, "settings", "banner"),
@@ -1468,7 +1444,6 @@
       console.warn("Banner subscription error:", e);
     }
 
-    // Google Auth state watcher with strict admin check for akhmedhalimov649@gmail.com
     onAuthStateChanged(auth, (user) => {
       if (user) {
         window.currentUser = user;
@@ -1522,6 +1497,8 @@
 
   <!-- ЛОГИКА ПРИЛОЖЕНИЯ -->
   <script>
+    const SITE_BASE_URL = "https://umarshov.github.io/DONAT-SHOP-TJ/";
+
     const GAMES = [
       { id: "pubg", name: "PUBG Mobile", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10", badge: "TJS" },
       { id: "ff", name: "Free Fire", img: "https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw", badge: "TJS" },
@@ -1536,7 +1513,6 @@
       { id: "roblox", name: "Roblox", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80", badge: "TJS" }
     ];
 
-    // No hardcoded game products: goods stay empty until added by admin
     window.categories = window.categories || [];
     window.products = window.products || [];
     window.tournaments = window.tournaments || [];
@@ -1552,6 +1528,18 @@
     let activeModalGame = null;
     let activeModalCategoryId = null;
     let bannerSlideIndex = 0;
+
+    // Clean URL helper for GitHub Pages (strips utm_* and keeps clean /DONAT-SHOP-TJ/ + #section)
+    function syncCleanHash(tabId) {
+      try {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const cleanUrl = `${SITE_BASE_URL}#${encodeURIComponent(tabId)}`;
+          window.history.replaceState(null, "", cleanUrl);
+        }
+      } catch (e) {
+        // Ignore history restrictions in sandboxed previews
+      }
+    }
 
     function formatTJS(amount) {
       const num = Number(amount);
@@ -1611,6 +1599,9 @@
     }
 
     function switchTab(tabId, btnElement) {
+      const validTabs = ["main", "games", "tournaments", "accounts", "top", "reviews", "admin"];
+      if (!validTabs.includes(tabId)) tabId = "main";
+
       if (tabId === "admin" && !window.isAdmin) {
         showToast("Панель администратора доступна только для akhmedhalimov649@gmail.com.", "error");
         tabId = "main";
@@ -1629,6 +1620,8 @@
         );
         if (match) match.classList.add("active");
       }
+
+      syncCleanHash(tabId);
 
       if (tabId === "top") renderTop(window.currentTopPeriod || "day");
       else if (tabId === "accounts") renderAccounts();
@@ -1709,7 +1702,6 @@
       updateStats();
     }
 
-    // Categories CRUD (Admin only)
     async function handleAddCategory(event) {
       event.preventDefault();
       if (!ensureAdminAccess()) return;
@@ -1777,7 +1769,6 @@
         .join("");
     }
 
-    // Products CRUD (Admin only)
     async function handleAddProduct(event) {
       event.preventDefault();
       if (!ensureAdminAccess()) return;
@@ -1869,7 +1860,6 @@
         .join("");
     }
 
-    // Tournaments (Admin creates/deletes, users join)
     async function handleAddTournament(event) {
       event.preventDefault();
       if (!ensureAdminAccess()) return;
@@ -1922,7 +1912,7 @@
 
     function joinTournament(tourTitle, fee) {
       const feeText = Number(fee) > 0 ? `${fee} сомони (TJS)` : "Бесплатно";
-      showToast(`Заявка на турнир «${tourTitle}» (взнос: ${feeText}) принята!`, "info");
+      showToast(`Заявка на турнир «${tourTitle}» (взнос: ${feeText}) принята! Обратитесь в техподдержку внизу сайта.`, "info");
     }
 
     async function deleteTournament(tourId) {
@@ -2012,7 +2002,7 @@
         showToast("Успешный вход через Google!", "info");
       } catch (err) {
         console.warn("Google login error:", err);
-        showToast("Не удалось войти через Google. Проверьте настройки Auth и домен в Firebase.", "error");
+        showToast("Не удалось войти через Google. Проверьте настройки Auth и umarshov.github.io в Firebase.", "error");
       }
     }
 
@@ -2311,7 +2301,6 @@
       if (revEl) revEl.innerText = String((window.reviews || []).length);
     }
 
-    // Game Modal (starts with NO preset items until admin adds goods)
     function openGameModal(gameId) {
       const game = GAMES.find((g) => g.id === gameId);
       if (!game) return;
@@ -2595,10 +2584,17 @@
       applyAdminPermissionsUI();
       startBannerRotation();
       initSnowCanvas();
+
+      const initialHash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+      if (initialHash) {
+        switchTab(initialHash);
+      } else {
+        syncCleanHash("main");
+      }
     });
   </script>
 
-  <!-- НИЖНЯЯ ПАНЕЛЬ ПОДДЕРЖКИ (имена скрыты, только иконка Telegram и подписи) -->
+  <!-- НИЖНЯЯ ПАНЕЛЬ ПОДДЕРЖКИ -->
   <footer>
     <div class="footer-inner">
       <div style="font-size:0.9rem; color:var(--text-muted);">
