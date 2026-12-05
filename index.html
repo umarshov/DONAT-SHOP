@@ -912,6 +912,11 @@
       filter: brightness(1.08);
     }
 
+    .tg-support-btn.compact {
+      padding: 0.45rem 0.78rem;
+      font-size: 0.82rem;
+    }
+
     @media (max-width: 860px) {
       .header-container { flex-direction: column; }
       .account-layout, .reviews-layout, .tournaments-layout, .admin-grid { grid-template-columns: 1fr; }
@@ -941,6 +946,12 @@
       </nav>
 
       <div class="auth-area">
+        <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer" class="tg-support-btn compact">
+          <i class="fa-brands fa-telegram"></i> Тех поддержка 1
+        </a>
+        <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer" class="tg-support-btn compact">
+          <i class="fa-brands fa-telegram"></i> Тех поддержка 2
+        </a>
         <button class="btn-google" id="login-btn" onclick="loginWithGoogle()">
           <i class="fa-brands fa-google" style="color:#ea4335;"></i> Войти через Google
         </button>
@@ -1110,11 +1121,15 @@
       <div class="section-title"><i class="fa-solid fa-user-shield"></i> Панель Администратора</div>
       <div class="admin-grid">
         <div class="admin-card">
-          <h3><i class="fa-solid fa-layer-group"></i> Категории товаров</h3>
+          <h3><i class="fa-solid fa-layer-group"></i> Категории товаров по игре</h3>
           <form onsubmit="handleAddCategory(event)" style="margin-top:10px;">
             <div class="form-group">
+              <label>Выберите игру</label>
+              <select id="cat-game-select" onchange="onAdminCategoryGameChange()" required></select>
+            </div>
+            <div class="form-group">
               <label>Название новой категории</label>
-              <input type="text" id="cat-name-input" placeholder="Например: Валюта, Пропуска, Аккаунты" required />
+              <input type="text" id="cat-name-input" placeholder="Например: Алмазы / Ваучеры / UC / Прайм" required />
             </div>
             <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> Добавить категорию</button>
           </form>
@@ -1126,7 +1141,7 @@
           <form onsubmit="handleAddProduct(event)" style="margin-top:10px;">
             <div class="form-group">
               <label>Игра</label>
-              <select id="prod-game-select" required></select>
+              <select id="prod-game-select" onchange="onAdminProductGameChange()" required></select>
             </div>
             <div class="form-group">
               <label>Категория</label>
@@ -1134,11 +1149,21 @@
             </div>
             <div class="form-group">
               <label>Название товара</label>
-              <input type="text" id="prod-name-input" placeholder="Например: 60 UC / 100 Алмазов" required />
+              <input type="text" id="prod-name-input" placeholder="Например: 310 Алмазов / Недельный ваучер / 60 UC / Prime" required />
             </div>
             <div class="form-group">
               <label>Цена (TJS / сомони)</label>
               <input type="number" id="prod-price-input" min="0.1" step="any" placeholder="15" required />
+            </div>
+            <div class="form-group">
+              <label>Иконка товара (необязательно)</label>
+              <select id="prod-icon-select">
+                <option value="fa-gem">Алмаз / Кристалл</option>
+                <option value="fa-coins">Валюта / UC / Голда</option>
+                <option value="fa-ticket">Ваучер / Пропуск</option>
+                <option value="fa-crown">Прайм / Премиум</option>
+                <option value="fa-star">Звёзды / Бонус</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Краткое описание (необязательно)</label>
@@ -1500,21 +1525,222 @@
     const SITE_BASE_URL = "https://umarshov.github.io/DONAT-SHOP-TJ/";
 
     const GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10', currency: 'UC' },
-      { id: 'ff', name: 'Free Fire', img: 'https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw', currency: 'Алмазы' },
-      { id: 'tg', name: 'Telegram Stars', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8Ga8uvmXLQectoQsAX_Wcn48j02mGjJy3gN27lGPZQ&s=10', currency: 'Stars' },
-      { id: 'steam', name: 'Пополнение Steam', img: 'https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop', currency: 'TJS' },
-      { id: 'mlbb', name: 'Mobile Legends', img: 'https://cdn-v2.kupikod.com/gold-legacy/mobile-legends/logo.webp', currency: 'Алмазы' },
-      { id: 'so2', name: 'Standoff 2', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Yo9_tgi_HX_8XhWQQov5LBeBnhOZhTIP0d2yE_WXeU-Vttzxnd65r4OS&s=10', currency: 'Голда' },
-      { id: 'coc', name: 'Clash of Clans', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnOoJPcgoZo5WViZf48gxl_JXdM6429UQdni_ggFn1w&s=10', currency: 'Гемы' },
-      { id: 'cr', name: 'Clash Royale', img: 'https://yt3.googleusercontent.com/Pj9SLzbMxgdbgFSA5MgfTZXjnoRtAj5qUGP8ubjf8AEJpy2nzWLR9Ik__iwQa44bPdvNw5jv5A=s900-c-k-c0x00ffffff-no-rj', currency: 'Гемы' },
-      { id: 'roblox', name: 'Roblox', img: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original', currency: 'Робуксы' },
-      { id: 'brawl', name: 'Brawl Stars', img: 'https://i.pinimg.com/originals/12/66/95/1266955ce6253495c7dab2daaa037308.jpg', currency: 'Гемы' },
-      { id: 'genshin', name: 'Genshin Impact', img: 'https://cdn-v2.kupikod.com/gold/main/game-list/genshin.png', currency: 'Кристаллы' }
+      { id: "pubg", name: "PUBG Mobile", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn0xuHKMWYK3qJc9aGOA064A6dqGekQSBEeE8HYcdrY4ONBXhu3evD9fc&s=10", badge: "TJS • UC & Prime" },
+      { id: "ff", name: "Free Fire", img: "https://yt3.googleusercontent.com/WZqzJE7sJIJcGpMLMJeXh8KrDfcUqYnDZCGY5NnoQZUh440Kg3ufo8TGaGmtjI-sifRiNoKBbw", badge: "TJS • Алмазы & Ваучеры" },
+      { id: "tg", name: "Telegram Stars", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8Ga8uvmXLQectoQsAX_Wcn48j02mGjJy3gN27lGPZQ&s=10", badge: "TJS • Stars & Premium" },
+      { id: "steam", name: "Пополнение Сетям", img: "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop", badge: "TJS • Баланс & Коды" },
+      { id: "mlbb", name: "Mobile Legends", img: "https://m.media-amazon.com/images/M/MV5BODhlZDk5Y2EtMGFhOS00MTQ5LTgwNjgtYTI2ZmE1Y2ZjMDE2XkEyXkFqcGc@._V1_.jpg", badge: "TJS • Алмазы & Пропуска" },
+      { id: "so2", name: "Standoff 2", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Yo9_tgi_HX_8XhWQQov5LBeBnhOZhTIP0d2yE_WXeU-Vttzxnd65r4OS&s=10", badge: "TJS • Голда & Пассы" },
+      { id: "coc", name: "Clash of Clans", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnOoJPcgoZo5WViZf48gxl_JXdM6429UQdni_ggFn1w&s=10", badge: "TJS • Гемы & Пропуска" },
+      { id: "cr", name: "Clash Royale", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80", badge: "TJS • Гемы & Pass Royale" },
+      { id: "bs", name: "Brawl Stars", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80", badge: "TJS • Гемы & Brawl Pass" },
+      { id: "genshin", name: "Genshin Impact", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80", badge: "TJS • Кристаллы & Луна" },
+      { id: "roblox", name: "Roblox", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80", badge: "TJS • Robux & Premium" }
     ];
 
-    window.categories = window.categories || [];
-    window.products = window.products || [];
+    const DEFAULT_CATALOG_BY_GAME = {
+      "Free Fire": {
+        categories: [
+          { id: "ff_diamonds", name: "Алмазы" },
+          { id: "ff_vouchers", name: "Ваучеры и Пропуска" }
+        ],
+        products: [
+          { id: "ff_p1", categoryId: "ff_diamonds", name: "100 Алмазов", price: 14, icon: "fa-gem", desc: "Пополнение по Player ID" },
+          { id: "ff_p2", categoryId: "ff_diamonds", name: "310 Алмазов", price: 42, icon: "fa-gem", desc: "Пополнение по Player ID" },
+          { id: "ff_p3", categoryId: "ff_diamonds", name: "520 Алмазов", price: 69, icon: "fa-gem", desc: "Пополнение по Player ID" },
+          { id: "ff_p4", categoryId: "ff_diamonds", name: "1060 Алмазов", price: 138, icon: "fa-gem", desc: "Пополнение по Player ID" },
+          { id: "ff_p5", categoryId: "ff_diamonds", name: "2180 Алмазов", price: 275, icon: "fa-gem", desc: "Пополнение по Player ID" },
+          { id: "ff_p6", categoryId: "ff_vouchers", name: "Недельный ваучер", price: 25, icon: "fa-ticket", desc: "Ежедневные алмазы 7 дней" },
+          { id: "ff_p7", categoryId: "ff_vouchers", name: "Месячный ваучер", price: 98, icon: "fa-ticket", desc: "Ежедневные алмазы 30 дней" },
+          { id: "ff_p8", categoryId: "ff_vouchers", name: "Боевой пропуск (Booyah Pass)", price: 52, icon: "fa-crown", desc: "Активация пропуска сезона" }
+        ]
+      },
+      "PUBG Mobile": {
+        categories: [
+          { id: "pubg_uc", name: "UC" },
+          { id: "pubg_prime", name: "Прайм и Пропуска" }
+        ],
+        products: [
+          { id: "pubg_p1", categoryId: "pubg_uc", name: "60 UC", price: 12, icon: "fa-coins", desc: "Моментально по ID" },
+          { id: "pubg_p2", categoryId: "pubg_uc", name: "180 UC", price: 36, icon: "fa-coins", desc: "Моментально по ID" },
+          { id: "pubg_p3", categoryId: "pubg_uc", name: "325 UC", price: 62, icon: "fa-coins", desc: "Моментально по ID" },
+          { id: "pubg_p4", categoryId: "pubg_uc", name: "660 UC", price: 120, icon: "fa-coins", desc: "Моментально по ID" },
+          { id: "pubg_p5", categoryId: "pubg_uc", name: "1800 UC", price: 310, icon: "fa-coins", desc: "Моментально по ID" },
+          { id: "pubg_p6", categoryId: "pubg_prime", name: "Prime", price: 14, icon: "fa-crown", desc: "Подписка Prime на 1 мес." },
+          { id: "pubg_p7", categoryId: "pubg_prime", name: "Prime Plus", price: 115, icon: "fa-crown", desc: "Подписка Prime Plus + UC" },
+          { id: "pubg_p8", categoryId: "pubg_prime", name: "Royale Pass", price: 85, icon: "fa-ticket", desc: "Сезонный пропуск" }
+        ]
+      },
+      "Telegram Stars": {
+        categories: [
+          { id: "tg_stars", name: "Stars" },
+          { id: "tg_premium", name: "Премиум" }
+        ],
+        products: [
+          { id: "tg_p1", categoryId: "tg_stars", name: "50 Stars", price: 11, icon: "fa-star", desc: "По @username или ID" },
+          { id: "tg_p2", categoryId: "tg_stars", name: "100 Stars", price: 22, icon: "fa-star", desc: "По @username или ID" },
+          { id: "tg_p3", categoryId: "tg_stars", name: "250 Stars", price: 54, icon: "fa-star", desc: "По @username или ID" },
+          { id: "tg_p4", categoryId: "tg_stars", name: "500 Stars", price: 105, icon: "fa-star", desc: "По @username или ID" },
+          { id: "tg_p5", categoryId: "tg_stars", name: "1000 Stars", price: 205, icon: "fa-star", desc: "По @username или ID" },
+          { id: "tg_p6", categoryId: "tg_premium", name: "Telegram Premium 3 мес.", price: 145, icon: "fa-crown", desc: "Активация на аккаунт" },
+          { id: "tg_p7", categoryId: "tg_premium", name: "Telegram Premium 6 мес.", price: 195, icon: "fa-crown", desc: "Активация на аккаунт" },
+          { id: "tg_p8", categoryId: "tg_premium", name: "Telegram Premium 12 мес.", price: 340, icon: "fa-crown", desc: "Активация на аккаунт" }
+        ]
+      },
+      "Пополнение Сетям": {
+        categories: [
+          { id: "steam_topup", name: "Пополнение баланса" },
+          { id: "steam_gifts", name: "Ключи и Подарки" }
+        ],
+        products: [
+          { id: "steam_p1", categoryId: "steam_topup", name: "Пополнение 50 TJS", price: 53, icon: "fa-coins", desc: "По логину аккаунта" },
+          { id: "steam_p2", categoryId: "steam_topup", name: "Пополнение 100 TJS", price: 105, icon: "fa-coins", desc: "По логину аккаунта" },
+          { id: "steam_p3", categoryId: "steam_topup", name: "Пополнение 250 TJS", price: 260, icon: "fa-coins", desc: "По логину аккаунта" },
+          { id: "steam_p4", categoryId: "steam_topup", name: "Пополнение 500 TJS", price: 515, icon: "fa-coins", desc: "По логину аккаунта" },
+          { id: "steam_p5", categoryId: "steam_gifts", name: "Подарочный код Steam", price: 60, icon: "fa-ticket", desc: "Цифровой код активации" }
+        ]
+      },
+      "Mobile Legends": {
+        categories: [
+          { id: "mlbb_diamonds", name: "Алмазы" },
+          { id: "mlbb_passes", name: "Пропуска и Подписки" }
+        ],
+        products: [
+          { id: "mlbb_p1", categoryId: "mlbb_diamonds", name: "86 Алмазов", price: 17, icon: "fa-gem", desc: "По ID и Zone ID" },
+          { id: "mlbb_p2", categoryId: "mlbb_diamonds", name: "172 Алмазов", price: 34, icon: "fa-gem", desc: "По ID и Zone ID" },
+          { id: "mlbb_p3", categoryId: "mlbb_diamonds", name: "257 Алмазов", price: 50, icon: "fa-gem", desc: "По ID и Zone ID" },
+          { id: "mlbb_p4", categoryId: "mlbb_diamonds", name: "514 Алмазов", price: 99, icon: "fa-gem", desc: "По ID и Zone ID" },
+          { id: "mlbb_p5", categoryId: "mlbb_diamonds", name: "1050 Алмазов", price: 198, icon: "fa-gem", desc: "По ID и Zone ID" },
+          { id: "mlbb_p6", categoryId: "mlbb_passes", name: "Сумеречный пропуск", price: 110, icon: "fa-crown", desc: "Twilight Pass" },
+          { id: "mlbb_p7", categoryId: "mlbb_passes", name: "Недельный пропуск алмазов", price: 22, icon: "fa-ticket", desc: "Weekly Diamond Pass" }
+        ]
+      },
+      "Standoff 2": {
+        categories: [
+          { id: "so2_gold", name: "Голда" },
+          { id: "so2_passes", name: "Пассы и Кейсы" }
+        ],
+        products: [
+          { id: "so2_p1", categoryId: "so2_gold", name: "100 Голды", price: 16, icon: "fa-coins", desc: "По ID игрока" },
+          { id: "so2_p2", categoryId: "so2_gold", name: "300 Голды", price: 46, icon: "fa-coins", desc: "По ID игрока" },
+          { id: "so2_p3", categoryId: "so2_gold", name: "500 Голды", price: 75, icon: "fa-coins", desc: "По ID игрока" },
+          { id: "so2_p4", categoryId: "so2_gold", name: "1000 Голды", price: 145, icon: "fa-coins", desc: "По ID игрока" },
+          { id: "so2_p5", categoryId: "so2_gold", name: "3000 Голды", price: 420, icon: "fa-coins", desc: "По ID игрока" },
+          { id: "so2_p6", categoryId: "so2_passes", name: "Battle Pass", price: 95, icon: "fa-ticket", desc: "Боевой пропуск сезона" },
+          { id: "so2_p7", categoryId: "so2_passes", name: "Набор кейсов", price: 55, icon: "fa-star", desc: "Пак игровых кейсов" }
+        ]
+      },
+      "Clash of Clans": {
+        categories: [
+          { id: "coc_gems", name: "Гемы" },
+          { id: "coc_passes", name: "Пропуска" }
+        ],
+        products: [
+          { id: "coc_p1", categoryId: "coc_gems", name: "80 Гемов", price: 14, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "coc_p2", categoryId: "coc_gems", name: "500 Гемов", price: 62, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "coc_p3", categoryId: "coc_gems", name: "1200 Гемов", price: 122, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "coc_p4", categoryId: "coc_gems", name: "2500 Гемов", price: 240, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "coc_p5", categoryId: "coc_passes", name: "Золотой пропуск", price: 82, icon: "fa-crown", desc: "Gold Pass на месяц" }
+        ]
+      },
+      "Clash Royale": {
+        categories: [
+          { id: "cr_gems", name: "Гемы и Золото" },
+          { id: "cr_passes", name: "Пропуска" }
+        ],
+        products: [
+          { id: "cr_p1", categoryId: "cr_gems", name: "80 Гемов", price: 14, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "cr_p2", categoryId: "cr_gems", name: "500 Гемов", price: 62, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "cr_p3", categoryId: "cr_gems", name: "1200 Гемов", price: 122, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "cr_p4", categoryId: "cr_gems", name: "Золотой сундук", price: 48, icon: "fa-coins", desc: "Игровой набор ресурсов" },
+          { id: "cr_p5", categoryId: "cr_passes", name: "Diamond Pass Royale", price: 140, icon: "fa-crown", desc: "Алмазный пропуск сезона" }
+        ]
+      },
+      "Brawl Stars": {
+        categories: [
+          { id: "bs_gems", name: "Гемы" },
+          { id: "bs_passes", name: "Пропуска" }
+        ],
+        products: [
+          { id: "bs_p1", categoryId: "bs_gems", name: "30 Гемов", price: 24, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "bs_p2", categoryId: "bs_gems", name: "80 Гемов", price: 60, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "bs_p3", categoryId: "bs_gems", name: "170 Гемов", price: 118, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "bs_p4", categoryId: "bs_gems", name: "360 Гемов", price: 235, icon: "fa-gem", desc: "По Player Tag" },
+          { id: "bs_p5", categoryId: "bs_passes", name: "Brawl Pass", price: 88, icon: "fa-ticket", desc: "Базовый пропуск" },
+          { id: "bs_p6", categoryId: "bs_passes", name: "Brawl Pass Plus", price: 125, icon: "fa-crown", desc: "Расширенный пропуск" }
+        ]
+      },
+      "Genshin Impact": {
+        categories: [
+          { id: "gi_crystals", name: "Кристаллы Сотворения" },
+          { id: "gi_blessing", name: "Благословение и Пропуска" }
+        ],
+        products: [
+          { id: "gi_p1", categoryId: "gi_crystals", name: "60 Кристаллов", price: 13, icon: "fa-gem", desc: "По UID и серверу" },
+          { id: "gi_p2", categoryId: "gi_crystals", name: "300 Кристаллов", price: 58, icon: "fa-gem", desc: "По UID и серверу" },
+          { id: "gi_p3", categoryId: "gi_crystals", name: "980 Кристаллов", price: 172, icon: "fa-gem", desc: "По UID и серверу" },
+          { id: "gi_p4", categoryId: "gi_crystals", name: "1980 Кристаллов", price: 340, icon: "fa-gem", desc: "По UID и серверу" },
+          { id: "gi_p5", categoryId: "gi_blessing", name: "Благословение полой луны", price: 58, icon: "fa-star", desc: "30 дней по 90 примогемов" },
+          { id: "gi_p6", categoryId: "gi_blessing", name: "Жемчужный гимн", price: 118, icon: "fa-crown", desc: "Боевой пропуск" }
+        ]
+      },
+      "Roblox": {
+        categories: [
+          { id: "rblx_robux", name: "Robux" },
+          { id: "rblx_premium", name: "Премиум" }
+        ],
+        products: [
+          { id: "rblx_p1", categoryId: "rblx_robux", name: "80 Robux", price: 15, icon: "fa-coins", desc: "По никнейму / Gamepass" },
+          { id: "rblx_p2", categoryId: "rblx_robux", name: "400 Robux", price: 65, icon: "fa-coins", desc: "По никнейму / Gamepass" },
+          { id: "rblx_p3", categoryId: "rblx_robux", name: "800 Robux", price: 125, icon: "fa-coins", desc: "По никнейму / Gamepass" },
+          { id: "rblx_p4", categoryId: "rblx_robux", name: "1700 Robux", price: 245, icon: "fa-coins", desc: "По никнейму / Gamepass" },
+          { id: "rblx_p5", categoryId: "rblx_premium", name: "Roblox Premium 450", price: 62, icon: "fa-crown", desc: "Подписка + 450 Robux" }
+        ]
+      }
+    };
+
+    function buildInitialCategories() {
+      const result = [];
+      Object.entries(DEFAULT_CATALOG_BY_GAME).forEach(([gameName, data], gIdx) => {
+        (data.categories || []).forEach((c, cIdx) => {
+          result.push({
+            id: c.id,
+            gameName,
+            name: c.name,
+            isDefault: true,
+            createdAt: gIdx * 100 + cIdx
+          });
+        });
+      });
+      return result;
+    }
+
+    function buildInitialProducts() {
+      const result = [];
+      Object.entries(DEFAULT_CATALOG_BY_GAME).forEach(([gameName, data], gIdx) => {
+        const catMap = new Map((data.categories || []).map((c) => [c.id, c.name]));
+        (data.products || []).forEach((p, pIdx) => {
+          result.push({
+            id: p.id,
+            gameName,
+            categoryId: p.categoryId,
+            categoryName: catMap.get(p.categoryId) || "",
+            name: p.name,
+            price: p.price,
+            icon: p.icon || "fa-gem",
+            desc: p.desc || "",
+            isDefault: true,
+            createdAt: 100000 - (gIdx * 100 + pIdx)
+          });
+        });
+      });
+      return result;
+    }
+
+    window.firestoreCategories = [];
+    window.firestoreProducts = [];
+    window.categories = buildInitialCategories();
+    window.products = buildInitialProducts();
     window.tournaments = window.tournaments || [];
     window.accounts = window.accounts || [];
     window.reviews = window.reviews || [];
@@ -1526,16 +1752,38 @@
 
     let selectedRating = 5;
     let activeModalGame = null;
-    let activeModalCategoryId = null;
+    let activeModalCategoryId = "all";
     let bannerSlideIndex = 0;
 
-    // Clean URL helper for GitHub Pages (strips utm_* and keeps clean /DONAT-SHOP-TJ/ + #section)
-    function syncCleanHash(tabId) {
-      try {
-        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-          const cleanUrl = `${SITE_BASE_URL}#${encodeURIComponent(tabId)}`;
-          window.history.replaceState(null, "", cleanUrl);
+    function mergeCatalogWithFirestore() {
+      const baseCats = buildInitialCategories();
+      const fsCats = Array.isArray(window.firestoreCategories) ? window.firestoreCategories : [];
+      const mergedCats = [...baseCats];
+      fsCats.forEach((fc) => {
+        if (!mergedCats.some((mc) => mc.id === fc.id)) {
+          mergedCats.push(fc);
         }
+      });
+      window.categories = mergedCats;
+
+      const baseProds = buildInitialProducts();
+      const fsProds = Array.isArray(window.firestoreProducts) ? window.firestoreProducts : [];
+      const mergedProds = [...fsProds];
+      baseProds.forEach((bp) => {
+        if (!mergedProds.some((mp) => mp.id === bp.id)) {
+          mergedProds.push(bp);
+        }
+      });
+      window.products = mergedProds;
+    }
+
+    function getCategoriesForGame(gameName) {
+      return (window.categories || []).filter((c) => !c.gameName || c.gameName === gameName);
+    }
+
+    function getProductsForGame(gameName) {
+      return (window.products || []).filter((p) => p.gameName === gameName);
+    }
       } catch (e) {
         // Ignore history restrictions in sandboxed previews
       }
@@ -1641,6 +1889,7 @@
       const accSelect = document.getElementById("acc-game-select");
       const tourSelect = document.getElementById("tour-game");
       const prodGameSelect = document.getElementById("prod-game-select");
+      const catGameSelect = document.getElementById("cat-game-select");
 
       const gameOptions = GAMES.map(
         (g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`
@@ -1649,6 +1898,7 @@
       if (accSelect) accSelect.innerHTML = gameOptions;
       if (tourSelect) tourSelect.innerHTML = gameOptions;
       if (prodGameSelect) prodGameSelect.innerHTML = gameOptions;
+      if (catGameSelect) catGameSelect.innerHTML = gameOptions;
 
       const buildCardHtml = (g) => `
         <div class="game-card" onclick="openGameModal('${escapeHtml(g.id)}')">
@@ -1670,23 +1920,41 @@
       updateStats();
     }
 
-    function populateAdminSelects() {
+    function populateAdminSelects(preferredGameName = null) {
+      const prodGameSelect = document.getElementById("prod-game-select");
       const prodCatSelect = document.getElementById("prod-category-select");
-      if (!prodCatSelect) return;
+      if (!prodGameSelect || !prodCatSelect) return;
 
-      const cats = Array.isArray(window.categories) ? window.categories : [];
-      if (cats.length === 0) {
-        prodCatSelect.innerHTML = `<option value="">Сначала добавьте категорию слева</option>`;
+      const selectedGame = preferredGameName || prodGameSelect.value || (GAMES[0] && GAMES[0].name) || "Free Fire";
+      if (preferredGameName && prodGameSelect.value !== preferredGameName) {
+        prodGameSelect.value = preferredGameName;
+      }
+
+      const gameCats = getCategoriesForGame(selectedGame);
+      if (gameCats.length === 0) {
+        prodCatSelect.innerHTML = `<option value="">Сначала добавьте категорию для этой игры</option>`;
       } else {
-        prodCatSelect.innerHTML = cats
+        prodCatSelect.innerHTML = gameCats
           .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
           .join("");
       }
     }
 
+    function onAdminCategoryGameChange() {
+      renderAdminCategoriesList();
+    }
+
+    function onAdminProductGameChange() {
+      const prodGameSelect = document.getElementById("prod-game-select");
+      populateAdminSelects(prodGameSelect ? prodGameSelect.value : null);
+      renderAdminProductsList();
+    }
+
     function onCategoriesUpdated() {
+      mergeCatalogWithFirestore();
       populateAdminSelects();
       renderAdminCategoriesList();
+      renderAdminProductsList();
       if (activeModalGame) {
         renderModalCategoryTabs();
         renderModalProducts();
@@ -1695,6 +1963,7 @@
     }
 
     function onProductsUpdated() {
+      mergeCatalogWithFirestore();
       renderAdminProductsList();
       if (activeModalGame) {
         renderModalProducts();
@@ -1706,27 +1975,31 @@
       event.preventDefault();
       if (!ensureAdminAccess()) return;
 
+      const catGameSelect = document.getElementById("cat-game-select");
       const input = document.getElementById("cat-name-input");
+      const gameName = catGameSelect ? catGameSelect.value : "Free Fire";
       const name = input ? input.value.trim() : "";
       if (!name) return;
 
-      const catObj = { name, createdAt: Date.now() };
+      const catObj = { gameName, name, isDefault: false, createdAt: Date.now() };
       try {
         if (window.db && window.firestoreTools) {
           await window.firestoreTools.addDoc(
             window.firestoreTools.collection(window.db, "categories"),
             catObj
           );
-          showToast("Категория добавлена!", "info");
+          showToast(`Категория «${name}» добавлена для ${gameName}!`, "info");
         } else {
-          window.categories.push({ id: "cat_" + Date.now(), ...catObj });
+          window.firestoreCategories.push({ id: "cat_" + Date.now(), ...catObj });
           onCategoriesUpdated();
-          showToast("Категория добавлена локально.", "info");
+          showToast(`Категория «${name}» добавлена локально.`, "info");
         }
-        event.target.reset();
+        input.value = "";
+        populateAdminSelects(gameName);
+        renderAdminCategoriesList();
       } catch (err) {
         console.warn("Add category error:", err);
-        window.categories.push({ id: "cat_" + Date.now(), ...catObj });
+        window.firestoreCategories.push({ id: "cat_" + Date.now(), ...catObj });
         onCategoriesUpdated();
         showToast("Категория добавлена локально.", "info");
       }
@@ -1737,12 +2010,10 @@
       try {
         if (window.db && window.firestoreTools && !String(catId).startsWith("cat_")) {
           await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "categories", catId));
-          showToast("Категория удалена.", "info");
-        } else {
-          window.categories = window.categories.filter((c) => c.id !== catId);
-          onCategoriesUpdated();
-          showToast("Категория удалена.", "info");
         }
+        window.firestoreCategories = (window.firestoreCategories || []).filter((c) => c.id !== catId);
+        onCategoriesUpdated();
+        showToast("Категория удалена.", "info");
       } catch (err) {
         console.warn("Delete category error:", err);
         showToast("Не удалось удалить категорию.", "error");
@@ -1752,16 +2023,22 @@
     function renderAdminCategoriesList() {
       const box = document.getElementById("admin-categories-list");
       if (!box) return;
-      const cats = Array.isArray(window.categories) ? window.categories : [];
+      const catGameSelect = document.getElementById("cat-game-select");
+      const selectedGame = catGameSelect ? catGameSelect.value : "Free Fire";
+      const cats = getCategoriesForGame(selectedGame);
+
       if (cats.length === 0) {
-        box.innerHTML = `<div class="admin-list-item">Категорий пока нет</div>`;
+        box.innerHTML = `<div class="admin-list-item">Для игры ${escapeHtml(selectedGame)} категорий пока нет</div>`;
         return;
       }
       box.innerHTML = cats
         .map(
           (c) => `
           <div class="admin-list-item">
-            <span><b>${escapeHtml(c.name)}</b></span>
+            <div>
+              <b>${escapeHtml(c.name)}</b>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(c.gameName || selectedGame)}</div>
+            </div>
             <button class="btn-delete" onclick="deleteCategory('${escapeHtml(c.id)}')" title="Удалить"><i class="fa-solid fa-trash"></i></button>
           </div>
         `
@@ -1777,14 +2054,15 @@
       const categoryId = document.getElementById("prod-category-select").value;
       const name = document.getElementById("prod-name-input").value.trim();
       const price = Number(document.getElementById("prod-price-input").value);
+      const icon = document.getElementById("prod-icon-select").value || "fa-gem";
       const desc = document.getElementById("prod-desc-input").value.trim();
 
       if (!categoryId) {
-        showToast("Сначала выберите или создайте категорию!", "error");
+        showToast("Сначала выберите или создайте категорию для этой игры!", "error");
         return;
       }
       if (!name || !price || price <= 0) {
-        showToast("Укажите название товара и цену в TJS.", "error");
+        showToast("Укажите название товара и цену в TJS (сомони).", "error");
         return;
       }
 
@@ -1795,7 +2073,9 @@
         categoryName: catObj ? catObj.name : "Категория",
         name,
         price,
+        icon,
         desc,
+        isDefault: false,
         createdAt: Date.now()
       };
 
@@ -1805,16 +2085,18 @@
             window.firestoreTools.collection(window.db, "products"),
             prodObj
           );
-          showToast("Товар добавлен в магазин!", "info");
+          showToast(`Товар «${name}» добавлен в ${gameName}!`, "info");
         } else {
-          window.products.unshift({ id: "prod_" + Date.now(), ...prodObj });
+          window.firestoreProducts.unshift({ id: "prod_" + Date.now(), ...prodObj });
           onProductsUpdated();
           showToast("Товар добавлен локально.", "info");
         }
-        event.target.reset();
+        document.getElementById("prod-name-input").value = "";
+        document.getElementById("prod-price-input").value = "";
+        document.getElementById("prod-desc-input").value = "";
       } catch (err) {
         console.warn("Add product error:", err);
-        window.products.unshift({ id: "prod_" + Date.now(), ...prodObj });
+        window.firestoreProducts.unshift({ id: "prod_" + Date.now(), ...prodObj });
         onProductsUpdated();
         showToast("Товар сохранён локально.", "info");
       }
@@ -1825,12 +2107,10 @@
       try {
         if (window.db && window.firestoreTools && !String(prodId).startsWith("prod_")) {
           await window.firestoreTools.deleteDoc(window.firestoreTools.doc(window.db, "products", prodId));
-          showToast("Товар удалён.", "info");
-        } else {
-          window.products = window.products.filter((p) => p.id !== prodId);
-          onProductsUpdated();
-          showToast("Товар удалён.", "info");
         }
+        window.firestoreProducts = (window.firestoreProducts || []).filter((p) => p.id !== prodId);
+        onProductsUpdated();
+        showToast("Товар удалён.", "info");
       } catch (err) {
         console.warn("Delete product error:", err);
         showToast("Не удалось удалить товар.", "error");
@@ -1840,17 +2120,21 @@
     function renderAdminProductsList() {
       const box = document.getElementById("admin-products-list");
       if (!box) return;
-      const prods = Array.isArray(window.products) ? window.products : [];
+      const prodGameSelect = document.getElementById("prod-game-select");
+      const selectedGame = prodGameSelect ? prodGameSelect.value : null;
+      const prods = selectedGame ? getProductsForGame(selectedGame) : (window.products || []);
+
       if (prods.length === 0) {
-        box.innerHTML = `<div class="admin-list-item">Товаров пока нет</div>`;
+        box.innerHTML = `<div class="admin-list-item">Для игры ${escapeHtml(selectedGame || "")} товаров пока нет</div>`;
         return;
       }
       box.innerHTML = prods
+        .slice(0, 25)
         .map(
           (p) => `
           <div class="admin-list-item">
             <div>
-              <b>${escapeHtml(p.name)}</b> <span style="color:var(--green-color);">(${escapeHtml(p.price)} сомони)</span><br/>
+              <b>${escapeHtml(p.name)}</b> <span style="color:var(--green-color);">(${escapeHtml(formatTJS(p.price))})</span><br/>
               <span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(p.gameName)} • ${escapeHtml(p.categoryName || "")}</span>
             </div>
             <button class="btn-delete" onclick="deleteProduct('${escapeHtml(p.id)}')" title="Удалить"><i class="fa-solid fa-trash"></i></button>
@@ -2306,10 +2590,10 @@
       if (!game) return;
 
       activeModalGame = game;
-      const cats = Array.isArray(window.categories) ? window.categories : [];
-      activeModalCategoryId = cats.length > 0 ? cats[0].id : "all";
+      const gameCats = getCategoriesForGame(game.name);
+      activeModalCategoryId = gameCats.length > 0 ? gameCats[0].id : "all";
 
-      document.getElementById("modal-title").innerText = game.name;
+      document.getElementById("modal-title").innerText = `${game.name} — Цены в сомони (TJS)`;
       document.getElementById("modal-banner").style.backgroundImage = `url('${game.img}')`;
       document.getElementById("modal-player-id").value = "";
 
@@ -2320,25 +2604,29 @@
 
     function renderModalCategoryTabs() {
       const tabsEl = document.getElementById("modal-category-tabs");
-      if (!tabsEl) return;
+      if (!tabsEl || !activeModalGame) return;
 
-      const cats = Array.isArray(window.categories) ? window.categories : [];
-      if (cats.length === 0) {
-        tabsEl.innerHTML = `<span style="color:var(--text-muted); font-size:0.9rem;">Категории товаров пока не добавлены администратором.</span>`;
-        activeModalCategoryId = null;
+      const gameCats = getCategoriesForGame(activeModalGame.name);
+      if (gameCats.length === 0) {
+        tabsEl.innerHTML = `<button class="item-tab-btn active" onclick="selectModalCategory('all', this)">Все товары</button>`;
+        activeModalCategoryId = "all";
         return;
       }
 
-      if (!cats.some((c) => c.id === activeModalCategoryId)) {
-        activeModalCategoryId = cats[0].id;
+      const validIds = ["all", ...gameCats.map((c) => c.id)];
+      if (!validIds.includes(activeModalCategoryId)) {
+        activeModalCategoryId = gameCats[0].id;
       }
 
-      tabsEl.innerHTML = cats
-        .map((c) => {
+      const tabsHtml = [
+        ...gameCats.map((c) => {
           const isActive = c.id === activeModalCategoryId ? "active" : "";
           return `<button class="item-tab-btn ${isActive}" onclick="selectModalCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.name)}</button>`;
-        })
-        .join("");
+        }),
+        `<button class="item-tab-btn ${activeModalCategoryId === "all" ? "active" : ""}" onclick="selectModalCategory('all', this)">Все товары</button>`
+      ];
+
+      tabsEl.innerHTML = tabsHtml.join("");
     }
 
     function selectModalCategory(catId, btnEl) {
@@ -2352,18 +2640,17 @@
       const grid = document.getElementById("modal-products-grid");
       if (!grid || !activeModalGame) return;
 
-      const allProds = Array.isArray(window.products) ? window.products : [];
-      const matching = allProds.filter((p) => {
-        const sameGame = p.gameName === activeModalGame.name;
-        if (!activeModalCategoryId) return sameGame;
-        return sameGame && p.categoryId === activeModalCategoryId;
+      const gameProds = getProductsForGame(activeModalGame.name);
+      const matching = gameProds.filter((p) => {
+        if (!activeModalCategoryId || activeModalCategoryId === "all") return true;
+        return p.categoryId === activeModalCategoryId;
       });
 
       if (matching.length === 0) {
         grid.innerHTML = `
           <div class="empty-box">
             <i class="fa-solid fa-box-open" style="font-size:2rem; margin-bottom:10px; display:block;"></i>
-            В этой игре/категории пока нет товаров. Администратор добавит товары в панели управления.
+            В этой категории пока нет товаров. Выберите другую вкладку или добавьте товар в админке.
           </div>
         `;
         return;
@@ -2373,11 +2660,11 @@
         .map(
           (item) => `
           <div class="product-card">
-            <i class="fa-solid fa-gem product-icon"></i>
+            <i class="fa-solid ${escapeHtml(item.icon || "fa-gem")} product-icon"></i>
             <div class="product-name">${escapeHtml(item.name)}</div>
             ${item.desc ? `<div class="product-desc">${escapeHtml(item.desc)}</div>` : ""}
             <div class="product-price">${escapeHtml(formatTJS(item.price))}</div>
-            <button class="btn-buy" onclick="buyProduct('${escapeHtml(item.name)}', '${escapeHtml(item.price)}')">
+            <button class="btn-buy" onclick="buyProduct('${escapeHtml(item.name)}', '${escapeHtml(item.price)}', '${escapeHtml(item.categoryName || "")}')">
               Купить
             </button>
           </div>
@@ -2397,7 +2684,7 @@
       }
     }
 
-    function buyProduct(productName, price) {
+    function buyProduct(productName, price, categoryLabel = "") {
       const playerIdInput = document.getElementById("modal-player-id");
       const playerId = playerIdInput ? playerIdInput.value.trim() : "";
 
@@ -2407,8 +2694,10 @@
         return;
       }
 
+      const gameTitle = activeModalGame ? activeModalGame.name : "Игра";
+      const catText = categoryLabel ? ` (${categoryLabel})` : "";
       showToast(
-        `Заказ оформлен: ${productName} (${formatTJS(price)}) для ID «${playerId}» в ${activeModalGame ? activeModalGame.name : "игре"}!`,
+        `Заказ оформлен: ${gameTitle}${catText} — ${productName} за ${formatTJS(price)} для ID «${playerId}»!`,
         "info"
       );
     }
@@ -2572,6 +2861,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      mergeCatalogWithFirestore();
       renderGames();
       populateAdminSelects();
       renderAdminCategoriesList();
