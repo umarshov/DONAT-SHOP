@@ -1768,8 +1768,9 @@
     }
 
     function isAdminSession() {
-  return window.__FIREBASE_IS_ADMIN__ === true;
-}
+      const email = (state.googleUser && state.googleUser.email || '').trim().toLowerCase();
+      return email === ADMIN_GOOGLE_EMAIL;
+    }
 
     function syncAdminUiVisibility() {
       const adminOk = isAdminSession();
@@ -1832,80 +1833,33 @@
       hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
     }
 
-    async function submitSitePayment(e) {
-  e.preventDefault();
+    function submitSitePayment(e) {
+      e.preventDefault();
+      if (!pendingOrderItem) return;
+      const targetId = document.getElementById('pay-target-id').value.trim();
+      const method = document.getElementById('pay-method').value;
+      const phone = document.getElementById('pay-phone').value.trim();
+      if (!targetId || !phone) return;
 
-  if (!pendingOrderItem) return;
+      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
+      const buyerEmail = (state.googleUser && state.googleUser.email) || '';
+      const buyerName = (state.googleUser && state.googleUser.fullName) || 'Покупатель';
 
-  if (!window.__FIREBASE_UID__) {
-    alert('Сначала войдите через Google.');
-    openGoogleModal();
-    return;
-  }
+      const newOrder = {
+        id: 'ord_' + Date.now(),
+        receiptCode,
+        kindLabel: pendingOrderItem.kindLabel,
+        title: pendingOrderItem.title,
+        price: pendingOrderItem.price,
+        targetId,
+        method,
+        phone,
+        buyerEmail,
+        buyerName,
+        status: 'Оплачено',
+        createdAt: new Date().toLocaleString('ru-RU')
+      };
 
-  const targetId = document.getElementById('pay-target-id').value.trim();
-  const method = document.getElementById('pay-method').value;
-  const phone = document.getElementById('pay-phone').value.trim();
-
-  if (!targetId || !phone) {
-    alert('Заполните все поля.');
-    return;
-  }
-
-  const receiptCode = 'TJ-' + Math.floor(100000 + Math.random() * 900000);
-
-  const newOrder = {
-    id: 'ord_' + Date.now(),
-    receiptCode,
-    kindLabel: pendingOrderItem.kindLabel,
-    title: pendingOrderItem.title,
-    price: pendingOrderItem.price,
-    targetId,
-    method,
-    phone,
-    buyerEmail: state.googleUser?.email || '',
-    buyerName: state.googleUser?.fullName || 'Покупатель',
-    status: 'Ожидает подтверждения',
-    createdAt: new Date().toLocaleString('ru-RU')
-  };
-
-  state.orders.unshift(newOrder);
-  saveLocalState();
-  updateOrderCounters();
-  renderOrdersList();
-
-  document.getElementById('pay-form').style.display = 'none';
-
-  const recBox = document.getElementById('pay-receipt-box');
-  recBox.style.display = 'block';
-
-  recBox.innerHTML = `
-    <div class="pay-summary-box">
-      <div style="font-weight:900;color:#facc15;">
-        ✓ Заявка создана
-      </div>
-      <div style="margin-top:7px;">
-        Номер: <strong>${escapeHtml(receiptCode)}</strong>
-      </div>
-      <div>Товар: ${escapeHtml(newOrder.title)}</div>
-      <div>Цена: ${escapeHtml(newOrder.price)}</div>
-      <div>ID / Контакт: ${escapeHtml(targetId)}</div>
-      <div>Способ оплаты: ${escapeHtml(method)}</div>
-      <div style="color:#facc15;margin-top:8px;">
-        Статус: Ожидает подтверждения
-      </div>
-      <p style="font-size:0.8rem;margin-top:9px;">
-        Оплата автоматически не проводится. Свяжитесь с поддержкой
-        для получения реквизитов и подтверждения платежа.
-      </p>
-      <button type="button" class="btn-red"
-        style="width:100%;margin-top:10px;"
-        onclick="closeCheckoutModal();switchTopSection('ORDERS')">
-        Мои заявки
-      </button>
-    </div>
-  `;
-}
       state.orders.unshift(newOrder);
       saveState();
       updateOrderCounters();
