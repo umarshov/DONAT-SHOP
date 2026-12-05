@@ -88,9 +88,10 @@
     }
 
     .header-inner {
-      max-width: 1440px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto;
-      padding: 0.55rem 1.15rem;
+      padding: 0.55rem 0.65rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -196,12 +197,13 @@
     }
 
     .main-shell {
-      max-width: 1440px;
-      margin: 1.15rem auto 2.2rem;
-      padding: 0 1.15rem;
+      width: 100%;
+      max-width: none;
+      margin: 0.85rem auto 2.2rem;
+      padding: 0 0.55rem;
       display: grid;
-      grid-template-columns: 235px 1fr 265px;
-      gap: 1.15rem;
+      grid-template-columns: 205px minmax(0, 1fr) 225px;
+      gap: 0.8rem;
       align-items: start;
       position: relative;
       z-index: 2;
@@ -210,41 +212,41 @@
     .side-panel {
       background: var(--bg-panel);
       border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 0.9rem;
+      border-radius: 14px;
+      padding: 0.75rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.75rem;
     }
 
     .panel-heading {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
       color: #ffffff;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid rgba(248, 113, 113, 0.2);
     }
 
     .cat-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .cat-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.48rem 0.62rem;
-      border-radius: 9px;
+      padding: 0.42rem 0.52rem;
+      border-radius: 8px;
       background: rgba(18, 8, 12, 0.78);
       border: 1px solid transparent;
       cursor: pointer;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 600;
       transition: 0.18s;
     }
@@ -259,20 +261,21 @@
     .cat-item-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
     }
 
     .cat-icon-badge {
-      width: 25px;
-      height: 25px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       background: rgba(239, 68, 68, 0.18);
       border: 1px solid rgba(248, 113, 113, 0.35);
       color: #fde047;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -280,8 +283,8 @@
     .promo-box {
       background: linear-gradient(145deg, rgba(127, 29, 29, 0.45), rgba(24, 10, 15, 0.95));
       border: 1px solid rgba(248, 113, 113, 0.45);
-      border-radius: 13px;
-      padding: 0.85rem;
+      border-radius: 12px;
+      padding: 0.75rem;
       text-align: center;
     }
 
@@ -337,22 +340,25 @@
     .center-col {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
+      width: 100%;
+      min-width: 0;
     }
 
     .ad-carousel-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
       background: #14070d;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      width: 100%;
     }
 
     .ad-media-stage {
       position: relative;
       width: 100%;
-      height: 295px;
+      height: 330px;
       background: #1a0910;
       overflow: hidden;
     }
@@ -374,7 +380,7 @@
     }
 
     .ad-bottom-bar {
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 0.95rem;
       background: rgba(16, 7, 12, 0.95);
       border-top: 1px solid rgba(248, 113, 113, 0.25);
       display: flex;
@@ -421,8 +427,9 @@
       background: var(--bg-panel);
       border: 1px solid var(--red-border);
       border-radius: 16px;
-      padding: 1.05rem;
+      padding: 1rem;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      width: 100%;
     }
 
     .section-top {
@@ -455,8 +462,8 @@
 
     .games-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.85rem;
     }
 
     .game-tile {
@@ -479,7 +486,7 @@
 
     .game-tile img.game-cover {
       width: 100%;
-      height: 112px;
+      height: 116px;
       object-fit: cover;
       display: block;
       background: #1c0c12;
@@ -582,14 +589,14 @@
       background: rgba(18, 8, 12, 0.72);
       border: 1px solid transparent;
       color: var(--text-main);
-      padding: 0.48rem 0.65rem;
+      padding: 0.44rem 0.56rem;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: 0.18s;
     }
 
@@ -616,7 +623,7 @@
       background: linear-gradient(145deg, rgba(14, 116, 144, 0.28), rgba(18, 8, 13, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 13px;
-      padding: 0.85rem;
+      padding: 0.75rem;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -626,7 +633,6 @@
     .sub-view { display: none; }
     .sub-view.active { display: block; }
 
-    /* ПОЛНОЦЕННАЯ СТРАНИЦА ИГРЫ С КАТЕГОРИЯМИ И ТОВАРАМИ */
     .game-page-header {
       display: flex;
       align-items: center;
@@ -833,9 +839,10 @@
     }
 
     footer {
-      max-width: 1440px;
-      margin: 0 auto 1.5rem;
-      padding: 0.85rem 1.25rem;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto 1.2rem;
+      padding: 0.8rem 1rem;
       background: var(--bg-panel);
       border: 1px solid var(--red-border);
       border-radius: 14px;
@@ -851,7 +858,7 @@
     }
 
     @media (max-width: 1120px) {
-      .main-shell { grid-template-columns: 1fr; }
+      .main-shell { grid-template-columns: 1fr; padding: 0 0.75rem; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 220px; }
@@ -937,7 +944,7 @@
           </div>
         </section>
 
-        <section class="section-box" id="catalog-section" style="margin-top:1.1rem;">
+        <section class="section-box" id="catalog-section" style="margin-top:1rem;">
           <div class="section-top">
             <div class="section-heading"><span class="ico" id="pop-ico"></span> Популярные игры</div>
             <input type="text" id="game-search" class="search-inline" placeholder="Поиск игры..." oninput="renderGamesGrid()">
@@ -945,7 +952,7 @@
           <div class="games-strip" id="games-grid"></div>
         </section>
 
-        <section class="perks-row" style="margin-top:1.1rem;">
+        <section class="perks-row" style="margin-top:1rem;">
           <div class="perk-card">
             <div class="perk-icon">⚡</div>
             <div>
@@ -1310,7 +1317,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v7';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v8';
 
     const DEFAULT_ADS = [
       {
