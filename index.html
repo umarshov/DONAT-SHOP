@@ -1143,7 +1143,29 @@
     <div>Оплата: Alif Mobi · Dushanbe City · DC Next</div>
   </footer>
 
+  <!-- Firebase SDK + конфигурация donat-shop-tj -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
+      authDomain: "donat-shop-tj.firebaseapp.com",
+      projectId: "donat-shop-tj",
+      storageBucket: "donat-shop-tj.firebasestorage.app",
+      messagingSenderId: "384015757551",
+      appId: "1:384015757551:web:4f4701dd9d4b0c33842b1a",
+      measurementId: "G-0JXGSMXLPK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch {}
+    window.__FIREBASE_APP__ = app;
+  </script>
+
   <script>
+    const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
+
     const SVG_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M5 18l-2-9 5.5 3.5L12 6l3.5 6.5L21 9l-2 9H5zm0 2h14v1.5H5V20z"/></svg>',
       home: '<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>',
@@ -1173,11 +1195,10 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_full_v3';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v1';
     const DEFAULT_BANNER_PHOTO = 'file:///C:/Users/akhme/Pictures/8a1c7b71-5b31-4ba3-baa7-20d2bb3e42be.png';
     const FALLBACK_BANNER_PHOTO = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80';
 
-    // Скрытые контакты поддержки Telegram (не выводятся открытым текстом в разметке)
     const _TG_SUPPORT = [
       atob('cHJvdG9jb2xfeDc='),
       atob('Q2hlbF9vdmVrXzAx')
@@ -1205,34 +1226,82 @@
       { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=75', subcats: ['Все', 'Кристаллы', 'Луна'], items: [] }
     ];
 
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (raw && Array.isArray(raw.games)) return raw;
-      } catch {}
+    function normalizeState(raw) {
       return {
-        games: DEFAULT_GAMES.map(g => ({ ...g, items: [] })),
-        banner: {
+        games: Array.isArray(raw && raw.games) ? raw.games.map(g => ({
+          ...g,
+          subcats: Array.isArray(g.subcats) ? g.subcats : ['Все'],
+          items: Array.isArray(g.items) ? g.items : []
+        })) : DEFAULT_GAMES.map(g => ({ ...g, items: [] })),
+        banner: (raw && raw.banner) ? raw.banner : {
           tag: 'Free Fire & PUBG Mobile',
           title: 'DONAT SHOP TJ',
           desc: 'Выберите игру в каталоге, откройте категории товаров и оформите заказ через поддержку.',
           img: DEFAULT_BANNER_PHOTO
         },
-        reviews: [],
-        accounts: [],
-        donators: [],
-        googleUser: null,
-        googleClientId: ''
+        reviews: Array.isArray(raw && raw.reviews) ? raw.reviews : [],
+        accounts: Array.isArray(raw && raw.accounts) ? raw.accounts : [],
+        donators: Array.isArray(raw && raw.donators) ? raw.donators : [],
+        googleUser: (raw && raw.googleUser) || null,
+        googleClientId: (raw && raw.googleClientId) || ''
       };
     }
 
-    function saveState() {
+    function loadLocalState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw) return normalizeState(raw);
+      } catch {}
+      return normalizeState(null);
+    }
+
+    function saveLocalState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {}
     }
 
-    let state = loadState();
+    async function syncToFirebase() {
+      const payload = {
+        games: state.games,
+        banner: state.banner,
+        reviews: state.reviews,
+        accounts: state.accounts,
+        donators: state.donators
+      };
+      try {
+        await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+    }
+
+    async function loadFromFirebase() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.games)) {
+          state = normalizeState({
+            ...state,
+            ...remote,
+            googleUser: state.googleUser,
+            googleClientId: state.googleClientId
+          });
+          saveLocalState();
+          renderAll();
+        }
+      } catch {}
+    }
+
+    function saveState() {
+      saveLocalState();
+      syncToFirebase();
+    }
+
+    let state = loadLocalState();
     let selectedGameId = 'ALL';
     let currentModalGame = null;
     let currentSubcat = 'Все';
@@ -1538,7 +1607,7 @@
       const picture = data.picture || '';
       const isAdmin = email.toLowerCase().includes('admin');
       state.googleUser = { fullName, email, picture, isAdmin };
-      saveState();
+      saveLocalState();
       updateGoogleLabel();
       renderAccountsList();
       closeGoogleModal();
@@ -1549,7 +1618,7 @@
       const clientId = (document.getElementById('g-client-id').value || state.googleClientId || '').trim();
       if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
         state.googleClientId = clientId;
-        saveState();
+        saveLocalState();
         container.innerHTML = '';
         window.google.accounts.id.initialize({
           client_id: clientId,
@@ -1587,7 +1656,7 @@
               const picture = profile.picture || '';
               const isAdmin = email.toLowerCase().includes('admin');
               state.googleUser = { fullName, email, picture, isAdmin };
-              saveState();
+              saveLocalState();
               updateGoogleLabel();
               renderAccountsList();
               closeGoogleModal();
@@ -1605,7 +1674,7 @@
           picture: '',
           isAdmin: false
         };
-        saveState();
+        saveLocalState();
       }
       updateGoogleLabel();
       renderAccountsList();
@@ -1614,7 +1683,7 @@
 
     function logoutGoogleProfile() {
       state.googleUser = null;
-      saveState();
+      saveLocalState();
       updateGoogleLabel();
       renderAccountsList();
       closeGoogleModal();
@@ -1792,16 +1861,21 @@
       }
     }
 
+    function renderAll() {
+      updateGoogleLabel();
+      applyBanner();
+      renderLeftCategories();
+      renderGamesGrid();
+      populateAccountGameSelect();
+      renderAccountsList();
+      renderReviewsList();
+      renderDonatorsList();
+    }
+
     mountStaticIcons();
     initSnow();
-    updateGoogleLabel();
-    applyBanner();
-    renderLeftCategories();
-    renderGamesGrid();
-    populateAccountGameSelect();
-    renderAccountsList();
-    renderReviewsList();
-    renderDonatorsList();
+    renderAll();
+    loadFromFirebase();
   </script>
 </body>
 </html>
