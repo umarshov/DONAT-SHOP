@@ -3358,6 +3358,77 @@
     startAdAutoPlay();
     loadFromFirebase();
     setInterval(loadFromFirebase, 6000);
+  // ... здесь остаётся весь твой старый код внутри <script> ...
+
+    if (typeof state === 'object' && state && !state.selectedTopupMethod) {
+      state.selectedTopupMethod = 'Душанбе Сити';
+    }
+
+    function selectTopupPreset(val) {
+      const input = document.getElementById('topup-amount-input');
+      if (input) input.value = String(val);
+      syncTopupPresets();
+    }
+
+    function syncTopupPresets() {
+      const input = document.getElementById('topup-amount-input');
+      const raw = parseFloat(input?.value || '0');
+      document.querySelectorAll('.topup-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) === raw);
+      });
+      updateTopupButtonLabel();
+    }
+
+    function selectTopupMethod(el) {
+      document.querySelectorAll('.topup-method-tile[data-method]').forEach(tile => {
+        tile.classList.remove('active');
+      });
+      el.classList.add('active');
+      if (typeof state === 'object' && state) {
+        state.selectedTopupMethod = el.dataset.method || 'Душанбе Сити';
+      }
+      updateTopupButtonLabel();
+    }
+
+    function toggleExtraBanks() {
+      const box = document.getElementById('topup-extra-banks');
+      const arrow = document.getElementById('extra-banks-arrow');
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      if (arrow) arrow.textContent = isOpen ? '⌄' : '›';
+    }
+
+    function togglePromoBox() {
+      document.getElementById('topup-promo-box')?.classList.toggle('open');
+    }
+
+    function updateTopupButtonLabel() {
+      const raw = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
+      const safeVal = Number.isNaN(raw) || raw <= 0 ? 0 : raw;
+      const method = (typeof state === 'object' && state && state.selectedTopupMethod) || 'Душанбе Сити';
+      const btn = document.getElementById('topup-submit-btn');
+      const legalAmt = document.getElementById('topup-legal-amount');
+      if (btn) {
+        btn.textContent = `Пополнить на ${safeVal} смн. через ${method}`;
+      }
+      if (legalAmt) {
+        legalAmt.textContent = safeVal.toFixed(2).replace('.', ',');
+      }
+    }
+
+    function submitTopupCard(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
+      if (Number.isNaN(amount) || amount < 2 || amount > 5000) return;
+      if (typeof state === 'object' && state) {
+        state.walletTjs = (Number(state.walletTjs) || 0) + amount;
+      }
+      if (typeof saveState === 'function') saveState();
+      if (typeof updateWalletUI === 'function') updateWalletUI();
+      updateTopupButtonLabel();
+    }
+
+    syncTopupPresets();
   </script>
 </body>
 </html>
