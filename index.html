@@ -173,6 +173,28 @@
       flex-wrap: wrap;
     }
 
+    .wallet-top-btn {
+      background: rgba(34, 14, 21, 0.92);
+      border: 1px solid var(--red-border);
+      border-radius: 9px;
+      padding: 0.34rem 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      transition: 0.18s;
+    }
+
+    .wallet-top-btn:hover,
+    .wallet-top-btn.active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: #fca5a5;
+      box-shadow: 0 0 12px var(--red-glow);
+    }
+
     .google-chip {
       background: rgba(34, 14, 21, 0.92);
       border: 1px solid var(--red-border);
@@ -320,26 +342,6 @@
       font-size: 0.7rem;
       font-weight: 800;
       flex-shrink: 0;
-    }
-
-    .promo-box {
-      background: linear-gradient(145deg, rgba(127, 29, 29, 0.45), rgba(24, 10, 15, 0.95));
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      border-radius: 12px;
-      padding: 0.75rem;
-      text-align: center;
-    }
-
-    .promo-big {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #fde047;
-    }
-
-    .promo-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin: 4px 0 9px;
     }
 
     .btn-red {
@@ -838,6 +840,25 @@
       color: #ffffff;
     }
 
+    .wallet-hero-card {
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.35), rgba(20, 9, 14, 0.96));
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .wallet-balance-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
     .cards-grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1152,6 +1173,9 @@
       </nav>
 
       <div class="header-right">
+        <button type="button" class="wallet-top-btn" id="hdr-wallet-btn" onclick="switchTopSection('WALLET')">
+          💳 Пополнение (<span id="hdr-wallet-balance">0 TJS</span>)
+        </button>
         <button type="button" class="google-chip" onclick="openGoogleModal()">
           <img id="google-avatar-img" class="google-avatar-img" src="" alt="" style="display:none;">
           <span class="ico" id="google-ico"></span>
@@ -1173,15 +1197,6 @@
           <button type="button" class="burger-cat-btn" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="false" aria-label="Показать категории" title="Категории">☰</button>
         </div>
         <div class="cat-list" id="left-category-list"></div>
-      </div>
-
-      <div class="promo-box">
-        <div style="font-size:0.82rem; font-weight:700;">Бонус</div>
-        <div class="promo-big">+15%</div>
-        <div class="promo-sub">при первом пополнении!</div>
-        <button type="button" class="btn-red" style="width:100%;" onclick="switchTopSection('MAIN'); scrollToCatalog()">
-          💎 Получить бонус
-        </button>
       </div>
     </aside>
 
@@ -1234,6 +1249,61 @@
               <div class="perk-desc">Обновления каталога</div>
             </div>
           </div>
+        </section>
+      </div>
+
+      <!-- СТРАНИЦА ПОПОЛНЕНИЯ КОШЕЛЬКА И КАРТ -->
+      <div class="sub-view" id="view-WALLET">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">💳 Пополнение баланса и карты</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+
+          <div class="wallet-hero-card">
+            <div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">Баланс кошелька на сайте</div>
+              <div class="wallet-balance-val" id="wallet-balance-display">0 TJS</div>
+            </div>
+            <button type="button" class="btn-red" onclick="switchTopSection('MAIN'); scrollToCatalog()">
+              Купить товар за баланс →
+            </button>
+          </div>
+
+          <form onsubmit="topUpWalletBalance(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Пополнить баланс картой / кошельком</div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Способ оплаты / карта</label>
+                <select id="wallet-method-select" class="input-dark">
+                  <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
+                  <option value="Душанбе Сити">Душанбе Сити</option>
+                  <option value="Алиф Моби">Алиф Моби</option>
+                  <option value="Эсхата">Эсхата</option>
+                  <option value="Амонатбонк">Амонатбонк</option>
+                </select>
+              </div>
+              <div>
+                <label class="label-dark">Сумма пополнения (TJS)</label>
+                <input type="number" id="wallet-amount-input" class="input-dark" min="1" step="0.5" placeholder="Например: 50" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Номер карты / кошелька</label>
+                <input type="text" id="wallet-card-input" class="input-dark" placeholder="4100 •••• •••• 1234 или номер кошелька" required>
+              </div>
+              <div>
+                <label class="label-dark">Название / метка карты</label>
+                <input type="text" id="wallet-card-label" class="input-dark" placeholder="Например: Основная карта">
+              </div>
+            </div>
+            <button type="submit" class="btn-green">+ Пополнить баланс</button>
+          </form>
+
+          <div class="cat-group-title" style="margin-top:0.6rem;">Сохранённые карты и история пополнений</div>
+          <div class="cards-grid-2" id="wallet-cards-list"></div>
+          <div class="cards-grid-2" id="wallet-tx-list"></div>
         </section>
       </div>
 
@@ -1292,6 +1362,9 @@
               </div>
               <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Банковская карта VISA / MasterCard" onclick="chooseBankMethod('Банковская карта VISA / MasterCard')">
                 <span class="pay-badge pay-badge-card">💳</span> Банковская карта VISA / MasterCard
+              </button>
+              <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">
+                💰 Баланс кошелька (<span id="dock-wallet-bal">0 TJS</span>)
               </button>
 
               <button type="button" class="btn-green" style="width:100%; padding:0.6rem;" onclick="paySelectedGameOrder()">
@@ -1455,6 +1528,9 @@
           <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
             🛍 Каталог игр
           </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
+            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
+          </button>
           <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
             🎮 Аккаунты игроков
           </button>
@@ -1527,6 +1603,7 @@
               <option value="Эсхата">Эсхата</option>
               <option value="Амонатбонк">Амонатбонк</option>
               <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
+              <option value="Баланс кошелька">Баланс кошелька</option>
             </select>
           </div>
           <div>
@@ -1757,7 +1834,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v18';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v19';
 
     const DEFAULT_ADS = [
       {
@@ -1824,6 +1901,15 @@
       });
     }
 
+    function normalizeWallet(rawWallet) {
+      const w = (rawWallet && typeof rawWallet === 'object') ? rawWallet : {};
+      return {
+        balance: Math.max(0, Number(w.balance) || 0),
+        cards: asArray(w.cards),
+        transactions: asArray(w.transactions)
+      };
+    }
+
     function normalizeState(raw) {
       const adsList = asArray(raw && raw.ads).length
         ? asArray(raw && raw.ads).slice(0, MAX_ADS)
@@ -1850,6 +1936,7 @@
         donators: asArray(raw && raw.donators),
         tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
+        wallet: normalizeWallet(raw && raw.wallet),
         googleUser: (raw && raw.googleUser) || null
       };
     }
@@ -1906,6 +1993,7 @@
       state = normalizeState({
         ...state,
         ...remote,
+        wallet: state.wallet,
         googleUser: state.googleUser
       });
       if (currentGamePageId) {
@@ -1945,6 +2033,117 @@
     let selectedGameItemIdx = null;
     let selectedBankMethod = 'Душанбе Сити';
     let pendingOrderItem = null;
+
+    function formatTjs(num) {
+      const val = Math.round((Number(num) || 0) * 100) / 100;
+      return `${val} TJS`;
+    }
+
+    function parsePriceNumber(priceStr) {
+      const m = String(priceStr || '').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function updateWalletDisplays() {
+      const balStr = formatTjs(state.wallet.balance);
+      const hdrBal = document.getElementById('hdr-wallet-balance');
+      const sideBal = document.getElementById('side-wallet-badge');
+      const bigBal = document.getElementById('wallet-balance-display');
+      const dockBal = document.getElementById('dock-wallet-bal');
+      if (hdrBal) hdrBal.textContent = balStr;
+      if (sideBal) sideBal.textContent = balStr;
+      if (bigBal) bigBal.textContent = balStr;
+      if (dockBal) dockBal.textContent = balStr;
+    }
+
+    function maskCardNumber(raw) {
+      const clean = String(raw || '').trim();
+      const digits = clean.replace(/\D/g, '');
+      if (digits.length >= 8) {
+        return `•••• ${digits.slice(-4)}`;
+      }
+      return clean;
+    }
+
+    function topUpWalletBalance(e) {
+      e.preventDefault();
+      const method = document.getElementById('wallet-method-select').value;
+      const amount = Number(document.getElementById('wallet-amount-input').value);
+      const cardRaw = document.getElementById('wallet-card-input').value.trim();
+      const label = document.getElementById('wallet-card-label').value.trim();
+      if (!amount || amount <= 0 || !cardRaw) return;
+
+      const masked = maskCardNumber(cardRaw);
+      const cardTitle = label || `${method} (${masked})`;
+
+      const existsCard = state.wallet.cards.some(c => c && c.method === method && c.masked === masked);
+      if (!existsCard) {
+        state.wallet.cards.unshift({
+          id: 'crd_' + Date.now(),
+          method,
+          masked,
+          label: cardTitle
+        });
+      }
+
+      state.wallet.balance = Math.round((state.wallet.balance + amount) * 100) / 100;
+      state.wallet.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type: 'Пополнение',
+        method: cardTitle,
+        amountStr: `+${formatTjs(amount)}`,
+        createdAt: new Date().toLocaleString('ru-RU')
+      });
+
+      saveLocalState();
+      updateWalletDisplays();
+      renderWalletPage();
+      e.target.reset();
+    }
+
+    function removeWalletCard(cardId) {
+      state.wallet.cards = state.wallet.cards.filter(c => c && c.id !== cardId);
+      saveLocalState();
+      renderWalletPage();
+    }
+
+    function renderWalletPage() {
+      updateWalletDisplays();
+      const cardsBox = document.getElementById('wallet-cards-list');
+      const txBox = document.getElementById('wallet-tx-list');
+      if (!cardsBox || !txBox) return;
+
+      const cards = asArray(state.wallet.cards);
+      if (!cards.length) {
+        cardsBox.innerHTML = '<div class="empty-msg">Добавленных карт пока нет.</div>';
+      } else {
+        cardsBox.innerHTML = cards.map(c => `
+          <div class="market-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:900; color:#fde047;">💳 ${escapeHtml(c.label || c.method)}</span>
+              <button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="removeWalletCard('${escapeHtml(c.id)}')">&times;</button>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(c.method)} · ${escapeHtml(c.masked)}</div>
+          </div>
+        `).join('');
+      }
+
+      const txs = asArray(state.wallet.transactions);
+      if (!txs.length) {
+        txBox.innerHTML = '<div class="empty-msg">Операций по кошельку пока нет.</div>';
+      } else {
+        txBox.innerHTML = txs.map(tx => `
+          <div class="market-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:800;">${escapeHtml(tx.type)}</span>
+              <span class="item-price">${escapeHtml(tx.amountStr)}</span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(tx.method)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(tx.createdAt)}</div>
+          </div>
+        `).join('');
+      }
+    }
 
     function toggleCategoriesDrawer() {
       categoriesOpen = !categoriesOpen;
@@ -1990,6 +2189,8 @@
       document.querySelectorAll('#top-nav .nav-pill').forEach(b => {
         b.classList.toggle('active', b.dataset.sec === sec);
       });
+      const wBtn = document.getElementById('hdr-wallet-btn');
+      if (wBtn) wBtn.classList.toggle('active', sec === 'WALLET');
       document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + sec) || document.getElementById('view-MAIN');
       target.classList.add('active');
@@ -1998,6 +2199,7 @@
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
       if (sec === 'TOURNAMENTS') renderTournamentsList();
+      if (sec === 'WALLET') renderWalletPage();
       if (sec === 'ORDERS') renderOrdersList();
     }
 
@@ -2088,7 +2290,11 @@
     function updatePaymentDetails() {
       const method = document.getElementById('pay-method').value;
       const hint = document.getElementById('pay-method-hint');
-      hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
+      if (method === 'Баланс кошелька') {
+        hint.textContent = `Оплата с баланса кошелька (доступно: ${formatTjs(state.wallet.balance)}).`;
+      } else {
+        hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
+      }
     }
 
     function submitSitePayment(e) {
@@ -2098,6 +2304,26 @@
       const method = document.getElementById('pay-method').value;
       const phone = document.getElementById('pay-phone').value.trim();
       if (!targetId || !phone) return;
+
+      const hint = document.getElementById('pay-method-hint');
+      const amountNum = parsePriceNumber(pendingOrderItem.price);
+
+      if (method === 'Баланс кошелька') {
+        if (amountNum > state.wallet.balance) {
+          if (hint) {
+            hint.textContent = `Недостаточно средств на балансе (${formatTjs(state.wallet.balance)}). Пополните баланс в разделе «Пополнение».`;
+          }
+          return;
+        }
+        state.wallet.balance = Math.round((state.wallet.balance - amountNum) * 100) / 100;
+        state.wallet.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: 'Оплата заказа',
+          method: pendingOrderItem.title,
+          amountStr: `-${formatTjs(amountNum)}`,
+          createdAt: new Date().toLocaleString('ru-RU')
+        });
+      }
 
       const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
       const buyerEmail = (state.googleUser && state.googleUser.email) || '';
@@ -2130,6 +2356,7 @@
       state.orders.unshift(newOrder);
       saveState();
       updateOrderCounters();
+      renderWalletPage();
       renderOrdersList();
       renderTournamentsList();
 
@@ -2229,6 +2456,7 @@
         priceEl.textContent = '0 TJS';
       }
       syncPlayerIdToOrder();
+      updateWalletDisplays();
     }
 
     function paySelectedGameOrder() {
@@ -2979,6 +3207,7 @@
 
     function renderAll() {
       updateGoogleLabel();
+      updateWalletDisplays();
       syncAdminUiVisibility();
       renderAdCarousel();
       renderAdminAdsList();
@@ -2990,6 +3219,7 @@
       renderReviewsList();
       renderDonatorsList();
       renderTournamentsList();
+      renderWalletPage();
       renderOrdersList();
     }
 
