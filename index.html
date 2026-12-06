@@ -365,7 +365,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--red-border);
-      background: #14070d;
+      background: #0d0509;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       width: 100%;
     }
@@ -373,12 +373,21 @@
     .ad-media-stage {
       position: relative;
       width: 100%;
-      height: 330px;
-      background: #1a0910;
+      height: 430px;
+      background: #0d0509;
       overflow: hidden;
     }
 
-    .ad-media-stage img,
+    .ad-media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      border: 0;
+      display: block;
+      animation: adFadeIn 0.45s ease;
+    }
+
     .ad-media-stage video,
     .ad-media-stage iframe {
       width: 100%;
@@ -1015,7 +1024,7 @@
       .order-dock-box { position: static; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
-      .ad-media-stage { height: 220px; }
+      .ad-media-stage { height: 275px; }
     }
   </style>
 </head>
@@ -1603,7 +1612,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v15';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v16';
 
     const DEFAULT_ADS = [
       {
