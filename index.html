@@ -2036,7 +2036,7 @@
             <div id="acc-submit-feedback" style="font-size:0.78rem; color:#4ade80; margin-top:6px;"></div>
           </form>
 
-          <!-- ОТДЕЛЬНЫЙ БЛОК ПРОВЕРКИ ЗАЯВОК ТОЛЬКО ДЛЯ АДМИНА -->
+          <!-- ЗАЯВКИ НА ПРОВЕРКУ (ТОЛЬКО У АДМИНА) -->
           <div id="admin-pending-accounts-box" class="admin-panel-box" style="display:none; border-style:solid; border-color:#f59e0b;">
             <div style="font-weight:900; color:#fde047; margin-bottom:8px;">
               🛡 Заявки на проверку (только для администратора) — <span id="admin-pending-count">0</span>
@@ -2046,9 +2046,6 @@
 
           <div class="cat-group-title" style="margin-top:0.5rem;">Одобренные аккаунты в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
-
-          <!-- КАРТОЧКА АККАУНТА + ПРИВАТНЫЙ ЧАТ ГРУППЫ (ПРОДАВЕЦ + ПОКУПАТЕЛЬ + АДМИН) -->
-          <div id="account-detail-panel" class="acc-detail-card" style="display:none;"></div>
         </section>
       </div>
 
@@ -4301,13 +4298,32 @@
       `).join('');
     }
 
+    function buildAutoTopDonators1M() {
+      const tiers = [
+        { rank: 1, name: 'Legend King #1', amount: '1 000 000 TJS', tag: 'Все игры · ТОП 1' },
+        { rank: 2, name: 'Shadow VIP #2', amount: '950 000 TJS', tag: 'Все игры · ТОП 2' },
+        { rank: 3, name: 'Phantom Pro #3', amount: '900 000 TJS', tag: 'Все игры · ТОП 3' },
+        { rank: 4, name: 'Storm Ace #4', amount: '850 000 TJS', tag: 'Все игры · ТОП 4' },
+        { rank: 5, name: 'Vortex Max #5', amount: '800 000 TJS', tag: 'Все игры · ТОП 5' },
+        { rank: 6, name: 'Titan Star #6', amount: '750 000 TJS', tag: 'Все игры · ТОП 6' }
+      ];
+      return tiers;
+    }
+
+    function ensureAutoDonators1M() {
+      const autoList = buildAutoTopDonators1M();
+      const existing = asArray(state.donators);
+      const customOnly = existing.filter(d => d && !d.auto1m);
+      state.donators = [...autoList.map(x => ({ ...x, auto1m: true })), ...customOnly];
+    }
+
     function addDonatorEntry(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
       const name = document.getElementById('don-name').value.trim();
       const amount = document.getElementById('don-amount').value.trim();
       if (!name || !amount) return;
-      state.donators.push({ name, amount });
+      state.donators.push({ name, amount, tag: 'Все игры', auto1m: false });
       saveState();
       renderDonatorsList();
       e.target.reset();
@@ -4321,18 +4337,21 @@
     }
 
     function renderDonatorsList() {
+      ensureAutoDonators1M();
       const box = document.getElementById('donators-list');
       const adminOk = isAdminSession();
-      if (!state.donators.length) {
+      const list = asArray(state.donators);
+      if (!list.length) {
         box.innerHTML = '<div class="empty-msg">Список топ-донатеров пока пуст.</div>';
         return;
       }
-      box.innerHTML = state.donators.map((d, idx) => `
+      box.innerHTML = list.map((d, idx) => `
         <div class="market-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</span>
-            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+            ${adminOk && !d.auto1m ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
           </div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(d.tag || 'Все игры')}</div>
           <div class="item-price">${escapeHtml(d.amount)}</div>
         </div>
       `).join('');
@@ -4353,6 +4372,7 @@
     }
 
     function renderAll() {
+      ensureAutoDonators1M();
       updateGoogleLabel();
       updateWalletDisplays();
       syncAdminUiVisibility();
