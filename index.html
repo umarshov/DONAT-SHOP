@@ -1111,6 +1111,409 @@
       margin-bottom: 0.9rem;
     }
 
+    .wallet-ref-card {
+      background: #14121d;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+
+    .wallet-ref-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .wallet-ref-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .wallet-ref-bal {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .wallet-secure-pill {
+      background: rgba(20, 83, 45, 0.55);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #4ade80;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .wallet-ref-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 0.45rem;
+    }
+
+    .wallet-amount-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d0c14;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 0.65rem 1rem;
+    }
+
+    .wallet-amount-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+
+    .wallet-amount-unit {
+      color: #9ca3af;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .wallet-hint-line {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin: 0.65rem 0 0.55rem;
+    }
+
+    .wallet-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+    }
+
+    .wallet-preset-btn {
+      background: #1b1828;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.55rem 0.4rem;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .wallet-preset-btn.active,
+    .wallet-preset-btn:hover {
+      background: #7c5cff;
+      border-color: #a78bfa;
+      color: #ffffff;
+    }
+
+    .wallet-pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .wallet-pay-tile {
+      background: #181524;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 13px;
+      padding: 0.7rem 0.8rem;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.16s;
+      text-align: left;
+    }
+
+    .wallet-pay-tile:hover {
+      border-color: #a78bfa;
+      background: #221d33;
+    }
+
+    .wallet-pay-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .wallet-pay-logo.dc { background: #1d4ed8; color: #38bdf8; }
+    .wallet-pay-logo.alif { background: #ffffff; color: #16a34a; }
+    .wallet-pay-logo.eskhata { background: #1e3a8a; color: #60a5fa; }
+    .wallet-pay-logo.amonat { background: #14532d; color: #4ade80; }
+    .wallet-pay-logo.card { background: #262238; color: #e5e7eb; }
+
+    .wallet-pay-wide {
+      width: 100%;
+      margin-top: 0.6rem;
+      background: #181524;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 13px;
+      padding: 0.72rem 0.85rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .wallet-pay-wide:hover {
+      border-color: #a78bfa;
+      background: #221d33;
+    }
+
+    .wallet-banks-stack {
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      justify-content: center;
+    }
+
+    .stack-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #181524;
+      margin-left: -5px;
+    }
+
+    .stack-dot:first-child { margin-left: 0; }
+    .stack-dot.d1 { background: #2dd4bf; }
+    .stack-dot.d2 { background: #4ade80; }
+    .stack-dot.d3 { background: #818cf8; }
+
+    .card-brand-chip {
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #ffffff;
+    }
+
+    .card-brand-chip.visa { color: #1e3a8a; font-style: italic; }
+    .card-brand-chip.mc { color: #dc2626; }
+    .card-brand-chip.korti { color: #b45309; }
+
+    .wallet-subhint-center {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .wallet-promo-toggle {
+      background: transparent;
+      border: none;
+      color: #a78bfa;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wallet-legal-note {
+      margin-top: 0.9rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      text-align: center;
+      font-size: 0.74rem;
+      color: #9ca3af;
+      line-height: 1.45;
+    }
+
+    .promo-strip-wrap {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 12, 22, 0.96), rgba(14, 7, 13, 0.98));
+      border: 1.5px solid var(--red-border);
+      border-radius: 18px;
+      padding: 0.7rem 0.75rem 0.65rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .promo-garland {
+      height: 10px;
+      margin: -0.7rem -0.75rem 0.6rem;
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444 0 12px,
+        #22c55e 12px 24px,
+        #facc15 24px 36px,
+        #38bdf8 36px 48px
+      );
+      opacity: 0.88;
+    }
+
+    .promo-cards-viewport {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .promo-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .promo-banner-card {
+      position: relative;
+      border-radius: 16px;
+      min-height: 176px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .promo-banner-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .promo-banner-card.theme-0 {
+      background: linear-gradient(115deg, #2563eb 0%, #3b82f6 52%, #e0f2fe 100%);
+    }
+
+    .promo-banner-card.theme-1 {
+      background: linear-gradient(115deg, #1d4ed8 0%, #312e81 55%, #cbd5e1 100%);
+    }
+
+    .promo-banner-card.theme-2 {
+      background: linear-gradient(115deg, #7f1d1d 0%, #991b1b 55%, #fecaca 100%);
+    }
+
+    .promo-banner-media-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    .promo-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 66%;
+    }
+
+    .promo-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .promo-big-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .promo-sub-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .promo-cta-btn {
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      margin-top: 0.65rem;
+      border: none;
+      border-radius: 999px;
+      padding: 0.42rem 0.88rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .promo-cta-btn.c0 { background: #f97316; }
+    .promo-cta-btn.c1 { background: #facc15; color: #111827; }
+    .promo-cta-btn.c2 { background: #e11d48; }
+
+    .promo-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-arrow-btn.left { left: 6px; }
+    .promo-arrow-btn.right { right: 6px; }
+
+    .promo-footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 0.55rem;
+    }
+
+    @media (max-width: 900px) {
+      .promo-cards-row { grid-template-columns: 1fr; }
+      .wallet-presets-grid { grid-template-columns: repeat(2, 1fr); }
+      .wallet-pay-grid { grid-template-columns: 1fr; }
+    }
+
     footer {
       width: 100%;
       max-width: none;
@@ -1203,20 +1606,20 @@
     <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
-        <section class="ad-carousel-card" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
-          <div class="ad-media-stage" id="ad-media-stage"></div>
-          <div class="ad-bottom-bar">
-            <div class="ad-title-text" id="ad-slide-title">Реклама #1</div>
-            <div class="ad-controls-row">
-              <button type="button" class="btn-ghost" onclick="prevAdSlide()">‹</button>
-              <div class="ad-dots" id="ad-dots"></div>
-              <button type="button" class="btn-ghost" onclick="nextAdSlide()">›</button>
-              <button type="button" class="btn-red" onclick="scrollToCatalog()">Каталог →</button>
-              <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
-                🖼 Реклама и товары
-              </button>
-            </div>
+        <section class="promo-strip-wrap" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
+          <div class="promo-garland" aria-hidden="true"></div>
+          <div class="promo-cards-viewport">
+            <button type="button" class="promo-arrow-btn left" onclick="prevAdSlide()" aria-label="Назад">‹</button>
+            <div class="promo-cards-row" id="ad-media-stage"></div>
+            <button type="button" class="promo-arrow-btn right" onclick="nextAdSlide()" aria-label="Вперёд">›</button>
           </div>
+          <div class="promo-footer-strip">
+            <div class="ad-dots" id="ad-dots"></div>
+            <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
+              🖼 Реклама и товары
+            </button>
+          </div>
+          <span id="ad-slide-title" style="display:none;"></span>
         </section>
 
         <section class="section-box" id="catalog-section" style="margin-top:1rem;">
@@ -1252,58 +1655,110 @@
         </section>
       </div>
 
-      <!-- СТРАНИЦА ПОПОЛНЕНИЯ КОШЕЛЬКА И КАРТ -->
+      <!-- СТРАНИЦА ПОПОЛНЕНИЯ БАЛАНСА (КАК НА ВТОРОМ ФОТО) -->
       <div class="sub-view" id="view-WALLET">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">💳 Пополнение баланса и карты</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+        <section class="section-box wallet-ref-card">
+          <div class="wallet-ref-top">
+            <div>
+              <div class="wallet-ref-title">Пополнение баланса</div>
+              <div class="wallet-ref-bal">Текущий баланс: <span id="wallet-balance-display">0 TJS</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="wallet-secure-pill">🔒 Защищено</span>
+              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            </div>
           </div>
 
-          <div class="wallet-hero-card">
-            <div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">Баланс кошелька на сайте</div>
-              <div class="wallet-balance-val" id="wallet-balance-display">0 TJS</div>
-            </div>
-            <button type="button" class="btn-red" onclick="switchTopSection('MAIN'); scrollToCatalog()">
-              Купить товар за баланс →
+          <div class="wallet-ref-label">Сумма пополнения</div>
+          <div class="wallet-amount-box">
+            <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="2" max="5000" step="0.5" value="50" oninput="syncWalletAmountButtons()">
+            <span class="wallet-amount-unit">смн.</span>
+          </div>
+
+          <div class="wallet-hint-line">Любая сумма от 2 до 5 000 смн. — или выберите:</div>
+          <div class="wallet-presets-grid" id="wallet-presets-grid">
+            <button type="button" class="wallet-preset-btn" data-amt="10" onclick="selectWalletPreset(10)">10</button>
+            <button type="button" class="wallet-preset-btn" data-amt="20" onclick="selectWalletPreset(20)">20</button>
+            <button type="button" class="wallet-preset-btn active" data-amt="50" onclick="selectWalletPreset(50)">50</button>
+            <button type="button" class="wallet-preset-btn" data-amt="100" onclick="selectWalletPreset(100)">100</button>
+          </div>
+
+          <div class="wallet-ref-label" style="margin-top:1.15rem;">Как оплатить</div>
+          <div class="wallet-pay-grid">
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Душанбе Сити')">
+              <span class="wallet-pay-logo dc">DC</span>
+              <span>Душанбе Сити</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Алиф')">
+              <span class="wallet-pay-logo alif">Λ</span>
+              <span>Алиф</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Эсхата')">
+              <span class="wallet-pay-logo eskhata">Э</span>
+              <span>Эсхата</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Амонатбонк')">
+              <span class="wallet-pay-logo amonat">АБ</span>
+              <span>Амонатбонк</span>
             </button>
           </div>
 
-          <form onsubmit="topUpWalletBalance(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">Пополнить баланс картой / кошельком</div>
-            <div class="form-row-2">
-              <div>
-                <label class="label-dark">Способ оплаты / карта</label>
-                <select id="wallet-method-select" class="input-dark">
-                  <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
-                  <option value="Душанбе Сити">Душанбе Сити</option>
-                  <option value="Алиф Моби">Алиф Моби</option>
-                  <option value="Эсхата">Эсхата</option>
-                  <option value="Амонатбонк">Амонатбонк</option>
-                </select>
-              </div>
-              <div>
-                <label class="label-dark">Сумма пополнения (TJS)</label>
-                <input type="number" id="wallet-amount-input" class="input-dark" min="1" step="0.5" placeholder="Например: 50" required>
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div>
-                <label class="label-dark">Номер карты / кошелька</label>
-                <input type="text" id="wallet-card-input" class="input-dark" placeholder="4100 •••• •••• 1234 или номер кошелька" required>
-              </div>
-              <div>
-                <label class="label-dark">Название / метка карты</label>
-                <input type="text" id="wallet-card-label" class="input-dark" placeholder="Например: Основная карта">
-              </div>
-            </div>
-            <button type="submit" class="btn-green">+ Пополнить баланс</button>
-          </form>
+          <button type="button" class="wallet-pay-wide" onclick="toggleExtraBanksPanel()">
+            <span class="wallet-banks-stack">
+              <span class="stack-dot d1"></span>
+              <span class="stack-dot d2"></span>
+              <span class="stack-dot d3"></span>
+            </span>
+            <span style="flex:1; text-align:left;">
+              <div style="font-weight:800; font-size:0.92rem;">Показать все банки</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Ещё 11 и поиск</div>
+            </span>
+            <span>›</span>
+          </button>
 
-          <div class="cat-group-title" style="margin-top:0.6rem;">Сохранённые карты и история пополнений</div>
-          <div class="cards-grid-2" id="wallet-cards-list"></div>
+          <div id="wallet-extra-banks-box" style="display:none; margin-top:0.55rem;" class="admin-panel-box">
+            <input type="text" id="wallet-bank-search" class="input-dark" placeholder="Поиск банка или кошелька..." oninput="filterExtraBanks()" style="margin-bottom:8px;">
+            <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
+          </div>
+
+          <button type="button" class="wallet-pay-wide" onclick="payWalletWithMethod('Банковская карта VISA / MasterCard / Корти Милли')">
+            <span class="wallet-pay-logo card">💳</span>
+            <span style="flex:1; text-align:left;">
+              <div style="font-weight:800; font-size:0.92rem;">Банковская карта</div>
+              <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">
+                <span class="card-brand-chip visa">VISA</span>
+                <span class="card-brand-chip mc">MC</span>
+                <span class="card-brand-chip korti">КОРТИ МИЛЛИ</span>
+              </div>
+            </span>
+            <span>›</span>
+          </button>
+
+          <div class="wallet-subhint-center">
+            Нажмите свой банк — откроется его приложение с суммой.<br>
+            Зачисление сразу.
+          </div>
+
+          <div style="margin-top:0.85rem;">
+            <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">
+              🎟 У меня есть промокод
+            </button>
+            <div id="wallet-promo-box" style="display:none; margin-top:8px; gap:8px;" class="player-id-row">
+              <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Введите промокод (например: TJ10)">
+              <button type="button" class="btn-red" onclick="applyWalletPromo()">Применить</button>
+            </div>
+            <div id="wallet-promo-status" style="font-size:0.76rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
+          </div>
+
+          <div class="wallet-legal-note">
+            🔒 Зачисление автоматически — обычно за 10 секунд<br>
+            Я вношу <strong id="wallet-legal-sum">50,00</strong> сомони в качестве аванса для покупок в DONAT SHOP TJ.<br>
+            Пополнение само по себе не покупает товар.
+          </div>
+
+          <div class="cat-group-title" style="margin-top:1.1rem;">История пополнений</div>
           <div class="cards-grid-2" id="wallet-tx-list"></div>
+          <div id="wallet-cards-list" style="display:none;"></div>
         </section>
       </div>
 
@@ -2065,40 +2520,106 @@
       return clean;
     }
 
-    function topUpWalletBalance(e) {
-      e.preventDefault();
-      const method = document.getElementById('wallet-method-select').value;
-      const amount = Number(document.getElementById('wallet-amount-input').value);
-      const cardRaw = document.getElementById('wallet-card-input').value.trim();
-      const label = document.getElementById('wallet-card-label').value.trim();
-      if (!amount || amount <= 0 || !cardRaw) return;
-
-      const masked = maskCardNumber(cardRaw);
-      const cardTitle = label || `${method} (${masked})`;
-
-      const existsCard = state.wallet.cards.some(c => c && c.method === method && c.masked === masked);
-      if (!existsCard) {
-        state.wallet.cards.unshift({
-          id: 'crd_' + Date.now(),
-          method,
-          masked,
-          label: cardTitle
-        });
+    function syncWalletAmountButtons() {
+      const inp = document.getElementById('wallet-amount-input');
+      const val = Number(inp ? inp.value : 50) || 0;
+      const legalEl = document.getElementById('wallet-legal-sum');
+      if (legalEl) {
+        legalEl.textContent = val.toFixed(2).replace('.', ',');
       }
+      document.querySelectorAll('#wallet-presets-grid .wallet-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.amt) === val);
+      });
+    }
 
+    function selectWalletPreset(amt) {
+      const inp = document.getElementById('wallet-amount-input');
+      if (inp) inp.value = String(amt);
+      syncWalletAmountButtons();
+    }
+
+    function toggleExtraBanksPanel() {
+      const box = document.getElementById('wallet-extra-banks-box');
+      if (!box) return;
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      if (open) filterExtraBanks();
+    }
+
+    const EXTRA_TJ_BANKS = [
+      'Спитамен Банк', 'Эсхата Онлайн', 'Алиф Салом', 'Хумо', 'Васл',
+      'МегаФон Life', 'Tcell', 'Babilon-T', 'Zet-Mobile', 'Finca Bank', 'КБМ'
+    ];
+
+    function filterExtraBanks() {
+      const q = (document.getElementById('wallet-bank-search').value || '').trim().toLowerCase();
+      const listEl = document.getElementById('wallet-extra-banks-list');
+      if (!listEl) return;
+      const items = EXTRA_TJ_BANKS.filter(b => !q || b.toLowerCase().includes(q));
+      listEl.innerHTML = items.map(name => `
+        <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('${escapeHtml(name)}')">
+          <span class="wallet-pay-logo card">🏦</span>
+          <span>${escapeHtml(name)}</span>
+        </button>
+      `).join('');
+    }
+
+    function togglePromoInputBox() {
+      const box = document.getElementById('wallet-promo-box');
+      if (!box) return;
+      box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    function applyWalletPromo() {
+      const inp = document.getElementById('wallet-promo-input');
+      const st = document.getElementById('wallet-promo-status');
+      const code = (inp ? inp.value : '').trim().toUpperCase();
+      if (!code) return;
+      if (code === 'TJ10' || code === 'WINTER10' || code === 'BONUS') {
+        state.wallet.balance = Math.round((state.wallet.balance + 10) * 100) / 100;
+        state.wallet.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: 'Промокод ' + code,
+          method: 'Бонус кошелька',
+          amountStr: '+10 TJS',
+          createdAt: new Date().toLocaleString('ru-RU')
+        });
+        saveLocalState();
+        updateWalletDisplays();
+        renderWalletPage();
+        if (st) st.textContent = `Промокод ${code} применён: +10 TJS на баланс!`;
+      } else {
+        if (st) st.textContent = `Промокод «${code}» сохранён для заказа.`;
+      }
+    }
+
+    function payWalletWithMethod(methodName) {
+      const inp = document.getElementById('wallet-amount-input');
+      const amount = Number(inp ? inp.value : 0);
+      if (!amount || amount < 2 || amount > 5000) {
+        if (inp) inp.focus();
+        return;
+      }
       state.wallet.balance = Math.round((state.wallet.balance + amount) * 100) / 100;
       state.wallet.transactions.unshift({
         id: 'tx_' + Date.now(),
-        type: 'Пополнение',
-        method: cardTitle,
+        type: 'Пополнение баланса',
+        method: methodName,
         amountStr: `+${formatTjs(amount)}`,
         createdAt: new Date().toLocaleString('ru-RU')
       });
-
       saveLocalState();
       updateWalletDisplays();
       renderWalletPage();
-      e.target.reset();
+      const legalEl = document.getElementById('wallet-legal-sum');
+      if (legalEl) {
+        legalEl.textContent = `Зачислено ${amount.toFixed(2).replace('.', ',')} смн. через ${methodName}`;
+      }
+    }
+
+    function topUpWalletBalance(e) {
+      e.preventDefault();
+      payWalletWithMethod('Банковская карта');
     }
 
     function removeWalletCard(cardId) {
@@ -2109,28 +2630,13 @@
 
     function renderWalletPage() {
       updateWalletDisplays();
-      const cardsBox = document.getElementById('wallet-cards-list');
+      syncWalletAmountButtons();
       const txBox = document.getElementById('wallet-tx-list');
-      if (!cardsBox || !txBox) return;
-
-      const cards = asArray(state.wallet.cards);
-      if (!cards.length) {
-        cardsBox.innerHTML = '<div class="empty-msg">Добавленных карт пока нет.</div>';
-      } else {
-        cardsBox.innerHTML = cards.map(c => `
-          <div class="market-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:900; color:#fde047;">💳 ${escapeHtml(c.label || c.method)}</span>
-              <button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="removeWalletCard('${escapeHtml(c.id)}')">&times;</button>
-            </div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(c.method)} · ${escapeHtml(c.masked)}</div>
-          </div>
-        `).join('');
-      }
+      if (!txBox) return;
 
       const txs = asArray(state.wallet.transactions);
       if (!txs.length) {
-        txBox.innerHTML = '<div class="empty-msg">Операций по кошельку пока нет.</div>';
+        txBox.innerHTML = '<div class="empty-msg">Пополнений пока нет. Выберите сумму и банк выше.</div>';
       } else {
         txBox.innerHTML = txs.map(tx => `
           <div class="market-card">
@@ -2500,24 +3006,73 @@
       return /\.(mp4|webm|ogg)(\?|#|$)/i.test((rawUrl || '').trim());
     }
 
+    const PROMO_CARDS_PRESET = [
+      {
+        badge: '⚡ АКЦИЯ · FREE FIRE',
+        big: '+10%',
+        sub: 'алмазов в подарок',
+        cta: 'Купить алмазы →',
+        gameId: 'ff',
+        theme: 'theme-0',
+        ctaClass: 'c0',
+        heroEmoji: '💎'
+      },
+      {
+        badge: '⚡ PUBG MOBILE',
+        big: 'до +35%',
+        sub: 'UC в подарок',
+        cta: 'Купить UC →',
+        gameId: 'pubg',
+        theme: 'theme-1',
+        ctaClass: 'c1',
+        heroEmoji: '🎯'
+      },
+      {
+        badge: '⚡ НОВАЯ КАРТА · BLOOD STRIKE',
+        big: 'ВС',
+        sub: 'пополнение по ID игрока',
+        cta: 'Купить ВС →',
+        gameId: 'blood',
+        theme: 'theme-2',
+        ctaClass: 'c2',
+        heroEmoji: '🔥'
+      }
+    ];
+
     function renderAdCarousel() {
       const ads = state.ads && state.ads.length ? state.ads : DEFAULT_ADS;
       if (activeAdIndex >= ads.length) activeAdIndex = 0;
-      const current = ads[activeAdIndex];
       const stage = document.getElementById('ad-media-stage');
       const titleEl = document.getElementById('ad-slide-title');
       const dotsEl = document.getElementById('ad-dots');
 
-      titleEl.textContent = current.title || `Реклама #${activeAdIndex + 1}`;
+      const cardsHtml = PROMO_CARDS_PRESET.map((preset, idx) => {
+        const customAd = ads[(activeAdIndex + idx) % ads.length];
+        const bgImg = customAd && customAd.type !== 'video' && customAd.url
+          ? `<img class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" alt="">`
+          : '';
+        return `
+          <div class="promo-banner-card ${preset.theme}" onclick="openGame('${escapeHtml(preset.gameId)}')">
+            ${bgImg}
+            <div class="promo-banner-content">
+              <div class="promo-badge-pill">${escapeHtml(preset.badge)}</div>
+              <div class="promo-big-title">${escapeHtml(preset.big)}</div>
+              <div class="promo-sub-title">${escapeHtml(preset.sub)}</div>
+            </div>
+            <div style="position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:0.65rem;">
+              <button type="button" class="promo-cta-btn ${preset.ctaClass}" style="margin-top:0;" onclick="event.stopPropagation(); openGame('${escapeHtml(preset.gameId)}')">
+                ${escapeHtml(preset.cta)}
+              </button>
+              <span style="font-size:1.7rem; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));">${preset.heroEmoji || '🎮'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
 
-      if (current.type === 'video') {
-        if (isDirectVideoFile(current.url)) {
-          stage.innerHTML = `<video src="${escapeHtml(current.url)}" autoplay muted loop controls playsinline></video>`;
-        } else {
-          stage.innerHTML = `<iframe src="${escapeHtml(toEmbedVideoUrl(current.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-        }
-      } else {
-        stage.innerHTML = `<img src="${escapeHtml(current.url)}" alt="${escapeHtml(current.title || 'Реклама')}">`;
+      stage.innerHTML = cardsHtml;
+      if (titleEl) {
+        const current = ads[activeAdIndex];
+        titleEl.textContent = (current && current.title) || 'Реклама';
       }
 
       dotsEl.innerHTML = ads.map((_, idx) => `
