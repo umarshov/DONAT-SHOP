@@ -2618,6 +2618,7 @@
         pendingAccounts: [],
         accountChat: asArray(raw && raw.accountChat),
         donators: asArray(raw && raw.donators),
+        deletedDonorKeys: asArray(raw && raw.deletedDonorKeys),
         tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
         referrals: asArray(raw && raw.referrals),
@@ -2650,6 +2651,7 @@
         pendingAccounts: [],
         accountChat: state.accountChat,
         donators: state.donators,
+        deletedDonorKeys: asArray(state.deletedDonorKeys),
         tournaments: state.tournaments,
         orders: state.orders,
         referrals: state.referrals,
@@ -3112,6 +3114,7 @@
 
       state.donators = asArray(state.donators).filter(d => d && !d.fake && !d.auto1m);
       let existing = state.donators.find(d => d && (d.donorKey === key || (em && (d.email || '').toLowerCase() === em)));
+      state.deletedDonorKeys = asArray(state.deletedDonorKeys).filter(k => k !== key);
       if (!existing) {
         existing = {
           donorKey: key,
@@ -4282,7 +4285,15 @@
 
     function populateAccountGameSelect() {
       const sel = document.getElementById('acc-game');
-      sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
+      if (!sel) return;
+      const prevVal = sel.value;
+      const newHtml = state.games.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
+      if (sel.innerHTML !== newHtml) {
+        sel.innerHTML = newHtml;
+      }
+      if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
     }
 
     function populateTournamentGameSelect() {
@@ -4466,7 +4477,7 @@
 
     const recentlyDeletedAccountIds = new Set();
 
-    function deleteAccountListing(id) {
+    async function deleteAccountListing(id) {
       try {
         const targetId = String(id || '').trim();
         if (!targetId) return;
@@ -4483,14 +4494,26 @@
         renderLeftCategories();
 
         lastLocalMutationTs = Date.now();
+        const payload = buildSharedPayload();
         const baseDbUrl = FIREBASE_DB_URL.replace(/\/siteState\.json$/, '');
-        fetch(baseDbUrl + '/siteState/accounts.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state.accounts || [])
-        }).catch(() => {});
+
         if (typeof window.__FIREBASE_SAVE_STATE__ === 'function') {
-          window.__FIREBASE_SAVE_STATE__(buildSharedPayload());
+          await window.__FIREBASE_SAVE_STATE__(payload);
+        }
+
+        const isAdm = isAdminSession();
+        if (isAdm) {
+          await fetch(FIREBASE_DB_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } else {
+          await fetch(baseDbUrl + '/siteState/accounts.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state.accounts || [])
+          }).catch(() => {});
         }
       } catch (err) {
         renderAccountsList();
@@ -4657,6 +4680,7 @@
 
     function syncRealDonatorsFromOrders() {
       const map = new Map();
+      const deletedSet = new Set(asArray(state.deletedDonorKeys).map(k => String(k || '').trim()));
 
       asArray(state.donators).forEach(d => {
         if (!d || d.fake || d.auto1m) return;
@@ -4712,7 +4736,7 @@
       });
 
       state.donators = Array.from(map.values())
-        .filter(d => d.totalAmount > 0)
+        .filter(d => d.totalAmount > 0 && !deletedSet.has(String(d.donorKey || '').trim()))
         .sort((a, b) => b.totalAmount - a.totalAmount);
     }
 
@@ -4751,13 +4775,25 @@
       e.target.reset();
     }
 
+    function deleteDonatorEntryByKey(donorKey) {
+      if (!isAdminSession()) return;
+      const targetKey = String(donorKey || '').trim();
+      if (!targetKey) return;
+      state.deletedDonorKeys = asArray(state.deletedDonorKeys);
+      if (!state.deletedDonorKeys.includes(targetKey)) {
+        state.deletedDonorKeys.push(targetKey);
+      }
+      state.donators = asArray(state.donators).filter(d => d && String(d.donorKey || '') !== targetKey);
+      saveState();
+      renderDonatorsList();
+    }
+
     function deleteDonatorEntry(idx) {
       if (!isAdminSession()) return;
       syncRealDonatorsFromOrders();
-      if (!state.donators[idx]) return;
-      state.donators.splice(idx, 1);
-      saveState();
-      renderDonatorsList();
+      const target = state.donators[idx];
+      if (!target) return;
+      deleteDonatorEntryByKey(target.donorKey || target.name || String(idx));
     }
 
     function renderDonatorsList() {
@@ -4794,7 +4830,7 @@
               <span style="font-weight:900; color:#fde047; font-size:0.95rem;">
                 #${idx + 1} ${isTop1 ? '<span title="Лидер #1" style="font-size:1.1rem;">🏆</span> ' : ''}${escapeHtml(d.name)}
               </span>
-              ${adminOk && realIdx >= 0 ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${realIdx})">&times;</button>` : ''}
+              ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem;" onclick="deleteDonatorEntryByKey('${escapeHtml(d.donorKey)}')" title="Удалить из топа">🗑</button>` : ''}
             </div>
             <div style="font-size:0.74rem; color:var(--text-muted);">Игры: ${escapeHtml(gamesLabel)}</div>
             <div class="item-price">${escapeHtml(formatTjs(d.displayAmount))}</div>
