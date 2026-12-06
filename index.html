@@ -1757,7 +1757,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v17';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v18';
 
     const DEFAULT_ADS = [
       {
@@ -2006,21 +2006,36 @@
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function enrollFirstTopUpInTournament(gameId, buyerName, buyerEmail, playerId) {
-      if (!gameId) return null;
+    function findTournamentForGame(gameId, gameName) {
+      const gid = String(gameId || '').trim().toLowerCase();
+      const gname = String(gameName || '').trim().toLowerCase();
+      return state.tournaments.find(t => {
+        if (!t) return false;
+        const tid = String(t.gameId || '').trim().toLowerCase();
+        const tname = String(t.gameName || '').trim().toLowerCase();
+        return (gid && tid === gid) || (gname && tname === gname);
+      });
+    }
+
+    function enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, playerId) {
+      const trn = findTournamentForGame(gameId, gameName);
+      if (!trn) return null;
+
+      const targetGameId = trn.gameId || gameId || '';
       const emailKey = (buyerEmail || '').trim().toLowerCase();
+      const pidKey = (playerId || '').trim().toLowerCase();
+
       const priorTopUp = state.orders.some(o => {
-        if (!o || o.isAccount || o.gameId !== gameId) return false;
+        if (!o || o.isAccount) return false;
+        const sameGame = targetGameId && String(o.gameId || '').trim().toLowerCase() === targetGameId.toLowerCase();
+        if (!sameGame) return false;
         const oEmail = (o.buyerEmail || '').trim().toLowerCase();
         const oId = (o.targetId || '').trim().toLowerCase();
-        if (emailKey && oEmail === emailKey) return true;
-        if (playerId && oId === playerId.trim().toLowerCase()) return true;
+        if (emailKey && oEmail && oEmail === emailKey) return true;
+        if (pidKey && oId && oId === pidKey) return true;
         return false;
       });
       if (priorTopUp) return null;
-
-      const trn = state.tournaments.find(t => t && t.gameId === gameId);
-      if (!trn) return null;
 
       const cap = Math.min(48, Math.max(2, Number(trn.maxPlayers) || 48));
       trn.maxPlayers = cap;
@@ -2033,13 +2048,13 @@
         const pEmail = (p.email || '').trim().toLowerCase();
         const pId = (p.playerId || '').trim().toLowerCase();
         if (emailKey && pEmail && pEmail === emailKey) return true;
-        if (playerId && pId && pId === playerId.trim().toLowerCase()) return true;
+        if (pidKey && pId && pId === pidKey) return true;
         return false;
       });
       if (alreadyIn) return trn.title;
 
       trn.participants.push({
-        name: buyerName || 'Участник',
+        name: buyerName || (playerId ? `Игрок ${playerId}` : 'Участник'),
         email: emailKey,
         playerId: playerId || '',
         joinedAt: new Date().toLocaleDateString('ru-RU')
@@ -2086,12 +2101,13 @@
 
       const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
       const buyerEmail = (state.googleUser && state.googleUser.email) || '';
-      const buyerName = (state.googleUser && state.googleUser.fullName) || 'Покупатель';
+      const buyerName = (state.googleUser && state.googleUser.fullName) || `Игрок ${targetId}`;
       const isAccount = Boolean(pendingOrderItem.isAccount);
       const gameId = pendingOrderItem.gameId || '';
+      const gameName = pendingOrderItem.gameName || '';
 
       const joinedTourneyTitle = !isAccount
-        ? enrollFirstTopUpInTournament(gameId, buyerName, buyerEmail, targetId)
+        ? enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, targetId)
         : null;
 
       const newOrder = {
@@ -2217,12 +2233,14 @@
 
     function paySelectedGameOrder() {
       const game = state.games.find(x => x.id === currentGamePageId);
-      const item = game && typeof selectedGameItemIdx === 'number' ? game.items[selectedGameItemIdx] : null;
-      if (!game || !item) return;
+      if (!game || !game.items.length) return;
+      const idx = typeof selectedGameItemIdx === 'number' && game.items[selectedGameItemIdx] ? selectedGameItemIdx : 0;
+      const item = game.items[idx];
       const pid = (document.getElementById('game-player-id-input').value || '').trim();
       openCheckoutModal({
         isAccount: false,
         gameId: game.id,
+        gameName: game.name,
         kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
         title: `${game.name} — ${item.name}`,
         price: item.price,
@@ -2539,6 +2557,9 @@
               ${it.img ? `<img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.name)}">` : ''}
               <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(it.name)}</div>
               <div class="item-price">${escapeHtml(it.price)}</div>
+              <button type="button" class="${isSel ? 'btn-green' : 'btn-red'}" style="padding:0.34rem 0.65rem; font-size:0.75rem;" onclick="event.stopPropagation(); selectGameProduct(${realIdx}); paySelectedGameOrder();">
+                ${isSel ? '✓ Выбрано · Купить' : 'Купить'}
+              </button>
               ${adminOk ? `
                 <button type="button" class="tab-btn" style="align-self:center; margin-top:2px;" onclick="event.stopPropagation(); deleteGamePageItem(${realIdx})">Удалить</button>
               ` : ''}
