@@ -863,6 +863,55 @@
       background: #14070c;
     }
 
+    .tourney-card {
+      background: var(--bg-card);
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tourney-banner-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0d0509;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+
+    .tourney-prizes-box {
+      background: rgba(14, 6, 10, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.78rem;
+      white-space: pre-line;
+      color: #fde047;
+    }
+
+    .tourney-slots-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .tourney-players-box {
+      background: rgba(12, 5, 9, 0.85);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      border-radius: 9px;
+      padding: 0.5rem 0.6rem;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -993,7 +1042,7 @@
       margin-bottom: 9px;
     }
 
-    .input-dark, select.input-dark {
+    .input-dark, select.input-dark, textarea.input-dark {
       width: 100%;
       padding: 0.5rem 0.65rem;
       border-radius: 8px;
@@ -1096,6 +1145,9 @@
         </button>
         <button type="button" class="nav-pill" data-sec="DONATORS" onclick="switchTopSection('DONATORS')">
           <span class="ico" id="nav-ico-don"></span> Топ донатеры
+        </button>
+        <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">
+          <span class="ico" id="nav-ico-trn"></span> Турниры
         </button>
       </nav>
 
@@ -1347,6 +1399,48 @@
             </form>
           </div>
           <div class="cards-grid-2" id="donators-list"></div>
+        </section>
+      </div>
+
+      <!-- СТРАНИЦА ТУРНИРОВ -->
+      <div class="sub-view" id="view-TOURNAMENTS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">⚔ Турниры (участие за первое пополнение · до 48 игроков)</div>
+          </div>
+
+          <div id="admin-tournament-form-wrap" style="display:none;">
+            <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Управление турнирами — создать турнир</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Игра</label>
+                  <select id="trn-game" class="input-dark"></select>
+                </div>
+                <div>
+                  <label class="label-dark">Название турнира</label>
+                  <input type="text" id="trn-title" class="input-dark" placeholder="Например: Зимний кубок Free Fire" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Ссылка на фото турнира</label>
+                  <input type="url" id="trn-img" class="input-dark" placeholder="https://..." required>
+                </div>
+                <div>
+                  <label class="label-dark">Макс. участников</label>
+                  <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
+                </div>
+              </div>
+              <div style="margin-bottom:9px;">
+                <label class="label-dark">Призовые места (например: Топ 1 — 1000 алмазов, Топ 2 — 500 алмазов)</label>
+                <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
+              </div>
+              <button type="submit" class="btn-red">+ Создать турнир</button>
+            </form>
+          </div>
+
+          <div class="cards-grid-2" id="tournaments-list"></div>
         </section>
       </div>
     </main>
@@ -1637,6 +1731,7 @@
       star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>',
       users: '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H5v-1z"/></svg>',
       trophy: '<svg viewBox="0 0 24 24"><path d="M6 4h12v3h3v3c0 2.5-1.8 4.5-4.2 4.9A5.5 5.5 0 0113 17.8V20h3v1.5H8V20h3v-2.2a5.5 5.5 0 01-3.8-2.9C4.8 14.5 3 12.5 3 10V7h3V4z"/></svg>',
+      swords: '<svg viewBox="0 0 24 24"><path d="M6.9 3L3 3v3.9l7.1 7.1-1.4 1.4-1.4-1.4L5.2 16.5l2.3 2.3 2.1-2.1 1.4 1.4 1.4-1.4L7 9.8V6.9L17.1 17l-2.1 2.1 1.4 1.4 2.1-2.1 2.5 2.5 1.4-1.4-2.5-2.5L21 16v-3l-7.1-7.1 1.4-1.4 1.4 1.4 2.1-2.1-2.3-2.3-2.1 2.1-1.4-1.4-1.4 1.4L17 9.8v2.9L6.9 3z"/></svg>',
       google: '<svg viewBox="0 0 24 24"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>',
       gear: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.03 7.03 0 00-1.63-.94l-.36-2.54A.49.49 0 0014.5 2h-3.84a.49.49 0 00-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 00-.6.22L3.04 7.78a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L3.16 14.52a.5.5 0 00-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.58-.22 1.13-.54 1.63-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z"/></svg>',
       gem: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.1 2L4.5 9h4.6l1.4-4H7.1zm5.4 0L11.1 9h1.8l-1.4-4h1zm2.4 0l1.4 4h4.6l-2.6-4h-3.4z"/></svg>',
@@ -1650,6 +1745,7 @@
       document.getElementById('nav-ico-rev').innerHTML = SVG_ICONS.star;
       document.getElementById('nav-ico-acc').innerHTML = SVG_ICONS.users;
       document.getElementById('nav-ico-don').innerHTML = SVG_ICONS.trophy;
+      document.getElementById('nav-ico-trn').innerHTML = SVG_ICONS.swords;
       document.getElementById('google-ico').innerHTML = SVG_ICONS.google;
       document.getElementById('modal-google-ico').innerHTML = SVG_ICONS.google;
       document.getElementById('side-google-ico').innerHTML = SVG_ICONS.google;
@@ -1661,7 +1757,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v16';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v17';
 
     const DEFAULT_ADS = [
       {
@@ -1711,6 +1807,23 @@
       return [];
     }
 
+    function normalizeTournaments(rawList) {
+      return asArray(rawList).map((t, idx) => {
+        const maxPlayers = Math.min(48, Math.max(2, Number(t && t.maxPlayers) || 48));
+        const participants = asArray(t && t.participants).slice(0, maxPlayers);
+        return {
+          id: (t && t.id) || ('trn_' + idx + '_' + Date.now()),
+          gameId: (t && t.gameId) || 'ff',
+          gameName: (t && t.gameName) || 'Free Fire',
+          title: (t && t.title) || 'Турнир',
+          img: (t && t.img) || '',
+          prizes: (t && t.prizes) || 'Топ 1 — 1000 алмазов\nТоп 2 — 500 алмазов',
+          maxPlayers,
+          participants
+        };
+      });
+    }
+
     function normalizeState(raw) {
       const adsList = asArray(raw && raw.ads).length
         ? asArray(raw && raw.ads).slice(0, MAX_ADS)
@@ -1735,6 +1848,7 @@
         reviews: asArray(raw && raw.reviews),
         accounts: asArray(raw && raw.accounts),
         donators: asArray(raw && raw.donators),
+        tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
         googleUser: (raw && raw.googleUser) || null
       };
@@ -1761,6 +1875,7 @@
         reviews: state.reviews,
         accounts: state.accounts,
         donators: state.donators,
+        tournaments: state.tournaments,
         orders: state.orders
       };
     }
@@ -1860,12 +1975,15 @@
       const hdrBtn = document.getElementById('adm-header-btn');
       const banBtn = document.getElementById('banner-admin-btn');
       const donForm = document.getElementById('admin-donator-form-wrap');
+      const trnForm = document.getElementById('admin-tournament-form-wrap');
       if (hdrBtn) hdrBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
+      if (trnForm) trnForm.style.display = adminOk ? 'block' : 'none';
       if (!adminOk) closeAdminSiteModal();
       renderGamePage();
       renderOrdersList();
+      renderTournamentsList();
     }
 
     function switchTopSection(sec) {
@@ -1879,12 +1997,54 @@
       if (sec === 'ACCOUNTS') renderAccountsList();
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
+      if (sec === 'TOURNAMENTS') renderTournamentsList();
       if (sec === 'ORDERS') renderOrdersList();
     }
 
     function scrollToCatalog() {
       const el = document.getElementById('catalog-section');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function enrollFirstTopUpInTournament(gameId, buyerName, buyerEmail, playerId) {
+      if (!gameId) return null;
+      const emailKey = (buyerEmail || '').trim().toLowerCase();
+      const priorTopUp = state.orders.some(o => {
+        if (!o || o.isAccount || o.gameId !== gameId) return false;
+        const oEmail = (o.buyerEmail || '').trim().toLowerCase();
+        const oId = (o.targetId || '').trim().toLowerCase();
+        if (emailKey && oEmail === emailKey) return true;
+        if (playerId && oId === playerId.trim().toLowerCase()) return true;
+        return false;
+      });
+      if (priorTopUp) return null;
+
+      const trn = state.tournaments.find(t => t && t.gameId === gameId);
+      if (!trn) return null;
+
+      const cap = Math.min(48, Math.max(2, Number(trn.maxPlayers) || 48));
+      trn.maxPlayers = cap;
+      trn.participants = asArray(trn.participants);
+
+      if (trn.participants.length >= cap) return null;
+
+      const alreadyIn = trn.participants.some(p => {
+        if (!p) return false;
+        const pEmail = (p.email || '').trim().toLowerCase();
+        const pId = (p.playerId || '').trim().toLowerCase();
+        if (emailKey && pEmail && pEmail === emailKey) return true;
+        if (playerId && pId && pId === playerId.trim().toLowerCase()) return true;
+        return false;
+      });
+      if (alreadyIn) return trn.title;
+
+      trn.participants.push({
+        name: buyerName || 'Участник',
+        email: emailKey,
+        playerId: playerId || '',
+        joinedAt: new Date().toLocaleDateString('ru-RU')
+      });
+      return trn.title;
     }
 
     function openCheckoutModal(orderPayload) {
@@ -1927,6 +2087,12 @@
       const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
       const buyerEmail = (state.googleUser && state.googleUser.email) || '';
       const buyerName = (state.googleUser && state.googleUser.fullName) || 'Покупатель';
+      const isAccount = Boolean(pendingOrderItem.isAccount);
+      const gameId = pendingOrderItem.gameId || '';
+
+      const joinedTourneyTitle = !isAccount
+        ? enrollFirstTopUpInTournament(gameId, buyerName, buyerEmail, targetId)
+        : null;
 
       const newOrder = {
         id: 'ord_' + Date.now(),
@@ -1934,6 +2100,8 @@
         kindLabel: pendingOrderItem.kindLabel,
         title: pendingOrderItem.title,
         price: pendingOrderItem.price,
+        gameId,
+        isAccount,
         targetId,
         method,
         phone,
@@ -1947,6 +2115,7 @@
       saveState();
       updateOrderCounters();
       renderOrdersList();
+      renderTournamentsList();
 
       document.getElementById('pay-form').style.display = 'none';
       const recBox = document.getElementById('pay-receipt-box');
@@ -1958,6 +2127,7 @@
           <div style="font-size:0.82rem;">Товар: <strong>${escapeHtml(newOrder.title)}</strong> (${escapeHtml(newOrder.price)})</div>
           <div style="font-size:0.82rem;">ID / Контакт: <strong>${escapeHtml(targetId)}</strong></div>
           <div style="font-size:0.82rem;">Способ оплаты: <strong>${escapeHtml(method)}</strong></div>
+          ${joinedTourneyTitle ? `<div style="font-size:0.82rem; color:#fde047; margin-top:6px;">⚔ Вы записаны в турнир: <strong>${escapeHtml(joinedTourneyTitle)}</strong></div>` : ''}
           <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
             <button type="button" class="btn-red" style="flex:1;" onclick="closeCheckoutModal(); switchTopSection('ORDERS');">Мои покупки</button>
             <button type="button" class="btn-ghost" style="flex:1;" onclick="closeCheckoutModal()">Закрыть</button>
@@ -2052,6 +2222,7 @@
       const pid = (document.getElementById('game-player-id-input').value || '').trim();
       openCheckoutModal({
         isAccount: false,
+        gameId: game.id,
         kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
         title: `${game.name} — ${item.name}`,
         price: item.price,
@@ -2464,6 +2635,7 @@
       syncAdminUiVisibility();
       renderAccountsList();
       renderDonatorsList();
+      renderTournamentsList();
       loadFromFirebase();
       if (!silent) closeGoogleModal();
     };
@@ -2484,6 +2656,7 @@
       syncAdminUiVisibility();
       renderAccountsList();
       renderDonatorsList();
+      renderTournamentsList();
       loadFromFirebase();
       closeGoogleModal();
     }
@@ -2518,6 +2691,100 @@
     function populateAccountGameSelect() {
       const sel = document.getElementById('acc-game');
       sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
+    }
+
+    function populateTournamentGameSelect() {
+      const sel = document.getElementById('trn-game');
+      if (!sel) return;
+      sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
+    }
+
+    function addTournamentEntry(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const gameId = document.getElementById('trn-game').value;
+      const gameObj = state.games.find(g => g.id === gameId);
+      const title = document.getElementById('trn-title').value.trim();
+      const img = document.getElementById('trn-img').value.trim();
+      const maxPlayers = Math.min(48, Math.max(2, Number(document.getElementById('trn-max').value) || 48));
+      const prizes = document.getElementById('trn-prizes').value.trim();
+      if (!title || !img || !prizes) return;
+
+      state.tournaments.unshift({
+        id: 'trn_' + Date.now(),
+        gameId,
+        gameName: gameObj ? gameObj.name : gameId,
+        title,
+        img,
+        prizes,
+        maxPlayers,
+        participants: []
+      });
+      saveState();
+      renderTournamentsList();
+      e.target.reset();
+      document.getElementById('trn-max').value = '48';
+    }
+
+    function clearTournamentParticipants(trnId) {
+      if (!isAdminSession()) return;
+      const trn = state.tournaments.find(t => t && t.id === trnId);
+      if (!trn) return;
+      trn.participants = [];
+      saveState();
+      renderTournamentsList();
+    }
+
+    function deleteTournamentEntry(trnId) {
+      if (!isAdminSession()) return;
+      state.tournaments = state.tournaments.filter(t => t && t.id !== trnId);
+      saveState();
+      renderTournamentsList();
+    }
+
+    function renderTournamentsList() {
+      const box = document.getElementById('tournaments-list');
+      if (!box) return;
+      const adminOk = isAdminSession();
+      const list = asArray(state.tournaments);
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Турниров пока нет.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(t => {
+        const cap = Math.min(48, Math.max(2, Number(t.maxPlayers) || 48));
+        const parts = asArray(t.participants);
+        const playersHtml = parts.length
+          ? parts.map((p, i) => `<div>${i + 1}. ${escapeHtml(p.name || 'Игрок')}${p.playerId ? ` (ID: ${escapeHtml(p.playerId)})` : ''}</div>`).join('')
+          : '<div>Пока нет участников. Сделайте первое пополнение по игре, чтобы попасть в турнир.</div>';
+
+        return `
+          <div class="tourney-card">
+            ${t.img ? `<img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="${escapeHtml(t.title)}">` : ''}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-size:0.74rem; color:#fca5a5; font-weight:800;">${escapeHtml(t.gameName)}</span>
+              ${adminOk ? `
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="tab-btn" onclick="clearTournamentParticipants('${escapeHtml(t.id)}')" title="Очистить участников">Сброс</button>
+                  <button type="button" class="tab-btn" onclick="deleteTournamentEntry('${escapeHtml(t.id)}')" title="Удалить турнир">&times;</button>
+                </div>
+              ` : ''}
+            </div>
+            <div style="font-weight:900; font-size:0.98rem;">${escapeHtml(t.title)}</div>
+            <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
+            <div class="tourney-slots-bar">
+              <span>Участники</span>
+              <span>${parts.length} / ${cap}</span>
+            </div>
+            <div class="tourney-players-box">${playersHtml}</div>
+            <button type="button" class="btn-red" style="width:100%; padding:0.42rem;" onclick="openGame('${escapeHtml(t.gameId)}')">
+              Пополнить и участвовать
+            </button>
+          </div>
+        `;
+      }).join('');
     }
 
     function addAccountListing(e) {
@@ -2697,9 +2964,11 @@
       renderLeftCategories();
       renderGamesGrid();
       populateAccountGameSelect();
+      populateTournamentGameSelect();
       renderAccountsList();
       renderReviewsList();
       renderDonatorsList();
+      renderTournamentsList();
       renderOrdersList();
     }
 
