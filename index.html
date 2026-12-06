@@ -1541,6 +1541,77 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 275px; }
     }
+  
+    .game-guide-box {
+      background: rgba(28, 12, 20, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 13px;
+      padding: 0.8rem 0.9rem;
+      margin: 0.75rem 0 0.85rem;
+    }
+    .game-guide-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .game-guide-steps {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .pending-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fde047;
+    }
+    .acc-chat-box {
+      background: #0c060a;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 12px;
+      padding: 0.75rem;
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0.75rem 0;
+    }
+    .acc-msg-bubble {
+      background: rgba(30, 12, 19, 0.95);
+      border: 1px solid rgba(248, 113, 113, 0.22);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .acc-msg-meta {
+      font-size: 0.7rem;
+      color: #fca5a5;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .acc-msg-img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: block;
+      object-fit: contain;
+      background: #070305;
+    }
+
   </style>
 </head>
 <body>
@@ -1778,34 +1849,25 @@
 
           <div class="game-store-layout">
             <div>
-              <div class="player-id-card" id="game-account-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <div style="font-size:0.86rem; font-weight:800;">Данные аккаунта</div>
-                  <button type="button" class="btn-ghost" style="padding:0.26rem 0.6rem; font-size:0.74rem;" onclick="toggleGameIdHint()">
-                    💡 Подсказка: ID и тег
-                  </button>
-                </div>
-
-                <div class="form-row-2" style="margin-top:8px; margin-bottom:0;" id="game-account-fields-grid">
-                  <div>
-                    <label class="label-dark" id="game-primary-label">ID игрока</label>
+              <div class="player-id-card">
+                <div style="font-size:0.86rem; font-weight:800;" id="game-account-card-title">Данные аккаунта</div>
+                <div id="game-dynamic-fields" style="margin-top:6px;">
+                  <label class="label-dark" id="game-primary-label">ID игрока</label>
+                  <div class="player-id-row">
                     <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
+                    <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
                   </div>
-                  <div id="game-secondary-field-wrap">
-                    <label class="label-dark" id="game-secondary-label">Игровой тег (необязательно)</label>
-                    <input type="text" id="game-secondary-id-input" class="input-dark" placeholder="Например: #TAG" oninput="syncPlayerIdToOrder()">
+                  <div id="game-secondary-field-wrap" style="display:none; margin-top:8px;">
+                    <label class="label-dark" id="game-secondary-label">Zone ID (ID сервера)</label>
+                    <input type="text" id="game-zone-id-input" class="input-dark" placeholder="Например: 1234" oninput="syncPlayerIdToOrder()">
                   </div>
                 </div>
+                <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
+              </div>
 
-                <div class="player-id-row" style="margin-top:8px;">
-                  <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить данные</button>
-                  <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; min-height:16px;"></div>
-                </div>
-
-                <div id="game-id-hint-box" style="display:none; margin-top:8px; background:rgba(13,6,10,0.92); border:1px solid rgba(248,113,113,0.3); border-radius:9px; padding:0.65rem 0.75rem; font-size:0.76rem; color:#e5e7eb; line-height:1.45;">
-                  <div id="game-id-hint-title" style="font-weight:800; color:#fde047; margin-bottom:4px;"></div>
-                  <div id="game-id-hint-steps"></div>
-                </div>
+              <div class="game-guide-box" id="game-guide-box">
+                <div class="game-guide-title" id="game-guide-title">💡 Подсказка: как найти ID и тег игрока</div>
+                <div class="game-guide-steps" id="game-guide-text"></div>
               </div>
 
               <div class="tabs-bar" id="game-page-cats"></div>
@@ -1893,7 +1955,7 @@
           </div>
 
           <form onsubmit="addAccountListing(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу</div>
+            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу (заявка уйдёт админу на проверку)</div>
             <div class="form-row-2">
               <div>
                 <label class="label-dark">Игра</label>
@@ -1918,9 +1980,15 @@
               <label class="label-dark">Описание</label>
               <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
             </div>
-            <button type="submit" class="btn-red">+ Опубликовать аккаунт</button>
+            <button type="submit" class="btn-red">+ Отправить заявку админу</button>
           </form>
 
+          <div id="admin-pending-accounts-wrap" style="display:none; margin-bottom:1rem;">
+            <div class="cat-group-title" style="color:#fde047;">⏳ Заявки на продажу аккаунтов (ожидают одобрения админа)</div>
+            <div class="cards-grid-2" id="pending-accounts-list"></div>
+          </div>
+
+          <div class="cat-group-title">✅ Одобренные аккаунты в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
         </section>
       </div>
@@ -2168,6 +2236,30 @@
     </div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО ЧАТА: ПОКУПАТЕЛЬ + ПРОДАВЕЦ + АДМИН -->
+  <div class="modal-backdrop" id="account-chat-modal" onclick="if (event.target === this) closeAccountChatModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <button type="button" class="modal-x" onclick="closeAccountChatModal()">&times;</button>
+      <h2 style="font-size:1.2rem; font-weight:900;" id="acc-chat-title">💬 Чат по аккаунту</h2>
+      <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;" id="acc-chat-sub">
+        Общий чат покупателя, продавца и администратора с отправкой фото
+      </div>
+
+      <div class="acc-chat-box" id="acc-chat-messages"></div>
+
+      <form onsubmit="sendAccountChatMessage(event)" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="form-row-2" style="margin-bottom:0;">
+          <input type="text" id="acc-chat-text" class="input-dark" placeholder="Напишите сообщение..." required>
+          <input type="url" id="acc-chat-photo-url" class="input-dark" placeholder="Ссылка на фото (или выберите файл ниже)">
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="file" id="acc-chat-photo-file" class="input-dark" style="flex:1; min-width:180px;" accept="image/*" onchange="handleAccountChatFile(event)">
+          <button type="submit" class="btn-red">Отправить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- МОДАЛЬНОЕ ОКНО ВХОДА ЧЕРЕЗ GOOGLE -->
   <div class="modal-backdrop" id="google-modal" onclick="if (event.target === this) closeGoogleModal()">
     <div class="modal-card" style="max-width:440px; text-align:center;">
@@ -2337,125 +2429,21 @@
     }
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Подписка Prime · Наборы (ID игрока)', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
-      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры · Пропуски (ID игрока)', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск (Через Supercell ID)', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты (Через Email)', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass (ID игрока)', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды (Через Ник)', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
-      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды (Через @Ник / Username)', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры (Player ID + Zone ID)', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass (Через Supercell ID)', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass (Через Supercell ID)', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации (ID игрока)', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'blood', name: 'Blood Strike', sub: 'Золото (ID игрока)', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'sus', name: 'Super Sus', sub: 'Монеты (ID игрока)', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна (UID + Сервер)', badge: 'GI', sign: '✦', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fgenshin-impact.webp&w=128&q=75', subcats: ['Все'], items: [] }
+      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Подписка Prime · Наборы', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
+      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры · Пропуски', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fgenshin-impact.webp&w=128&q=75', subcats: ['Все'], items: [] }
     ];
-
-    const GAME_INPUT_PROFILES = {
-      coc: {
-        mode: 'supercell',
-        label: 'Supercell ID игрока (Email или тег)',
-        placeholder: 'Например: player@supercell.com или #2PP...',
-        secondaryLabel: 'Игровой тег (необязательно)',
-        secondaryPlaceholder: 'Например: #9YJ8Q2P',
-        hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Clash of Clans',
-        hintSteps: [
-          '1. Откройте «Настройки» (шестерёнка в правом нижнем углу) и посмотрите привязанный Supercell ID (Email).',
-          '2. Нажмите на свой профиль / значок игрока в левом верхнем углу — под ником указан игровой тег вида #XXXXXXXX.'
-        ]
-      },
-      bs: {
-        mode: 'supercell',
-        label: 'Supercell ID игрока (Email или тег)',
-        placeholder: 'Например: player@supercell.com или #80G...',
-        secondaryLabel: 'Игровой тег (необязательно)',
-        secondaryPlaceholder: 'Например: #2Q89L0P',
-        hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Brawl Stars',
-        hintSteps: [
-          '1. В главном меню откройте «Настройки» (в правом верхнем углу) и проверьте ваш Supercell ID.',
-          '2. Нажмите на свой профиль в левом верхнем углу — под аватаром и именем отображается ваш игровой тег (#XXXXXXXX).'
-        ]
-      },
-      cr: {
-        mode: 'supercell',
-        label: 'Supercell ID игрока (Email или тег)',
-        placeholder: 'Например: player@supercell.com или #90V...',
-        secondaryLabel: 'Игровой тег (необязательно)',
-        secondaryPlaceholder: 'Например: #P98C2LV',
-        hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Clash Royale',
-        hintSteps: [
-          '1. Зайдите в «Меню» → «Настройки» и проверьте привязанный Supercell ID.',
-          '2. Нажмите на свой баннер/имя в левом верхнем углу главного экрана — под ником находится ваш игровой тег (#XXXXXXXX).'
-        ]
-      },
-      roblox: {
-        mode: 'email',
-        label: 'Email аккаунта Roblox',
-        placeholder: 'Например: name@gmail.com',
-        secondaryLabel: 'Ник / тег в Roblox (необязательно)',
-        secondaryPlaceholder: 'Например: @Username или ID',
-        hintTitle: 'Подсказка: как найти Email и данные аккаунта в Roblox',
-        hintSteps: [
-          '1. Откройте Roblox → «Ещё» (...) → «Настройки» → «Информация об аккаунте» — там указан ваш подтверждённый Email.',
-          '2. На странице профиля под именем отображается @username и числовой ID профиля в адресной строке.'
-        ]
-      },
-      mlbb: {
-        mode: 'mlbb',
-        label: 'Player ID игрока',
-        placeholder: 'Например: 123456789',
-        secondaryLabel: 'Zone ID (ID сервера)',
-        secondaryPlaceholder: 'Например: 1234',
-        hintTitle: 'Подсказка: как найти Player ID и Zone ID в Mobile Legends',
-        hintSteps: [
-          '1. Нажмите на свой аватар в левом верхнем углу главного экрана лобби.',
-          '2. В окне профиля рядом с ником вы увидите формат: ID: 123456789 (1234) — первое число это Player ID, в скобках Zone ID.'
-        ]
-      },
-      steam: {
-        mode: 'nick',
-        label: 'Ник (логин аккаунта) Steam',
-        placeholder: 'Введите логин/ник Steam',
-        secondaryLabel: 'Другой код / тег (необязательно)',
-        secondaryPlaceholder: 'Например: код друга или ссылка',
-        hintTitle: 'Подсказка: как найти свой ник и ID в Steam',
-        hintSteps: [
-          '1. В клиенте Steam нажмите на свой ник в правом верхнем углу → «Об аккаунте» или «Профиль».',
-          '2. Укажите ваш логин/ник Steam для пополнения — пароль передавать не нужно.'
-        ]
-      },
-      tgstars: {
-        mode: 'nick',
-        label: 'Ник в Telegram (@username)',
-        placeholder: 'Например: @username',
-        secondaryLabel: 'ID / ссылка профиля (необязательно)',
-        secondaryPlaceholder: 'Например: https://t.me/username',
-        hintTitle: 'Подсказка: как найти свой ник (@username) и ID в Telegram',
-        hintSteps: [
-          '1. Откройте Telegram → «Настройки» → ваш @username отображается под именем и номером.',
-          '2. Если ника ещё нет, задайте его в разделе «Имя пользователя» (@ваш_ник), чтобы зачислить Telegram Stars.'
-        ]
-      }
-    };
-
-    const DEFAULT_GAME_PROFILE = {
-      mode: 'id',
-      label: 'ID игрока',
-      placeholder: 'Введите ID игрока',
-      secondaryLabel: 'Игровой тег / сервер (необязательно)',
-      secondaryPlaceholder: 'Например: #TAG или сервер',
-      hintTitle: 'Подсказка: как найти игровой ID и игровой тег',
-      hintSteps: [
-        '1. Откройте свой профиль или «Настройки» внутри игры.',
-        '2. Скопируйте числовой ID игрока и при наличии игровой тег (#...) и вставьте в поле выше.'
-      ]
-    };
-
-    function getGameProfile(gameId) {
-      return GAME_INPUT_PROFILES[gameId] || DEFAULT_GAME_PROFILE;
-    }
 
     function asArray(val) {
       if (Array.isArray(val)) return val.filter(Boolean);
@@ -2507,11 +2495,16 @@
         };
       });
 
+      const rawAccs = asArray(raw && raw.accounts).map(a => ({
+        ...a,
+        status: a.status === 'pending' ? 'pending' : 'approved',
+        messages: asArray(a.messages)
+      }));
       return {
         games: mergedGames,
         ads: adsList,
         reviews: asArray(raw && raw.reviews),
-        accounts: asArray(raw && raw.accounts),
+        accounts: rawAccs,
         donators: asArray(raw && raw.donators),
         tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
@@ -2901,7 +2894,7 @@
       document.getElementById('pay-item-price').textContent = orderPayload.price;
       document.getElementById('pay-target-label').textContent = orderPayload.isAccount
         ? 'Ваш контакт / ID для передачи аккаунта'
-        : (orderPayload.targetFieldLabel || 'ID игрока / ник в игре');
+        : 'ID игрока / ник в игре';
       document.getElementById('pay-target-id').value = orderPayload.prefillId || '';
       document.getElementById('pay-method').value = orderPayload.prefillMethod || selectedBankMethod || 'Душанбе Сити';
       document.getElementById('pay-phone').value = '';
@@ -3054,50 +3047,121 @@
       });
     }
 
-    function getFormattedGameAccountValue(gameId) {
-      const prof = getGameProfile(gameId);
-      const primary = (document.getElementById('game-player-id-input')?.value || '').trim();
-      const secondary = (document.getElementById('game-secondary-id-input')?.value || '').trim();
-      if (!primary && !secondary) return '';
-      if (prof.mode === 'mlbb') {
-        return secondary ? `${primary} (Zone: ${secondary})` : primary;
+    const GAME_INPUT_CONFIG = {
+      coc: {
+        label: 'Supercell ID (Email или Tag игрока)',
+        placeholder: 'Например: player@gmail.com или #2PP0000',
+        prefix: 'Supercell ID',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Clash of Clans: как найти Supercell ID и тег (#)',
+        guideText: '1. Откройте «Настройки» (шестерёнка) в игре.\n2. Посмотрите ваш привязанный Email в разделе Supercell ID.\n3. Игровой тег (например #2PP...) находится в профиле деревни под вашим ником.'
+      },
+      bs: {
+        label: 'Supercell ID (Email или Tag игрока)',
+        placeholder: 'Например: player@gmail.com или #8000000',
+        prefix: 'Supercell ID',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Brawl Stars: как найти Supercell ID и тег игрока',
+        guideText: '1. Нажмите на свой профиль в левом верхнем углу главного экрана.\n2. Под ником указан ваш тег игрока (начинается с #).\n3. В меню в правом верхнем углу → «Supercell ID» можно посмотреть почту аккаунта.'
+      },
+      cr: {
+        label: 'Supercell ID (Email или Tag игрока)',
+        placeholder: 'Например: player@gmail.com или #9000000',
+        prefix: 'Supercell ID',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Clash Royale: как найти Supercell ID и тег (#)',
+        guideText: '1. Откройте профиль игрока в левом верхнем углу.\n2. Под именем виден ваш тег (например #ABC...).\n3. В «Настройках» указан привязанный Supercell ID (email).'
+      },
+      roblox: {
+        label: 'Email аккаунта Roblox',
+        placeholder: 'Введите Email, привязанный к Roblox',
+        prefix: 'Email Roblox',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Roblox: как найти и проверить Email аккаунта',
+        guideText: '1. Войдите в аккаунт Roblox → откройте «Настройки» (шестерёнка) → «Информация об аккаунте».\n2. Укажите точный Email, привязанный к профилю Roblox (пополнение идёт через Email, а не по ID).'
+      },
+      mlbb: {
+        label: 'User ID (ID игрока)',
+        placeholder: 'Например: 123456789',
+        prefix: 'ID + Zone ID',
+        needsZone: true,
+        secondaryLabel: 'Zone ID (ID сервера)',
+        secondaryPlaceholder: 'Например: 1234',
+        guideTitle: '💡 Подсказка Mobile Legends: как найти ID и Zone ID',
+        guideText: '1. Нажмите на свой аватар в левом верхнем углу экрана.\n2. В правом блоке профиля рядом с ником вы увидите: ID: 123456789 (1234).\n3. Первое число — это ID игрока, а число в скобках — Zone ID.'
+      },
+      steam: {
+        label: 'Ник / Логин игрока в Steam',
+        placeholder: 'Введите никнейм или логин Steam',
+        prefix: 'Ник Steam',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Steam: как найти свой ник в Steam',
+        guideText: '1. Откройте клиент или приложение Steam.\n2. Нажмите на ваш ник в правом верхнем углу или перейдите в «Профиль».\n3. Укажите ваш актуальный ник в Steam для пополнения.'
+      },
+      tgstars: {
+        label: 'Юзернейм (@username) или ID Telegram',
+        placeholder: 'Например: @username',
+        prefix: 'Telegram',
+        needsZone: false,
+        guideTitle: '💡 Подсказка Telegram Stars: как найти свой @username',
+        guideText: '1. Откройте Telegram → «Настройки» → «Изменить профиль».\n2. Посмотрите или задайте ваше имя пользователя (@username) и убедитесь, что аккаунт открыт для зачисления звёзд.'
       }
-      if (secondary) {
-        return `${primary} · Тег: ${secondary}`;
-      }
-      return primary;
+    };
+
+    function getGameInputSpec(gameId) {
+      return GAME_INPUT_CONFIG[gameId] || {
+        label: 'ID игрока',
+        placeholder: 'Введите ID игрока',
+        prefix: 'ID игрока',
+        needsZone: false,
+        guideTitle: '💡 Подсказка: как найти свой ID игрока',
+        guideText: '1. Откройте ваш профиль или настройки внутри игры.\n2. Скопируйте ваш числовой ID игрока (Player ID / UID) и вставьте в поле выше.'
+      };
     }
 
-    function toggleGameIdHint() {
-      const box = document.getElementById('game-id-hint-box');
-      if (!box) return;
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    function applyGameInputMode(gameId) {
+      const spec = getGameInputSpec(gameId);
+      const lbl = document.getElementById('game-primary-label');
+      const inp = document.getElementById('game-player-id-input');
+      const zoneWrap = document.getElementById('game-secondary-field-wrap');
+      const zoneLbl = document.getElementById('game-secondary-label');
+      const zoneInp = document.getElementById('game-zone-id-input');
+      const guideTitle = document.getElementById('game-guide-title');
+      const guideText = document.getElementById('game-guide-text');
+
+      if (lbl) lbl.textContent = spec.label;
+      if (inp) inp.placeholder = spec.placeholder;
+      if (zoneWrap) zoneWrap.style.display = spec.needsZone ? 'block' : 'none';
+      if (zoneLbl && spec.secondaryLabel) zoneLbl.textContent = spec.secondaryLabel;
+      if (zoneInp && spec.secondaryPlaceholder) zoneInp.placeholder = spec.secondaryPlaceholder;
+      if (guideTitle) guideTitle.textContent = spec.guideTitle;
+      if (guideText) guideText.textContent = spec.guideText;
+      syncPlayerIdToOrder();
+    }
+
+    function getFormattedGameAccountValue() {
+      const spec = getGameInputSpec(currentGamePageId);
+      const mainVal = (document.getElementById('game-player-id-input').value || '').trim();
+      const zoneVal = spec.needsZone ? ((document.getElementById('game-zone-id-input').value || '').trim()) : '';
+      if (!mainVal && !zoneVal) return '';
+      if (spec.needsZone) {
+        return `ID: ${mainVal || '-'} / Zone ID: ${zoneVal || '-'}`;
+      }
+      return `${spec.prefix}: ${mainVal}`;
     }
 
     function syncPlayerIdToOrder() {
-      const prof = getGameProfile(currentGamePageId);
-      const combined = getFormattedGameAccountValue(currentGamePageId);
+      const spec = getGameInputSpec(currentGamePageId);
+      const formatted = getFormattedGameAccountValue();
       const el = document.getElementById('order-dock-id-line');
-      if (!el) return;
-      if (!combined) {
-        el.textContent = `${prof.label}: не указано`;
-      } else {
-        el.textContent = `${prof.label}: ${combined}`;
-      }
+      if (el) el.textContent = formatted ? formatted : `${spec.prefix}: не указан`;
     }
 
     function verifyPlayerId() {
-      const prof = getGameProfile(currentGamePageId);
-      const primary = (document.getElementById('game-player-id-input')?.value || '').trim();
-      const secondary = (document.getElementById('game-secondary-id-input')?.value || '').trim();
+      const formatted = getFormattedGameAccountValue();
       const st = document.getElementById('player-id-status');
       if (!st) return;
-      if (prof.mode === 'mlbb' && primary && !secondary) {
-        st.textContent = `Укажите также Zone ID для Player ID «${primary}»`;
-        return;
-      }
-      const combined = getFormattedGameAccountValue(currentGamePageId);
-      st.textContent = combined ? `Данные «${combined}» зафиксированы для заказа` : `Заполните поле «${prof.label}» выше`;
+      st.textContent = formatted ? `Данные «${formatted}» зафиксированы для заказа` : 'Заполните поле выше';
     }
 
     function selectGameProduct(realIdx) {
@@ -3127,19 +3191,16 @@
       if (!game || !game.items.length) return;
       const idx = typeof selectedGameItemIdx === 'number' && game.items[selectedGameItemIdx] ? selectedGameItemIdx : 0;
       const item = game.items[idx];
-      const prof = getGameProfile(game.id);
-      const combinedId = getFormattedGameAccountValue(game.id);
+      applyGameInputMode(game.id);
+      const pid = getFormattedGameAccountValue();
       openCheckoutModal({
         isAccount: false,
         gameId: game.id,
         gameName: game.name,
-        targetFieldLabel: prof.label,
-        hintTitle: prof.hintTitle,
-        hintSteps: prof.hintSteps,
         kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
         title: `${game.name} — ${item.name}`,
         price: item.price,
-        prefillId: combinedId,
+        prefillId: pid,
         prefillMethod: selectedBankMethod
       });
     }
@@ -3364,7 +3425,8 @@
         btnEl.setAttribute('aria-expanded', String(categoriesOpen));
       }
       document.getElementById('stat-games-count').textContent = String(state.games.length);
-      document.getElementById('stat-accs-count').textContent = String(state.accounts.length);
+      const approvedCount = state.accounts.filter(a => a && a.status !== 'pending').length;
+      document.getElementById('stat-accs-count').textContent = String(approvedCount);
     }
 
     function filterByCategory(id) {
@@ -3408,34 +3470,13 @@
       currentGamePageId = game.id;
       currentGameCat = 'Все';
       selectedGameItemIdx = game.items.length ? 0 : null;
-      const prof = getGameProfile(game.id);
       const pidInput = document.getElementById('game-player-id-input');
-      const secInput = document.getElementById('game-secondary-id-input');
-      const primLabel = document.getElementById('game-primary-label');
-      const secLabel = document.getElementById('game-secondary-label');
+      const zoneInput = document.getElementById('game-zone-id-input');
       const pidStatus = document.getElementById('player-id-status');
-      const hintTitle = document.getElementById('game-id-hint-title');
-      const hintSteps = document.getElementById('game-id-hint-steps');
-      const hintBox = document.getElementById('game-id-hint-box');
-
-      if (pidInput) {
-        pidInput.value = '';
-        pidInput.placeholder = prof.placeholder;
-        pidInput.type = prof.mode === 'email' ? 'email' : 'text';
-      }
-      if (secInput) {
-        secInput.value = '';
-        secInput.placeholder = prof.secondaryPlaceholder;
-      }
-      if (primLabel) primLabel.textContent = prof.label;
-      if (secLabel) secLabel.textContent = prof.secondaryLabel;
+      if (pidInput) pidInput.value = '';
+      if (zoneInput) zoneInput.value = '';
       if (pidStatus) pidStatus.textContent = '';
-      if (hintTitle) hintTitle.textContent = prof.hintTitle;
-      if (hintSteps) {
-        hintSteps.innerHTML = prof.hintSteps.map(s => `<div>${escapeHtml(s)}</div>`).join('');
-      }
-      if (hintBox) hintBox.style.display = 'none';
-
+      applyGameInputMode(game.id);
       switchTopSection('GAME');
       loadFromFirebase();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3776,6 +3817,9 @@
       }).join('');
     }
 
+    let activeChatAccountId = null;
+    let pendingChatPhotoDataUrl = '';
+
     function addAccountListing(e) {
       e.preventDefault();
       if (!state.googleUser || !state.googleUser.email) {
@@ -3798,12 +3842,33 @@
         img,
         desc,
         sellerName,
-        sellerEmail
+        sellerEmail,
+        status: 'pending',
+        messages: [
+          {
+            id: 'msg_' + Date.now(),
+            senderName: 'Система',
+            roleLabel: 'Заявка создана',
+            text: `Продавец ${sellerName} разместил аккаунт (${game}, ${level}, ${price}). Чат доступен покупателю, продавцу и администратору.`,
+            photo: '',
+            createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+          }
+        ]
       });
       saveState();
       renderAccountsList();
       renderLeftCategories();
       e.target.reset();
+    }
+
+    function approveAccountListing(id) {
+      if (!isAdminSession()) return;
+      const acc = state.accounts.find(x => x && x.id === id);
+      if (!acc) return;
+      acc.status = 'approved';
+      saveState();
+      renderAccountsList();
+      renderLeftCategories();
     }
 
     function canModifyAccount(acc) {
@@ -3824,22 +3889,164 @@
     }
 
     function deleteAccountListing(id) {
-      const acc = state.accounts.find(x => x.id === id);
+      const acc = state.accounts.find(x => x && x.id === id);
       if (!acc || !canModifyAccount(acc)) return;
-      state.accounts = state.accounts.filter(x => x.id !== id);
+      state.accounts = state.accounts.filter(x => x && x.id !== id);
+      if (activeChatAccountId === id) closeAccountChatModal();
       saveState();
       renderAccountsList();
       renderLeftCategories();
     }
 
-    function renderAccountsList() {
-      const box = document.getElementById('accounts-list');
-      if (!state.accounts.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет объявлений об аккаунтах. Добавьте первое выше.</div>';
+    function openAccountChat(accId) {
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
         return;
       }
-      box.innerHTML = state.accounts.map(acc => {
+      const acc = state.accounts.find(x => x && x.id === accId);
+      if (!acc) return;
+      activeChatAccountId = accId;
+      pendingChatPhotoDataUrl = '';
+      const urlInp = document.getElementById('acc-chat-photo-url');
+      const fileInp = document.getElementById('acc-chat-photo-file');
+      if (urlInp) urlInp.value = '';
+      if (fileInp) fileInp.value = '';
+      document.getElementById('acc-chat-title').textContent = `💬 Чат: ${acc.game} · ${acc.level}`;
+      document.getElementById('acc-chat-sub').textContent = `Продавец: ${acc.sellerName} · Покупатель + Продавец + Админ`;
+      renderAccountChatMessages();
+      document.getElementById('account-chat-modal').classList.add('open');
+    }
+
+    function closeAccountChatModal() {
+      activeChatAccountId = null;
+      pendingChatPhotoDataUrl = '';
+      document.getElementById('account-chat-modal').classList.remove('open');
+    }
+
+    function handleAccountChatFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingChatPhotoDataUrl = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendAccountChatMessage(e) {
+      e.preventDefault();
+      if (!activeChatAccountId) return;
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const acc = state.accounts.find(x => x && x.id === activeChatAccountId);
+      if (!acc) return;
+
+      const textInp = document.getElementById('acc-chat-text');
+      const urlInp = document.getElementById('acc-chat-photo-url');
+      const text = (textInp ? textInp.value : '').trim();
+      const photoUrl = (urlInp ? urlInp.value : '').trim();
+      const photo = photoUrl || pendingChatPhotoDataUrl || '';
+      if (!text && !photo) return;
+
+      const myEmail = (state.googleUser.email || '').toLowerCase();
+      let roleLabel = 'Покупатель';
+      if (myEmail === ADMIN_GOOGLE_EMAIL) {
+        roleLabel = 'Админ';
+      } else if (acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase()) {
+        roleLabel = 'Продавец';
+      }
+
+      acc.messages = asArray(acc.messages);
+      acc.messages.push({
+        id: 'msg_' + Date.now(),
+        senderName: state.googleUser.fullName || 'Пользователь',
+        roleLabel,
+        text,
+        photo,
+        createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      if (textInp) textInp.value = '';
+      if (urlInp) urlInp.value = '';
+      const fileInp = document.getElementById('acc-chat-photo-file');
+      if (fileInp) fileInp.value = '';
+      pendingChatPhotoDataUrl = '';
+
+      saveState();
+      renderAccountChatMessages();
+    }
+
+    function renderAccountChatMessages() {
+      const box = document.getElementById('acc-chat-messages');
+      if (!box) return;
+      const acc = state.accounts.find(x => x && x.id === activeChatAccountId);
+      if (!acc) return;
+      const msgs = asArray(acc.messages);
+      if (!msgs.length) {
+        box.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center;">Сообщений пока нет. Напишите первым, чтобы обсудить передачу аккаунта.</div>';
+        return;
+      }
+      box.innerHTML = msgs.map(m => `
+        <div class="acc-msg-bubble">
+          <div class="acc-msg-meta">
+            <span>${escapeHtml(m.senderName)} · <strong style="color:#fde047;">${escapeHtml(m.roleLabel || 'Участник')}</strong></span>
+            <span>${escapeHtml(m.createdAt || '')}</span>
+          </div>
+          ${m.text ? `<div style="color:#ffffff;">${escapeHtml(m.text)}</div>` : ''}
+          ${m.photo ? `<img class="acc-msg-img" src="${escapeHtml(m.photo)}" alt="Фото в чате">` : ''}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAccountsList() {
+      const box = document.getElementById('accounts-list');
+      const pendingWrap = document.getElementById('admin-pending-accounts-wrap');
+      const pendingList = document.getElementById('pending-accounts-list');
+      const adminOk = isAdminSession();
+
+      const pendingAccs = state.accounts.filter(acc => acc && acc.status === 'pending');
+      const approvedAccs = state.accounts.filter(acc => acc && acc.status !== 'pending');
+
+      if (pendingWrap && pendingList) {
+        pendingWrap.style.display = adminOk ? 'block' : 'none';
+        if (adminOk) {
+          if (!pendingAccs.length) {
+            pendingList.innerHTML = '<div class="empty-msg">Новых заявок на проверку пока нет.</div>';
+          } else {
+            pendingList.innerHTML = pendingAccs.map(acc => `
+              <div class="market-card">
+                <img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</span>
+                  <span class="pending-badge">На проверке</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
+                <div class="item-price">${escapeHtml(acc.price)}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                  <button type="button" class="btn-green" style="flex:1; padding:0.36rem; font-size:0.75rem;" onclick="approveAccountListing('${escapeHtml(acc.id)}')">
+                    ✓ Одобрить
+                  </button>
+                  <button type="button" class="btn-ghost" style="padding:0.34rem 0.65rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')">
+                    Удалить
+                  </button>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+      }
+
+      if (!approvedAccs.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет одобренных аккаунтов в продаже. Отправьте заявку через форму выше.</div>';
+        return;
+      }
+      box.innerHTML = approvedAccs.map(acc => {
         const owner = canModifyAccount(acc);
+        const msgCount = asArray(acc.messages).length;
         return `
           <div class="market-card">
             <img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">
@@ -3850,6 +4057,9 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
                 Купить
+              </button>
+              <button type="button" class="btn-ghost" style="padding:0.38rem 0.58rem; font-size:0.75rem;" onclick="openAccountChat('${escapeHtml(acc.id)}')">
+                💬 Чат (${msgCount})
               </button>
               ${owner ? `
                 <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить">✎</button>
