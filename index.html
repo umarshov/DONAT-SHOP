@@ -432,6 +432,16 @@
       animation: adFadeIn 0.45s ease;
     }
 
+    .ad-media-stage video,
+    .ad-media-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+      animation: adFadeIn 0.45s ease;
+    }
+
     @keyframes adFadeIn {
       from { opacity: 0.35; transform: scale(1.015); }
       to { opacity: 1; transform: scale(1); }
@@ -542,6 +552,15 @@
       box-shadow: 0 8px 22px rgba(239, 68, 68, 0.32);
     }
 
+    .game-tile img.game-cover {
+      width: 100%;
+      height: 124px;
+      object-fit: contain;
+      padding: 6px;
+      display: block;
+      background: #14080e;
+    }
+
     .game-emblem-pill {
       position: absolute;
       top: 8px;
@@ -553,6 +572,9 @@
       padding: 2px 7px;
       font-size: 0.7rem;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .game-currency-tag {
@@ -680,276 +702,161 @@
     .sub-view { display: none; }
     .sub-view.active { display: block; }
 
-    /* ЭКРАН ПОПОЛНЕНИЯ БАЛАНСА (КАК НА СКРИНШОТЕ) */
-    .topup-screen {
-      max-width: 520px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, rgba(22, 10, 16, 0.98), rgba(13, 6, 10, 0.99));
-      border: 1.5px solid rgba(248, 113, 113, 0.36);
-      border-radius: 22px;
-      padding: 1.25rem;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-    }
-
-    .topup-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 1.15rem;
-    }
-
-    .topup-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-    }
-
-    .topup-badge-secure {
-      background: rgba(20, 83, 45, 0.45);
-      border: 1px solid rgba(74, 222, 128, 0.32);
-      color: #4ade80;
-      padding: 0.32rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .topup-sublabel {
-      font-size: 0.84rem;
-      color: #d6c5cb;
-      margin-bottom: 0.45rem;
-      font-weight: 600;
-    }
-
-    .topup-amount-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(34, 16, 24, 0.95);
-      border: 1.5px solid rgba(248, 113, 113, 0.35);
-      border-radius: 16px;
-      padding: 0.75rem 1rem;
-    }
-
-    .topup-amount-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-size: 1.85rem;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .topup-currency-label {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #b9a7ad;
-      text-transform: lowercase;
-      flex-shrink: 0;
-    }
-
-    .topup-hint-row {
-      font-size: 0.78rem;
-      color: #b9a7ad;
-      margin: 0.6rem 0 0.55rem;
-    }
-
-    .topup-presets-grid {
+    .game-store-layout {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 1.2rem;
+      grid-template-columns: minmax(0, 1fr) 275px;
+      gap: 0.95rem;
+      align-items: start;
     }
 
-    .topup-preset-btn {
-      background: rgba(31, 14, 22, 0.95);
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      color: #ffffff;
+    .game-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(248, 113, 113, 0.25);
+    }
+
+    .game-page-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-page-hero img {
+      width: 60px;
+      height: 60px;
       border-radius: 12px;
-      padding: 0.62rem 0.4rem;
-      font-size: 0.92rem;
+      object-fit: contain;
+      padding: 4px;
+      background: #14080e;
+      border: 1px solid var(--red-border);
+    }
+
+    .player-id-card {
+      background: rgba(24, 10, 16, 0.96);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 13px;
+      padding: 0.85rem;
+      margin: 0.85rem 0;
+    }
+
+    .player-id-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .cat-group-block {
+      margin-top: 1rem;
+    }
+
+    .cat-group-title {
+      font-size: 0.82rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: 0.16s;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 0.55rem;
     }
 
-    .topup-preset-btn:hover {
-      border-color: #f87171;
+    .order-dock-box {
+      background: rgba(22, 9, 15, 0.96);
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
     }
 
-    .topup-preset-btn.active {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      border-color: #fca5a5;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.42);
-    }
-
-    .topup-section-label {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 0.65rem;
-    }
-
-    .topup-banks-grid {
+    .bank-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
     }
 
-    .topup-method-tile {
-      width: 100%;
-      background: rgba(29, 13, 20, 0.95);
-      border: 1.2px solid rgba(248, 113, 113, 0.24);
-      border-radius: 14px;
-      padding: 0.72rem 0.85rem;
+    .bank-choice-btn {
+      background: rgba(13, 6, 10, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.3);
       color: #ffffff;
+      border-radius: 8px;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      transition: 0.16s;
-    }
-
-    .topup-method-tile:hover {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(42, 17, 28, 0.95);
-    }
-
-    .topup-method-tile.active {
-      border-color: #f87171;
-      background: rgba(220, 38, 38, 0.22);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
-    }
-
-    .topup-method-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .topup-bank-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
+      transition: 0.16s;
+    }
+
+    .bank-choice-btn.active,
+    .bank-choice-btn:hover {
+      border-color: #f87171;
+      background: rgba(220, 38, 38, 0.25);
+    }
+
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 0.62rem;
       font-weight: 900;
-      font-size: 0.78rem;
       flex-shrink: 0;
     }
 
-    .logo-dc { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; }
-    .logo-alif { background: linear-gradient(135deg, #16a34a, #84cc16); color: #fff; }
-    .logo-eskhata { background: linear-gradient(135deg, #2563eb, #f97316); color: #fff; }
-    .logo-amonat { background: linear-gradient(135deg, #15803d, #eab308); color: #fff; }
-    .logo-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; }
-
-    .topup-method-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-      line-height: 1.2;
+    .pay-badge-dc {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #ffffff;
     }
 
-    .topup-method-sub {
-      font-size: 0.72rem;
-      color: #b9a7ad;
-      margin-top: 2px;
+    .pay-badge-alif {
+      background: linear-gradient(135deg, #16a34a, #84cc16);
+      color: #ffffff;
     }
 
-    .topup-wide-tile {
-      margin-bottom: 8px;
+    .pay-badge-eskhata {
+      background: linear-gradient(135deg, #ea580c, #facc15);
+      color: #111827;
     }
 
-    .card-brands-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .pay-badge-amonat {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #ffffff;
     }
 
-    .card-brand-pill {
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.64rem;
-      font-weight: 900;
-      letter-spacing: 0.3px;
+    .pay-badge-card {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
     }
 
-    .brand-visa { background: #1d4ed8; color: #ffffff; }
-    .brand-mc { background: #ea580c; color: #ffffff; }
-    .brand-km { background: #eab308; color: #111827; }
-
-    .topup-extra-banks {
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .topup-extra-banks.open {
-      display: grid;
-    }
-
-    .topup-note-center {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #b9a7ad;
-      line-height: 1.45;
-      margin: 0.65rem 0 0.85rem;
-    }
-
-    .topup-promo-btn {
-      background: none;
-      border: none;
-      color: #fca5a5;
-      font-size: 0.84rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      margin-bottom: 0.65rem;
-    }
-
-    .topup-promo-box {
-      display: none;
-      margin-bottom: 0.8rem;
-    }
-
-    .topup-promo-box.open {
-      display: block;
-    }
-
-    .topup-submit-btn {
-      width: 100%;
-      padding: 0.85rem 1rem;
+    .wallet-hero-card {
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.35), rgba(20, 9, 14, 0.96));
+      border: 1px solid var(--red-border);
       border-radius: 14px;
-      font-size: 0.92rem;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .wallet-balance-val {
+      font-size: 1.65rem;
       font-weight: 900;
-    }
-
-    .topup-legal-note {
-      text-align: center;
-      font-size: 0.72rem;
-      color: #9e8c92;
-      line-height: 1.45;
-      margin-top: 0.85rem;
-    }
-
-    .topup-legal-note span {
-      text-decoration: underline;
-      color: #d6c5cb;
+      color: #4ade80;
     }
 
     .cards-grid-2 {
@@ -969,6 +876,14 @@
       gap: 6px;
     }
 
+    .market-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #14070c;
+    }
+
     .tourney-card {
       background: var(--bg-card);
       border: 1px solid var(--red-border);
@@ -977,6 +892,15 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .tourney-banner-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0d0509;
+      border: 1px solid rgba(248, 113, 113, 0.25);
     }
 
     .tourney-prizes-box {
@@ -996,6 +920,17 @@
       font-size: 0.78rem;
       font-weight: 800;
       color: #4ade80;
+    }
+
+    .tourney-players-box {
+      background: rgba(12, 5, 9, 0.85);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      border-radius: 9px;
+      padding: 0.5rem 0.6rem;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
     .modal-backdrop {
@@ -1037,6 +972,74 @@
       color: #ffffff;
       font-size: 1.2rem;
       cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 0.75rem 0;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(248, 113, 113, 0.22);
+    }
+
+    .tab-btn {
+      background: rgba(30, 12, 18, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      color: var(--text-muted);
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tab-btn.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fca5a5;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .item-box {
+      background: rgba(25, 10, 16, 0.95);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 14px;
+      padding: 0.9rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .item-box:hover {
+      border-color: #f87171;
+      transform: translateY(-2px);
+    }
+
+    .item-box.selected-item {
+      border-color: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.28);
+    }
+
+    .item-box img {
+      width: 100%;
+      height: 132px;
+      object-fit: contain;
+      padding: 4px;
+      border-radius: 10px;
+      background: #0d0509;
+      border: 1px solid rgba(248, 113, 113, 0.16);
     }
 
     .item-price {
@@ -1100,6 +1103,14 @@
       margin-top: 6px;
     }
 
+    .pay-summary-box {
+      background: rgba(28, 11, 18, 0.96);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
     footer {
       width: 100%;
       max-width: none;
@@ -1121,19 +1132,11 @@
 
     @media (max-width: 1120px) {
       .main-shell { grid-template-columns: 1fr; padding: 0 0.75rem; }
+      .game-store-layout { grid-template-columns: 1fr; }
+      .order-dock-box { position: static; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 275px; }
-    }
-
-    @media (max-width: 560px) {
-      .topup-banks-grid,
-      .topup-extra-banks {
-        grid-template-columns: 1fr;
-      }
-      .topup-amount-input {
-        font-size: 1.5rem;
-      }
     }
   </style>
 </head>
@@ -1144,7 +1147,7 @@
   <header>
     <div class="header-inner">
       <div class="brand-logo" onclick="switchTopSection('MAIN')">
-        <div class="brand-crown" id="hdr-crown">👑</div>
+        <div class="brand-crown" id="hdr-crown"></div>
         <div>
           <div class="brand-name">DONAT <span>SHOP TJ</span></div>
           <div class="brand-sub">TOP UP · FAST · SECURE</div>
@@ -1152,11 +1155,21 @@
       </div>
 
       <nav class="top-nav" id="top-nav">
-        <button type="button" class="nav-pill active" data-sec="MAIN" onclick="switchTopSection('MAIN')">Главная</button>
-        <button type="button" class="nav-pill" data-sec="REVIEWS" onclick="switchTopSection('REVIEWS')">Отзывы</button>
-        <button type="button" class="nav-pill" data-sec="ACCOUNTS" onclick="switchTopSection('ACCOUNTS')">Продажа аккаунтов</button>
-        <button type="button" class="nav-pill" data-sec="DONATORS" onclick="switchTopSection('DONATORS')">Топ донатеры</button>
-        <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">Турниры</button>
+        <button type="button" class="nav-pill active" data-sec="MAIN" onclick="switchTopSection('MAIN')">
+          <span class="ico" id="nav-ico-main"></span> Главная
+        </button>
+        <button type="button" class="nav-pill" data-sec="REVIEWS" onclick="switchTopSection('REVIEWS')">
+          <span class="ico" id="nav-ico-rev"></span> Отзывы
+        </button>
+        <button type="button" class="nav-pill" data-sec="ACCOUNTS" onclick="switchTopSection('ACCOUNTS')">
+          <span class="ico" id="nav-ico-acc"></span> Продажа аккаунтов
+        </button>
+        <button type="button" class="nav-pill" data-sec="DONATORS" onclick="switchTopSection('DONATORS')">
+          <span class="ico" id="nav-ico-don"></span> Топ донатеры
+        </button>
+        <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">
+          <span class="ico" id="nav-ico-trn"></span> Турниры
+        </button>
       </nav>
 
       <div class="header-right">
@@ -1165,10 +1178,11 @@
         </button>
         <button type="button" class="google-chip" onclick="openGoogleModal()">
           <img id="google-avatar-img" class="google-avatar-img" src="" alt="" style="display:none;">
+          <span class="ico" id="google-ico"></span>
           <span id="google-user-label">Войти через Google</span>
         </button>
         <button type="button" class="btn-ghost" id="adm-header-btn" onclick="openAdminSiteModal()" style="display:none;">
-          ⚙ Админ
+          <span class="ico" id="adm-btn-ico"></span> Админ
         </button>
       </div>
     </div>
@@ -1179,7 +1193,7 @@
     <aside class="side-panel">
       <div>
         <div class="panel-heading">
-          <span class="panel-heading-left">📂 Категории</span>
+          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Категории</span>
           <button type="button" class="burger-cat-btn" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="false" aria-label="Показать категории" title="Категории">☰</button>
         </div>
         <div class="cat-list" id="left-category-list"></div>
@@ -1207,7 +1221,7 @@
 
         <section class="section-box" id="catalog-section" style="margin-top:1rem;">
           <div class="section-top">
-            <div class="section-heading">🔥 Популярные игры</div>
+            <div class="section-heading"><span class="ico" id="pop-ico"></span> Популярные игры</div>
             <input type="text" id="game-search" class="search-inline" placeholder="Поиск игры..." oninput="renderGamesGrid()">
           </div>
           <div class="games-strip" id="games-grid"></div>
@@ -1238,220 +1252,267 @@
         </section>
       </div>
 
-      <!-- СТРАНИЦА ПОПОЛНЕНИЯ БАЛАНСА -->
+      <!-- СТРАНИЦА ПОПОЛНЕНИЯ КОШЕЛЬКА И КАРТ -->
       <div class="sub-view" id="view-WALLET">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:8px;">
-          <div style="font-size:0.86rem; color:var(--text-muted);">
-            Текущий баланс: <strong id="wallet-balance-display" style="color:#4ade80;">0 TJS</strong>
-          </div>
-          <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
-        </div>
-
-        <div class="topup-screen">
-          <div class="topup-header">
-            <div class="topup-title">Пополнение баланса</div>
-            <div class="topup-badge-secure">🔒 Защищено</div>
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">💳 Пополнение баланса и карты</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
 
-          <form onsubmit="submitTopupCard(event)">
-            <div class="topup-sublabel">Сумма пополнения</div>
-            <div class="topup-amount-box">
-              <input
-                type="number"
-                id="topup-amount-input"
-                class="topup-amount-input"
-                min="2"
-                max="5000"
-                step="1"
-                value="50"
-                oninput="syncTopupPresets()"
-                required
-              >
-              <span class="topup-currency-label">смн.</span>
+          <div class="wallet-hero-card">
+            <div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">Баланс кошелька на сайте</div>
+              <div class="wallet-balance-val" id="wallet-balance-display">0 TJS</div>
             </div>
-
-            <div class="topup-hint-row">Любая сумма от 2 до 5 000 смн. — или выберите:</div>
-
-            <div class="topup-presets-grid" id="topup-presets">
-              <button type="button" class="topup-preset-btn" data-val="10" onclick="selectTopupPreset(10)">10</button>
-              <button type="button" class="topup-preset-btn" data-val="20" onclick="selectTopupPreset(20)">20</button>
-              <button type="button" class="topup-preset-btn active" data-val="50" onclick="selectTopupPreset(50)">50</button>
-              <button type="button" class="topup-preset-btn" data-val="100" onclick="selectTopupPreset(100)">100</button>
-            </div>
-
-            <div class="topup-section-label">Как оплатить</div>
-
-            <div class="topup-banks-grid">
-              <button type="button" class="topup-method-tile active" data-method="Душанбе Сити" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-dc">DC</span>
-                  <span class="topup-method-name">Душанбе Сити</span>
-                </span>
-              </button>
-
-              <button type="button" class="topup-method-tile" data-method="Алиф" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-alif">Λ</span>
-                  <span class="topup-method-name">Алиф</span>
-                </span>
-              </button>
-
-              <button type="button" class="topup-method-tile" data-method="Эсхата" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-eskhata">Э</span>
-                  <span class="topup-method-name">Эсхата</span>
-                </span>
-              </button>
-
-              <button type="button" class="topup-method-tile" data-method="Амонатбонк" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-amonat">А</span>
-                  <span class="topup-method-name">Амонатбонк</span>
-                </span>
-              </button>
-            </div>
-
-            <button type="button" class="topup-method-tile topup-wide-tile" onclick="toggleExtraBanks()">
-              <span class="topup-method-left">
-                <span class="topup-bank-logo logo-card">•••</span>
-                <span>
-                  <span class="topup-method-name">Показать все банки</span>
-                  <span class="topup-method-sub" style="display:block;">Ещё кошельки и банки</span>
-                </span>
-              </span>
-              <span id="extra-banks-arrow" style="color:#b9a7ad; font-size:1.1rem;">›</span>
+            <button type="button" class="btn-red" onclick="switchTopSection('MAIN'); scrollToCatalog()">
+              Купить товар за баланс →
             </button>
+          </div>
 
-            <div class="topup-extra-banks" id="topup-extra-banks">
-              <button type="button" class="topup-method-tile" data-method="СБП / Перевод" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-dc">СБ</span>
-                  <span class="topup-method-name">СБП / Перевод</span>
-                </span>
-              </button>
-              <button type="button" class="topup-method-tile" data-method="Кошелёк TJ" onclick="selectTopupMethod(this)">
-                <span class="topup-method-left">
-                  <span class="topup-bank-logo logo-alif">TJ</span>
-                  <span class="topup-method-name">Кошелёк TJ</span>
-                </span>
-              </button>
+          <form onsubmit="topUpWalletBalance(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Пополнить баланс картой / кошельком</div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Способ оплаты / карта</label>
+                <select id="wallet-method-select" class="input-dark">
+                  <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
+                  <option value="Душанбе Сити">Душанбе Сити</option>
+                  <option value="Алиф Моби">Алиф Моби</option>
+                  <option value="Эсхата">Эсхата</option>
+                  <option value="Амонатбонк">Амонатбонк</option>
+                </select>
+              </div>
+              <div>
+                <label class="label-dark">Сумма пополнения (TJS)</label>
+                <input type="number" id="wallet-amount-input" class="input-dark" min="1" step="0.5" placeholder="Например: 50" required>
+              </div>
             </div>
-
-            <button type="button" class="topup-method-tile topup-wide-tile" data-method="Банковская карта" onclick="selectTopupMethod(this)">
-              <span class="topup-method-left">
-                <span class="topup-bank-logo logo-card">💳</span>
-                <span>
-                  <span class="topup-method-name">Банковская карта</span>
-                  <span class="card-brands-row" style="margin-top:4px;">
-                    <span class="card-brand-pill brand-visa">VISA</span>
-                    <span class="card-brand-pill brand-mc">MC</span>
-                    <span class="card-brand-pill brand-km">КОРТИ МИЛЛӢ</span>
-                  </span>
-                </span>
-              </span>
-              <span style="color:#b9a7ad; font-size:1.1rem;">›</span>
-            </button>
-
-            <div class="topup-note-center">
-              Нажмите свой банк — откроется его приложение с суммой.<br>
-              Зачисление сразу.
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Номер карты / кошелька</label>
+                <input type="text" id="wallet-card-input" class="input-dark" placeholder="4100 •••• •••• 1234 или номер кошелька" required>
+              </div>
+              <div>
+                <label class="label-dark">Название / метка карты</label>
+                <input type="text" id="wallet-card-label" class="input-dark" placeholder="Например: Основная карта">
+              </div>
             </div>
-
-            <button type="button" class="topup-promo-btn" onclick="togglePromoBox()">
-              🎟 У меня есть промокод
-            </button>
-
-            <div class="topup-promo-box" id="topup-promo-box">
-              <input type="text" id="topup-promo-input" class="input-dark" placeholder="Введите промокод">
-            </div>
-
-            <button type="submit" class="btn-red topup-submit-btn" id="topup-submit-btn">
-              Пополнить на 50 смн. через Душанбе Сити
-            </button>
-
-            <div class="topup-legal-note">
-              🔒 Зачисление автоматически — обычно за 10 секунд<br>
-              Я вношу <span id="topup-legal-amount">50,00</span> сомони в качестве аванса для покупок в DONAT SHOP TJ.<br>
-              Пополнение само по себе не покупает товар. Неиспользованные собственные средства можно запросить к возврату по <span>Политике возврата</span>.
-            </div>
+            <button type="submit" class="btn-green">+ Пополнить баланс</button>
           </form>
-        </div>
+
+          <div class="cat-group-title" style="margin-top:0.6rem;">Сохранённые карты и история пополнений</div>
+          <div class="cards-grid-2" id="wallet-cards-list"></div>
+          <div class="cards-grid-2" id="wallet-tx-list"></div>
+        </section>
       </div>
 
-      <!-- ОТЗЫВЫ -->
+      <!-- СТРАНИЦА ВЫБРАННОЙ ИГРЫ -->
+      <div class="sub-view" id="view-GAME">
+        <section class="section-box">
+          <div class="game-page-header">
+            <div class="game-page-hero">
+              <img id="game-page-img" src="" alt="">
+              <div>
+                <h2 id="game-page-title" style="font-size:1.3rem; font-weight:900;">Игра</h2>
+                <div id="game-page-sub" style="font-size:0.8rem; color:var(--text-muted);"></div>
+              </div>
+            </div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Назад к играм</button>
+          </div>
+
+          <div class="game-store-layout">
+            <div>
+              <div class="player-id-card">
+                <div style="font-size:0.86rem; font-weight:800;">Данные аккаунта</div>
+                <label class="label-dark" style="margin-top:6px;">ID игрока</label>
+                <div class="player-id-row">
+                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
+                  <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
+                </div>
+                <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
+              </div>
+
+              <div class="tabs-bar" id="game-page-cats"></div>
+
+              <div id="game-page-admin-wrap" style="display:none;"></div>
+
+              <div id="game-page-items-wrap"></div>
+            </div>
+
+            <aside class="order-dock-box">
+              <div style="font-size:0.95rem; font-weight:900;">Ваш заказ</div>
+              <div id="order-dock-selected" style="font-size:0.8rem; color:var(--text-muted);">Выберите товар слева</div>
+              <div id="order-dock-id-line" style="font-size:0.76rem; color:#fca5a5;">ID игрока: не указан</div>
+              <div id="order-dock-price" class="item-price" style="font-size:1.15rem;">0 TJS</div>
+
+              <div class="bank-grid-2" id="order-bank-buttons">
+                <button type="button" class="bank-choice-btn active" data-bank="Душанбе Сити" onclick="chooseBankMethod('Душанбе Сити')">
+                  <span class="pay-badge pay-badge-dc">DC</span> Душанбе Сити
+                </button>
+                <button type="button" class="bank-choice-btn" data-bank="Алиф Моби" onclick="chooseBankMethod('Алиф Моби')">
+                  <span class="pay-badge pay-badge-alif">A</span> Алиф Моби
+                </button>
+                <button type="button" class="bank-choice-btn" data-bank="Эсхата" onclick="chooseBankMethod('Эсхата')">
+                  <span class="pay-badge pay-badge-eskhata">Э</span> Эсхата
+                </button>
+                <button type="button" class="bank-choice-btn" data-bank="Амонатбонк" onclick="chooseBankMethod('Амонатбонк')">
+                  <span class="pay-badge pay-badge-amonat">АБ</span> Амонатбонк
+                </button>
+              </div>
+              <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Банковская карта VISA / MasterCard" onclick="chooseBankMethod('Банковская карта VISA / MasterCard')">
+                <span class="pay-badge pay-badge-card">💳</span> Банковская карта VISA / MasterCard
+              </button>
+              <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">
+                💰 Баланс кошелька (<span id="dock-wallet-bal">0 TJS</span>)
+              </button>
+
+              <button type="button" class="btn-green" style="width:100%; padding:0.6rem;" onclick="paySelectedGameOrder()">
+                Оплатить заказ
+              </button>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- СТРАНИЦА МОИХ ПОКУПОК / ЗАКАЗОВ -->
+      <div class="sub-view" id="view-ORDERS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">🧾 Оплаченные заказы и чеки</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+          <div class="cards-grid-2" id="orders-list"></div>
+        </section>
+      </div>
+
       <div class="sub-view" id="view-REVIEWS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">⭐ Отзывы покупателей</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">★ Отзывы покупателей</div>
           </div>
-          <form onsubmit="addReviewItem(event)" class="admin-panel-box">
+          <form onsubmit="addReview(event)" class="admin-panel-box">
             <div class="form-row-2">
               <div>
-                <label class="label-dark" for="rev-author">Имя или ник</label>
-                <input type="text" id="rev-author" class="input-dark" placeholder="Ваш никнейм" required>
+                <label class="label-dark">Оценка</label>
+                <select id="rev-rating" class="input-dark">
+                  <option value="5">5 / 5</option>
+                  <option value="4">4 / 5</option>
+                </select>
               </div>
               <div>
-                <label class="label-dark" for="rev-game">Игра / товар</label>
-                <input type="text" id="rev-game" class="input-dark" placeholder="Free Fire / PUBG Mobile UC" required>
+                <label class="label-dark">Текст отзыва</label>
+                <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш отзыв..." required>
               </div>
             </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark" for="rev-text">Ваш отзыв</label>
-              <textarea id="rev-text" rows="2" class="input-dark" placeholder="Как прошла доставка и оплата?" required></textarea>
-            </div>
-            <button type="submit" class="btn-red">Опубликовать отзыв</button>
+            <button type="submit" class="btn-red">Оставить отзыв</button>
           </form>
           <div class="cards-grid-2" id="reviews-list"></div>
         </section>
       </div>
 
-      <!-- ПРОДАЖА АККАУНТОВ -->
       <div class="sub-view" id="view-ACCOUNTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">🛡 Продажа аккаунтов</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">🎮 Продажа аккаунтов по всем играм</div>
           </div>
+
           <form onsubmit="addAccountListing(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу</div>
             <div class="form-row-2">
               <div>
-                <label class="label-dark" for="acc-title">Название аккаунта</label>
-                <input type="text" id="acc-title" class="input-dark" placeholder="Free Fire — прокачанный аккаунт" required>
+                <label class="label-dark">Игра</label>
+                <select id="acc-game" class="input-dark"></select>
               </div>
               <div>
-                <label class="label-dark" for="acc-price">Цена (TJS)</label>
-                <input type="number" id="acc-price" class="input-dark" min="1" step="1" placeholder="150" required>
+                <label class="label-dark">Уровень аккаунта</label>
+                <input type="text" id="acc-level" class="input-dark" placeholder="Например: 65 ур." required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Цена (TJS)</label>
+                <input type="text" id="acc-price" class="input-dark" placeholder="150 TJS" required>
+              </div>
+              <div>
+                <label class="label-dark">Ссылка на фото аккаунта</label>
+                <input type="url" id="acc-img" class="input-dark" placeholder="https://..." required>
               </div>
             </div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark" for="acc-desc">Описание привязок и инвентаря</label>
-              <input type="text" id="acc-desc" class="input-dark" placeholder="VK / Google, скины, уровень" required>
+              <label class="label-dark">Описание</label>
+              <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
             </div>
-            <button type="submit" class="btn-green">Разместить лот</button>
+            <button type="submit" class="btn-red">+ Опубликовать аккаунт</button>
           </form>
+
           <div class="cards-grid-2" id="accounts-list"></div>
         </section>
       </div>
 
-      <!-- ТОП ДОНАТЕРЫ -->
       <div class="sub-view" id="view-DONATORS">
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🏆 Топ донатеры</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+          <div id="admin-donator-form-wrap" style="display:none;">
+            <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Имя / Ник игрока</label>
+                  <input type="text" id="don-name" class="input-dark" placeholder="Ник игрока" required>
+                </div>
+                <div>
+                  <label class="label-dark">Сумма доната</label>
+                  <input type="text" id="don-amount" class="input-dark" placeholder="500 TJS" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-red">+ Добавить донатера</button>
+            </form>
           </div>
           <div class="cards-grid-2" id="donators-list"></div>
         </section>
       </div>
 
-      <!-- ТУРНИРЫ -->
+      <!-- СТРАНИЦА ТУРНИРОВ -->
       <div class="sub-view" id="view-TOURNAMENTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">🎯 Турниры и кастомки</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">⚔ Турниры (участие за первое пополнение · до 48 игроков)</div>
           </div>
+
+          <div id="admin-tournament-form-wrap" style="display:none;">
+            <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Управление турнирами — создать турнир</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Игра</label>
+                  <select id="trn-game" class="input-dark"></select>
+                </div>
+                <div>
+                  <label class="label-dark">Название турнира</label>
+                  <input type="text" id="trn-title" class="input-dark" placeholder="Например: Зимний кубок Free Fire" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Ссылка на фото турнира</label>
+                  <input type="url" id="trn-img" class="input-dark" placeholder="https://..." required>
+                </div>
+                <div>
+                  <label class="label-dark">Макс. участников</label>
+                  <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
+                </div>
+              </div>
+              <div style="margin-bottom:9px;">
+                <label class="label-dark">Призовые места (например: Топ 1 — 1000 алмазов, Топ 2 — 500 алмазов)</label>
+                <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
+              </div>
+              <button type="submit" class="btn-red">+ Создать турнир</button>
+            </form>
+          </div>
+
           <div class="cards-grid-2" id="tournaments-list"></div>
         </section>
       </div>
@@ -1461,440 +1522,1713 @@
     <aside class="side-panel">
       <div>
         <div class="panel-heading">
-          <span class="panel-heading-left">📌 Быстрые разделы</span>
+          <span class="panel-heading-left">👑 Личный кабинет</span>
         </div>
-        <div class="right-menu-list" style="margin-top:0.45rem;">
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">💳 Пополнить баланс</button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">🛡 Маркет аккаунтов</button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('TOURNAMENTS')">🎯 Активные турниры</button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('REVIEWS')">⭐ Отзывы клиентов</button>
+        <div class="right-menu-list">
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
+            🛍 Каталог игр
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
+            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
+            🎮 Аккаунты игроков
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
+            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
+          </button>
+          <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
+            <span class="ico" id="side-google-ico"></span> Google-аккаунт
+          </button>
         </div>
       </div>
 
       <div>
         <div class="panel-heading">
-          <span class="panel-heading-left">📊 Статистика</span>
+          <span class="panel-heading-left">📊 Статистика сайта</span>
         </div>
-        <div style="margin-top:0.35rem;">
-          <div class="stat-row">
-            <span>Баланс</span>
-            <span class="stat-num" id="side-wallet-val">0 TJS</span>
-          </div>
-          <div class="stat-row">
-            <span>Игр в каталоге</span>
-            <span class="stat-num" id="side-games-count">2</span>
-          </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span>
+          <span><strong class="stat-num" id="stat-games-count">14</strong></span>
+        </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span>
+          <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
+        </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
+          <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
         </div>
       </div>
 
       <div class="tg-card-box">
-        <div style="font-weight:800; font-size:0.86rem;">Telegram-канал DONAT SHOP TJ</div>
-        <div style="font-size:0.73rem; color:var(--text-muted);">Новости пополнений, акции и турнирные сетки.</div>
-        <button type="button" class="btn-ghost" onclick="openAdminSiteModal()">⚙ Настройки витрины</button>
+        <div style="font-size:0.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;">
+          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка Telegram
+        </div>
+        <div style="font-size:0.74rem; color:var(--text-muted);">Связь по заказам и пополнению</div>
+        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
+          <span class="ico" id="tg-btn-ico-1"></span> Telegram поддержка #1
+        </button>
+        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
+          <span class="ico" id="tg-btn-ico-2"></span> Telegram поддержка #2
+        </button>
       </div>
     </aside>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО АДМИНИСТРАТОРА -->
-  <div class="modal-backdrop" id="admin-modal">
-    <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeModal('admin-modal')">×</button>
-      <h3 style="font-size:1.1rem; font-weight:900; margin-bottom:0.8rem;">⚙ Управление рекламой и товарами</h3>
+  <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
+  <div class="modal-backdrop" id="checkout-modal" onclick="if (event.target === this) closeCheckoutModal()">
+    <div class="modal-card" style="max-width:480px;">
+      <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
+      <h2 style="font-size:1.3rem; font-weight:900;">💳 Оплата на сайте</h2>
 
-      <form onsubmit="addBannerSlide(event)" class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:6px;">Добавить слайд в баннер</div>
+      <div class="pay-summary-box" style="margin-top:0.85rem;">
+        <div id="pay-item-kind" style="font-size:0.72rem; color:#fca5a5; font-weight:700;">ТОВАР</div>
+        <div id="pay-item-title" style="font-size:1.05rem; font-weight:900; margin-top:2px;"></div>
+        <div id="pay-item-price" class="item-price" style="margin-top:4px;"></div>
+      </div>
+
+      <form id="pay-form" onsubmit="submitSitePayment(event)">
+        <div style="margin-bottom:9px;">
+          <label class="label-dark" id="pay-target-label">ID игрока / ник в игре</label>
+          <input type="text" id="pay-target-id" class="input-dark" placeholder="Например: 5123456789" required>
+        </div>
+
         <div class="form-row-2">
           <div>
-            <label class="label-dark" for="ad-title-input">Заголовок слайда</label>
-            <input type="text" id="ad-title-input" class="input-dark" placeholder="Зимний дроп Free Fire" required>
+            <label class="label-dark">Способ оплаты</label>
+            <select id="pay-method" class="input-dark" onchange="updatePaymentDetails()">
+              <option value="Душанбе Сити">Душанбе Сити</option>
+              <option value="Алиф Моби">Алиф Моби</option>
+              <option value="Эсхата">Эсхата</option>
+              <option value="Амонатбонк">Амонатбонк</option>
+              <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
+              <option value="Баланс кошелька">Баланс кошелька</option>
+            </select>
           </div>
           <div>
-            <label class="label-dark" for="ad-url-input">Ссылка на изображение / видео</label>
-            <input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required>
+            <label class="label-dark">Телефон / контакт для чека</label>
+            <input type="text" id="pay-phone" class="input-dark" placeholder="+992 90 000 00 00" required>
           </div>
         </div>
-        <button type="submit" class="btn-red">Добавить слайд</button>
+
+        <div id="pay-method-hint" style="font-size:0.76rem; color:#fde047; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:10px;"></div>
+
+        <button type="submit" class="btn-green" style="width:100%; padding:0.65rem 0.9rem; font-size:0.9rem;">
+          ✓ Оплатить заказ
+        </button>
       </form>
 
-      <div id="admin-ads-list"></div>
+      <div id="pay-receipt-box" style="display:none; margin-top:0.85rem;"></div>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ / GOOGLE -->
-  <div class="modal-backdrop" id="google-modal">
-    <div class="modal-card" style="max-width:460px;">
-      <button type="button" class="modal-x" onclick="closeModal('google-modal')">×</button>
-      <h3 style="font-size:1.1rem; font-weight:900; margin-bottom:0.75rem;">Аккаунт и вход</h3>
-      <form onsubmit="saveUserSession(event)">
-        <div style="margin-bottom:9px;">
-          <label class="label-dark" for="user-nick-input">Отображаемое имя</label>
-          <input type="text" id="user-nick-input" class="input-dark" placeholder="Ваш никнейм" required>
-        </div>
-        <div style="margin-bottom:12px;">
-          <label class="label-dark" for="user-email-input">E-mail (Google)</label>
-          <input type="email" id="user-email-input" class="input-dark" placeholder="name@gmail.com">
-        </div>
-        <button type="submit" class="btn-green" style="width:100%;">Сохранить профиль</button>
-      </form>
+  <!-- МОДАЛЬНОЕ ОКНО АДМИНА -->
+  <div class="modal-backdrop" id="admin-modal" onclick="if (event.target === this) closeAdminSiteModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-x" onclick="closeAdminSiteModal()">&times;</button>
+      <h2 style="font-size:1.35rem; font-weight:900;">⚙ Панель администратора</h2>
+
+      <div class="admin-panel-box" style="margin-top:0.9rem;">
+        <div style="font-weight:800; margin-bottom:8px;">🎬 Рекламы (до 5 штук — фото или видео по ссылке)</div>
+        <form onsubmit="addPromoAd(event)">
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Тип рекламы</label>
+              <select id="ad-type-input" class="input-dark">
+                <option value="image">Фото по ссылке / галерее</option>
+                <option value="video">Видео по ссылке (MP4 / YouTube / VK)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-dark">Название / подпись рекламы</label>
+              <input type="text" id="ad-title-input" class="input-dark" placeholder="Например: Акция Free Fire" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Ссылка на фото или видео</label>
+              <input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required>
+            </div>
+            <div>
+              <label class="label-dark">Или загрузить фото из галереи</label>
+              <input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)">
+            </div>
+          </div>
+          <button type="submit" class="btn-red">+ Добавить рекламу (макс. 5)</button>
+        </form>
+        <div id="admin-ads-list" style="margin-top:0.6rem;"></div>
+      </div>
+
+      <div class="admin-panel-box">
+        <div style="font-weight:800; margin-bottom:8px;">📦 Добавить товар и категорию в игру</div>
+        <form onsubmit="addAdminItemFromPanel(event)">
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Игра</label>
+              <select id="panel-item-game" class="input-dark"></select>
+            </div>
+            <div>
+              <label class="label-dark">Категория товара</label>
+              <input type="text" id="panel-item-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="label-dark">Название товара</label>
+              <input type="text" id="panel-item-name" class="input-dark" placeholder="Например: 60 UC / Prime 1 мес." required>
+            </div>
+            <div>
+              <label class="label-dark">Цена (TJS)</label>
+              <input type="text" id="panel-item-price" class="input-dark" placeholder="12 TJS" required>
+            </div>
+          </div>
+          <div style="margin-bottom:9px;">
+            <label class="label-dark">Ссылка на фото товара</label>
+            <input type="url" id="panel-item-img" class="input-dark" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn-red">+ Добавить товар</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ВХОДА ЧЕРЕЗ GOOGLE -->
+  <div class="modal-backdrop" id="google-modal" onclick="if (event.target === this) closeGoogleModal()">
+    <div class="modal-card" style="max-width:440px; text-align:center;">
+      <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
+      <h2 style="font-size:1.3rem; font-weight:900;">Вход через Google</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+        Выберите аккаунт Google для входа. Полный ник берётся из вашего профиля Google.
+      </p>
+
+      <div style="margin-top:1.1rem; display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn-red" style="width:100%; padding:0.65rem 0.9rem; font-size:0.88rem;" onclick="signInWithGoogleAccount()">
+          <span class="ico" id="modal-google-ico"></span> Войти через аккаунт Google
+        </button>
+        <div id="google-auth-status" style="font-size:0.76rem; color:#fca5a5; min-height:18px;"></div>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="logoutGoogleProfile()">
+          Выйти из аккаунта Google
+        </button>
+      </div>
     </div>
   </div>
 
   <footer>
-    <div><strong>DONAT SHOP TJ</strong> — магазин игрового доната и аккаунтов.</div>
-    <div>Валюта расчётов: <strong>TJS</strong> · Быстрая обработка заказов</div>
+    <div>DONAT SHOP TJ © 2026</div>
+    <div>Оплата: Душанбе Сити · Алиф Моби · Эсхата · Амонатбонк · Карта</div>
   </footer>
 
-  <script>
-    const state = {
-      walletTjs: 0,
-      selectedCategory: 'ALL',
-      categoriesOpen: true,
-      adIndex: 0,
-      adPaused: false,
-      selectedTopupMethod: 'Душанбе Сити',
-      user: { name: 'Гость', email: '' },
-      categories: [
-        { id: 'ALL', label: 'Все категории', badge: '★' },
-        { id: 'FF', label: 'Free Fire', badge: 'FF' },
-        { id: 'PUBG', label: 'PUBG Mobile', badge: 'PG' },
-        { id: 'ACCOUNTS', label: 'Аккаунты', badge: 'AC' }
-      ],
-      games: [
-        { id: 'ff', name: 'Free Fire', cat: 'FF', currency: 'Алмазы', sub: 'Мгновенное пополнение по ID', badge: 'FF' },
-        { id: 'pubg', name: 'PUBG Mobile', cat: 'PUBG', currency: 'UC', sub: 'Официальный донат UC по ID', badge: 'UC' }
-      ],
-      ads: [
-        { title: 'Мгновенный донат Free Fire и PUBG Mobile в TJS', url: '' },
-        { title: 'Пополнение баланса через Душанбе Сити, Алиф и Эсхата', url: '' }
-      ],
-      reviews: [
-        { author: 'Далер', game: 'Free Fire', text: 'Алмазы пришли за пару минут по ID, всё чётко.' }
-      ],
-      accounts: [
-        { title: 'Free Fire — прокачанный аккаунт', price: 180, desc: 'Привязка Google, редкие наборы и оружие.' }
-      ],
-      donators: [
-        { name: 'Player_TJ_01', total: '1 450 TJS', rank: '#1' },
-        { name: 'Sniper_FF', total: '980 TJS', rank: '#2' }
-      ],
-      tournaments: [
-        { title: 'Winter Clash Free Fire Squad', prizes: '1 место: 500 UC / Алмазы\n2 место: 300\n3 место: 150', slots: '12 / 24 команд' }
-      ]
+  <!-- Firebase Auth Google + Realtime Database (real-time синхронизация для всех) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
+      authDomain: "donat-shop-tj.firebaseapp.com",
+      databaseURL: "https://donat-shop-tj-default-rtdb.firebaseio.com",
+      projectId: "donat-shop-tj",
+      storageBucket: "donat-shop-tj.firebasestorage.app",
+      messagingSenderId: "384015757551",
+      appId: "1:384015757551:web:4f4701dd9d4b0c33842b1a",
+      measurementId: "G-0JXGSMXLPK"
     };
 
-    function createSnowflakes() {
-      const layer = document.getElementById('snow-layer');
-      if (!layer || layer.children.length > 0) return;
-      for (let i = 0; i < 24; i++) {
-        const flake = document.createElement('div');
-        flake.className = 'snowflake';
-        flake.textContent = '❄';
-        flake.style.left = `${(i * 4.3) % 100}%`;
-        flake.style.fontSize = `${10 + (i % 8)}px`;
-        flake.style.animationDuration = `${8 + (i % 7)}s`;
-        flake.style.animationDelay = `${-(i % 6)}s`;
-        layer.appendChild(flake);
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch {}
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const db = getDatabase(app);
+    const siteStateRef = ref(db, 'siteState');
+
+    window.__FIREBASE_SAVE_STATE__ = async function (payload) {
+      try {
+        await set(siteStateRef, payload);
+      } catch {}
+    };
+
+    onValue(siteStateRef, (snap) => {
+      if (!snap.exists()) return;
+      const remote = snap.val();
+      if (remote && typeof window.__FIREBASE_APPLY_REMOTE__ === 'function') {
+        window.__FIREBASE_APPLY_REMOTE__(remote);
       }
+    });
+
+    window.__FIREBASE_GOOGLE_SIGNIN__ = async function () {
+      const statusEl = document.getElementById('google-auth-status');
+      try {
+        if (statusEl) statusEl.textContent = '';
+        const cred = await signInWithPopup(auth, provider);
+        const u = cred.user;
+        if (u && u.email) {
+          window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '');
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Откройте сайт по ссылке http/https или проверьте Google-вход в Firebase Auth.';
+        }
+      }
+    };
+
+    window.__FIREBASE_GOOGLE_SIGNOUT__ = async function () {
+      try { await signOut(auth); } catch {}
+    };
+
+    onAuthStateChanged(auth, (u) => {
+      if (u && u.email) {
+        window.applyGoogleAccount(u.email, u.displayName || '', u.photoURL || '', true);
+      }
+    });
+  </script>
+
+  <script>
+    const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
+    const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
+    const MAX_ADS = 5;
+
+    const SVG_ICONS = {
+      crown: '<svg viewBox="0 0 24 24"><path d="M5 18l-2-9 5.5 3.5L12 6l3.5 6.5L21 9l-2 9H5zm0 2h14v1.5H5V20z"/></svg>',
+      home: '<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>',
+      star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>',
+      users: '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H5v-1z"/></svg>',
+      trophy: '<svg viewBox="0 0 24 24"><path d="M6 4h12v3h3v3c0 2.5-1.8 4.5-4.2 4.9A5.5 5.5 0 0113 17.8V20h3v1.5H8V20h3v-2.2a5.5 5.5 0 01-3.8-2.9C4.8 14.5 3 12.5 3 10V7h3V4z"/></svg>',
+      swords: '<svg viewBox="0 0 24 24"><path d="M6.9 3L3 3v3.9l7.1 7.1-1.4 1.4-1.4-1.4L5.2 16.5l2.3 2.3 2.1-2.1 1.4 1.4 1.4-1.4L7 9.8V6.9L17.1 17l-2.1 2.1 1.4 1.4 2.1-2.1 2.5 2.5 1.4-1.4-2.5-2.5L21 16v-3l-7.1-7.1 1.4-1.4 1.4 1.4 2.1-2.1-2.3-2.3-2.1 2.1-1.4-1.4-1.4 1.4L17 9.8v2.9L6.9 3z"/></svg>',
+      google: '<svg viewBox="0 0 24 24"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>',
+      gear: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.03 7.03 0 00-1.63-.94l-.36-2.54A.49.49 0 0014.5 2h-3.84a.49.49 0 00-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 00-.6.22L3.04 7.78a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L3.16 14.52a.5.5 0 00-.12.64l1.92 3.32c.14.24.43.34.68.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.58-.22 1.13-.54 1.63-.94l2.39.96c.25.12.54.02.68-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z"/></svg>',
+      gem: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.1 2L4.5 9h4.6l1.4-4H7.1zm5.4 0L11.1 9h1.8l-1.4-4h1zm2.4 0l1.4 4h4.6l-2.6-4h-3.4z"/></svg>',
+      gamepad: '<svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4-3a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>',
+      tg: '<svg viewBox="0 0 24 24"><path d="M21.5 4.2L2.8 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5z"/></svg>'
+    };
+
+    function mountStaticIcons() {
+      document.getElementById('hdr-crown').innerHTML = SVG_ICONS.crown;
+      document.getElementById('nav-ico-main').innerHTML = SVG_ICONS.home;
+      document.getElementById('nav-ico-rev').innerHTML = SVG_ICONS.star;
+      document.getElementById('nav-ico-acc').innerHTML = SVG_ICONS.users;
+      document.getElementById('nav-ico-don').innerHTML = SVG_ICONS.trophy;
+      document.getElementById('nav-ico-trn').innerHTML = SVG_ICONS.swords;
+      document.getElementById('google-ico').innerHTML = SVG_ICONS.google;
+      document.getElementById('modal-google-ico').innerHTML = SVG_ICONS.google;
+      document.getElementById('side-google-ico').innerHTML = SVG_ICONS.google;
+      document.getElementById('adm-btn-ico').innerHTML = SVG_ICONS.gear;
+      document.getElementById('left-cat-ico').innerHTML = SVG_ICONS.gem;
+      document.getElementById('pop-ico').innerHTML = SVG_ICONS.gamepad;
+      document.getElementById('tg-head-ico').innerHTML = SVG_ICONS.tg;
+      document.getElementById('tg-btn-ico-1').innerHTML = SVG_ICONS.tg;
+      document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    function switchTopSection(secName) {
-      document.querySelectorAll('.sub-view').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById(`view-${secName}`);
-      if (target) target.classList.add('active');
+    const STORAGE_KEY = 'donat_shop_tj_fb_v19';
 
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sec === secName);
+    const DEFAULT_ADS = [
+      {
+        id: 'ad_1',
+        type: 'image',
+        title: 'DONAT SHOP TJ — Быстрый донат по всем играм',
+        url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85'
+      },
+      {
+        id: 'ad_2',
+        type: 'image',
+        title: 'Free Fire & PUBG Mobile — Мгновенное зачисление',
+        url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=85'
+      }
+    ];
+
+    const _TG_SUPPORT = [
+      atob('cHJvdG9jb2xfeDc='),
+      atob('Q2hlbF9vdmVrXzAx')
+    ];
+
+    function openSupportLink(idx) {
+      const handle = _TG_SUPPORT[idx] || _TG_SUPPORT[0];
+      window.open('https://t.me/' + encodeURIComponent(handle), '_blank', 'noopener,noreferrer');
+    }
+
+    const DEFAULT_GAMES = [
+      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Подписка Prime · Наборы', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
+      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры · Пропуски', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fgenshin-impact.webp&w=128&q=75', subcats: ['Все'], items: [] }
+    ];
+
+    function asArray(val) {
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
+      return [];
+    }
+
+    function normalizeTournaments(rawList) {
+      return asArray(rawList).map((t, idx) => {
+        const maxPlayers = Math.min(48, Math.max(2, Number(t && t.maxPlayers) || 48));
+        const participants = asArray(t && t.participants).slice(0, maxPlayers);
+        return {
+          id: (t && t.id) || ('trn_' + idx + '_' + Date.now()),
+          gameId: (t && t.gameId) || 'ff',
+          gameName: (t && t.gameName) || 'Free Fire',
+          title: (t && t.title) || 'Турнир',
+          img: (t && t.img) || '',
+          prizes: (t && t.prizes) || 'Топ 1 — 1000 алмазов\nТоп 2 — 500 алмазов',
+          maxPlayers,
+          participants
+        };
       });
-      document.getElementById('hdr-wallet-btn')?.classList.toggle('active', secName === 'WALLET');
-      renderSectionContent(secName);
     }
 
-    function renderSectionContent(secName) {
-      if (secName === 'REVIEWS') {
-        const box = document.getElementById('reviews-list');
-        box.innerHTML = state.reviews.map(r => `
+    function normalizeWallet(rawWallet) {
+      const w = (rawWallet && typeof rawWallet === 'object') ? rawWallet : {};
+      return {
+        balance: Math.max(0, Number(w.balance) || 0),
+        cards: asArray(w.cards),
+        transactions: asArray(w.transactions)
+      };
+    }
+
+    function normalizeState(raw) {
+      const adsList = asArray(raw && raw.ads).length
+        ? asArray(raw && raw.ads).slice(0, MAX_ADS)
+        : DEFAULT_ADS.slice();
+
+      const rawGames = asArray(raw && raw.games);
+      const mergedGames = DEFAULT_GAMES.map(defGame => {
+        const found = rawGames.find(x => x && x.id === defGame.id);
+        if (!found) return { ...defGame, items: [] };
+        return {
+          ...defGame,
+          ...found,
+          img: defGame.img,
+          subcats: ['Все'],
+          items: asArray(found.items)
+        };
+      });
+
+      return {
+        games: mergedGames,
+        ads: adsList,
+        reviews: asArray(raw && raw.reviews),
+        accounts: asArray(raw && raw.accounts),
+        donators: asArray(raw && raw.donators),
+        tournaments: normalizeTournaments(raw && raw.tournaments),
+        orders: asArray(raw && raw.orders),
+        wallet: normalizeWallet(raw && raw.wallet),
+        googleUser: (raw && raw.googleUser) || null
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw) return normalizeState(raw);
+      } catch {}
+      return normalizeState(null);
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function buildSharedPayload() {
+      return {
+        games: state.games,
+        ads: state.ads,
+        reviews: state.reviews,
+        accounts: state.accounts,
+        donators: state.donators,
+        tournaments: state.tournaments,
+        orders: state.orders
+      };
+    }
+
+    async function syncToFirebase() {
+      const payload = buildSharedPayload();
+      if (typeof window.__FIREBASE_SAVE_STATE__ === 'function') {
+        await window.__FIREBASE_SAVE_STATE__(payload);
+      }
+      try {
+        await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+    }
+
+    function isTypingInGameAdminForm() {
+      const adminWrap = document.getElementById('game-page-admin-wrap');
+      if (!adminWrap) return false;
+      const active = document.activeElement;
+      return Boolean(active && adminWrap.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT'));
+    }
+
+    window.__FIREBASE_APPLY_REMOTE__ = function (remote) {
+      if (!remote || typeof remote !== 'object') return;
+      state = normalizeState({
+        ...state,
+        ...remote,
+        wallet: state.wallet,
+        googleUser: state.googleUser
+      });
+      if (currentGamePageId) {
+        const g = state.games.find(x => x.id === currentGamePageId);
+        if (g && g.items.length && (selectedGameItemIdx === null || selectedGameItemIdx >= g.items.length)) {
+          selectedGameItemIdx = 0;
+        }
+      }
+      saveLocalState();
+      renderAll();
+    };
+
+    async function loadFromFirebase() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now());
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote) {
+          window.__FIREBASE_APPLY_REMOTE__(remote);
+        }
+      } catch {}
+    }
+
+    function saveState() {
+      saveLocalState();
+      syncToFirebase();
+    }
+
+    let state = loadLocalState();
+    let activeAdIndex = 0;
+    let adTimerId = null;
+    let adHovered = false;
+    let categoriesOpen = false;
+    let selectedGameId = 'ALL';
+    let currentGamePageId = null;
+    let currentGameCat = 'Все';
+    let selectedGameItemIdx = null;
+    let selectedBankMethod = 'Душанбе Сити';
+    let pendingOrderItem = null;
+
+    function formatTjs(num) {
+      const val = Math.round((Number(num) || 0) * 100) / 100;
+      return `${val} TJS`;
+    }
+
+    function parsePriceNumber(priceStr) {
+      const m = String(priceStr || '').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function updateWalletDisplays() {
+      const balStr = formatTjs(state.wallet.balance);
+      const hdrBal = document.getElementById('hdr-wallet-balance');
+      const sideBal = document.getElementById('side-wallet-badge');
+      const bigBal = document.getElementById('wallet-balance-display');
+      const dockBal = document.getElementById('dock-wallet-bal');
+      if (hdrBal) hdrBal.textContent = balStr;
+      if (sideBal) sideBal.textContent = balStr;
+      if (bigBal) bigBal.textContent = balStr;
+      if (dockBal) dockBal.textContent = balStr;
+    }
+
+    function maskCardNumber(raw) {
+      const clean = String(raw || '').trim();
+      const digits = clean.replace(/\D/g, '');
+      if (digits.length >= 8) {
+        return `•••• ${digits.slice(-4)}`;
+      }
+      return clean;
+    }
+
+    function topUpWalletBalance(e) {
+      e.preventDefault();
+      const method = document.getElementById('wallet-method-select').value;
+      const amount = Number(document.getElementById('wallet-amount-input').value);
+      const cardRaw = document.getElementById('wallet-card-input').value.trim();
+      const label = document.getElementById('wallet-card-label').value.trim();
+      if (!amount || amount <= 0 || !cardRaw) return;
+
+      const masked = maskCardNumber(cardRaw);
+      const cardTitle = label || `${method} (${masked})`;
+
+      const existsCard = state.wallet.cards.some(c => c && c.method === method && c.masked === masked);
+      if (!existsCard) {
+        state.wallet.cards.unshift({
+          id: 'crd_' + Date.now(),
+          method,
+          masked,
+          label: cardTitle
+        });
+      }
+
+      state.wallet.balance = Math.round((state.wallet.balance + amount) * 100) / 100;
+      state.wallet.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type: 'Пополнение',
+        method: cardTitle,
+        amountStr: `+${formatTjs(amount)}`,
+        createdAt: new Date().toLocaleString('ru-RU')
+      });
+
+      saveLocalState();
+      updateWalletDisplays();
+      renderWalletPage();
+      e.target.reset();
+    }
+
+    function removeWalletCard(cardId) {
+      state.wallet.cards = state.wallet.cards.filter(c => c && c.id !== cardId);
+      saveLocalState();
+      renderWalletPage();
+    }
+
+    function renderWalletPage() {
+      updateWalletDisplays();
+      const cardsBox = document.getElementById('wallet-cards-list');
+      const txBox = document.getElementById('wallet-tx-list');
+      if (!cardsBox || !txBox) return;
+
+      const cards = asArray(state.wallet.cards);
+      if (!cards.length) {
+        cardsBox.innerHTML = '<div class="empty-msg">Добавленных карт пока нет.</div>';
+      } else {
+        cardsBox.innerHTML = cards.map(c => `
           <div class="market-card">
-            <div style="font-weight:800;">${escapeHtml(r.author)} · <span style="color:#fca5a5;">${escapeHtml(r.game)}</span></div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(r.text)}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:900; color:#fde047;">💳 ${escapeHtml(c.label || c.method)}</span>
+              <button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="removeWalletCard('${escapeHtml(c.id)}')">&times;</button>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(c.method)} · ${escapeHtml(c.masked)}</div>
           </div>
         `).join('');
-      } else if (secName === 'ACCOUNTS') {
-        const box = document.getElementById('accounts-list');
-        box.innerHTML = state.accounts.map(a => `
+      }
+
+      const txs = asArray(state.wallet.transactions);
+      if (!txs.length) {
+        txBox.innerHTML = '<div class="empty-msg">Операций по кошельку пока нет.</div>';
+      } else {
+        txBox.innerHTML = txs.map(tx => `
           <div class="market-card">
-            <div style="font-weight:800;">${escapeHtml(a.title)}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(a.desc)}</div>
-            <div class="item-price">${Number(a.price)} TJS</div>
-          </div>
-        `).join('');
-      } else if (secName === 'DONATORS') {
-        const box = document.getElementById('donators-list');
-        box.innerHTML = state.donators.map(d => `
-          <div class="market-card">
-            <div style="font-weight:800;">${escapeHtml(d.rank)} ${escapeHtml(d.name)}</div>
-            <div class="item-price">${escapeHtml(d.total)}</div>
-          </div>
-        `).join('');
-      } else if (secName === 'TOURNAMENTS') {
-        const box = document.getElementById('tournaments-list');
-        box.innerHTML = state.tournaments.map(t => `
-          <div class="tourney-card">
-            <div style="font-weight:800;">${escapeHtml(t.title)}</div>
-            <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
-            <div class="tourney-slots-bar"><span>Слоты</span><span>${escapeHtml(t.slots)}</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:800;">${escapeHtml(tx.type)}</span>
+              <span class="item-price">${escapeHtml(tx.amountStr)}</span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(tx.method)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(tx.createdAt)}</div>
           </div>
         `).join('');
       }
     }
 
     function toggleCategoriesDrawer() {
-      state.categoriesOpen = !state.categoriesOpen;
-      const list = document.getElementById('left-category-list');
-      const btn = document.getElementById('cat-burger-btn');
-      list.classList.toggle('open', state.categoriesOpen);
-      btn.classList.toggle('open', state.categoriesOpen);
-      btn.setAttribute('aria-expanded', String(state.categoriesOpen));
+      categoriesOpen = !categoriesOpen;
+      const listEl = document.getElementById('left-category-list');
+      const btnEl = document.getElementById('cat-burger-btn');
+      if (listEl) listEl.classList.toggle('open', categoriesOpen);
+      if (btnEl) {
+        btnEl.classList.toggle('open', categoriesOpen);
+        btnEl.setAttribute('aria-expanded', String(categoriesOpen));
+      }
     }
 
-    function renderCategories() {
-      const list = document.getElementById('left-category-list');
-      list.classList.toggle('open', state.categoriesOpen);
-      list.innerHTML = state.categories.map(c => `
-        <div class="cat-item ${state.selectedCategory === c.id ? 'active' : ''}" onclick="selectCategory('${c.id}')">
-          <span class="cat-item-left">
-            <span class="cat-icon-badge">${escapeHtml(c.badge)}</span>
-            <span>${escapeHtml(c.label)}</span>
-          </span>
-        </div>
-      `).join('');
+    function escapeHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function selectCategory(catId) {
-      state.selectedCategory = catId;
-      switchTopSection('MAIN');
-      renderCategories();
-      renderGamesGrid();
+    function isAdminSession() {
+      const email = (state.googleUser && state.googleUser.email || '').trim().toLowerCase();
+      return email === ADMIN_GOOGLE_EMAIL;
     }
 
-    function renderGamesGrid() {
-      const q = (document.getElementById('game-search')?.value || '').trim().toLowerCase();
-      const grid = document.getElementById('games-grid');
-      const filtered = state.games.filter(g => {
-        const matchCat = state.selectedCategory === 'ALL' || g.cat === state.selectedCategory;
-        const matchQuery = !q || g.name.toLowerCase().includes(q) || g.currency.toLowerCase().includes(q);
-        return matchCat && matchQuery;
+    function syncAdminUiVisibility() {
+      const adminOk = isAdminSession();
+      const hdrBtn = document.getElementById('adm-header-btn');
+      const banBtn = document.getElementById('banner-admin-btn');
+      const donForm = document.getElementById('admin-donator-form-wrap');
+      const trnForm = document.getElementById('admin-tournament-form-wrap');
+      if (hdrBtn) hdrBtn.style.display = adminOk ? 'inline-flex' : 'none';
+      if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
+      if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
+      if (trnForm) trnForm.style.display = adminOk ? 'block' : 'none';
+      if (!adminOk) closeAdminSiteModal();
+      renderGamePage();
+      renderOrdersList();
+      renderTournamentsList();
+    }
+
+    function switchTopSection(sec) {
+      document.querySelectorAll('#top-nav .nav-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.sec === sec);
       });
+      const wBtn = document.getElementById('hdr-wallet-btn');
+      if (wBtn) wBtn.classList.toggle('active', sec === 'WALLET');
+      document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + sec) || document.getElementById('view-MAIN');
+      target.classList.add('active');
+      if (sec === 'GAME') renderGamePage();
+      if (sec === 'ACCOUNTS') renderAccountsList();
+      if (sec === 'REVIEWS') renderReviewsList();
+      if (sec === 'DONATORS') renderDonatorsList();
+      if (sec === 'TOURNAMENTS') renderTournamentsList();
+      if (sec === 'WALLET') renderWalletPage();
+      if (sec === 'ORDERS') renderOrdersList();
+    }
 
-      document.getElementById('side-games-count').textContent = String(filtered.length);
+    function scrollToCatalog() {
+      const el = document.getElementById('catalog-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-msg">Игры по выбранному фильтру не найдены.</div>';
+    function findTournamentForGame(gameId, gameName) {
+      const gid = String(gameId || '').trim().toLowerCase();
+      const gname = String(gameName || '').trim().toLowerCase();
+      return state.tournaments.find(t => {
+        if (!t) return false;
+        const tid = String(t.gameId || '').trim().toLowerCase();
+        const tname = String(t.gameName || '').trim().toLowerCase();
+        return (gid && tid === gid) || (gname && tname === gname);
+      });
+    }
+
+    function enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, playerId) {
+      const trn = findTournamentForGame(gameId, gameName);
+      if (!trn) return null;
+
+      const targetGameId = trn.gameId || gameId || '';
+      const emailKey = (buyerEmail || '').trim().toLowerCase();
+      const pidKey = (playerId || '').trim().toLowerCase();
+
+      const priorTopUp = state.orders.some(o => {
+        if (!o || o.isAccount) return false;
+        const sameGame = targetGameId && String(o.gameId || '').trim().toLowerCase() === targetGameId.toLowerCase();
+        if (!sameGame) return false;
+        const oEmail = (o.buyerEmail || '').trim().toLowerCase();
+        const oId = (o.targetId || '').trim().toLowerCase();
+        if (emailKey && oEmail && oEmail === emailKey) return true;
+        if (pidKey && oId && oId === pidKey) return true;
+        return false;
+      });
+      if (priorTopUp) return null;
+
+      const cap = Math.min(48, Math.max(2, Number(trn.maxPlayers) || 48));
+      trn.maxPlayers = cap;
+      trn.participants = asArray(trn.participants);
+
+      if (trn.participants.length >= cap) return null;
+
+      const alreadyIn = trn.participants.some(p => {
+        if (!p) return false;
+        const pEmail = (p.email || '').trim().toLowerCase();
+        const pId = (p.playerId || '').trim().toLowerCase();
+        if (emailKey && pEmail && pEmail === emailKey) return true;
+        if (pidKey && pId && pId === pidKey) return true;
+        return false;
+      });
+      if (alreadyIn) return trn.title;
+
+      trn.participants.push({
+        name: buyerName || (playerId ? `Игрок ${playerId}` : 'Участник'),
+        email: emailKey,
+        playerId: playerId || '',
+        joinedAt: new Date().toLocaleDateString('ru-RU')
+      });
+      return trn.title;
+    }
+
+    function openCheckoutModal(orderPayload) {
+      pendingOrderItem = orderPayload;
+      document.getElementById('pay-item-kind').textContent = orderPayload.kindLabel;
+      document.getElementById('pay-item-title').textContent = orderPayload.title;
+      document.getElementById('pay-item-price').textContent = orderPayload.price;
+      document.getElementById('pay-target-label').textContent = orderPayload.isAccount
+        ? 'Ваш контакт / ID для передачи аккаунта'
+        : 'ID игрока / ник в игре';
+      document.getElementById('pay-target-id').value = orderPayload.prefillId || '';
+      document.getElementById('pay-method').value = orderPayload.prefillMethod || selectedBankMethod || 'Душанбе Сити';
+      document.getElementById('pay-phone').value = '';
+      document.getElementById('pay-form').style.display = 'block';
+      document.getElementById('pay-receipt-box').style.display = 'none';
+      document.getElementById('pay-receipt-box').innerHTML = '';
+      updatePaymentDetails();
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.remove('open');
+      pendingOrderItem = null;
+    }
+
+    function updatePaymentDetails() {
+      const method = document.getElementById('pay-method').value;
+      const hint = document.getElementById('pay-method-hint');
+      if (method === 'Баланс кошелька') {
+        hint.textContent = `Оплата с баланса кошелька (доступно: ${formatTjs(state.wallet.balance)}).`;
+      } else {
+        hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
+      }
+    }
+
+    function submitSitePayment(e) {
+      e.preventDefault();
+      if (!pendingOrderItem) return;
+      const targetId = document.getElementById('pay-target-id').value.trim();
+      const method = document.getElementById('pay-method').value;
+      const phone = document.getElementById('pay-phone').value.trim();
+      if (!targetId || !phone) return;
+
+      const hint = document.getElementById('pay-method-hint');
+      const amountNum = parsePriceNumber(pendingOrderItem.price);
+
+      if (method === 'Баланс кошелька') {
+        if (amountNum > state.wallet.balance) {
+          if (hint) {
+            hint.textContent = `Недостаточно средств на балансе (${formatTjs(state.wallet.balance)}). Пополните баланс в разделе «Пополнение».`;
+          }
+          return;
+        }
+        state.wallet.balance = Math.round((state.wallet.balance - amountNum) * 100) / 100;
+        state.wallet.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: 'Оплата заказа',
+          method: pendingOrderItem.title,
+          amountStr: `-${formatTjs(amountNum)}`,
+          createdAt: new Date().toLocaleString('ru-RU')
+        });
+      }
+
+      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
+      const buyerEmail = (state.googleUser && state.googleUser.email) || '';
+      const buyerName = (state.googleUser && state.googleUser.fullName) || `Игрок ${targetId}`;
+      const isAccount = Boolean(pendingOrderItem.isAccount);
+      const gameId = pendingOrderItem.gameId || '';
+      const gameName = pendingOrderItem.gameName || '';
+
+      const joinedTourneyTitle = !isAccount
+        ? enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, targetId)
+        : null;
+
+      const newOrder = {
+        id: 'ord_' + Date.now(),
+        receiptCode,
+        kindLabel: pendingOrderItem.kindLabel,
+        title: pendingOrderItem.title,
+        price: pendingOrderItem.price,
+        gameId,
+        isAccount,
+        targetId,
+        method,
+        phone,
+        buyerEmail,
+        buyerName,
+        status: 'Оплачено',
+        createdAt: new Date().toLocaleString('ru-RU')
+      };
+
+      state.orders.unshift(newOrder);
+      saveState();
+      updateOrderCounters();
+      renderWalletPage();
+      renderOrdersList();
+      renderTournamentsList();
+
+      document.getElementById('pay-form').style.display = 'none';
+      const recBox = document.getElementById('pay-receipt-box');
+      recBox.style.display = 'block';
+      recBox.innerHTML = `
+        <div class="pay-summary-box" style="border-color:rgba(74,222,128,0.55); background:rgba(20,83,45,0.28);">
+          <div style="font-weight:900; color:#4ade80; font-size:1rem;">✓ Заказ оплачен на сайте</div>
+          <div style="font-size:0.82rem; margin-top:6px;">Чек: <strong>${escapeHtml(receiptCode)}</strong></div>
+          <div style="font-size:0.82rem;">Товар: <strong>${escapeHtml(newOrder.title)}</strong> (${escapeHtml(newOrder.price)})</div>
+          <div style="font-size:0.82rem;">ID / Контакт: <strong>${escapeHtml(targetId)}</strong></div>
+          <div style="font-size:0.82rem;">Способ оплаты: <strong>${escapeHtml(method)}</strong></div>
+          ${joinedTourneyTitle ? `<div style="font-size:0.82rem; color:#fde047; margin-top:6px;">⚔ Вы записаны в турнир: <strong>${escapeHtml(joinedTourneyTitle)}</strong></div>` : ''}
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-red" style="flex:1;" onclick="closeCheckoutModal(); switchTopSection('ORDERS');">Мои покупки</button>
+            <button type="button" class="btn-ghost" style="flex:1;" onclick="closeCheckoutModal()">Закрыть</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateOrderCounters() {
+      const total = state.orders.length;
+      const sideBadge = document.getElementById('side-orders-badge');
+      const statOrders = document.getElementById('stat-orders-count');
+      if (sideBadge) sideBadge.textContent = String(total);
+      if (statOrders) statOrders.textContent = String(total);
+    }
+
+    function renderOrdersList() {
+      updateOrderCounters();
+      const box = document.getElementById('orders-list');
+      if (!box) return;
+      const adminOk = isAdminSession();
+      const myEmail = ((state.googleUser && state.googleUser.email) || '').toLowerCase();
+      const list = adminOk
+        ? state.orders
+        : state.orders.filter(o => myEmail && o.buyerEmail && o.buyerEmail.toLowerCase() === myEmail);
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Оплаченных заказов пока нет.</div>';
         return;
       }
 
-      grid.innerHTML = filtered.map(g => `
-        <div class="game-tile" onclick="switchTopSection('WALLET')">
-          <span class="game-emblem-pill">${escapeHtml(g.badge)}</span>
-          <span class="game-currency-tag">${escapeHtml(g.currency)}</span>
-          <div style="height:110px; display:flex; align-items:center; justify-content:center; background:#14080e; font-size:1.6rem; font-weight:900; color:#fca5a5;">
-            ${escapeHtml(g.badge)}
+      box.innerHTML = list.map(o => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight:900; color:#fde047;">Чек ${escapeHtml(o.receiptCode)}</span>
+            <span style="font-size:0.72rem; color:#4ade80; font-weight:800;">${escapeHtml(o.status)}</span>
           </div>
-          <div class="game-tile-body">
-            <div class="game-tile-name">${escapeHtml(g.name)}</div>
-            <div class="game-tile-sub">${escapeHtml(g.sub)}</div>
-          </div>
+          <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(o.title)}</div>
+          <div class="item-price">${escapeHtml(o.price)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">ID / Контакт: ${escapeHtml(o.targetId)}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">Оплата: ${escapeHtml(o.method)} · ${escapeHtml(o.phone)}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.buyerName)} · ${escapeHtml(o.createdAt)}</div>
         </div>
       `).join('');
     }
 
+    function chooseBankMethod(bankName) {
+      selectedBankMethod = bankName;
+      document.querySelectorAll('[data-bank]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bank === bankName);
+      });
+    }
+
+    function syncPlayerIdToOrder() {
+      const val = (document.getElementById('game-player-id-input').value || '').trim();
+      const el = document.getElementById('order-dock-id-line');
+      if (el) el.textContent = val ? `ID игрока: ${val}` : 'ID игрока: не указан';
+    }
+
+    function verifyPlayerId() {
+      const val = (document.getElementById('game-player-id-input').value || '').trim();
+      const st = document.getElementById('player-id-status');
+      if (!st) return;
+      st.textContent = val ? `ID «${val}» зафиксирован для заказа` : 'Введите ID игрока выше';
+    }
+
+    function selectGameProduct(realIdx) {
+      selectedGameItemIdx = realIdx;
+      renderGamePage();
+    }
+
+    function updateOrderDock() {
+      const game = state.games.find(x => x.id === currentGamePageId);
+      const item = game && typeof selectedGameItemIdx === 'number' ? game.items[selectedGameItemIdx] : null;
+      const selEl = document.getElementById('order-dock-selected');
+      const priceEl = document.getElementById('order-dock-price');
+      if (!selEl || !priceEl) return;
+      if (game && item) {
+        selEl.textContent = `${game.name} — ${item.name} (${item.cat || 'Товар'})`;
+        priceEl.textContent = item.price;
+      } else {
+        selEl.textContent = 'Выберите товар слева';
+        priceEl.textContent = '0 TJS';
+      }
+      syncPlayerIdToOrder();
+      updateWalletDisplays();
+    }
+
+    function paySelectedGameOrder() {
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game || !game.items.length) return;
+      const idx = typeof selectedGameItemIdx === 'number' && game.items[selectedGameItemIdx] ? selectedGameItemIdx : 0;
+      const item = game.items[idx];
+      const pid = (document.getElementById('game-player-id-input').value || '').trim();
+      openCheckoutModal({
+        isAccount: false,
+        gameId: game.id,
+        gameName: game.name,
+        kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
+        title: `${game.name} — ${item.name}`,
+        price: item.price,
+        prefillId: pid,
+        prefillMethod: selectedBankMethod
+      });
+    }
+
+    function buyAccountItem(accId) {
+      const acc = state.accounts.find(x => x.id === accId);
+      if (!acc) return;
+      openCheckoutModal({
+        isAccount: true,
+        kindLabel: 'ПРОДАЖА АККАУНТА',
+        title: `${acc.game} (${acc.level})`,
+        price: acc.price,
+        prefillMethod: selectedBankMethod
+      });
+    }
+
+    function toEmbedVideoUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1`;
+      return url;
+    }
+
+    function isDirectVideoFile(rawUrl) {
+      return /\.(mp4|webm|ogg)(\?|#|$)/i.test((rawUrl || '').trim());
+    }
+
     function renderAdCarousel() {
+      const ads = state.ads && state.ads.length ? state.ads : DEFAULT_ADS;
+      if (activeAdIndex >= ads.length) activeAdIndex = 0;
+      const current = ads[activeAdIndex];
       const stage = document.getElementById('ad-media-stage');
       const titleEl = document.getElementById('ad-slide-title');
       const dotsEl = document.getElementById('ad-dots');
-      const slide = state.ads[state.adIndex] || state.ads[0];
 
-      titleEl.textContent = slide.title;
-      stage.innerHTML = slide.url
-        ? `<img src="${escapeHtml(slide.url)}" alt="${escapeHtml(slide.title)}">`
-        : `<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; background:radial-gradient(circle at center, rgba(239,68,68,0.22), #0d0509);">
-             <div style="font-size:1.5rem; font-weight:900; margin-bottom:6px;">${escapeHtml(slide.title)}</div>
-             <div style="font-size:0.9rem; color:var(--text-muted);">Быстрый донат по ID и пополнение кошелька в TJS</div>
-           </div>`;
+      titleEl.textContent = current.title || `Реклама #${activeAdIndex + 1}`;
 
-      dotsEl.innerHTML = state.ads.map((_, idx) => `
-        <button type="button" class="ad-dot ${idx === state.adIndex ? 'active' : ''}" onclick="goToAdSlide(${idx})" aria-label="Слайд ${idx + 1}"></button>
+      if (current.type === 'video') {
+        if (isDirectVideoFile(current.url)) {
+          stage.innerHTML = `<video src="${escapeHtml(current.url)}" autoplay muted loop controls playsinline></video>`;
+        } else {
+          stage.innerHTML = `<iframe src="${escapeHtml(toEmbedVideoUrl(current.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        }
+      } else {
+        stage.innerHTML = `<img src="${escapeHtml(current.url)}" alt="${escapeHtml(current.title || 'Реклама')}">`;
+      }
+
+      dotsEl.innerHTML = ads.map((_, idx) => `
+        <button type="button" class="ad-dot ${idx === activeAdIndex ? 'active' : ''}" onclick="selectAdSlide(${idx})"></button>
       `).join('');
     }
 
-    function goToAdSlide(idx) {
-      state.adIndex = (idx + state.ads.length) % state.ads.length;
+    function selectAdSlide(idx) {
+      activeAdIndex = idx;
+      renderAdCarousel();
+      restartAdAutoPlay();
+    }
+
+    function prevAdSlide() {
+      const len = state.ads.length || 1;
+      activeAdIndex = (activeAdIndex - 1 + len) % len;
+      renderAdCarousel();
+      restartAdAutoPlay();
+    }
+
+    function nextAdSlide() {
+      const len = state.ads.length || 1;
+      activeAdIndex = (activeAdIndex + 1) % len;
       renderAdCarousel();
     }
 
-    function nextAdSlide() { goToAdSlide(state.adIndex + 1); }
-    function prevAdSlide() { goToAdSlide(state.adIndex - 1); }
-    function pauseAdAutoPlay(paused) { state.adPaused = paused; }
-
-    function scrollToCatalog() {
-      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+    function pauseAdAutoPlay(paused) {
+      adHovered = Boolean(paused);
     }
 
-    function updateWalletUI() {
-      const formatted = `${Number(state.walletTjs).toFixed(2).replace(/\.00$/, '')} TJS`;
-      document.getElementById('hdr-wallet-balance').textContent = formatted;
-      document.getElementById('wallet-balance-display').textContent = formatted;
-      document.getElementById('side-wallet-val').textContent = formatted;
+    function startAdAutoPlay() {
+      if (adTimerId) clearInterval(adTimerId);
+      adTimerId = setInterval(() => {
+        if (adHovered) return;
+        const len = state.ads ? state.ads.length : 0;
+        if (len > 1) {
+          nextAdSlide();
+        }
+      }, 5000);
     }
 
-    function selectTopupPreset(val) {
-      const input = document.getElementById('topup-amount-input');
-      if (input) input.value = String(val);
-      syncTopupPresets();
-    }
-
-    function syncTopupPresets() {
-      const input = document.getElementById('topup-amount-input');
-      const raw = parseFloat(input?.value || '0');
-      document.querySelectorAll('.topup-preset-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.val) === raw);
-      });
-      updateTopupButtonLabel();
-    }
-
-    function selectTopupMethod(el) {
-      document.querySelectorAll('.topup-method-tile[data-method]').forEach(tile => {
-        tile.classList.remove('active');
-      });
-      el.classList.add('active');
-      state.selectedTopupMethod = el.dataset.method || 'Душанбе Сити';
-      updateTopupButtonLabel();
-    }
-
-    function toggleExtraBanks() {
-      const box = document.getElementById('topup-extra-banks');
-      const arrow = document.getElementById('extra-banks-arrow');
-      if (!box) return;
-      const isOpen = box.classList.toggle('open');
-      if (arrow) arrow.textContent = isOpen ? '⌄' : '›';
-    }
-
-    function togglePromoBox() {
-      document.getElementById('topup-promo-box')?.classList.toggle('open');
-    }
-
-    function updateTopupButtonLabel() {
-      const raw = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
-      const safeVal = Number.isNaN(raw) || raw <= 0 ? 0 : raw;
-      const btn = document.getElementById('topup-submit-btn');
-      const legalAmt = document.getElementById('topup-legal-amount');
-      if (btn) {
-        btn.textContent = `Пополнить на ${safeVal} смн. через ${state.selectedTopupMethod}`;
-      }
-      if (legalAmt) {
-        legalAmt.textContent = safeVal.toFixed(2).replace('.', ',');
-      }
-    }
-
-    function submitTopupCard(e) {
-      e.preventDefault();
-      const amount = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
-      if (Number.isNaN(amount) || amount < 2 || amount > 5000) return;
-      state.walletTjs = (Number(state.walletTjs) || 0) + amount;
-      updateWalletUI();
-      updateTopupButtonLabel();
-    }
-
-    function addReviewItem(e) {
-      e.preventDefault();
-      state.reviews.unshift({
-        author: document.getElementById('rev-author').value.trim(),
-        game: document.getElementById('rev-game').value.trim(),
-        text: document.getElementById('rev-text').value.trim()
-      });
-      e.target.reset();
-      renderSectionContent('REVIEWS');
-    }
-
-    function addAccountListing(e) {
-      e.preventDefault();
-      state.accounts.unshift({
-        title: document.getElementById('acc-title').value.trim(),
-        price: parseFloat(document.getElementById('acc-price').value) || 0,
-        desc: document.getElementById('acc-desc').value.trim()
-      });
-      e.target.reset();
-      renderSectionContent('ACCOUNTS');
-    }
-
-    function openAdminSiteModal() {
-      renderAdminAdsList();
-      document.getElementById('admin-modal').classList.add('open');
-    }
-
-    function openGoogleModal() {
-      document.getElementById('user-nick-input').value = state.user.name === 'Гость' ? '' : state.user.name;
-      document.getElementById('user-email-input').value = state.user.email || '';
-      document.getElementById('google-modal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id)?.classList.remove('open');
-    }
-
-    function saveUserSession(e) {
-      e.preventDefault();
-      state.user.name = document.getElementById('user-nick-input').value.trim() || 'Гость';
-      state.user.email = document.getElementById('user-email-input').value.trim();
-      document.getElementById('google-user-label').textContent = state.user.name;
-      closeModal('google-modal');
-    }
-
-    function addBannerSlide(e) {
-      e.preventDefault();
-      state.ads.push({
-        title: document.getElementById('ad-title-input').value.trim(),
-        url: document.getElementById('ad-url-input').value.trim()
-      });
-      state.adIndex = state.ads.length - 1;
-      e.target.reset();
-      renderAdCarousel();
-      renderAdminAdsList();
-    }
-
-    function removeBannerSlide(idx) {
-      if (state.ads.length <= 1) return;
-      state.ads.splice(idx, 1);
-      state.adIndex = Math.min(state.adIndex, state.ads.length - 1);
-      renderAdCarousel();
-      renderAdminAdsList();
+    function restartAdAutoPlay() {
+      startAdAutoPlay();
     }
 
     function renderAdminAdsList() {
       const box = document.getElementById('admin-ads-list');
+      if (!box) return;
+      if (!state.ads.length) {
+        box.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">Реклам пока нет.</div>';
+        return;
+      }
       box.innerHTML = state.ads.map((ad, idx) => `
         <div class="ad-list-item">
-          <span>${idx + 1}. ${escapeHtml(ad.title)}</span>
-          <button type="button" class="btn-ghost" onclick="removeBannerSlide(${idx})">Удалить</button>
+          <span><strong>#${idx + 1} [${ad.type === 'video' ? 'ВИДЕО' : 'ФОТО'}]</strong> ${escapeHtml(ad.title)}</span>
+          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem;" onclick="deletePromoAd(${idx})">Удалить</button>
         </div>
       `).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function handleAdFileUpload(e) {
+      if (!isAdminSession()) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('ad-type-input').value = 'image';
+        document.getElementById('ad-url-input').value = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    createSnowflakes();
-    renderCategories();
-    renderGamesGrid();
-    renderAdCarousel();
-    updateWalletUI();
-    syncTopupPresets();
+    function addPromoAd(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      if (state.ads.length >= MAX_ADS) return;
+      const type = document.getElementById('ad-type-input').value;
+      const title = document.getElementById('ad-title-input').value.trim();
+      const url = document.getElementById('ad-url-input').value.trim();
+      if (!title || !url) return;
+      state.ads.push({
+        id: 'ad_' + Date.now(),
+        type,
+        title,
+        url
+      });
+      activeAdIndex = state.ads.length - 1;
+      saveState();
+      renderAdCarousel();
+      renderAdminAdsList();
+      restartAdAutoPlay();
+      e.target.reset();
+    }
 
-    setInterval(() => {
-      if (!state.adPaused) nextAdSlide();
-    }, 5000);
+    function deletePromoAd(idx) {
+      if (!isAdminSession()) return;
+      if (state.ads.length <= 1) return;
+      state.ads.splice(idx, 1);
+      if (activeAdIndex >= state.ads.length) activeAdIndex = 0;
+      saveState();
+      renderAdCarousel();
+      renderAdminAdsList();
+      restartAdAutoPlay();
+    }
+
+    function renderLeftCategories() {
+      const box = document.getElementById('left-category-list');
+      const allHtml = `
+        <div class="cat-item ${selectedGameId === 'ALL' ? 'active' : ''}" onclick="filterByCategory('ALL')">
+          <span class="cat-item-left"><span class="cat-icon-badge">❖</span> Все игры</span>
+          <span>›</span>
+        </div>
+      `;
+      const itemsHtml = state.games.map(g => `
+        <div class="cat-item ${selectedGameId === g.id ? 'active' : ''}" onclick="openGame('${escapeHtml(g.id)}')">
+          <span class="cat-item-left">
+            <span class="cat-icon-badge">${escapeHtml(g.sign || '🎮')}</span>
+            ${escapeHtml(g.name)}
+          </span>
+          <span>›</span>
+        </div>
+      `).join('');
+      box.innerHTML = allHtml + itemsHtml;
+      box.classList.toggle('open', categoriesOpen);
+      const btnEl = document.getElementById('cat-burger-btn');
+      if (btnEl) {
+        btnEl.classList.toggle('open', categoriesOpen);
+        btnEl.setAttribute('aria-expanded', String(categoriesOpen));
+      }
+      document.getElementById('stat-games-count').textContent = String(state.games.length);
+      document.getElementById('stat-accs-count').textContent = String(state.accounts.length);
+    }
+
+    function filterByCategory(id) {
+      selectedGameId = id;
+      switchTopSection('MAIN');
+      renderLeftCategories();
+      renderGamesGrid();
+    }
+
+    function renderGamesGrid() {
+      const q = (document.getElementById('game-search').value || '').trim().toLowerCase();
+      const list = state.games.filter(g => {
+        const okCat = selectedGameId === 'ALL' || g.id === selectedGameId;
+        const okQ = !q || g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      const grid = document.getElementById('games-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-msg">Игры не найдены.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(g => `
+        <div class="game-tile" onclick="openGame('${escapeHtml(g.id)}')">
+          <span class="game-emblem-pill">${escapeHtml(g.sign || '🎮')} ${escapeHtml(g.badge || 'GAME')}</span>
+          <span class="game-currency-tag">${escapeHtml(g.sub.split('·')[0].trim())}</span>
+          <img class="game-cover" src="${escapeHtml(g.img)}" alt="${escapeHtml(g.name)}" loading="lazy">
+          <div class="game-tile-body">
+            <div class="game-tile-name">${escapeHtml(g.name)}</div>
+            <div class="game-tile-sub">${escapeHtml(g.sub)} · Товаров: ${(g.items || []).length}</div>
+            <button type="button" class="btn-red" style="padding:0.35rem 0.5rem; font-size:0.75rem;" onclick="event.stopPropagation(); openGame('${escapeHtml(g.id)}')">
+              Открыть →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openGame(id) {
+      const game = state.games.find(x => x.id === id);
+      if (!game) return;
+      currentGamePageId = game.id;
+      currentGameCat = 'Все';
+      selectedGameItemIdx = game.items.length ? 0 : null;
+      const pidInput = document.getElementById('game-player-id-input');
+      const pidStatus = document.getElementById('player-id-status');
+      if (pidInput) pidInput.value = '';
+      if (pidStatus) pidStatus.textContent = '';
+      switchTopSection('GAME');
+      loadFromFirebase();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGamePage() {
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
+      const adminOk = isAdminSession();
+
+      document.getElementById('game-page-img').src = game.img;
+      document.getElementById('game-page-img').alt = game.name;
+      document.getElementById('game-page-title').textContent = game.name;
+      document.getElementById('game-page-sub').textContent = game.sub;
+
+      const addedCats = Array.from(new Set(game.items.map(i => (i.cat || '').trim()).filter(Boolean)));
+      const cats = ['Все', ...addedCats];
+      if (!cats.includes(currentGameCat)) currentGameCat = 'Все';
+
+      document.getElementById('game-page-cats').innerHTML = cats.map(c => `
+        <button type="button" class="tab-btn ${currentGameCat === c ? 'active' : ''}" onclick="setGamePageCat('${escapeHtml(c)}')">${escapeHtml(c)}</button>
+      `).join('');
+
+      const adminWrap = document.getElementById('game-page-admin-wrap');
+      if (adminOk) {
+        adminWrap.style.display = 'block';
+        if (!isTypingInGameAdminForm()) {
+          const prevCat = document.getElementById('gp-cat') ? document.getElementById('gp-cat').value : '';
+          const prevName = document.getElementById('gp-name') ? document.getElementById('gp-name').value : '';
+          const prevPrice = document.getElementById('gp-price') ? document.getElementById('gp-price').value : '';
+          const prevImg = document.getElementById('gp-img') ? document.getElementById('gp-img').value : '';
+          adminWrap.innerHTML = `
+            <form onsubmit="addGamePageItem(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">+ Добавить категорию и товар в «${escapeHtml(game.name)}»</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Категория товара</label>
+                  <input type="text" id="gp-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" value="${escapeHtml(prevCat)}" required>
+                </div>
+                <div>
+                  <label class="label-dark">Название товара</label>
+                  <input type="text" id="gp-name" class="input-dark" placeholder="Например: 60 UC" value="${escapeHtml(prevName)}" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Цена (TJS)</label>
+                  <input type="text" id="gp-price" class="input-dark" placeholder="12 TJS" value="${escapeHtml(prevPrice)}" required>
+                </div>
+                <div>
+                  <label class="label-dark">Ссылка на фото товара</label>
+                  <input type="url" id="gp-img" class="input-dark" placeholder="https://..." value="${escapeHtml(prevImg)}">
+                </div>
+              </div>
+              <button type="submit" class="btn-red">+ Добавить товар</button>
+            </form>
+          `;
+        }
+      } else {
+        adminWrap.style.display = 'none';
+        adminWrap.innerHTML = '';
+      }
+
+      const visibleItems = game.items.filter(it => currentGameCat === 'Все' || (it.cat || '').trim() === currentGameCat);
+      const wrap = document.getElementById('game-page-items-wrap');
+      if (!visibleItems.length) {
+        wrap.innerHTML = '<div class="empty-msg">Товаров пока нет.</div>';
+        updateOrderDock();
+        return;
+      }
+
+      const grouped = new Map();
+      visibleItems.forEach(it => {
+        const grp = (it.cat || 'Товары').trim();
+        if (!grouped.has(grp)) grouped.set(grp, []);
+        grouped.get(grp).push(it);
+      });
+
+      let html = '';
+      grouped.forEach((groupItems, grpName) => {
+        html += `<div class="cat-group-block"><div class="cat-group-title">${escapeHtml(grpName)}</div><div class="items-grid">`;
+        html += groupItems.map(it => {
+          const realIdx = game.items.indexOf(it);
+          const isSel = selectedGameItemIdx === realIdx;
+          return `
+            <div class="item-box ${isSel ? 'selected-item' : ''}" onclick="selectGameProduct(${realIdx})">
+              ${it.img ? `<img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.name)}">` : ''}
+              <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(it.name)}</div>
+              <div class="item-price">${escapeHtml(it.price)}</div>
+              <button type="button" class="${isSel ? 'btn-green' : 'btn-red'}" style="padding:0.34rem 0.65rem; font-size:0.75rem;" onclick="event.stopPropagation(); selectGameProduct(${realIdx}); paySelectedGameOrder();">
+                ${isSel ? '✓ Выбрано · Купить' : 'Купить'}
+              </button>
+              ${adminOk ? `
+                <button type="button" class="tab-btn" style="align-self:center; margin-top:2px;" onclick="event.stopPropagation(); deleteGamePageItem(${realIdx})">Удалить</button>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+        html += `</div></div>`;
+      });
+
+      wrap.innerHTML = html;
+      updateOrderDock();
+    }
+
+    function setGamePageCat(c) {
+      currentGameCat = c;
+      renderGamePage();
+    }
+
+    function addGamePageItem(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
+      const cat = document.getElementById('gp-cat').value.trim();
+      const name = document.getElementById('gp-name').value.trim();
+      const price = document.getElementById('gp-price').value.trim();
+      const img = document.getElementById('gp-img').value.trim();
+      if (!cat || !name || !price) return;
+      game.items.push({ cat, name, price, img });
+      selectedGameItemIdx = game.items.length - 1;
+      e.target.reset();
+      saveState();
+      renderGamesGrid();
+      renderGamePage();
+    }
+
+    function deleteGamePageItem(idx) {
+      if (!isAdminSession()) return;
+      const game = state.games.find(x => x.id === currentGamePageId);
+      if (!game) return;
+      game.items.splice(idx, 1);
+      selectedGameItemIdx = game.items.length ? 0 : null;
+      saveState();
+      renderGamesGrid();
+      renderGamePage();
+    }
+
+    function openAdminSiteModal() {
+      if (!isAdminSession()) return;
+      const sel = document.getElementById('panel-item-game');
+      sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
+      renderAdminAdsList();
+      document.getElementById('admin-modal').classList.add('open');
+    }
+
+    function closeAdminSiteModal() {
+      document.getElementById('admin-modal').classList.remove('open');
+    }
+
+    function addAdminItemFromPanel(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const gameId = document.getElementById('panel-item-game').value;
+      const cat = document.getElementById('panel-item-cat').value.trim();
+      const name = document.getElementById('panel-item-name').value.trim();
+      const price = document.getElementById('panel-item-price').value.trim();
+      const img = document.getElementById('panel-item-img').value.trim();
+      const g = state.games.find(x => x.id === gameId);
+      if (!g || !cat || !name || !price) return;
+      g.items.push({ cat, name, price, img });
+      saveState();
+      renderGamesGrid();
+      closeAdminSiteModal();
+      openGame(g.id);
+    }
+
+    function formatGoogleNick(email, displayName) {
+      if (displayName && displayName.trim()) return displayName.trim();
+      const prefix = (email || 'player').split('@')[0] || 'player';
+      return prefix.replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    window.applyGoogleAccount = function (email, displayName, picture, silent) {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanEmail) return;
+      state.googleUser = {
+        email: cleanEmail,
+        fullName: formatGoogleNick(cleanEmail, displayName),
+        picture: picture || '',
+        isAdmin: cleanEmail === ADMIN_GOOGLE_EMAIL
+      };
+      saveLocalState();
+      updateGoogleLabel();
+      syncAdminUiVisibility();
+      renderAccountsList();
+      renderDonatorsList();
+      renderTournamentsList();
+      loadFromFirebase();
+      if (!silent) closeGoogleModal();
+    };
+
+    function signInWithGoogleAccount() {
+      if (typeof window.__FIREBASE_GOOGLE_SIGNIN__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNIN__();
+      }
+    }
+
+    function logoutGoogleProfile() {
+      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNOUT__();
+      }
+      state.googleUser = null;
+      saveLocalState();
+      updateGoogleLabel();
+      syncAdminUiVisibility();
+      renderAccountsList();
+      renderDonatorsList();
+      renderTournamentsList();
+      loadFromFirebase();
+      closeGoogleModal();
+    }
+
+    function openGoogleModal() {
+      const st = document.getElementById('google-auth-status');
+      if (st) st.textContent = '';
+      document.getElementById('google-modal').classList.add('open');
+    }
+
+    function closeGoogleModal() {
+      document.getElementById('google-modal').classList.remove('open');
+    }
+
+    function updateGoogleLabel() {
+      const labelEl = document.getElementById('google-user-label');
+      const avatarEl = document.getElementById('google-avatar-img');
+      if (state.googleUser && state.googleUser.fullName) {
+        labelEl.textContent = state.googleUser.fullName;
+        if (state.googleUser.picture) {
+          avatarEl.src = state.googleUser.picture;
+          avatarEl.style.display = 'inline-block';
+        } else {
+          avatarEl.style.display = 'none';
+        }
+      } else {
+        labelEl.textContent = 'Войти через Google';
+        avatarEl.style.display = 'none';
+      }
+    }
+
+    function populateAccountGameSelect() {
+      const sel = document.getElementById('acc-game');
+      sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('');
+    }
+
+    function populateTournamentGameSelect() {
+      const sel = document.getElementById('trn-game');
+      if (!sel) return;
+      sel.innerHTML = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
+    }
+
+    function addTournamentEntry(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const gameId = document.getElementById('trn-game').value;
+      const gameObj = state.games.find(g => g.id === gameId);
+      const title = document.getElementById('trn-title').value.trim();
+      const img = document.getElementById('trn-img').value.trim();
+      const maxPlayers = Math.min(48, Math.max(2, Number(document.getElementById('trn-max').value) || 48));
+      const prizes = document.getElementById('trn-prizes').value.trim();
+      if (!title || !img || !prizes) return;
+
+      state.tournaments.unshift({
+        id: 'trn_' + Date.now(),
+        gameId,
+        gameName: gameObj ? gameObj.name : gameId,
+        title,
+        img,
+        prizes,
+        maxPlayers,
+        participants: []
+      });
+      saveState();
+      renderTournamentsList();
+      e.target.reset();
+      document.getElementById('trn-max').value = '48';
+    }
+
+    function clearTournamentParticipants(trnId) {
+      if (!isAdminSession()) return;
+      const trn = state.tournaments.find(t => t && t.id === trnId);
+      if (!trn) return;
+      trn.participants = [];
+      saveState();
+      renderTournamentsList();
+    }
+
+    function deleteTournamentEntry(trnId) {
+      if (!isAdminSession()) return;
+      state.tournaments = state.tournaments.filter(t => t && t.id !== trnId);
+      saveState();
+      renderTournamentsList();
+    }
+
+    function renderTournamentsList() {
+      const box = document.getElementById('tournaments-list');
+      if (!box) return;
+      const adminOk = isAdminSession();
+      const list = asArray(state.tournaments);
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Турниров пока нет.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(t => {
+        const cap = Math.min(48, Math.max(2, Number(t.maxPlayers) || 48));
+        const parts = asArray(t.participants);
+        const playersHtml = parts.length
+          ? parts.map((p, i) => `<div>${i + 1}. ${escapeHtml(p.name || 'Игрок')}${p.playerId ? ` (ID: ${escapeHtml(p.playerId)})` : ''}</div>`).join('')
+          : '<div>Пока нет участников. Сделайте первое пополнение по игре, чтобы попасть в турнир.</div>';
+
+        return `
+          <div class="tourney-card">
+            ${t.img ? `<img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="${escapeHtml(t.title)}">` : ''}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-size:0.74rem; color:#fca5a5; font-weight:800;">${escapeHtml(t.gameName)}</span>
+              ${adminOk ? `
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="tab-btn" onclick="clearTournamentParticipants('${escapeHtml(t.id)}')" title="Очистить участников">Сброс</button>
+                  <button type="button" class="tab-btn" onclick="deleteTournamentEntry('${escapeHtml(t.id)}')" title="Удалить турнир">&times;</button>
+                </div>
+              ` : ''}
+            </div>
+            <div style="font-weight:900; font-size:0.98rem;">${escapeHtml(t.title)}</div>
+            <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
+            <div class="tourney-slots-bar">
+              <span>Участники</span>
+              <span>${parts.length} / ${cap}</span>
+            </div>
+            <div class="tourney-players-box">${playersHtml}</div>
+            <button type="button" class="btn-red" style="width:100%; padding:0.42rem;" onclick="openGame('${escapeHtml(t.gameId)}')">
+              Пополнить и участвовать
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addAccountListing(e) {
+      e.preventDefault();
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const sellerEmail = state.googleUser.email;
+      const sellerName = state.googleUser.fullName;
+      const game = document.getElementById('acc-game').value;
+      const level = document.getElementById('acc-level').value.trim();
+      const price = document.getElementById('acc-price').value.trim();
+      const img = document.getElementById('acc-img').value.trim();
+      const desc = document.getElementById('acc-desc').value.trim();
+      if (!level || !price || !img) return;
+      state.accounts.unshift({
+        id: 'acc_' + Date.now(),
+        game,
+        level,
+        price,
+        img,
+        desc,
+        sellerName,
+        sellerEmail
+      });
+      saveState();
+      renderAccountsList();
+      renderLeftCategories();
+      e.target.reset();
+    }
+
+    function canModifyAccount(acc) {
+      if (isAdminSession()) return true;
+      const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
+      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase());
+    }
+
+    function editAccountListing(id) {
+      const acc = state.accounts.find(x => x.id === id);
+      if (!acc || !canModifyAccount(acc)) return;
+      const newLevel = prompt('Новый уровень:', acc.level);
+      const newPrice = prompt('Новая цена:', acc.price);
+      if (newLevel !== null && newLevel.trim()) acc.level = newLevel.trim();
+      if (newPrice !== null && newPrice.trim()) acc.price = newPrice.trim();
+      saveState();
+      renderAccountsList();
+    }
+
+    function deleteAccountListing(id) {
+      const acc = state.accounts.find(x => x.id === id);
+      if (!acc || !canModifyAccount(acc)) return;
+      state.accounts = state.accounts.filter(x => x.id !== id);
+      saveState();
+      renderAccountsList();
+      renderLeftCategories();
+    }
+
+    function renderAccountsList() {
+      const box = document.getElementById('accounts-list');
+      if (!state.accounts.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет объявлений об аккаунтах. Добавьте первое выше.</div>';
+        return;
+      }
+      box.innerHTML = state.accounts.map(acc => {
+        const owner = canModifyAccount(acc);
+        return `
+          <div class="market-card">
+            <img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">
+            <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
+            <div class="item-price">${escapeHtml(acc.price)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
+                Купить
+              </button>
+              ${owner ? `
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить">✎</button>
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить">🗑</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addReview(e) {
+      e.preventDefault();
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const author = state.googleUser.fullName;
+      const rating = document.getElementById('rev-rating').value;
+      const text = document.getElementById('rev-text').value.trim();
+      if (!text) return;
+      state.reviews.unshift({ author, rating, text });
+      saveState();
+      renderReviewsList();
+      e.target.reset();
+    }
+
+    function renderReviewsList() {
+      const box = document.getElementById('reviews-list');
+      if (!state.reviews.length) {
+        box.innerHTML = '<div class="empty-msg">Отзывов пока нет.</div>';
+        return;
+      }
+      box.innerHTML = state.reviews.map(r => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span>${escapeHtml(r.author)}</span>
+            <span style="color:#fde047;">${escapeHtml(r.rating)} ★</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(r.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    function addDonatorEntry(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const name = document.getElementById('don-name').value.trim();
+      const amount = document.getElementById('don-amount').value.trim();
+      if (!name || !amount) return;
+      state.donators.push({ name, amount });
+      saveState();
+      renderDonatorsList();
+      e.target.reset();
+    }
+
+    function deleteDonatorEntry(idx) {
+      if (!isAdminSession()) return;
+      state.donators.splice(idx, 1);
+      saveState();
+      renderDonatorsList();
+    }
+
+    function renderDonatorsList() {
+      const box = document.getElementById('donators-list');
+      const adminOk = isAdminSession();
+      if (!state.donators.length) {
+        box.innerHTML = '<div class="empty-msg">Список топ-донатеров пока пуст.</div>';
+        return;
+      }
+      box.innerHTML = state.donators.map((d, idx) => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</span>
+            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+          </div>
+          <div class="item-price">${escapeHtml(d.amount)}</div>
+        </div>
+      `).join('');
+    }
+
+    function initSnow() {
+      const layer = document.getElementById('snow-layer');
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = '❄';
+        flake.style.left = (Math.random() * 100) + '%';
+        flake.style.fontSize = (10 + Math.random() * 10) + 'px';
+        flake.style.animationDuration = (7 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (-Math.random() * 10) + 's';
+        layer.appendChild(flake);
+      }
+    }
+
+    function renderAll() {
+      updateGoogleLabel();
+      updateWalletDisplays();
+      syncAdminUiVisibility();
+      renderAdCarousel();
+      renderAdminAdsList();
+      renderLeftCategories();
+      renderGamesGrid();
+      populateAccountGameSelect();
+      populateTournamentGameSelect();
+      renderAccountsList();
+      renderReviewsList();
+      renderDonatorsList();
+      renderTournamentsList();
+      renderWalletPage();
+      renderOrdersList();
+    }
+
+    mountStaticIcons();
+    initSnow();
+    renderAll();
+    startAdAutoPlay();
+    loadFromFirebase();
+    setInterval(loadFromFirebase, 6000);
   </script>
 </body>
 </html>
