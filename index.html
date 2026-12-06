@@ -1683,6 +1683,9 @@
         <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">
           <span class="ico" id="nav-ico-trn"></span> Турниры
         </button>
+        <button type="button" class="nav-pill" data-sec="REFERRALS" onclick="switchTopSection('REFERRALS')">
+          🎁 Рефералы (-5%)
+        </button>
       </nav>
 
       <div class="header-right">
@@ -1969,15 +1972,20 @@
           <form onsubmit="addReview(event)" class="admin-panel-box">
             <div class="form-row-2">
               <div>
-                <label class="label-dark">Оценка</label>
-                <select id="rev-rating" class="input-dark">
-                  <option value="5">5 / 5</option>
-                  <option value="4">4 / 5</option>
-                </select>
+                <label class="label-dark">Оценка (звёзды от 1 до 5)</label>
+                <input type="hidden" id="rev-rating" value="5">
+                <div id="rev-stars-picker" style="display:flex; gap:6px; align-items:center; padding:0.35rem 0;">
+                  <button type="button" class="btn-ghost" data-star="1" onclick="selectReviewStars(1)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
+                  <button type="button" class="btn-ghost" data-star="2" onclick="selectReviewStars(2)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
+                  <button type="button" class="btn-ghost" data-star="3" onclick="selectReviewStars(3)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
+                  <button type="button" class="btn-ghost" data-star="4" onclick="selectReviewStars(4)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
+                  <button type="button" class="btn-red" data-star="5" onclick="selectReviewStars(5)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
+                  <span id="rev-stars-label" style="font-size:0.82rem; font-weight:800; color:#fde047; margin-left:4px;">5 из 5 звёзд</span>
+                </div>
               </div>
               <div>
-                <label class="label-dark">Текст отзыва</label>
-                <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш отзыв..." required>
+                <label class="label-dark">Комментарий / текст отзыва</label>
+                <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш комментарий..." required>
               </div>
             </div>
             <button type="submit" class="btn-red">Оставить отзыв</button>
@@ -1990,17 +1998,26 @@
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🎮 Продажа аккаунтов по всем играм</div>
+            <div id="acc-google-gate-status" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"></div>
           </div>
 
-          <form onsubmit="addAccountListing(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу (заявка уходит админу на проверку)</div>
+          <div id="acc-google-login-banner" class="admin-panel-box" style="display:none; border-style:solid; border-color:#f59e0b;">
+            <div style="font-weight:900; color:#fde047; font-size:0.95rem;">🔐 Сначала войдите через Google-аккаунт</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin:5px 0 10px;">
+              Размещать товары и открывать чат продавцов могут только пользователи, вошедшие через Google. После публикации товар сразу появляется для всех, и открывается чат.
+            </div>
+            <button type="button" class="btn-red" onclick="openGoogleModal()">Войти через Google</button>
+          </div>
+
+          <form id="acc-publish-form" onsubmit="addAccountListing(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт / товар на продажу (публикуется сразу и открывает чат)</div>
             <div class="form-row-2">
               <div>
                 <label class="label-dark">Игра</label>
                 <select id="acc-game" class="input-dark"></select>
               </div>
               <div>
-                <label class="label-dark">Уровень аккаунта</label>
+                <label class="label-dark">Уровень аккаунта / название товара</label>
                 <input type="text" id="acc-level" class="input-dark" placeholder="Например: 51 ур. · Prime 3" required>
               </div>
             </div>
@@ -2032,19 +2049,11 @@
               <label class="label-dark">Описание аккаунта</label>
               <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
             </div>
-            <button type="submit" class="btn-red">+ Отправить заявку админу</button>
+            <button type="submit" class="btn-red">+ Опубликовать товар и открыть чат</button>
             <div id="acc-submit-feedback" style="font-size:0.78rem; color:#4ade80; margin-top:6px;"></div>
           </form>
 
-          <!-- ЗАЯВКИ НА ПРОВЕРКУ (ТОЛЬКО У АДМИНА) -->
-          <div id="admin-pending-accounts-box" class="admin-panel-box" style="display:none; border-style:solid; border-color:#f59e0b;">
-            <div style="font-weight:900; color:#fde047; margin-bottom:8px;">
-              🛡 Заявки на проверку (только для администратора) — <span id="admin-pending-count">0</span>
-            </div>
-            <div class="cards-grid-2" id="admin-pending-accounts-list"></div>
-          </div>
-
-          <div class="cat-group-title" style="margin-top:0.5rem;">Одобренные аккаунты в продаже</div>
+          <div class="cat-group-title" style="margin-top:0.5rem;">Товары и аккаунты продавцов в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
           <div id="account-detail-panel" class="acc-detail-card" style="display:none;"></div>
         </section>
@@ -2105,6 +2114,21 @@
                   <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
                 </div>
               </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Категория ссылки турнира</label>
+                  <select id="trn-link-cat" class="input-dark">
+                    <option value="Сайт">🌐 Ссылка на сайт</option>
+                    <option value="Telegram канал">📢 Telegram канал</option>
+                    <option value="YouTube">▶ YouTube</option>
+                    <option value="Другое">🔗 Другая ссылка</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label-dark">Ссылка (сайт, Telegram канал, YouTube и т.д.)</label>
+                  <input type="url" id="trn-link-url" class="input-dark" placeholder="https://t.me/... или https://youtube.com/...">
+                </div>
+              </div>
               <div style="margin-bottom:9px;">
                 <label class="label-dark">Призовые места (например: Топ 1 — 1000 алмазов, Топ 2 — 500 алмазов)</label>
                 <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
@@ -2114,6 +2138,45 @@
           </div>
 
           <div class="cards-grid-2" id="tournaments-list"></div>
+        </section>
+      </div>
+
+      <!-- ОТДЕЛЬНАЯ КАТЕГОРИЯ ДЛЯ РЕФЕРАЛОВ (СКИДКА 5% НА ПЕРВЫЙ ДОНАТ — ОДИН РАЗ НА ОДНОГО ЧЕЛОВЕКА) -->
+      <div class="sub-view" id="view-REFERRALS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">🎁 Реферальная программа · Скидка 5% на первый донат</div>
+          </div>
+
+          <div class="admin-panel-box" style="border-style:solid; border-color:#4ade80;">
+            <div style="font-weight:900; color:#4ade80; font-size:0.95rem;">Как работает скидка 5% на первый донат</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; line-height:1.45;">
+              1. Войдите в свой Google-аккаунт на сайте.<br>
+              2. Приглашённый пользователь получает <strong>скидку 5% на свой первый донат</strong> по любой игре.<br>
+              3. Скидка 5% срабатывает <strong>строго один раз на один Google-аккаунт / человека</strong>: повторное применение или пересылка другу не даёт вторую скидку для уже использовавшего аккаунта.
+            </div>
+            <div id="referral-user-discount-status" style="margin-top:8px; font-size:0.84rem; font-weight:800; color:#fde047;"></div>
+          </div>
+
+          <div id="admin-referral-form-wrap" style="display:none;">
+            <form onsubmit="addReferralLink(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Админ: добавить реферальную ссылку (показывается вошедшим через Google)</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Название / метка ссылки</label>
+                  <input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Реферальная ссылка #1" required>
+                </div>
+                <div>
+                  <label class="label-dark">Реферальная ссылка (URL)</label>
+                  <input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required>
+                </div>
+              </div>
+              <button type="submit" class="btn-red">+ Добавить реферальную ссылку</button>
+            </form>
+          </div>
+
+          <div class="cat-group-title" style="margin-top:0.5rem;">Доступные реферальные ссылки для Google-аккаунтов</div>
+          <div class="cards-grid-2" id="referrals-list"></div>
         </section>
       </div>
     </main>
@@ -2533,11 +2596,13 @@
         ads: adsList,
         reviews: asArray(raw && raw.reviews),
         accounts: asArray(raw && raw.accounts),
-        pendingAccounts: asArray(raw && raw.pendingAccounts),
+        pendingAccounts: [],
         accountChat: asArray(raw && raw.accountChat),
         donators: asArray(raw && raw.donators),
         tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
+        referrals: asArray(raw && raw.referrals),
+        usedReferralUsers: asArray(raw && raw.usedReferralUsers),
         wallet: normalizeWallet(raw && raw.wallet),
         googleUser: (raw && raw.googleUser) || null
       };
@@ -2563,11 +2628,13 @@
         ads: state.ads,
         reviews: state.reviews,
         accounts: state.accounts,
-        pendingAccounts: state.pendingAccounts,
+        pendingAccounts: [],
         accountChat: state.accountChat,
         donators: state.donators,
         tournaments: state.tournaments,
-        orders: state.orders
+        orders: state.orders,
+        referrals: state.referrals,
+        usedReferralUsers: state.usedReferralUsers
       };
     }
 
@@ -2830,6 +2897,8 @@
       const banBtn = document.getElementById('banner-admin-btn');
       const donForm = document.getElementById('admin-donator-form-wrap');
       const trnForm = document.getElementById('admin-tournament-form-wrap');
+      const refForm = document.getElementById('admin-referral-form-wrap');
+      if (refForm) refForm.style.display = adminOk ? 'block' : 'none';
       if (hdrBtn) hdrBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (donForm) donForm.style.display = adminOk ? 'block' : 'none';
@@ -2854,6 +2923,7 @@
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
       if (sec === 'TOURNAMENTS') renderTournamentsList();
+      if (sec === 'REFERRALS') renderReferralsPage();
       if (sec === 'WALLET') renderWalletPage();
       if (sec === 'ORDERS') renderOrdersList();
     }
@@ -2952,6 +3022,60 @@
       }
     }
 
+    function getReferralUserKey(email, targetId) {
+      const em = (email || '').trim().toLowerCase();
+      if (em) return 'email:' + em;
+      const tid = (targetId || '').trim().toLowerCase();
+      return tid ? 'id:' + tid : '';
+    }
+
+    function hasUsedOneTimeReferralDiscount(email, targetId) {
+      const em = (email || '').trim().toLowerCase();
+      const tid = (targetId || '').trim().toLowerCase();
+      const usedArr = asArray(state.usedReferralUsers);
+      const inList = usedArr.some(entry => {
+        if (!entry) return false;
+        if (typeof entry === 'string') {
+          return (em && entry === 'email:' + em) || (tid && entry === 'id:' + tid);
+        }
+        return (em && entry.email === em) || (tid && entry.targetId === tid);
+      });
+      if (inList) return true;
+      return asArray(state.orders).some(o => {
+        if (!o || !o.referralDiscountApplied) return false;
+        const oEm = (o.buyerEmail || '').trim().toLowerCase();
+        const oId = (o.targetId || '').trim().toLowerCase();
+        return (em && oEm === em) || (tid && oId === tid);
+      });
+    }
+
+    function recordRealDonorContribution(buyerEmail, buyerName, targetId, gameName, paidAmount) {
+      const amt = Number(paidAmount) || 0;
+      if (amt <= 0) return;
+      const em = (buyerEmail || '').trim().toLowerCase();
+      const cleanName = (buyerName && buyerName.trim()) || (targetId ? `Игрок ${targetId}` : 'Игрок');
+      const key = em || (`id:${(targetId || cleanName).trim().toLowerCase()}`);
+
+      state.donators = asArray(state.donators).filter(d => d && !d.fake && !d.auto1m);
+      let existing = state.donators.find(d => d && (d.donorKey === key || (em && (d.email || '').toLowerCase() === em)));
+      if (!existing) {
+        existing = {
+          donorKey: key,
+          email: em,
+          name: cleanName,
+          totalAmount: 0,
+          games: []
+        };
+        state.donators.push(existing);
+      }
+      existing.name = cleanName;
+      existing.totalAmount = Math.round(((Number(existing.totalAmount) || 0) + amt) * 100) / 100;
+      existing.games = asArray(existing.games);
+      if (gameName && !existing.games.includes(gameName)) {
+        existing.games.push(gameName);
+      }
+    }
+
     function submitSitePayment(e) {
       e.preventDefault();
       if (!pendingOrderItem) return;
@@ -2961,32 +3085,63 @@
       if (!targetId || !phone) return;
 
       const hint = document.getElementById('pay-method-hint');
-      const amountNum = parsePriceNumber(pendingOrderItem.price);
+      const baseAmountNum = parsePriceNumber(pendingOrderItem.price);
+      const buyerEmail = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
+      const buyerName = (state.googleUser && state.googleUser.fullName) || `Игрок ${targetId}`;
+      const isAccount = Boolean(pendingOrderItem.isAccount);
+      const gameId = pendingOrderItem.gameId || '';
+      const gameName = pendingOrderItem.gameName || (isAccount ? 'Аккаунты' : 'Игра');
+
+      const hasPriorTopUp = asArray(state.orders).some(o => {
+        if (!o || o.isAccount) return false;
+        const oEm = (o.buyerEmail || '').trim().toLowerCase();
+        const oId = (o.targetId || '').trim().toLowerCase();
+        return (buyerEmail && oEm === buyerEmail) || (targetId && oId.toLowerCase() === targetId.toLowerCase());
+      });
+
+      const eligibleForOneTime5Pct = !isAccount && !hasPriorTopUp && !hasUsedOneTimeReferralDiscount(buyerEmail, targetId);
+      const finalAmountNum = eligibleForOneTime5Pct && baseAmountNum > 0
+        ? Math.round(baseAmountNum * 0.95 * 100) / 100
+        : baseAmountNum;
+      const finalPriceStr = eligibleForOneTime5Pct && baseAmountNum > 0
+        ? `${formatTjs(finalAmountNum)} (-5% реферал)`
+        : pendingOrderItem.price;
 
       if (method === 'Баланс кошелька') {
-        if (amountNum > state.wallet.balance) {
+        if (finalAmountNum > state.wallet.balance) {
           if (hint) {
             hint.textContent = `Недостаточно средств на балансе (${formatTjs(state.wallet.balance)}). Пополните баланс в разделе «Пополнение».`;
           }
           return;
         }
-        state.wallet.balance = Math.round((state.wallet.balance - amountNum) * 100) / 100;
+        state.wallet.balance = Math.round((state.wallet.balance - finalAmountNum) * 100) / 100;
         state.wallet.transactions.unshift({
           id: 'tx_' + Date.now(),
           type: 'Оплата заказа',
           method: pendingOrderItem.title,
-          amountStr: `-${formatTjs(amountNum)}`,
+          amountStr: `-${formatTjs(finalAmountNum)}`,
           createdAt: new Date().toLocaleString('ru-RU')
         });
       }
 
-      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
-      const buyerEmail = (state.googleUser && state.googleUser.email) || '';
-      const buyerName = (state.googleUser && state.googleUser.fullName) || `Игрок ${targetId}`;
-      const isAccount = Boolean(pendingOrderItem.isAccount);
-      const gameId = pendingOrderItem.gameId || '';
-      const gameName = pendingOrderItem.gameName || '';
+      if (eligibleForOneTime5Pct) {
+        const refKey = getReferralUserKey(buyerEmail, targetId);
+        state.usedReferralUsers = asArray(state.usedReferralUsers);
+        if (refKey && !state.usedReferralUsers.some(x => (typeof x === 'string' ? x === refKey : (x && x.key === refKey)))) {
+          state.usedReferralUsers.push({
+            key: refKey,
+            email: buyerEmail,
+            targetId,
+            usedAt: new Date().toLocaleString('ru-RU')
+          });
+        }
+      }
 
+      if (!isAccount && finalAmountNum > 0) {
+        recordRealDonorContribution(buyerEmail, buyerName, targetId, gameName, finalAmountNum);
+      }
+
+      const receiptCode = 'TJ-' + String(Math.floor(100000 + Math.random() * 900000));
       const joinedTourneyTitle = !isAccount
         ? enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, targetId)
         : null;
@@ -2996,7 +3151,9 @@
         receiptCode,
         kindLabel: pendingOrderItem.kindLabel,
         title: pendingOrderItem.title,
-        price: pendingOrderItem.price,
+        price: finalPriceStr,
+        paidAmountNum: finalAmountNum,
+        referralDiscountApplied: eligibleForOneTime5Pct,
         gameId,
         isAccount,
         targetId,
@@ -3014,6 +3171,8 @@
       renderWalletPage();
       renderOrdersList();
       renderTournamentsList();
+      renderDonatorsList();
+      renderReferralsPage();
 
       document.getElementById('pay-form').style.display = 'none';
       const recBox = document.getElementById('pay-receipt-box');
@@ -3208,18 +3367,12 @@
       }
       const me = state.googleUser.email.trim().toLowerCase();
       const seller = (acc.sellerEmail || '').trim().toLowerCase();
-      const buyer = (acc.buyerEmail || '').trim().toLowerCase();
       const adminOk = me === ADMIN_GOOGLE_EMAIL;
 
-      // Если покупатель ещё не закреплён за этой сделкой и это не продавец и не админ — закрепляем текущего пользователя как покупателя этой сделки
       if (!adminOk && me !== seller) {
-        if (!buyer) {
-          acc.buyerEmail = me;
-          acc.buyerName = state.googleUser.fullName;
-          saveState();
-        } else if (buyer !== me) {
-          return;
-        }
+        acc.buyerEmail = me;
+        acc.buyerName = state.googleUser.fullName;
+        saveState();
       }
 
       activeDealAccountId = accId;
@@ -4041,6 +4194,8 @@
       const gameObj = state.games.find(g => g.id === gameId);
       const title = document.getElementById('trn-title').value.trim();
       const img = document.getElementById('trn-img').value.trim();
+      const linkCat = (document.getElementById('trn-link-cat') ? document.getElementById('trn-link-cat').value : 'Сайт').trim();
+      const linkUrl = (document.getElementById('trn-link-url') ? document.getElementById('trn-link-url').value : '').trim();
       const maxPlayers = Math.min(48, Math.max(2, Number(document.getElementById('trn-max').value) || 48));
       const prizes = document.getElementById('trn-prizes').value.trim();
       if (!title || !img || !prizes) return;
@@ -4051,6 +4206,8 @@
         gameName: gameObj ? gameObj.name : gameId,
         title,
         img,
+        linkCat,
+        linkUrl,
         prizes,
         maxPlayers,
         participants: []
@@ -4109,6 +4266,12 @@
             </div>
             <div style="font-weight:900; font-size:0.98rem;">${escapeHtml(t.title)}</div>
             <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
+            ${t.linkUrl ? `
+              <div style="background:rgba(14,116,144,0.2); border:1px solid rgba(56,189,248,0.4); border-radius:9px; padding:0.45rem 0.65rem; font-size:0.78rem; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span>🔗 <strong>${escapeHtml(t.linkCat || 'Ссылка')}:</strong></span>
+                <a href="${escapeHtml(t.linkUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-weight:800; text-decoration:underline; word-break:break-all;">Открыть</a>
+              </div>
+            ` : ''}
             <div class="tourney-slots-bar">
               <span>Участники</span>
               <span>${parts.length} / ${cap}</span>
@@ -4141,8 +4304,9 @@
       const desc = document.getElementById('acc-desc').value.trim();
       if (!level || !price || !img) return;
 
+      const accId = 'acc_' + Date.now();
       const entry = {
-        id: 'acc_' + Date.now(),
+        id: accId,
         game,
         level,
         price,
@@ -4153,19 +4317,30 @@
         sellerEmail,
         buyerEmail: '',
         buyerName: '',
-        dealChat: [],
-        status: 'pending',
+        dealChat: [
+          {
+            id: 'dmsg_open_' + Date.now(),
+            senderName: sellerName,
+            senderEmail: sellerEmail,
+            roleLabel: sellerEmail === ADMIN_GOOGLE_EMAIL ? 'Админ' : 'Продавец',
+            text: `Товар «${game} · ${level}» опубликован. Чат продавца открыт (доступен продавцу, покупателям и администратору).`,
+            photoUrl: '',
+            createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+          }
+        ],
+        status: 'published',
         createdAt: new Date().toLocaleString('ru-RU')
       };
 
-      state.pendingAccounts = asArray(state.pendingAccounts);
-      state.pendingAccounts.unshift(entry);
-      saveLocalState();
-      syncToFirebase();
+      state.accounts.unshift(entry);
+      activeDealAccountId = accId;
+      activeDealPhotoIdx = 0;
+      saveState();
+      renderLeftCategories();
       renderAccountsList();
       e.target.reset();
       const fb = document.getElementById('acc-submit-feedback');
-      if (fb) fb.textContent = `✓ Заявка отправлена администратору (фото: ${photos.length} из 10). После одобрения аккаунт появится в продаже.`;
+      if (fb) fb.textContent = `✓ Товар сразу опубликован для всех и открыт чат продавца (фото: ${photos.length} из 10).`;
     }
 
     function canModifyAccount(acc) {
@@ -4196,62 +4371,30 @@
 
     function renderAccountsList() {
       const adminOk = isAdminSession();
-      const pendingBox = document.getElementById('admin-pending-accounts-box');
-      const pendingListEl = document.getElementById('admin-pending-accounts-list');
-      const pendingCountEl = document.getElementById('admin-pending-count');
+      const hasGoogle = Boolean(state.googleUser && state.googleUser.email);
+      const loginBanner = document.getElementById('acc-google-login-banner');
+      const publishForm = document.getElementById('acc-publish-form');
+      const gateStatus = document.getElementById('acc-google-gate-status');
 
-      if (pendingBox && pendingListEl) {
-        if (adminOk) {
-          pendingBox.style.display = 'block';
-          const pList = asArray(state.pendingAccounts);
-          if (pendingCountEl) pendingCountEl.textContent = String(pList.length);
-          if (!pList.length) {
-            pendingListEl.innerHTML = '<div class="empty-msg">Новых заявок на проверку нет.</div>';
-          } else {
-            pendingListEl.innerHTML = pList.map(acc => {
-              const photos = getAccountPhotos(acc);
-              return `
-                <div class="market-card">
-                  ${photos[0] ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(acc.game)}">` : ''}
-                  ${photos.length > 1 ? `
-                    <div class="acc-thumbs-strip">
-                      ${photos.map(u => `<img src="${escapeHtml(u)}" alt="Фото">`).join('')}
-                    </div>
-                  ` : ''}
-                  <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
-                  <div style="font-size:0.74rem; color:#fde047;">Фото: ${photos.length} / 10 · ${escapeHtml(acc.createdAt || '')}</div>
-                  <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
-                  <div class="item-price">${escapeHtml(acc.price)}</div>
-                  <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-                    <button type="button" class="btn-green" style="flex:1; padding:0.36rem; font-size:0.75rem;" onclick="approvePendingAccount('${escapeHtml(acc.id)}')">✓ Одобрить</button>
-                    <button type="button" class="btn-ghost" style="flex:1; padding:0.36rem; font-size:0.75rem;" onclick="rejectPendingAccount('${escapeHtml(acc.id)}')">✕ Удалить</button>
-                  </div>
-                </div>
-              `;
-            }).join('');
-          }
-        } else {
-          pendingBox.style.display = 'none';
-          pendingListEl.innerHTML = '';
-        }
+      if (loginBanner) loginBanner.style.display = hasGoogle ? 'none' : 'block';
+      if (publishForm) publishForm.style.display = hasGoogle ? 'block' : 'none';
+      if (gateStatus) {
+        gateStatus.innerHTML = hasGoogle
+          ? `<span style="font-size:0.78rem; color:#4ade80; font-weight:800;">✓ Google: ${escapeHtml(state.googleUser.fullName)}</span>`
+          : `<button type="button" class="btn-red" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="openGoogleModal()">Войти через Google</button>`;
       }
 
       const box = document.getElementById('accounts-list');
       if (!state.accounts.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет одобренных объявлений об аккаунтах. Подайте заявку выше.</div>';
+        box.innerHTML = '<div class="empty-msg">Пока нет товаров от продавцов. Войдите через Google и опубликуйте первый товар выше.</div>';
         renderAccountDetailRoom();
         return;
       }
 
-      const me = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
-
       box.innerHTML = state.accounts.map(acc => {
-        const owner = canModifyAccount(acc);
+        const canManage = canModifyAccount(acc);
         const photos = getAccountPhotos(acc);
-        const seller = (acc.sellerEmail || '').trim().toLowerCase();
-        const buyer = (acc.buyerEmail || '').trim().toLowerCase();
-        const isParticipant = Boolean(me && (adminOk || me === seller || !buyer || me === buyer));
+        const msgCount = asArray(acc.dealChat).length;
 
         return `
           <div class="market-card" style="cursor:pointer;" onclick="openAccountDealRoom('${escapeHtml(acc.id)}')">
@@ -4264,25 +4407,41 @@
             <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
             <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
             <div class="item-price">${escapeHtml(acc.price)}</div>
-            <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)} · Фото: ${photos.length}/10</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)} · Фото: ${photos.length}/10 · 💬 ${msgCount}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;" onclick="event.stopPropagation()">
               <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
                 Купить
               </button>
-              ${isParticipant ? `
-                <button type="button" class="btn-ghost" style="padding:0.36rem 0.6rem; font-size:0.75rem;" onclick="openAccountDealRoom('${escapeHtml(acc.id)}')">
-                  💬 Чат
-                </button>
-              ` : ''}
-              ${owner ? `
-                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить">✎</button>
-                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить">🗑</button>
+              <button type="button" class="btn-ghost" style="padding:0.36rem 0.6rem; font-size:0.75rem;" onclick="openAccountDealRoom('${escapeHtml(acc.id)}')">
+                💬 Чат продавца
+              </button>
+              ${canManage ? `
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить товар">✎</button>
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить товар">🗑</button>
               ` : ''}
             </div>
           </div>
         `;
       }).join('');
       renderAccountDetailRoom();
+    }
+
+    function selectReviewStars(starsNum) {
+      const val = Math.min(5, Math.max(1, Number(starsNum) || 5));
+      const inp = document.getElementById('rev-rating');
+      if (inp) inp.value = String(val);
+      const lbl = document.getElementById('rev-stars-label');
+      if (lbl) lbl.textContent = `${val} из 5 звёзд`;
+      document.querySelectorAll('#rev-stars-picker button[data-star]').forEach(btn => {
+        const s = Number(btn.dataset.star);
+        if (s <= val) {
+          btn.className = 'btn-red';
+          btn.style.color = '#fde047';
+        } else {
+          btn.className = 'btn-ghost';
+          btn.style.color = '#9ca3af';
+        }
+      });
     }
 
     function addReview(e) {
@@ -4292,13 +4451,14 @@
         return;
       }
       const author = state.googleUser.fullName;
-      const rating = document.getElementById('rev-rating').value;
+      const rating = Math.min(5, Math.max(1, Number(document.getElementById('rev-rating').value) || 5));
       const text = document.getElementById('rev-text').value.trim();
       if (!text) return;
-      state.reviews.unshift({ author, rating, text });
+      state.reviews.unshift({ author, rating, text, createdAt: new Date().toLocaleDateString('ru-RU') });
       saveState();
       renderReviewsList();
       e.target.reset();
+      selectReviewStars(5);
     }
 
     function renderReviewsList() {
@@ -4307,43 +4467,83 @@
         box.innerHTML = '<div class="empty-msg">Отзывов пока нет.</div>';
         return;
       }
-      box.innerHTML = state.reviews.map(r => `
-        <div class="market-card">
-          <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${escapeHtml(r.author)}</span>
-            <span style="color:#fde047;">${escapeHtml(r.rating)} ★</span>
+      box.innerHTML = state.reviews.map(r => {
+        const starsCount = Math.min(5, Math.max(1, Number(r.rating) || 5));
+        const starsVisual = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+        return `
+          <div class="market-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800;">
+              <span>${escapeHtml(r.author)}</span>
+              <span style="color:#fde047; letter-spacing:1px;">${starsVisual} (${starsCount}/5)</span>
+            </div>
+            <div style="font-size:0.84rem; color:#ffffff; margin-top:2px;">${escapeHtml(r.text)}</div>
+            ${r.createdAt ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(r.createdAt)}</div>` : ''}
           </div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(r.text)}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function buildAutoTopDonators1M() {
-      const tiers = [
-        { rank: 1, name: 'Legend King #1', amount: '1 000 000 TJS', tag: 'Все игры · ТОП 1' },
-        { rank: 2, name: 'Shadow VIP #2', amount: '950 000 TJS', tag: 'Все игры · ТОП 2' },
-        { rank: 3, name: 'Phantom Pro #3', amount: '900 000 TJS', tag: 'Все игры · ТОП 3' },
-        { rank: 4, name: 'Storm Ace #4', amount: '850 000 TJS', tag: 'Все игры · ТОП 4' },
-        { rank: 5, name: 'Vortex Max #5', amount: '800 000 TJS', tag: 'Все игры · ТОП 5' },
-        { rank: 6, name: 'Titan Star #6', amount: '750 000 TJS', tag: 'Все игры · ТОП 6' }
-      ];
-      return tiers;
-    }
+    function syncRealDonatorsFromOrders() {
+      const map = new Map();
+      asArray(state.donators).forEach(d => {
+        if (!d || d.fake || d.auto1m) return;
+        const em = (d.email || '').trim().toLowerCase();
+        const key = d.donorKey || em || `name:${(d.name || '').trim().toLowerCase()}`;
+        if (!key) return;
+        const amt = Number(d.totalAmount) || parsePriceNumber(d.amount) || 0;
+        map.set(key, {
+          donorKey: key,
+          email: em,
+          name: (d.name || 'Игрок').trim(),
+          totalAmount: Math.max(amt, (map.get(key) ? map.get(key).totalAmount : 0)),
+          games: Array.from(new Set([...(map.get(key) ? map.get(key).games : []), ...asArray(d.games)]))
+        });
+      });
 
-    function ensureAutoDonators1M() {
-      const autoList = buildAutoTopDonators1M();
-      const existing = asArray(state.donators);
-      const customOnly = existing.filter(d => d && !d.auto1m);
-      state.donators = [...autoList.map(x => ({ ...x, auto1m: true })), ...customOnly];
+      asArray(state.orders).forEach(o => {
+        if (!o || o.isAccount) return;
+        const paid = typeof o.paidAmountNum === 'number' && !Number.isNaN(o.paidAmountNum)
+          ? o.paidAmountNum
+          : parsePriceNumber(o.price);
+        if (paid <= 0) return;
+        const em = (o.buyerEmail || '').trim().toLowerCase();
+        const key = em || (`id:${(o.targetId || o.buyerName || '').trim().toLowerCase()}`);
+        if (!key) return;
+        const cur = map.get(key) || {
+          donorKey: key,
+          email: em,
+          name: (o.buyerName || (o.targetId ? `Игрок ${o.targetId}` : 'Игрок')).trim(),
+          totalAmount: 0,
+          games: []
+        };
+        if (o.buyerName && o.buyerName.trim()) cur.name = o.buyerName.trim();
+        cur.totalAmount = Math.round((cur.totalAmount + paid) * 100) / 100;
+        const gObj = state.games.find(g => g.id === o.gameId);
+        const gLabel = gObj ? gObj.name : (o.gameName || 'Все игры');
+        if (gLabel && !cur.games.includes(gLabel)) cur.games.push(gLabel);
+        map.set(key, cur);
+      });
+
+      state.donators = Array.from(map.values())
+        .filter(d => d.totalAmount > 0)
+        .sort((a, b) => b.totalAmount - a.totalAmount);
     }
 
     function addDonatorEntry(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
       const name = document.getElementById('don-name').value.trim();
-      const amount = document.getElementById('don-amount').value.trim();
-      if (!name || !amount) return;
-      state.donators.push({ name, amount, tag: 'Все игры', auto1m: false });
+      const amountNum = parsePriceNumber(document.getElementById('don-amount').value.trim());
+      if (!name || amountNum <= 0) return;
+      const key = `admin_donor:${name.toLowerCase()}:${Date.now()}`;
+      state.donators.push({
+        donorKey: key,
+        email: '',
+        name,
+        totalAmount: amountNum,
+        games: ['Все игры']
+      });
+      syncRealDonatorsFromOrders();
       saveState();
       renderDonatorsList();
       e.target.reset();
@@ -4351,30 +4551,117 @@
 
     function deleteDonatorEntry(idx) {
       if (!isAdminSession()) return;
-      const target = state.donators[idx];
-      if (!target || target.auto1m) return;
+      syncRealDonatorsFromOrders();
+      if (!state.donators[idx]) return;
       state.donators.splice(idx, 1);
       saveState();
       renderDonatorsList();
     }
 
     function renderDonatorsList() {
-      ensureAutoDonators1M();
+      syncRealDonatorsFromOrders();
       const box = document.getElementById('donators-list');
+      if (!box) return;
       const adminOk = isAdminSession();
       const list = asArray(state.donators);
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Список топ-донатеров пока пуст.</div>';
+        box.innerHTML = '<div class="empty-msg">Пока нет реальных донатеров. Топ формируется автоматически из реальных донатов в любых играх.</div>';
         return;
       }
-      box.innerHTML = list.map((d, idx) => `
-        <div class="market-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-weight:900; color:#fde047;">#${idx + 1} ${escapeHtml(d.name)}</span>
-            ${adminOk && !d.auto1m ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+      box.innerHTML = list.map((d, idx) => {
+        const isTop1 = idx === 0;
+        const gamesLabel = asArray(d.games).length ? asArray(d.games).join(', ') : 'Все игры';
+        return `
+          <div class="market-card" style="${isTop1 ? 'border-color:#facc15; box-shadow:0 0 18px rgba(250,204,21,0.22);' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-weight:900; color:#fde047; font-size:0.95rem;">
+                #${idx + 1} ${isTop1 ? '<span title="Лидер #1" style="font-size:1.1rem;">🏆</span> ' : ''}${escapeHtml(d.name)}
+              </span>
+              ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+            </div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Игры: ${escapeHtml(gamesLabel)}</div>
+            <div class="item-price">${escapeHtml(formatTjs(d.totalAmount))}</div>
+            <div style="font-size:0.72rem; color:#4ade80;">Задоначено за всё время: ${escapeHtml(formatTjs(d.totalAmount))}</div>
           </div>
-          <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(d.tag || 'Все игры')}</div>
-          <div class="item-price">${escapeHtml(d.amount)}</div>
+        `;
+      }).join('');
+    }
+
+
+    function addReferralLink(e) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const title = document.getElementById('ref-title-input').value.trim();
+      const url = document.getElementById('ref-url-input').value.trim();
+      if (!title || !url) return;
+      state.referrals = asArray(state.referrals);
+      state.referrals.unshift({
+        id: 'ref_' + Date.now(),
+        title,
+        url,
+        createdAt: new Date().toLocaleDateString('ru-RU')
+      });
+      saveState();
+      renderReferralsPage();
+      e.target.reset();
+    }
+
+    function deleteReferralLink(refId) {
+      if (!isAdminSession()) return;
+      state.referrals = asArray(state.referrals).filter(r => r && r.id !== refId);
+      saveState();
+      renderReferralsPage();
+    }
+
+    function renderReferralsPage() {
+      const box = document.getElementById('referrals-list');
+      const statusEl = document.getElementById('referral-user-discount-status');
+      if (!box) return;
+
+      const hasGoogle = Boolean(state.googleUser && state.googleUser.email);
+      const buyerEmail = hasGoogle ? state.googleUser.email.trim().toLowerCase() : '';
+      const alreadyUsed = hasGoogle && hasUsedOneTimeReferralDiscount(buyerEmail, '');
+      const hasAnyTopUp = hasGoogle && asArray(state.orders).some(o => o && !o.isAccount && (o.buyerEmail || '').trim().toLowerCase() === buyerEmail);
+
+      if (statusEl) {
+        if (!hasGoogle) {
+          statusEl.innerHTML = '🔒 Войдите через Google-аккаунт, чтобы увидеть реферальные ссылки и проверить статус скидки 5%.';
+        } else if (alreadyUsed || hasAnyTopUp) {
+          statusEl.innerHTML = '⛔ Скидка 5% на первый донат для вашего Google-аккаунта уже использована (действует только 1 раз на 1 человека).';
+        } else {
+          statusEl.innerHTML = '✅ Вам доступна одноразовая скидка 5% на ваш первый донат на сайте (сработает 1 раз).';
+        }
+      }
+
+      if (!hasGoogle) {
+        box.innerHTML = `
+          <div class="empty-msg">
+            Реферальные ссылки видны только пользователям, вошедшим через Google.<br>
+            <button type="button" class="btn-red" style="margin-top:8px;" onclick="openGoogleModal()">Войти через Google</button>
+          </div>
+        `;
+        return;
+      }
+
+      const list = asArray(state.referrals);
+      const adminOk = isAdminSession();
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-msg">Реферальные ссылки пока не добавлены администратором.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(r => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight:900; color:#fde047;">🎁 ${escapeHtml(r.title)}</span>
+            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteReferralLink('${escapeHtml(r.id)}')" title="Удалить">&times;</button>` : ''}
+          </div>
+          <div style="font-size:0.78rem; color:#38bdf8; word-break:break-all;">
+            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(r.url)}</a>
+          </div>
+          <div style="font-size:0.74rem; color:#4ade80; font-weight:700;">
+            ${(alreadyUsed || hasAnyTopUp) ? 'Скидка 5% уже использована (1 раз на человека)' : 'Скидка 5% на 1-й донат активна'}
+          </div>
         </div>
       `).join('');
     }
@@ -4408,6 +4695,7 @@
       renderReviewsList();
       renderDonatorsList();
       renderTournamentsList();
+      renderReferralsPage();
       renderWalletPage();
       renderOrdersList();
     }
