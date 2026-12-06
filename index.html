@@ -2046,6 +2046,7 @@
 
           <div class="cat-group-title" style="margin-top:0.5rem;">Одобренные аккаунты в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
+          <div id="account-detail-panel" class="acc-detail-card" style="display:none;"></div>
         </section>
       </div>
 
@@ -3496,6 +3497,16 @@
     function buyAccountItem(accId) {
       const acc = state.accounts.find(x => x.id === accId);
       if (!acc) return;
+      if (state.googleUser && state.googleUser.email && !acc.buyerEmail) {
+        const me = state.googleUser.email.trim().toLowerCase();
+        const seller = (acc.sellerEmail || '').trim().toLowerCase();
+        if (me !== seller && me !== ADMIN_GOOGLE_EMAIL) {
+          acc.buyerEmail = me;
+          acc.buyerName = state.googleUser.fullName;
+          saveState();
+          renderAccountsList();
+        }
+      }
       openCheckoutModal({
         isAccount: true,
         kindLabel: 'ПРОДАЖА АККАУНТА',
@@ -3558,12 +3569,21 @@
 
       const cardsHtml = PROMO_CARDS_PRESET.map((preset, idx) => {
         const customAd = ads[(activeAdIndex + idx) % ads.length];
-        const bgImg = customAd && customAd.type !== 'video' && customAd.url
-          ? `<img class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" alt="">`
-          : '';
+        let bgMedia = '';
+        if (customAd && customAd.url) {
+          if (customAd.type === 'video') {
+            if (isDirectVideoFile(customAd.url)) {
+              bgMedia = `<video class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" autoplay muted loop playsinline></video>`;
+            } else {
+              bgMedia = `<iframe class="promo-banner-media-bg" src="${escapeHtml(toEmbedVideoUrl(customAd.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            }
+          } else {
+            bgMedia = `<img class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" alt="">`;
+          }
+        }
         return `
           <div class="promo-banner-card ${preset.theme}" onclick="openGame('${escapeHtml(preset.gameId)}')">
-            ${bgImg}
+            ${bgMedia}
             <div class="promo-banner-content">
               <div class="promo-badge-pill">${escapeHtml(preset.badge)}</div>
               <div class="promo-big-title">${escapeHtml(preset.big)}</div>
@@ -4331,6 +4351,8 @@
 
     function deleteDonatorEntry(idx) {
       if (!isAdminSession()) return;
+      const target = state.donators[idx];
+      if (!target || target.auto1m) return;
       state.donators.splice(idx, 1);
       saveState();
       renderDonatorsList();
