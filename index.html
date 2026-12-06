@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DONAT SHOP TJ — Магазин игрового доната & Реферальная программа</title>
+  <title>DONAT SHOP TJ — Магазин игрового доната</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -16,7 +16,6 @@
       --red-border: rgba(248, 113, 113, 0.42);
       --gold: #f59e0b;
       --green: #22c55e;
-      --purple: #a855f7;
       --text-main: #ffffff;
       --text-muted: #b9a7ad;
     }
@@ -367,28 +366,6 @@
       transform: translateY(-1px);
     }
 
-    .btn-purple {
-      background: linear-gradient(135deg, #a855f7, #6b21a8);
-      color: #ffffff;
-      border: 1px solid rgba(233, 213, 255, 0.4);
-      border-radius: 9px;
-      padding: 0.46rem 0.78rem;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.2s;
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
-    }
-
-    .btn-purple:hover {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-    }
-
     .btn-green {
       background: linear-gradient(135deg, #22c55e, #15803d);
       color: #ffffff;
@@ -425,6 +402,93 @@
       gap: 1rem;
       width: 100%;
       min-width: 0;
+    }
+
+    .ad-carousel-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--red-border);
+      background: #0d0509;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      width: 100%;
+    }
+
+    .ad-media-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: #0d0509;
+      overflow: hidden;
+    }
+
+    .ad-media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      border: 0;
+      display: block;
+      animation: adFadeIn 0.45s ease;
+    }
+
+    .ad-media-stage video,
+    .ad-media-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+      animation: adFadeIn 0.45s ease;
+    }
+
+    @keyframes adFadeIn {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ad-bottom-bar {
+      padding: 0.7rem 0.95rem;
+      background: rgba(16, 7, 12, 0.95);
+      border-top: 1px solid rgba(248, 113, 113, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ad-title-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .ad-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ad-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 4px;
+    }
+
+    .ad-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+
+    .ad-dot.active {
+      background: #ef4444;
+      transform: scale(1.2);
     }
 
     .section-box {
@@ -751,11 +815,49 @@
       flex-shrink: 0;
     }
 
-    .pay-badge-dc { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #ffffff; }
-    .pay-badge-alif { background: linear-gradient(135deg, #16a34a, #84cc16); color: #ffffff; }
-    .pay-badge-eskhata { background: linear-gradient(135deg, #ea580c, #facc15); color: #111827; }
-    .pay-badge-amonat { background: linear-gradient(135deg, #9333ea, #ec4899); color: #ffffff; }
-    .pay-badge-card { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff; }
+    .pay-badge-dc {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #ffffff;
+    }
+
+    .pay-badge-alif {
+      background: linear-gradient(135deg, #16a34a, #84cc16);
+      color: #ffffff;
+    }
+
+    .pay-badge-eskhata {
+      background: linear-gradient(135deg, #ea580c, #facc15);
+      color: #111827;
+    }
+
+    .pay-badge-amonat {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #ffffff;
+    }
+
+    .pay-badge-card {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+    }
+
+    .wallet-hero-card {
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.35), rgba(20, 9, 14, 0.96));
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .wallet-balance-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #4ade80;
+    }
 
     .cards-grid-2 {
       display: grid;
@@ -1239,133 +1341,6 @@
       line-height: 1.45;
     }
 
-    /* РЕФЕРАЛЬНАЯ СИСТЕМА — СТИЛИ */
-    .referral-hero-card {
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.85), rgba(30, 10, 45, 0.96));
-      border: 1.5px solid rgba(168, 85, 247, 0.5);
-      border-radius: 16px;
-      padding: 1.1rem;
-      margin-top: 1.1rem;
-      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.22);
-    }
-
-    .referral-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(216, 180, 254, 0.25);
-    }
-
-    .referral-badge {
-      background: rgba(168, 85, 247, 0.25);
-      border: 1px solid rgba(216, 180, 254, 0.4);
-      color: #e9d5ff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .referral-link-box {
-      background: rgba(13, 8, 20, 0.95);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 12px;
-      padding: 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .referral-input-url {
-      flex: 1;
-      min-width: 200px;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f3e8ff;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .referral-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-top: 0.9rem;
-    }
-
-    .ref-stat-card {
-      background: rgba(22, 10, 34, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      border-radius: 11px;
-      padding: 0.7rem;
-      text-align: center;
-    }
-
-    .ref-stat-num {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #f3e8ff;
-    }
-
-    .ref-stat-lbl {
-      font-size: 0.72rem;
-      color: #d8b4fe;
-      margin-top: 2px;
-    }
-
-    .referral-steps-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-top: 0.9rem;
-    }
-
-    .ref-step-item {
-      background: rgba(15, 7, 24, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 10px;
-      padding: 0.65rem;
-      font-size: 0.76rem;
-      line-height: 1.35;
-      color: #e9d5ff;
-    }
-
-    .ref-step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #a855f7;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .referral-welcome-banner {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(30, 10, 45, 0.92));
-      border: 1px solid rgba(216, 180, 254, 0.5);
-      border-radius: 14px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .promo-strip-wrap {
       position: relative;
       background: linear-gradient(180deg, rgba(24, 12, 22, 0.96), rgba(14, 7, 13, 0.98));
@@ -1537,8 +1512,6 @@
       .promo-cards-row { grid-template-columns: 1fr; }
       .wallet-presets-grid { grid-template-columns: repeat(2, 1fr); }
       .wallet-pay-grid { grid-template-columns: 1fr; }
-      .referral-stats-grid { grid-template-columns: 1fr; }
-      .referral-steps-row { grid-template-columns: 1fr; }
     }
 
     footer {
@@ -1566,7 +1539,73 @@
       .order-dock-box { position: static; }
       .perks-row { grid-template-columns: 1fr; }
       .form-row-2 { grid-template-columns: 1fr; }
+      .ad-media-stage { height: 275px; }
     }
+  
+    .deal-chat-panel {
+      margin-top: 8px;
+      background: rgba(11, 5, 8, 0.96);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      border-radius: 11px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .deal-chat-messages {
+      max-height: 195px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .deal-msg-bubble {
+      background: rgba(34, 14, 21, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.22);
+      border-radius: 8px;
+      padding: 0.42rem 0.58rem;
+      font-size: 0.76rem;
+    }
+    .deal-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: #fca5a5;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+    .deal-msg-img {
+      margin-top: 5px;
+      max-width: 100%;
+      max-height: 140px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+    .pending-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde047;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .approved-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: #4ade80;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
   </style>
 </head>
 <body>
@@ -1631,9 +1670,6 @@
 
     <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
     <main class="center-col">
-      <!-- БАННЕР ПРИГЛАШЕНИЯ РЕФЕРАЛА -->
-      <div id="referral-welcome-banner-wrap"></div>
-
       <div class="sub-view active" id="view-MAIN">
         <section class="promo-strip-wrap" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
           <div class="promo-garland" aria-hidden="true"></div>
@@ -1668,23 +1704,23 @@
             </div>
           </div>
           <div class="perk-card">
-            <div class="perk-icon">🎁</div>
-            <div>
-              <div class="perk-title">Реферальные +5 TJS</div>
-              <div class="perk-desc">Бонус вам и вашему другу</div>
-            </div>
-          </div>
-          <div class="perk-card">
             <div class="perk-icon">🛡</div>
             <div>
               <div class="perk-title">100% Безопасность</div>
-              <div class="perk-desc">Без передачи паролей</div>
+              <div class="perk-desc">Без передачи пароля</div>
+            </div>
+          </div>
+          <div class="perk-card">
+            <div class="perk-icon">❄</div>
+            <div>
+              <div class="perk-title">Зимний сезон</div>
+              <div class="perk-desc">Обновления каталога</div>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- СТРАНИЦА ПОПОЛНЕНИЯ БАЛАНСА И РЕФЕРАЛЬНОЙ СИСТЕМЫ -->
+      <!-- СТРАНИЦА ПОПОЛНЕНИЯ БАЛАНСА (КАК НА ВТОРОМ ФОТО) -->
       <div class="sub-view" id="view-WALLET">
         <section class="section-box wallet-ref-card">
           <div class="wallet-ref-top">
@@ -1732,6 +1768,24 @@
             </button>
           </div>
 
+          <button type="button" class="wallet-pay-wide" onclick="toggleExtraBanksPanel()">
+            <span class="wallet-banks-stack">
+              <span class="stack-dot d1"></span>
+              <span class="stack-dot d2"></span>
+              <span class="stack-dot d3"></span>
+            </span>
+            <span style="flex:1; text-align:left;">
+              <div style="font-weight:800; font-size:0.92rem;">Показать все банки</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Ещё 11 и поиск</div>
+            </span>
+            <span>›</span>
+          </button>
+
+          <div id="wallet-extra-banks-box" style="display:none; margin-top:0.55rem;" class="admin-panel-box">
+            <input type="text" id="wallet-bank-search" class="input-dark" placeholder="Поиск банка или кошелька..." oninput="filterExtraBanks()" style="margin-bottom:8px;">
+            <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
+          </div>
+
           <button type="button" class="wallet-pay-wide" onclick="payWalletWithMethod('Банковская карта VISA / MasterCard / Корти Милли')">
             <span class="wallet-pay-logo card">💳</span>
             <span style="flex:1; text-align:left;">
@@ -1745,74 +1799,31 @@
             <span>›</span>
           </button>
 
+          <div class="wallet-subhint-center">
+            Нажмите свой банк — откроется его приложение с суммой.<br>
+            Зачисление сразу.
+          </div>
+
           <div style="margin-top:0.85rem;">
             <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">
-              🎟 У меня есть промокод или реферальный код
+              🎟 У меня есть промокод
             </button>
             <div id="wallet-promo-box" style="display:none; margin-top:8px; gap:8px;" class="player-id-row">
-              <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Промокод или код друга (например: REF-TJ-123456)">
+              <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Введите промокод (например: TJ10)">
               <button type="button" class="btn-red" onclick="applyWalletPromo()">Применить</button>
             </div>
             <div id="wallet-promo-status" style="font-size:0.76rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
           </div>
 
-          <!-- КАРТОЧКА РЕФЕРАЛЬНОЙ ПРОГРАММЫ -->
-          <div class="referral-hero-card">
-            <div class="referral-header">
-              <div>
-                <h3 style="font-size:1.15rem; font-weight:900; color:#f3e8ff;">🎁 Реферальная программа</h3>
-                <div style="font-size:0.76rem; color:#d8b4fe; margin-top:2px;">Приглашайте друзей и получайте по <strong>+5 TJS</strong> на баланс за первое пополнение друга!</div>
-              </div>
-              <span class="referral-badge">✨ Статус: <span id="ref-user-rank">Начинающий</span></span>
-            </div>
-
-            <div class="referral-link-box">
-              <span style="font-size:0.78rem; font-weight:800; color:#d8b4fe;">Ваша ссылка:</span>
-              <input type="text" id="referral-link-input" class="referral-input-url" readonly value="">
-              <button type="button" class="btn-purple" onclick="copyReferralLink()">📋 Копировать ссылку</button>
-              <button type="button" class="btn-ghost" onclick="copyReferralCodeOnly()">Код</button>
-            </div>
-            <div id="copy-ref-status" style="font-size:0.75rem; color:#4ade80; margin-top:4px; min-height:16px;"></div>
-
-            <div class="referral-stats-grid">
-              <div class="ref-stat-card">
-                <div class="ref-stat-num" id="ref-stat-invited">0</div>
-                <div class="ref-stat-lbl">Приглашено друзей</div>
-              </div>
-              <div class="ref-stat-card">
-                <div class="ref-stat-num" id="ref-stat-earned">0 TJS</div>
-                <div class="ref-stat-lbl">Заработано бонусов</div>
-              </div>
-              <div class="ref-stat-card">
-                <div class="ref-stat-num" id="ref-stat-active">0</div>
-                <div class="ref-stat-lbl">Активных донатеров</div>
-              </div>
-            </div>
-
-            <div class="referral-steps-row">
-              <div class="ref-step-item">
-                <div class="ref-step-num">1</div>
-                <strong>Скопируйте ссылку</strong><br>
-                Отправьте вашу реферальную ссылку или код другу.
-              </div>
-              <div class="ref-step-item">
-                <div class="ref-step-num">2</div>
-                <strong>Друг совершает донат</strong><br>
-                Первое пополнение или заказ в любой игре сайта.
-              </div>
-              <div class="ref-step-item">
-                <div class="ref-step-num">3</div>
-                <strong>Вам обоим +5 TJS</strong><br>
-                Бонус моментально зачисляется на ваш баланс.
-              </div>
-            </div>
-
-            <div class="cat-group-title" style="margin-top:1.1rem; color:#d8b4fe;">Приглашённые рефералы</div>
-            <div class="cards-grid-2" id="referrals-list"></div>
+          <div class="wallet-legal-note">
+            🔒 Зачисление автоматически — обычно за 10 секунд<br>
+            Я вношу <strong id="wallet-legal-sum">50,00</strong> сомони в качестве аванса для покупок в DONAT SHOP TJ.<br>
+            Пополнение само по себе не покупает товар.
           </div>
 
           <div class="cat-group-title" style="margin-top:1.1rem;">История пополнений</div>
           <div class="cards-grid-2" id="wallet-tx-list"></div>
+          <div id="wallet-cards-list" style="display:none;"></div>
         </section>
       </div>
 
@@ -1863,7 +1874,9 @@
               </div>
 
               <div class="tabs-bar" id="game-page-cats"></div>
+
               <div id="game-page-admin-wrap" style="display:none;"></div>
+
               <div id="game-page-items-wrap"></div>
             </div>
 
@@ -1945,7 +1958,10 @@
           </div>
 
           <form onsubmit="addAccountListing(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу</div>
+            <div style="font-weight:800; margin-bottom:4px;">Отправить заявку на публикацию аккаунта</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
+              Заявка сначала отправляется администратору. Фото, итоговое описание и публикация в разделе выполняются администратором после проверки.
+            </div>
             <div class="form-row-2">
               <div>
                 <label class="label-dark">Игра</label>
@@ -1962,155 +1978,24 @@
                 <input type="text" id="acc-price" class="input-dark" placeholder="150 TJS" required>
               </div>
               <div>
-                <label class="label-dark">Ссылка на фото аккаунта</label>
-                <input type="url" id="acc-img" class="input-dark" placeholder="https://..." required>
+                <label class="label-dark">Пожелания / заметка продавца для админа</label>
+                <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки (описание оформит админ)...">
               </div>
             </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark">Описание</label>
-              <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
-            </div>
-            <button type="submit" class="btn-red">+ Опубликовать аккаунт</button>
+            <button type="submit" class="btn-red">📨 Отправить заявку администратору</button>
           </form>
 
+          <div id="admin-pending-accounts-wrap" style="display:none; margin-bottom:1rem;">
+            <div class="cat-group-title">⏳ Заявки на модерации (только для администратора)</div>
+            <div class="cards-grid-2" id="pending-accounts-list"></div>
+          </div>
+
+          <div class="cat-group-title">✅ Опубликованные аккаунты в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
         </section>
       </div>
 
-      <div class="sub-view" id="view-DONATORS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">🏆 Топ донатеры</div>
-          </div>
-          <div id="admin-donator-form-wrap" style="display:none;">
-            <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
-              <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Имя / Ник игрока</label>
-                  <input type="text" id="don-name" class="input-dark" placeholder="Ник игрока" required>
-                </div>
-                <div>
-                  <label class="label-dark">Сумма доната</label>
-                  <input type="text" id="don-amount" class="input-dark" placeholder="500 TJS" required>
-                </div>
-              </div>
-              <button type="submit" class="btn-red">+ Добавить донатера</button>
-            </form>
-          </div>
-          <div class="cards-grid-2" id="donators-list"></div>
-        </section>
-      </div>
-
-      <!-- СТРАНИЦА ТУРНИРОВ -->
-      <div class="sub-view" id="view-TOURNAMENTS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">⚔ Турниры (участие за первое пополнение · до 48 игроков)</div>
-          </div>
-
-          <div id="admin-tournament-form-wrap" style="display:none;">
-            <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Управление турнирами — создать турнир</div>
-              <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Игра</label>
-                  <select id="trn-game" class="input-dark"></select>
-                </div>
-                <div>
-                  <label class="label-dark">Название турнира</label>
-                  <input type="text" id="trn-title" class="input-dark" placeholder="Например: Зимний кубок Free Fire" required>
-                </div>
-              </div>
-              <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Ссылка на фото турнира</label>
-                  <input type="url" id="trn-img" class="input-dark" placeholder="https://..." required>
-                </div>
-                <div>
-                  <label class="label-dark">Макс. участников</label>
-                  <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
-                </div>
-              </div>
-              <div style="margin-bottom:9px;">
-                <label class="label-dark">Призовые места</label>
-                <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
-              </div>
-              <button type="submit" class="btn-red">+ Создать турнир</button>
-            </form>
-          </div>
-
-          <div class="cards-grid-2" id="tournaments-list"></div>
-        </section>
-      </div>
-    </main>
-
-    <!-- ПРАВАЯ КОЛОНКА -->
-    <aside class="side-panel">
-      <div>
-        <div class="panel-heading">
-          <span class="panel-heading-left">👑 Личный кабинет</span>
-        </div>
-        <div class="right-menu-list">
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
-            🛍 Каталог игр
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
-            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
-            🎁 Реферальная программа
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
-            🎮 Аккаунты игроков
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
-            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
-          </button>
-          <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
-            <span class="ico" id="side-google-ico"></span> Google-аккаунт
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <div class="panel-heading">
-          <span class="panel-heading-left">📊 Статистика сайта</span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span>
-          <span><strong class="stat-num" id="stat-games-count">14</strong></span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span>
-          <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
-          <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Приглашено рефералов</span>
-          <span><strong class="stat-num" id="side-stat-ref-count">0</strong></span>
-        </div>
-      </div>
-
-      <div class="tg-card-box">
-        <div style="font-size:0.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;">
-          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка Telegram
-        </div>
-        <div style="font-size:0.74rem; color:var(--text-muted);">Связь по заказам и пополнению</div>
-        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
-          <span class="ico" id="tg-btn-ico-1"></span> Telegram поддержка #1
-        </button>
-        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
-          <span class="ico" id="tg-btn-ico-2"></span> Telegram поддержка #2
-        </button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
+      <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
   <div class="modal-backdrop" id="checkout-modal" onclick="if (event.target === this) closeCheckoutModal()">
     <div class="modal-card" style="max-width:480px;">
       <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
@@ -2164,28 +2049,28 @@
       <h2 style="font-size:1.35rem; font-weight:900;">⚙ Панель администратора</h2>
 
       <div class="admin-panel-box" style="margin-top:0.9rem;">
-        <div style="font-weight:800; margin-bottom:8px;">🎬 Рекламы (до 5 штук)</div>
+        <div style="font-weight:800; margin-bottom:8px;">🎬 Рекламы (до 5 штук — фото или видео по ссылке)</div>
         <form onsubmit="addPromoAd(event)">
           <div class="form-row-2">
             <div>
               <label class="label-dark">Тип рекламы</label>
               <select id="ad-type-input" class="input-dark">
-                <option value="image">Фото по ссылке</option>
-                <option value="video">Видео по ссылке</option>
+                <option value="image">Фото по ссылке / галерее</option>
+                <option value="video">Видео по ссылке (MP4 / YouTube / VK)</option>
               </select>
             </div>
             <div>
-              <label class="label-dark">Название / подпись</label>
+              <label class="label-dark">Название / подпись рекламы</label>
               <input type="text" id="ad-title-input" class="input-dark" placeholder="Например: Акция Free Fire" required>
             </div>
           </div>
           <div class="form-row-2">
             <div>
-              <label class="label-dark">Ссылка на медиа</label>
+              <label class="label-dark">Ссылка на фото или видео</label>
               <input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required>
             </div>
             <div>
-              <label class="label-dark">Или загрузить фото</label>
+              <label class="label-dark">Или загрузить фото из галереи</label>
               <input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)">
             </div>
           </div>
@@ -2195,7 +2080,7 @@
       </div>
 
       <div class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:8px;">📦 Добавить товар в игру</div>
+        <div style="font-weight:800; margin-bottom:8px;">📦 Добавить товар и категорию в игру</div>
         <form onsubmit="addAdminItemFromPanel(event)">
           <div class="form-row-2">
             <div>
@@ -2203,14 +2088,14 @@
               <select id="panel-item-game" class="input-dark"></select>
             </div>
             <div>
-              <label class="label-dark">Категория</label>
-              <input type="text" id="panel-item-cat" class="input-dark" placeholder="UC / Алмазы" required>
+              <label class="label-dark">Категория товара</label>
+              <input type="text" id="panel-item-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" required>
             </div>
           </div>
           <div class="form-row-2">
             <div>
               <label class="label-dark">Название товара</label>
-              <input type="text" id="panel-item-name" class="input-dark" placeholder="60 UC" required>
+              <input type="text" id="panel-item-name" class="input-dark" placeholder="Например: 60 UC / Prime 1 мес." required>
             </div>
             <div>
               <label class="label-dark">Цена (TJS)</label>
@@ -2233,7 +2118,7 @@
       <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
       <h2 style="font-size:1.3rem; font-weight:900;">Вход через Google</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
-        Выберите аккаунт Google для входа. Уникальная реферальная ссылка привязывается к вам.
+        Выберите аккаунт Google для входа. Полный ник берётся из вашего профиля Google.
       </p>
 
       <div style="margin-top:1.1rem; display:flex; flex-direction:column; gap:8px;">
@@ -2253,7 +2138,7 @@
     <div>Оплата: Душанбе Сити · Алиф Моби · Эсхата · Амонатбонк · Карта</div>
   </footer>
 
-  <!-- Firebase Auth & Realtime Database sync -->
+  <!-- Firebase Auth Google + Realtime Database (real-time синхронизация для всех) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
@@ -2315,7 +2200,7 @@
         }
       } catch (err) {
         if (statusEl) {
-          statusEl.textContent = 'Ошибка входа Google. Проверьте подключение.';
+          statusEl.textContent = 'Откройте сайт по ссылке http/https или проверьте Google-вход в Firebase Auth.';
         }
       }
     };
@@ -2335,7 +2220,6 @@
     const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
     const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
     const MAX_ADS = 5;
-    const REFERRAL_REWARD_TJS = 5;
 
     const SVG_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M5 18l-2-9 5.5 3.5L12 6l3.5 6.5L21 9l-2 9H5zm0 2h14v1.5H5V20z"/></svg>',
@@ -2369,7 +2253,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v20';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v19';
 
     const DEFAULT_ADS = [
       {
@@ -2422,8 +2306,8 @@
         secondaryPlaceholder: 'Например: #9YJ8Q2P',
         hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Clash of Clans',
         hintSteps: [
-          '1. Откройте «Настройки» (шестерёнка) и посмотрите привязанный Supercell ID (Email).',
-          '2. Нажмите на свой профиль в левом верхнем углу — под ником указан игровой тег вида #XXXXXXXX.'
+          '1. Откройте «Настройки» (шестерёнка в правом нижнем углу) и посмотрите привязанный Supercell ID (Email).',
+          '2. Нажмите на свой профиль / значок игрока в левом верхнем углу — под ником указан игровой тег вида #XXXXXXXX.'
         ]
       },
       bs: {
@@ -2434,8 +2318,8 @@
         secondaryPlaceholder: 'Например: #2Q89L0P',
         hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Brawl Stars',
         hintSteps: [
-          '1. В меню откройте «Настройки» (вверху справа) и проверьте ваш Supercell ID.',
-          '2. Нажмите на профиль вверху слева — под аватаром отображается игровой тег (#XXXXXXXX).'
+          '1. В главном меню откройте «Настройки» (в правом верхнем углу) и проверьте ваш Supercell ID.',
+          '2. Нажмите на свой профиль в левом верхнем углу — под аватаром и именем отображается ваш игровой тег (#XXXXXXXX).'
         ]
       },
       cr: {
@@ -2446,8 +2330,8 @@
         secondaryPlaceholder: 'Например: #P98C2LV',
         hintTitle: 'Подсказка: как найти Supercell ID и игровой тег в Clash Royale',
         hintSteps: [
-          '1. Зайдите в «Меню» → «Настройки» и проверьте Supercell ID.',
-          '2. Нажмите на имя вверху слева — под ником находится игровой тег (#XXXXXXXX).'
+          '1. Зайдите в «Меню» → «Настройки» и проверьте привязанный Supercell ID.',
+          '2. Нажмите на свой баннер/имя в левом верхнем углу главного экрана — под ником находится ваш игровой тег (#XXXXXXXX).'
         ]
       },
       roblox: {
@@ -2458,8 +2342,8 @@
         secondaryPlaceholder: 'Например: @Username или ID',
         hintTitle: 'Подсказка: как найти Email и данные аккаунта в Roblox',
         hintSteps: [
-          '1. Откройте Roblox → «Ещё» (...) → «Настройки» → «Информация об аккаунте».',
-          '2. В профиле под именем отображается @username и ID профиля в адресной строке.'
+          '1. Откройте Roblox → «Ещё» (...) → «Настройки» → «Информация об аккаунте» — там указан ваш подтверждённый Email.',
+          '2. На странице профиля под именем отображается @username и числовой ID профиля в адресной строке.'
         ]
       },
       mlbb: {
@@ -2470,8 +2354,8 @@
         secondaryPlaceholder: 'Например: 1234',
         hintTitle: 'Подсказка: как найти Player ID и Zone ID в Mobile Legends',
         hintSteps: [
-          '1. Нажмите на свой аватар в левом верхнем углу лобби.',
-          '2. В окне профиля рядом с ником вы увидите формат: ID: 123456789 (1234) — первое число Player ID, в скобках Zone ID.'
+          '1. Нажмите на свой аватар в левом верхнем углу главного экрана лобби.',
+          '2. В окне профиля рядом с ником вы увидите формат: ID: 123456789 (1234) — первое число это Player ID, в скобках Zone ID.'
         ]
       },
       steam: {
@@ -2483,7 +2367,7 @@
         hintTitle: 'Подсказка: как найти свой ник и ID в Steam',
         hintSteps: [
           '1. В клиенте Steam нажмите на свой ник в правом верхнем углу → «Об аккаунте» или «Профиль».',
-          '2. Укажите ваш логин/ник Steam для пополнения.'
+          '2. Укажите ваш логин/ник Steam для пополнения — пароль передавать не нужно.'
         ]
       },
       tgstars: {
@@ -2494,8 +2378,8 @@
         secondaryPlaceholder: 'Например: https://t.me/username',
         hintTitle: 'Подсказка: как найти свой ник (@username) и ID в Telegram',
         hintSteps: [
-          '1. Откройте Telegram → «Настройки» → ваш @username отображается под именем.',
-          '2. Если ника нет, задайте его в разделе «Имя пользователя» (@ваш_ник).'
+          '1. Откройте Telegram → «Настройки» → ваш @username отображается под именем и номером.',
+          '2. Если ника ещё нет, задайте его в разделе «Имя пользователя» (@ваш_ник), чтобы зачислить Telegram Stars.'
         ]
       }
     };
@@ -2509,7 +2393,7 @@
       hintTitle: 'Подсказка: как найти игровой ID и игровой тег',
       hintSteps: [
         '1. Откройте свой профиль или «Настройки» внутри игры.',
-        '2. Скопируйте числовой ID игрока и при наличии игровой тег (#...).'
+        '2. Скопируйте числовой ID игрока и при наличии игровой тег (#...) и вставьте в поле выше.'
       ]
     };
 
@@ -2521,42 +2405,6 @@
       if (Array.isArray(val)) return val.filter(Boolean);
       if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
       return [];
-    }
-
-    function generateUniqueRefCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = 'REF-TJ-';
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return code;
-    }
-
-    function maskUserIdentifier(str) {
-      const s = String(str || '').trim();
-      if (!s) return 'Игрок';
-      if (s.includes('@')) {
-        const parts = s.split('@');
-        const name = parts[0];
-        if (name.length <= 2) return `${name}***@${parts[1]}`;
-        return `${name.slice(0, 2)}***@${parts[1]}`;
-      }
-      if (s.length > 5) {
-        return `${s.slice(0, 3)}***${s.slice(-2)}`;
-      }
-      return s;
-    }
-
-    function normalizeReferrals(rawList) {
-      return asArray(rawList).map(r => ({
-        id: (r && r.id) || ('ref_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4)),
-        referrerCode: (r && r.referrerCode) || '',
-        invitedName: (r && r.invitedName) || 'Новый игрок',
-        invitedEmail: (r && r.invitedEmail) || '',
-        joinedAt: (r && r.joinedAt) || new Date().toLocaleDateString('ru-RU'),
-        status: (r && r.status) || 'Зарегистрирован',
-        rewardPaid: Boolean(r && r.rewardPaid)
-      }));
     }
 
     function normalizeTournaments(rawList) {
@@ -2603,12 +2451,6 @@
         };
       });
 
-      let refCode = (raw && raw.userReferralCode) || localStorage.getItem('donat_shop_my_ref_code');
-      if (!refCode) {
-        refCode = generateUniqueRefCode();
-        localStorage.setItem('donat_shop_my_ref_code', refCode);
-      }
-
       return {
         games: mergedGames,
         ads: adsList,
@@ -2617,11 +2459,8 @@
         donators: asArray(raw && raw.donators),
         tournaments: normalizeTournaments(raw && raw.tournaments),
         orders: asArray(raw && raw.orders),
-        referrals: normalizeReferrals(raw && raw.referrals),
         wallet: normalizeWallet(raw && raw.wallet),
-        googleUser: (raw && raw.googleUser) || null,
-        userReferralCode: refCode,
-        referredByCode: (raw && raw.referredByCode) || localStorage.getItem('donat_shop_referred_by') || ''
+        googleUser: (raw && raw.googleUser) || null
       };
     }
 
@@ -2647,8 +2486,7 @@
         accounts: state.accounts,
         donators: state.donators,
         tournaments: state.tournaments,
-        orders: state.orders,
-        referrals: state.referrals
+        orders: state.orders
       };
     }
 
@@ -2679,9 +2517,7 @@
         ...state,
         ...remote,
         wallet: state.wallet,
-        googleUser: state.googleUser,
-        userReferralCode: state.userReferralCode,
-        referredByCode: state.referredByCode
+        googleUser: state.googleUser
       });
       if (currentGamePageId) {
         const g = state.games.find(x => x.id === currentGamePageId);
@@ -2721,157 +2557,6 @@
     let selectedBankMethod = 'Душанбе Сити';
     let pendingOrderItem = null;
 
-    /* --- ЛОГИКА РЕФЕРАЛЬНОЙ СИСТЕМЫ --- */
-    function detectReferralUrlParam() {
-      try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const refCode = (urlParams.get('ref') || urlParams.get('promo') || '').trim().toUpperCase();
-        if (refCode && refCode !== state.userReferralCode) {
-          state.referredByCode = refCode;
-          localStorage.setItem('donat_shop_referred_by', refCode);
-          saveLocalState();
-          showWelcomeReferralBanner(refCode);
-        }
-      } catch {}
-    }
-
-    function showWelcomeReferralBanner(refCode) {
-      const wrap = document.getElementById('referral-welcome-banner-wrap');
-      if (!wrap) return;
-      wrap.innerHTML = `
-        <div class="referral-welcome-banner">
-          <div>
-            <div style="font-weight:900; font-size:0.95rem; color:#f3e8ff;">🎁 Вы перешли по приглашению!</div>
-            <div style="font-size:0.78rem; color:#e9d5ff; margin-top:2px;">
-              Ваш код приглашения: <strong>${escapeHtml(refCode)}</strong>. При первом пополнении или заказе вам и вашему другу зачислится по <strong>+5 TJS</strong>!
-            </div>
-          </div>
-          <button type="button" class="btn-purple" style="font-size:0.76rem; padding:0.35rem 0.75rem;" onclick="switchTopSection('WALLET')">Узнать больше</button>
-        </div>
-      `;
-    }
-
-    function getReferralShareUrl() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      return `${baseUrl}?ref=${state.userReferralCode}`;
-    }
-
-    function copyReferralLink() {
-      const shareUrl = getReferralShareUrl();
-      const st = document.getElementById('copy-ref-status');
-      copyToClipboard(shareUrl);
-      if (st) st.textContent = '✓ Ссылка скопирована! Отправьте её другу в Telegram или WhatsApp.';
-      setTimeout(() => { if (st) st.textContent = ''; }, 4500);
-    }
-
-    function copyReferralCodeOnly() {
-      const st = document.getElementById('copy-ref-status');
-      copyToClipboard(state.userReferralCode);
-      if (st) st.textContent = `✓ Код «${state.userReferralCode}» скопирован!`;
-      setTimeout(() => { if (st) st.textContent = ''; }, 4500);
-    }
-
-    function copyToClipboard(text) {
-      try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      } catch {}
-    }
-
-    function triggerReferralFirstTopUpReward(buyerName, buyerEmail) {
-      const refCode = state.referredByCode || localStorage.getItem('donat_shop_referred_by');
-      if (!refCode || refCode === state.userReferralCode) return;
-
-      const alreadyRewarded = localStorage.getItem('donat_shop_ref_reward_claimed');
-      if (alreadyRewarded) return;
-
-      // Зачисляем +5 TJS текущему игроку
-      state.wallet.balance = Math.round((state.wallet.balance + REFERRAL_REWARD_TJS) * 100) / 100;
-      state.wallet.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        type: 'Реферальный бонус',
-        method: `За приглашение от ${refCode}`,
-        amountStr: `+${REFERRAL_REWARD_TJS} TJS`,
-        createdAt: new Date().toLocaleString('ru-RU')
-      });
-
-      // Записываем реферала в глобальный список
-      const myName = buyerName || (state.googleUser ? state.googleUser.fullName : 'Новый донатер');
-      const myEmail = buyerEmail || (state.googleUser ? state.googleUser.email : '');
-      state.referrals.unshift({
-        id: 'ref_' + Date.now(),
-        referrerCode: refCode,
-        invitedName: maskUserIdentifier(myName),
-        invitedEmail: myEmail,
-        joinedAt: new Date().toLocaleDateString('ru-RU'),
-        status: 'Оплачен 1-й донат',
-        rewardPaid: true
-      });
-
-      localStorage.setItem('donat_shop_ref_reward_claimed', 'true');
-      saveState();
-      updateWalletDisplays();
-      renderReferralSection();
-    }
-
-    function renderReferralSection() {
-      const linkInput = document.getElementById('referral-link-input');
-      if (linkInput) linkInput.value = getReferralShareUrl();
-
-      const myCode = state.userReferralCode;
-      const myReferrals = state.referrals.filter(r => r && r.referrerCode === myCode);
-      const totalInvited = myReferrals.length;
-      const activeCount = myReferrals.filter(r => r.rewardPaid).length;
-      const earnedTjs = activeCount * REFERRAL_REWARD_TJS;
-
-      const statInvited = document.getElementById('ref-stat-invited');
-      const statEarned = document.getElementById('ref-stat-earned');
-      const statActive = document.getElementById('ref-stat-active');
-      const sideRefCount = document.getElementById('side-stat-ref-count');
-
-      if (statInvited) statInvited.textContent = String(totalInvited);
-      if (statEarned) statEarned.textContent = `${earnedTjs} TJS`;
-      if (statActive) statActive.textContent = String(activeCount);
-      if (sideRefCount) sideRefCount.textContent = String(totalInvited);
-
-      const rankEl = document.getElementById('ref-user-rank');
-      if (rankEl) {
-        if (activeCount >= 10) rankEl.textContent = '💎 Легенда';
-        else if (activeCount >= 5) rankEl.textContent = '🔥 Мастер';
-        else if (activeCount >= 1) rankEl.textContent = '⭐ Партнёр';
-        else rankEl.textContent = 'Начинающий';
-      }
-
-      const listEl = document.getElementById('referrals-list');
-      if (!listEl) return;
-
-      if (!myReferrals.length) {
-        listEl.innerHTML = `
-          <div class="empty-msg" style="border-color:rgba(168,85,247,0.3); color:#e9d5ff;">
-            Пока нет приглашённых друзей. Скопируйте вашу ссылку выше и отправьте друзьям!
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = myReferrals.map(r => `
-        <div class="market-card" style="border-color:rgba(168,85,247,0.35);">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-weight:800; color:#f3e8ff;">${escapeHtml(r.invitedName)}</span>
-            <span style="font-size:0.72rem; color:#4ade80; font-weight:800;">${r.rewardPaid ? '+5 TJS' : 'Ожидание'}</span>
-          </div>
-          <div style="font-size:0.74rem; color:#d8b4fe;">Статус: ${escapeHtml(r.status)}</div>
-          <div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(r.joinedAt)}</div>
-        </div>
-      `).join('');
-    }
-
     function formatTjs(num) {
       const val = Math.round((Number(num) || 0) * 100) / 100;
       return `${val} TJS`;
@@ -2894,9 +2579,22 @@
       if (dockBal) dockBal.textContent = balStr;
     }
 
+    function maskCardNumber(raw) {
+      const clean = String(raw || '').trim();
+      const digits = clean.replace(/\D/g, '');
+      if (digits.length >= 8) {
+        return `•••• ${digits.slice(-4)}`;
+      }
+      return clean;
+    }
+
     function syncWalletAmountButtons() {
       const inp = document.getElementById('wallet-amount-input');
       const val = Number(inp ? inp.value : 50) || 0;
+      const legalEl = document.getElementById('wallet-legal-sum');
+      if (legalEl) {
+        legalEl.textContent = val.toFixed(2).replace('.', ',');
+      }
       document.querySelectorAll('#wallet-presets-grid .wallet-preset-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.amt) === val);
       });
@@ -2906,6 +2604,32 @@
       const inp = document.getElementById('wallet-amount-input');
       if (inp) inp.value = String(amt);
       syncWalletAmountButtons();
+    }
+
+    function toggleExtraBanksPanel() {
+      const box = document.getElementById('wallet-extra-banks-box');
+      if (!box) return;
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      if (open) filterExtraBanks();
+    }
+
+    const EXTRA_TJ_BANKS = [
+      'Спитамен Банк', 'Эсхата Онлайн', 'Алиф Салом', 'Хумо', 'Васл',
+      'МегаФон Life', 'Tcell', 'Babilon-T', 'Zet-Mobile', 'Finca Bank', 'КБМ'
+    ];
+
+    function filterExtraBanks() {
+      const q = (document.getElementById('wallet-bank-search').value || '').trim().toLowerCase();
+      const listEl = document.getElementById('wallet-extra-banks-list');
+      if (!listEl) return;
+      const items = EXTRA_TJ_BANKS.filter(b => !q || b.toLowerCase().includes(q));
+      listEl.innerHTML = items.map(name => `
+        <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('${escapeHtml(name)}')">
+          <span class="wallet-pay-logo card">🏦</span>
+          <span>${escapeHtml(name)}</span>
+        </button>
+      `).join('');
     }
 
     function togglePromoInputBox() {
@@ -2919,19 +2643,6 @@
       const st = document.getElementById('wallet-promo-status');
       const code = (inp ? inp.value : '').trim().toUpperCase();
       if (!code) return;
-
-      if (code.startsWith('REF-TJ-')) {
-        if (code === state.userReferralCode) {
-          if (st) st.textContent = 'Вы не можете ввести собственный реферальный код.';
-          return;
-        }
-        state.referredByCode = code;
-        localStorage.setItem('donat_shop_referred_by', code);
-        saveLocalState();
-        if (st) st.textContent = `Реферальный код ${code} применён! Вы получите +5 TJS при первом пополнении.`;
-        return;
-      }
-
       if (code === 'TJ10' || code === 'WINTER10' || code === 'BONUS') {
         state.wallet.balance = Math.round((state.wallet.balance + 10) * 100) / 100;
         state.wallet.transactions.unshift({
@@ -2957,7 +2668,6 @@
         if (inp) inp.focus();
         return;
       }
-
       state.wallet.balance = Math.round((state.wallet.balance + amount) * 100) / 100;
       state.wallet.transactions.unshift({
         id: 'tx_' + Date.now(),
@@ -2966,18 +2676,29 @@
         amountStr: `+${formatTjs(amount)}`,
         createdAt: new Date().toLocaleString('ru-RU')
       });
-
-      triggerReferralFirstTopUpReward(state.googleUser?.fullName, state.googleUser?.email);
       saveLocalState();
       updateWalletDisplays();
+      renderWalletPage();
+      const legalEl = document.getElementById('wallet-legal-sum');
+      if (legalEl) {
+        legalEl.textContent = `Зачислено ${amount.toFixed(2).replace('.', ',')} смн. через ${methodName}`;
+      }
+    }
+
+    function topUpWalletBalance(e) {
+      e.preventDefault();
+      payWalletWithMethod('Банковская карта');
+    }
+
+    function removeWalletCard(cardId) {
+      state.wallet.cards = state.wallet.cards.filter(c => c && c.id !== cardId);
+      saveLocalState();
       renderWalletPage();
     }
 
     function renderWalletPage() {
       updateWalletDisplays();
       syncWalletAmountButtons();
-      renderReferralSection();
-
       const txBox = document.getElementById('wallet-tx-list');
       if (!txBox) return;
 
@@ -3146,7 +2867,7 @@
       if (method === 'Баланс кошелька') {
         hint.textContent = `Оплата с баланса кошелька (доступно: ${formatTjs(state.wallet.balance)}).`;
       } else {
-        hint.textContent = `Способ оплаты: ${method}. Нажмите «Оплатить заказ», чтобы сформировать чек.`;
+        hint.textContent = `Способ оплаты: ${method}. После нажатия «Оплатить заказ» заказ сохранится в системе и появится чек.`;
       }
     }
 
@@ -3164,7 +2885,7 @@
       if (method === 'Баланс кошелька') {
         if (amountNum > state.wallet.balance) {
           if (hint) {
-            hint.textContent = `Недостаточно средств на балансе (${formatTjs(state.wallet.balance)}). Пополните баланс в кошельке.`;
+            hint.textContent = `Недостаточно средств на балансе (${formatTjs(state.wallet.balance)}). Пополните баланс в разделе «Пополнение».`;
           }
           return;
         }
@@ -3188,8 +2909,6 @@
       const joinedTourneyTitle = !isAccount
         ? enrollFirstTopUpInTournament(gameId, gameName, buyerName, buyerEmail, targetId)
         : null;
-
-      triggerReferralFirstTopUpReward(buyerName, buyerEmail);
 
       const newOrder = {
         id: 'ord_' + Date.now(),
@@ -3220,7 +2939,7 @@
       recBox.style.display = 'block';
       recBox.innerHTML = `
         <div class="pay-summary-box" style="border-color:rgba(74,222,128,0.55); background:rgba(20,83,45,0.28);">
-          <div style="font-weight:900; color:#4ade80; font-size:1rem;">✓ Заказ успешно оплачен</div>
+          <div style="font-weight:900; color:#4ade80; font-size:1rem;">✓ Заказ оплачен на сайте</div>
           <div style="font-size:0.82rem; margin-top:6px;">Чек: <strong>${escapeHtml(receiptCode)}</strong></div>
           <div style="font-size:0.82rem;">Товар: <strong>${escapeHtml(newOrder.title)}</strong> (${escapeHtml(newOrder.price)})</div>
           <div style="font-size:0.82rem;">ID / Контакт: <strong>${escapeHtml(targetId)}</strong></div>
@@ -3381,6 +3100,17 @@
       });
     }
 
+    function toEmbedVideoUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1`;
+      return url;
+    }
+
+    function isDirectVideoFile(rawUrl) {
+      return /\.(mp4|webm|ogg)(\?|#|$)/i.test((rawUrl || '').trim());
+    }
+
     const PROMO_CARDS_PRESET = [
       {
         badge: '⚡ АКЦИЯ · FREE FIRE',
@@ -3403,14 +3133,14 @@
         heroEmoji: '🎯'
       },
       {
-        badge: '⚡ РЕФЕРАЛЫ · DONAT SHOP',
-        big: '+5 TJS',
-        sub: 'бонус вам и другу',
-        cta: 'Позвать друга →',
-        gameId: 'bs',
+        badge: '⚡ НОВАЯ КАРТА · BLOOD STRIKE',
+        big: 'ВС',
+        sub: 'пополнение по ID игрока',
+        cta: 'Купить ВС →',
+        gameId: 'blood',
         theme: 'theme-2',
         ctaClass: 'c2',
-        heroEmoji: '🎁'
+        heroEmoji: '🔥'
       }
     ];
 
@@ -3578,7 +3308,7 @@
         btnEl.setAttribute('aria-expanded', String(categoriesOpen));
       }
       document.getElementById('stat-games-count').textContent = String(state.games.length);
-      document.getElementById('stat-accs-count').textContent = String(state.accounts.length);
+      document.getElementById('stat-accs-count').textContent = String(state.accounts.filter(a => a && a.status !== 'pending').length);
     }
 
     function filterByCategory(id) {
@@ -3687,11 +3417,11 @@
               <div class="form-row-2">
                 <div>
                   <label class="label-dark">Категория товара</label>
-                  <input type="text" id="gp-cat" class="input-dark" placeholder="UC / Алмазы" value="${escapeHtml(prevCat)}" required>
+                  <input type="text" id="gp-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" value="${escapeHtml(prevCat)}" required>
                 </div>
                 <div>
                   <label class="label-dark">Название товара</label>
-                  <input type="text" id="gp-name" class="input-dark" placeholder="60 UC" value="${escapeHtml(prevName)}" required>
+                  <input type="text" id="gp-name" class="input-dark" placeholder="Например: 60 UC" value="${escapeHtml(prevName)}" required>
                 </div>
               </div>
               <div class="form-row-2">
@@ -3839,7 +3569,6 @@
       renderAccountsList();
       renderDonatorsList();
       renderTournamentsList();
-      renderReferralSection();
       loadFromFirebase();
       if (!silent) closeGoogleModal();
     };
@@ -3861,7 +3590,6 @@
       renderAccountsList();
       renderDonatorsList();
       renderTournamentsList();
-      renderReferralSection();
       loadFromFirebase();
       closeGoogleModal();
     }
@@ -3992,29 +3720,67 @@
       }).join('');
     }
 
+    const openDealChats = {};
+
+    function normalizeAccountItem(raw, idx) {
+      const a = (raw && typeof raw === 'object') ? raw : {};
+      const status = a.status === 'pending' ? 'pending' : 'approved';
+      const msgs = asArray(a.chat).map((m, mIdx) => ({
+        id: (m && m.id) || ('msg_' + idx + '_' + mIdx),
+        senderName: (m && m.senderName) || 'Участник',
+        senderRole: (m && m.senderRole) || 'Покупатель',
+        text: (m && m.text) || '',
+        img: (m && m.img) || '',
+        createdAt: (m && m.createdAt) || ''
+      }));
+      return {
+        id: a.id || ('acc_' + idx + '_' + Date.now()),
+        game: a.game || 'PUBG Mobile',
+        level: a.level || '—',
+        price: a.price || '0 TJS',
+        img: status === 'approved' ? (a.img || '') : '',
+        desc: status === 'approved' ? (a.desc || '') : '',
+        sellerNote: a.sellerNote || a.desc || '',
+        sellerName: a.sellerName || 'Продавец',
+        sellerEmail: (a.sellerEmail || '').toLowerCase(),
+        status,
+        chat: msgs
+      };
+    }
+
+    const _origNormalizeState = normalizeState;
+    normalizeState = function (raw) {
+      const base = _origNormalizeState(raw);
+      base.accounts = asArray(raw && raw.accounts).map((acc, i) => normalizeAccountItem(acc, i));
+      return base;
+    };
+
     function addAccountListing(e) {
       e.preventDefault();
       if (!state.googleUser || !state.googleUser.email) {
         openGoogleModal();
         return;
       }
-      const sellerEmail = state.googleUser.email;
+      const sellerEmail = state.googleUser.email.toLowerCase();
       const sellerName = state.googleUser.fullName;
       const game = document.getElementById('acc-game').value;
       const level = document.getElementById('acc-level').value.trim();
       const price = document.getElementById('acc-price').value.trim();
-      const img = document.getElementById('acc-img').value.trim();
-      const desc = document.getElementById('acc-desc').value.trim();
-      if (!level || !price || !img) return;
+      const sellerNote = document.getElementById('acc-desc').value.trim();
+      if (!level || !price) return;
+
       state.accounts.unshift({
         id: 'acc_' + Date.now(),
         game,
         level,
         price,
-        img,
-        desc,
+        img: '',
+        desc: '',
+        sellerNote,
         sellerName,
-        sellerEmail
+        sellerEmail,
+        status: 'pending',
+        chat: []
       });
       saveState();
       renderAccountsList();
@@ -4022,47 +3788,242 @@
       e.target.reset();
     }
 
-    function canModifyAccount(acc) {
-      if (isAdminSession()) return true;
-      const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
-      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase());
-    }
-
-    function deleteAccountListing(id) {
-      const acc = state.accounts.find(x => x.id === id);
-      if (!acc || !canModifyAccount(acc)) return;
-      state.accounts = state.accounts.filter(x => x.id !== id);
+    function approveAccountListing(id) {
+      if (!isAdminSession()) return;
+      const acc = state.accounts.find(x => x && x.id === id);
+      if (!acc) return;
+      const imgInput = document.getElementById('pend-img-' + id);
+      const descInput = document.getElementById('pend-desc-' + id);
+      const priceInput = document.getElementById('pend-price-' + id);
+      acc.img = imgInput ? imgInput.value.trim() : (acc.img || '');
+      acc.desc = descInput ? descInput.value.trim() : (acc.desc || acc.sellerNote || '');
+      if (priceInput && priceInput.value.trim()) acc.price = priceInput.value.trim();
+      acc.status = 'approved';
       saveState();
       renderAccountsList();
       renderLeftCategories();
     }
 
-    function renderAccountsList() {
-      const box = document.getElementById('accounts-list');
-      if (!state.accounts.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет объявлений об аккаунтах. Выставите свой аккаунт выше.</div>';
+    function adminUpdateApprovedAccount(id) {
+      if (!isAdminSession()) return;
+      const acc = state.accounts.find(x => x && x.id === id);
+      if (!acc) return;
+      const imgInput = document.getElementById('adm-acc-img-' + id);
+      const descInput = document.getElementById('adm-acc-desc-' + id);
+      if (imgInput) acc.img = imgInput.value.trim();
+      if (descInput) acc.desc = descInput.value.trim();
+      saveState();
+      renderAccountsList();
+    }
+
+    function adminDeleteAccountPhoto(id) {
+      if (!isAdminSession()) return;
+      const acc = state.accounts.find(x => x && x.id === id);
+      if (!acc) return;
+      acc.img = '';
+      saveState();
+      renderAccountsList();
+    }
+
+    function canModifyAccount(acc) {
+      if (isAdminSession()) return true;
+      const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
+      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase() && acc.status === 'pending');
+    }
+
+    function deleteAccountListing(id) {
+      const acc = state.accounts.find(x => x && x.id === id);
+      if (!acc) return;
+      if (!isAdminSession()) {
+        const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
+        const isOwnPending = myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase() && acc.status === 'pending';
+        if (!isOwnPending) return;
+      }
+      state.accounts = state.accounts.filter(x => x && x.id !== id);
+      saveState();
+      renderAccountsList();
+      renderLeftCategories();
+    }
+
+    function toggleDealChat(accId) {
+      openDealChats[accId] = !openDealChats[accId];
+      renderAccountsList();
+    }
+
+    function handleDealChatFile(e, accId) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const hid = document.getElementById('chat-img-data-' + accId);
+        const prev = document.getElementById('chat-img-preview-' + accId);
+        if (hid) hid.value = reader.result;
+        if (prev) {
+          prev.src = reader.result;
+          prev.style.display = 'block';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendDealChatMessage(e, accId) {
+      e.preventDefault();
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
         return;
       }
-      box.innerHTML = state.accounts.map(acc => {
-        const owner = canModifyAccount(acc);
-        return `
-          <div class="market-card">
-            <img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">
-            <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
-            <div class="item-price">${escapeHtml(acc.price)}</div>
-            <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
-                Купить
-              </button>
-              ${owner ? `
-                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить">🗑</button>
-              ` : ''}
+      const acc = state.accounts.find(x => x && x.id === accId);
+      if (!acc || acc.status !== 'approved') return;
+
+      const textInp = document.getElementById('chat-text-' + accId);
+      const hidImg = document.getElementById('chat-img-data-' + accId);
+      const text = textInp ? textInp.value.trim() : '';
+      const img = hidImg ? hidImg.value.trim() : '';
+      if (!text && !img) return;
+
+      const userEmail = state.googleUser.email.toLowerCase();
+      let roleLabel = 'Покупатель';
+      if (isAdminSession()) roleLabel = 'Админ';
+      else if (acc.sellerEmail && userEmail === acc.sellerEmail.toLowerCase()) roleLabel = 'Продавец';
+
+      acc.chat = asArray(acc.chat);
+      acc.chat.push({
+        id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        senderName: state.googleUser.fullName || 'Пользователь',
+        senderRole: roleLabel,
+        text,
+        img,
+        createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      openDealChats[accId] = true;
+      saveState();
+      renderAccountsList();
+    }
+
+    function renderDealChatHtml(acc) {
+      const isOpen = Boolean(openDealChats[acc.id]);
+      const msgs = asArray(acc.chat);
+      const msgsHtml = msgs.length
+        ? msgs.map(m => `
+            <div class="deal-msg-bubble">
+              <div class="deal-msg-meta">
+                <span>${escapeHtml(m.senderName)} · ${escapeHtml(m.senderRole)}</span>
+                <span>${escapeHtml(m.createdAt || '')}</span>
+              </div>
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+              ${m.img ? `<img class="deal-msg-img" src="${escapeHtml(m.img)}" alt="Фото в чате">` : ''}
             </div>
+          `).join('')
+        : '<div style="font-size:0.73rem; color:var(--text-muted);">Чат продавца, покупателя и администратора пуст. Напишите сообщение или отправьте фото.</div>';
+
+      return `
+        <button type="button" class="btn-ghost" style="width:100%; padding:0.36rem; font-size:0.75rem;" onclick="toggleDealChat('${escapeHtml(acc.id)}')">
+          💬 Чат сделки (${msgs.length}) ${isOpen ? '▲' : '▼'}
+        </button>
+        ${isOpen ? `
+          <div class="deal-chat-panel">
+            <div class="deal-chat-messages">${msgsHtml}</div>
+            <form onsubmit="sendDealChatMessage(event, '${escapeHtml(acc.id)}')" style="display:flex; flex-direction:column; gap:6px;">
+              <input type="text" id="chat-text-${escapeHtml(acc.id)}" class="input-dark" placeholder="Сообщение продавцу, покупателю и админу...">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <input type="file" accept="image/*" class="input-dark" style="flex:1; min-width:140px; padding:0.3rem;" onchange="handleDealChatFile(event, '${escapeHtml(acc.id)}')">
+                <button type="submit" class="btn-red" style="padding:0.36rem 0.7rem; font-size:0.74rem;">Отправить</button>
+              </div>
+              <input type="hidden" id="chat-img-data-${escapeHtml(acc.id)}" value="">
+              <img id="chat-img-preview-${escapeHtml(acc.id)}" class="deal-msg-img" src="" alt="" style="display:none;">
+            </form>
           </div>
-        `;
-      }).join('');
+        ` : ''}
+      `;
+    }
+
+    function renderAccountsList() {
+      const box = document.getElementById('accounts-list');
+      const pendingWrap = document.getElementById('admin-pending-accounts-wrap');
+      const pendingList = document.getElementById('pending-accounts-list');
+      const adminOk = isAdminSession();
+
+      const pendingItems = state.accounts.filter(a => a && a.status === 'pending');
+      const approvedItems = state.accounts.filter(a => a && a.status !== 'pending');
+
+      if (pendingWrap && pendingList) {
+        if (adminOk) {
+          pendingWrap.style.display = 'block';
+          if (!pendingItems.length) {
+            pendingList.innerHTML = '<div class="empty-msg">Новых заявок на проверку нет.</div>';
+          } else {
+            pendingList.innerHTML = pendingItems.map(acc => `
+              <div class="market-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="pending-badge">На проверке у админа</span>
+                  <button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')">Удалить</button>
+                </div>
+                <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
+                ${acc.sellerNote ? `<div style="font-size:0.74rem; color:#fde047;">Заметка продавца: ${escapeHtml(acc.sellerNote)}</div>` : ''}
+                <div>
+                  <label class="label-dark">Цена (TJS)</label>
+                  <input type="text" id="pend-price-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.price)}">
+                </div>
+                <div>
+                  <label class="label-dark">Ссылка на фото аккаунта (ставит админ)</label>
+                  <input type="url" id="pend-img-${escapeHtml(acc.id)}" class="input-dark" placeholder="https://..." value="${escapeHtml(acc.img || '')}">
+                </div>
+                <div>
+                  <label class="label-dark">Описание аккаунта (пишет админ)</label>
+                  <input type="text" id="pend-desc-${escapeHtml(acc.id)}" class="input-dark" placeholder="Описание для покупателей..." value="${escapeHtml(acc.desc || acc.sellerNote || '')}">
+                </div>
+                <button type="button" class="btn-green" style="width:100%; padding:0.42rem;" onclick="approveAccountListing('${escapeHtml(acc.id)}')">
+                  ✓ Одобрить и опубликовать
+                </button>
+              </div>
+            `).join('');
+          }
+        } else {
+          pendingWrap.style.display = 'none';
+          pendingList.innerHTML = '';
+        }
+      }
+
+      if (!box) return;
+      if (!approvedItems.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет опубликованных аккаунтов.</div>';
+        return;
+      }
+
+      box.innerHTML = approvedItems.map(acc => `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="approved-badge">В продаже</span>
+            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить объявление">Удалить</button>` : ''}
+          </div>
+          ${acc.img ? `<img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">` : ''}
+          <div style="font-weight:800; font-size:0.94rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
+          <div style="font-size:0.78rem; color:#e5e7eb;">${escapeHtml(acc.desc || 'Аккаунт проверен администратором')}</div>
+          <div class="item-price">${escapeHtml(acc.price)}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
+
+          ${adminOk ? `
+            <div style="background:rgba(15,6,11,0.85); border:1px dashed rgba(248,113,113,0.35); border-radius:9px; padding:0.55rem; display:flex; flex-direction:column; gap:5px;">
+              <label class="label-dark" style="margin:0;">Фото аккаунта (админ)</label>
+              <input type="url" id="adm-acc-img-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.img || '')}" placeholder="https://...">
+              <label class="label-dark" style="margin:0;">Описание аккаунта (админ)</label>
+              <input type="text" id="adm-acc-desc-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.desc || '')}" placeholder="Описание...">
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="btn-red" style="flex:1; padding:0.32rem; font-size:0.73rem;" onclick="adminUpdateApprovedAccount('${escapeHtml(acc.id)}')">Сохранить</button>
+                <button type="button" class="btn-ghost" style="padding:0.32rem 0.55rem; font-size:0.73rem;" onclick="adminDeleteAccountPhoto('${escapeHtml(acc.id)}')">Убрать фото</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <button type="button" class="btn-red" style="width:100%; padding:0.38rem; font-size:0.76rem; margin-top:2px;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
+            Купить
+          </button>
+
+          ${renderDealChatHtml(acc)}
+        </div>
+      `).join('');
     }
 
     function addReview(e) {
@@ -4169,7 +4130,6 @@
 
     mountStaticIcons();
     initSnow();
-    detectReferralUrlParam();
     renderAll();
     startAdAutoPlay();
     loadFromFirebase();
