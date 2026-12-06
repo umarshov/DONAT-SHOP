@@ -1651,6 +1651,40 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 275px; }
     }
+  
+    .acc-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      align-items: center;
+    }
+    .acc-chat-btn {
+      background: rgba(14, 116, 144, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      border-radius: 9px;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.16s;
+    }
+    .acc-chat-btn:hover {
+      background: rgba(2, 132, 199, 0.55);
+      border-color: #7dd3fc;
+    }
+    .acc-thread-item {
+      background: rgba(11, 5, 9, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 11px;
+      padding: 0.65rem 0.78rem;
+      margin-top: 0.55rem;
+    }
+
   </style>
 </head>
 <body>
@@ -2001,6 +2035,9 @@
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🎮 Продажа аккаунтов по всем играм</div>
+            <button type="button" class="acc-chat-btn" id="admin-all-acc-chats-btn" onclick="openAdminAccountsChatHub()" style="display:none;">
+              💬 Чаты покупателей (все игры) <span id="admin-acc-chats-count-badge" style="background:#ef4444; color:#fff; border-radius:999px; padding:1px 6px; font-size:0.7rem;">0</span>
+            </button>
           </div>
           <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
@@ -2351,6 +2388,49 @@
           <button type="submit" class="btn-red">+ Добавить товар</button>
         </form>
       </div>
+    </div>
+  </div>
+
+
+  <!-- МОДАЛЬНОЕ ОКНО ЧАТА ПО АККАУНТУ (ПОКУПАТЕЛЬ <-> АДМИН) -->
+  <div class="modal-backdrop" id="acc-chat-modal" onclick="if (event.target === this) closeAccChatModal()">
+    <div class="modal-card" style="max-width:520px;">
+      <button type="button" class="modal-x" onclick="closeAccChatModal()">&times;</button>
+      <div id="acc-chat-header-info" style="margin-bottom:0.6rem;">
+        <div style="font-size:0.72rem; color:#38bdf8; font-weight:800; text-transform:uppercase;">Чат по аккаунту с администратором</div>
+        <h2 id="acc-chat-title" style="font-size:1.15rem; font-weight:900; margin-top:2px;">Аккаунт</h2>
+        <div id="acc-chat-sub" style="font-size:0.78rem; color:var(--text-muted);"></div>
+      </div>
+
+      <div class="chat-messages-feed" id="acc-chat-messages-feed" style="max-height:310px;"></div>
+
+      <form id="acc-chat-form" onsubmit="sendAccountAdminMessage(event)" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="acc-chat-input" class="input-dark" placeholder="Напишите сообщение администратору по этому аккаунту..." required>
+          <button type="submit" class="btn-red" style="white-space:nowrap;">Отправить</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="url" id="acc-chat-photo-url" class="input-dark" style="flex:1; min-width:180px;" placeholder="Ссылка на скриншот / фото (необязательно)">
+          <label class="btn-ghost" style="cursor:pointer; font-size:0.74rem; padding:0.42rem 0.65rem;">
+            📷 Фото
+            <input type="file" id="acc-chat-file" accept="image/*" style="display:none;" onchange="handleAccModalPhotoFile(event)">
+          </label>
+        </div>
+        <div id="acc-chat-photo-label" style="font-size:0.74rem; color:#4ade80;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ОТДЕЛЬНЫЙ ЧАТ АДМИНА ДЛЯ ПРОДАЖИ АККАУНТОВ (ВСЕ ИГРЫ) -->
+  <div class="modal-backdrop" id="admin-acc-chats-modal" onclick="if (event.target === this) closeAdminAccountsChatHub()">
+    <div class="modal-card" style="max-width:740px;">
+      <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()">&times;</button>
+      <div style="font-size:0.72rem; color:#38bdf8; font-weight:800; text-transform:uppercase;">Отдельный раздел администратора</div>
+      <h2 style="font-size:1.25rem; font-weight:900; margin-top:2px;">💬 Чаты покупателей по продаже аккаунтов (все игры)</h2>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+        Здесь собраны все обращения покупателей по аккаунтам из всех игр. Откройте нужный чат и ответьте покупателю.
+      </p>
+      <div id="admin-acc-chats-hub-body" style="margin-top:0.85rem;"></div>
     </div>
   </div>
 
@@ -2944,6 +3024,9 @@
       const adminOk = isAdminSession();
       const hdrBtn = document.getElementById('adm-header-btn');
       const banBtn = document.getElementById('banner-admin-btn');
+      const allAccChatsBtn = document.getElementById('admin-all-acc-chats-btn');
+      if (allAccChatsBtn) allAccChatsBtn.style.display = adminOk ? 'inline-flex' : 'none';
+      updateAdminAccChatsBadge();
       const donForm = document.getElementById('admin-donator-form-wrap');
       const trnForm = document.getElementById('admin-tournament-form-wrap');
       const refForm = document.getElementById('admin-referral-form-wrap');
@@ -3395,6 +3478,250 @@
         : '';
       if (pVal && sVal) return `${pVal} | Zone: ${sVal}`;
       return pVal;
+    }
+
+
+    let activeChatAccountId = null;
+    let activeChatThreadBuyerKey = '';
+    let accChatUploadedPhoto = '';
+
+    function getAccountChatMessages(accId, filterBuyerEmail) {
+      const list = asArray(state.accountChat).filter(m => m && String(m.accId) === String(accId));
+      if (!filterBuyerEmail) return list;
+      const fEm = filterBuyerEmail.trim().toLowerCase();
+      return list.filter(m => {
+        const bEm = (m.buyerEmail || '').trim().toLowerCase();
+        const sEm = (m.senderEmail || '').trim().toLowerCase();
+        return bEm === fEm || sEm === fEm;
+      });
+    }
+
+    function getAccountChatCount(accId) {
+      const adminOk = isAdminSession();
+      const me = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
+      const msgs = getAccountChatMessages(accId, adminOk ? '' : me);
+      return msgs.length;
+    }
+
+    function updateAdminAccChatsBadge() {
+      const badge = document.getElementById('admin-acc-chats-count-badge');
+      if (!badge) return;
+      const totalMsgs = asArray(state.accountChat).filter(m => m && m.accId).length;
+      badge.textContent = String(totalMsgs);
+    }
+
+    function openAccountAdminChat(accId, buyerEmailForAdmin) {
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const acc = state.accounts.find(a => a && String(a.id) === String(accId));
+      if (!acc) return;
+      activeChatAccountId = String(accId);
+      const adminOk = isAdminSession();
+      const me = state.googleUser.email.trim().toLowerCase();
+      activeChatThreadBuyerKey = adminOk
+        ? ((buyerEmailForAdmin || '').trim().toLowerCase())
+        : me;
+
+      accChatUploadedPhoto = '';
+      const fEl = document.getElementById('acc-chat-file');
+      const uEl = document.getElementById('acc-chat-photo-url');
+      const lEl = document.getElementById('acc-chat-photo-label');
+      const iEl = document.getElementById('acc-chat-input');
+      if (fEl) fEl.value = '';
+      if (uEl) uEl.value = '';
+      if (lEl) lEl.textContent = '';
+      if (iEl) iEl.value = '';
+
+      document.getElementById('acc-chat-title').textContent = `${acc.game} · ${acc.level} (${acc.price})`;
+      document.getElementById('acc-chat-sub').textContent = adminOk
+        ? (activeChatThreadBuyerKey ? `Диалог с покупателем: ${activeChatThreadBuyerKey}` : 'Все сообщения по этому аккаунту')
+        : `Вы (${state.googleUser.fullName}) — переписка с администратором`;
+
+      renderAccChatModalMessages();
+      document.getElementById('acc-chat-modal').classList.add('open');
+      if (iEl) setTimeout(() => iEl.focus(), 60);
+    }
+
+    function closeAccChatModal() {
+      activeChatAccountId = null;
+      activeChatThreadBuyerKey = '';
+      accChatUploadedPhoto = '';
+      const modal = document.getElementById('acc-chat-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function handleAccModalPhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        accChatUploadedPhoto = String(reader.result || '');
+        const lbl = document.getElementById('acc-chat-photo-label');
+        if (lbl) lbl.textContent = `Прикреплено фото: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAccChatModalMessages() {
+      const feed = document.getElementById('acc-chat-messages-feed');
+      if (!feed || !activeChatAccountId) return;
+      const adminOk = isAdminSession();
+      const me = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
+
+      const allForAcc = asArray(state.accountChat).filter(m => m && String(m.accId) === String(activeChatAccountId));
+      const msgs = allForAcc.filter(m => {
+        if (adminOk) {
+          if (!activeChatThreadBuyerKey) return true;
+          return (m.buyerEmail || '').trim().toLowerCase() === activeChatThreadBuyerKey
+            || (m.senderEmail || '').trim().toLowerCase() === activeChatThreadBuyerKey;
+        }
+        return (m.buyerEmail || '').trim().toLowerCase() === me
+          || (m.senderEmail || '').trim().toLowerCase() === me;
+      });
+
+      if (!msgs.length) {
+        feed.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.9rem;">Сообщений пока нет. Напишите администратору по этому аккаунту.</div>';
+        return;
+      }
+
+      feed.innerHTML = msgs.map(m => {
+        const mine = Boolean(me && (m.senderEmail || '').trim().toLowerCase() === me);
+        const roleTag = m.senderRole === 'admin' ? 'Админ' : 'Покупатель';
+        return `
+          <div class="chat-msg-bubble ${mine ? 'mine' : ''}">
+            <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.72rem;">
+              <strong>${escapeHtml(m.senderName || 'Участник')} <span style="color:#38bdf8;">[${escapeHtml(roleTag)}]</span></strong>
+              <span style="color:var(--text-muted);">${escapeHtml(m.createdAt || '')}</span>
+            </div>
+            ${m.text ? `<div style="margin-top:4px; white-space:pre-line;">${escapeHtml(m.text)}</div>` : ''}
+            ${m.photoUrl ? `<img class="chat-msg-img" src="${escapeHtml(m.photoUrl)}" alt="Фото">` : ''}
+          </div>
+        `;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendAccountAdminMessage(e) {
+      e.preventDefault();
+      if (!activeChatAccountId) return;
+      if (!state.googleUser || !state.googleUser.email) {
+        openGoogleModal();
+        return;
+      }
+      const acc = state.accounts.find(a => a && String(a.id) === String(activeChatAccountId));
+      if (!acc) return;
+
+      const txtEl = document.getElementById('acc-chat-input');
+      const urlEl = document.getElementById('acc-chat-photo-url');
+      const text = (txtEl ? txtEl.value : '').trim();
+      const photoUrl = (urlEl ? urlEl.value : '').trim() || accChatUploadedPhoto;
+      if (!text && !photoUrl) return;
+
+      const adminOk = isAdminSession();
+      const me = state.googleUser.email.trim().toLowerCase();
+      const buyerEmail = adminOk ? (activeChatThreadBuyerKey || me) : me;
+
+      state.accountChat = asArray(state.accountChat);
+      state.accountChat.push({
+        id: 'acchat_' + Date.now(),
+        accId: String(acc.id),
+        gameName: acc.game || '',
+        accLevel: acc.level || '',
+        accPrice: acc.price || '',
+        buyerEmail,
+        senderEmail: me,
+        senderName: state.googleUser.fullName || me,
+        senderRole: adminOk ? 'admin' : 'buyer',
+        text,
+        photoUrl,
+        createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      if (txtEl) txtEl.value = '';
+      if (urlEl) urlEl.value = '';
+      accChatUploadedPhoto = '';
+      const fEl = document.getElementById('acc-chat-file');
+      const lEl = document.getElementById('acc-chat-photo-label');
+      if (fEl) fEl.value = '';
+      if (lEl) lEl.textContent = '';
+
+      saveState();
+      renderAccChatModalMessages();
+      renderAccountsList();
+      updateAdminAccChatsBadge();
+      if (document.getElementById('admin-acc-chats-modal').classList.contains('open')) {
+        renderAdminAccountsChatHub();
+      }
+    }
+
+    function openAdminAccountsChatHub() {
+      if (!isAdminSession()) return;
+      renderAdminAccountsChatHub();
+      document.getElementById('admin-acc-chats-modal').classList.add('open');
+    }
+
+    function closeAdminAccountsChatHub() {
+      const m = document.getElementById('admin-acc-chats-modal');
+      if (m) m.classList.remove('open');
+    }
+
+    function renderAdminAccountsChatHub() {
+      const box = document.getElementById('admin-acc-chats-hub-body');
+      if (!box) return;
+      const allMsgs = asArray(state.accountChat).filter(m => m && m.accId);
+      if (!allMsgs.length) {
+        box.innerHTML = '<div class="empty-msg">Покупатели пока не написали в чаты по аккаунтам.</div>';
+        return;
+      }
+
+      const threadsMap = new Map();
+      allMsgs.forEach(m => {
+        const bKey = (m.buyerEmail || '').trim().toLowerCase() || 'buyer';
+        const threadId = `${m.accId}__${bKey}`;
+        const acc = state.accounts.find(a => a && String(a.id) === String(m.accId));
+        if (!threadsMap.has(threadId)) {
+          threadsMap.set(threadId, {
+            threadId,
+            accId: String(m.accId),
+            gameName: (acc && acc.game) || m.gameName || 'Игра',
+            accLevel: (acc && acc.level) || m.accLevel || 'Аккаунт',
+            accPrice: (acc && acc.price) || m.accPrice || '',
+            buyerEmail: bKey,
+            buyerName: m.senderRole === 'buyer' ? (m.senderName || bKey) : bKey,
+            lastMsg: m,
+            count: 0
+          });
+        }
+        const entry = threadsMap.get(threadId);
+        if (m.senderRole === 'buyer' && m.senderName) entry.buyerName = m.senderName;
+        entry.lastMsg = m;
+        entry.count += 1;
+      });
+
+      const threads = Array.from(threadsMap.values()).reverse();
+      box.innerHTML = threads.map(th => `
+        <div class="acc-thread-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.72rem; color:#fde047; font-weight:800;">${escapeHtml(th.gameName)}</span>
+              <strong style="font-size:0.94rem; margin-left:6px;">${escapeHtml(th.accLevel)}</strong>
+              ${th.accPrice ? `<span style="color:#4ade80; font-weight:800; font-size:0.82rem; margin-left:6px;">${escapeHtml(th.accPrice)}</span>` : ''}
+            </div>
+            <button type="button" class="btn-red" style="padding:0.32rem 0.68rem; font-size:0.75rem;" onclick="closeAdminAccountsChatHub(); openAccountAdminChat('${escapeHtml(th.accId)}', '${escapeHtml(th.buyerEmail)}');">
+              Открыть чат (${th.count})
+            </button>
+          </div>
+          <div style="font-size:0.76rem; color:#38bdf8; margin-top:3px;">
+            Покупатель: <strong>${escapeHtml(th.buyerName)}</strong> (${escapeHtml(th.buyerEmail)})
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+            Последнее: ${escapeHtml(th.lastMsg.text || (th.lastMsg.photoUrl ? '[Фото]' : ''))}
+            <span style="font-size:0.7rem; margin-left:6px;">${escapeHtml(th.lastMsg.createdAt || '')}</span>
+          </div>
+        </div>
+      `).join('');
     }
 
     let activeDealAccountId = null;
@@ -4505,9 +4832,12 @@
           <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
           <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
           <div class="item-price">${escapeHtml(acc.price)}</div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+          <div class="acc-card-actions">
             <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
               Купить
+            </button>
+            <button type="button" class="acc-chat-btn" onclick="openAccountAdminChat('${escapeHtml(acc.id)}')">
+              💬 Чат${getAccountChatCount(acc.id) > 0 ? ` (${getAccountChatCount(acc.id)})` : ''}
             </button>
             ${adminOk ? `
               <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить товар">🗑</button>
