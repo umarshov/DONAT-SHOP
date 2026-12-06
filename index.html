@@ -1541,71 +1541,6 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 275px; }
     }
-  
-    .deal-chat-panel {
-      margin-top: 8px;
-      background: rgba(11, 5, 8, 0.96);
-      border: 1px solid rgba(248, 113, 113, 0.42);
-      border-radius: 11px;
-      padding: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .deal-chat-messages {
-      max-height: 195px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-right: 2px;
-    }
-    .deal-msg-bubble {
-      background: rgba(34, 14, 21, 0.92);
-      border: 1px solid rgba(248, 113, 113, 0.22);
-      border-radius: 8px;
-      padding: 0.42rem 0.58rem;
-      font-size: 0.76rem;
-    }
-    .deal-msg-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.68rem;
-      color: #fca5a5;
-      margin-bottom: 2px;
-      font-weight: 700;
-    }
-    .deal-msg-img {
-      margin-top: 5px;
-      max-width: 100%;
-      max-height: 140px;
-      border-radius: 7px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid rgba(248, 113, 113, 0.25);
-    }
-    .pending-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde047;
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-    .approved-badge {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.42);
-      color: #4ade80;
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-
   </style>
 </head>
 <body>
@@ -1958,10 +1893,7 @@
           </div>
 
           <form onsubmit="addAccountListing(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:4px;">Отправить заявку на публикацию аккаунта</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
-              Заявка сначала отправляется администратору. Фото, итоговое описание и публикация в разделе выполняются администратором после проверки.
-            </div>
+            <div style="font-weight:800; margin-bottom:8px;">Выставить аккаунт на продажу</div>
             <div class="form-row-2">
               <div>
                 <label class="label-dark">Игра</label>
@@ -1978,24 +1910,148 @@
                 <input type="text" id="acc-price" class="input-dark" placeholder="150 TJS" required>
               </div>
               <div>
-                <label class="label-dark">Пожелания / заметка продавца для админа</label>
-                <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки (описание оформит админ)...">
+                <label class="label-dark">Ссылка на фото аккаунта</label>
+                <input type="url" id="acc-img" class="input-dark" placeholder="https://..." required>
               </div>
             </div>
-            <button type="submit" class="btn-red">📨 Отправить заявку администратору</button>
+            <div style="margin-bottom:9px;">
+              <label class="label-dark">Описание</label>
+              <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
+            </div>
+            <button type="submit" class="btn-red">+ Опубликовать аккаунт</button>
           </form>
 
-          <div id="admin-pending-accounts-wrap" style="display:none; margin-bottom:1rem;">
-            <div class="cat-group-title">⏳ Заявки на модерации (только для администратора)</div>
-            <div class="cards-grid-2" id="pending-accounts-list"></div>
-          </div>
-
-          <div class="cat-group-title">✅ Опубликованные аккаунты в продаже</div>
           <div class="cards-grid-2" id="accounts-list"></div>
         </section>
       </div>
 
-      <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
+      <div class="sub-view" id="view-DONATORS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">🏆 Топ донатеры</div>
+          </div>
+          <div id="admin-donator-form-wrap" style="display:none;">
+            <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Имя / Ник игрока</label>
+                  <input type="text" id="don-name" class="input-dark" placeholder="Ник игрока" required>
+                </div>
+                <div>
+                  <label class="label-dark">Сумма доната</label>
+                  <input type="text" id="don-amount" class="input-dark" placeholder="500 TJS" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-red">+ Добавить донатера</button>
+            </form>
+          </div>
+          <div class="cards-grid-2" id="donators-list"></div>
+        </section>
+      </div>
+
+      <!-- СТРАНИЦА ТУРНИРОВ -->
+      <div class="sub-view" id="view-TOURNAMENTS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">⚔ Турниры (участие за первое пополнение · до 48 игроков)</div>
+          </div>
+
+          <div id="admin-tournament-form-wrap" style="display:none;">
+            <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">Управление турнирами — создать турнир</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Игра</label>
+                  <select id="trn-game" class="input-dark"></select>
+                </div>
+                <div>
+                  <label class="label-dark">Название турнира</label>
+                  <input type="text" id="trn-title" class="input-dark" placeholder="Например: Зимний кубок Free Fire" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Ссылка на фото турнира</label>
+                  <input type="url" id="trn-img" class="input-dark" placeholder="https://..." required>
+                </div>
+                <div>
+                  <label class="label-dark">Макс. участников</label>
+                  <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
+                </div>
+              </div>
+              <div style="margin-bottom:9px;">
+                <label class="label-dark">Призовые места (например: Топ 1 — 1000 алмазов, Топ 2 — 500 алмазов)</label>
+                <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
+              </div>
+              <button type="submit" class="btn-red">+ Создать турнир</button>
+            </form>
+          </div>
+
+          <div class="cards-grid-2" id="tournaments-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <aside class="side-panel">
+      <div>
+        <div class="panel-heading">
+          <span class="panel-heading-left">👑 Личный кабинет</span>
+        </div>
+        <div class="right-menu-list">
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
+            🛍 Каталог игр
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
+            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
+            🎮 Аккаунты игроков
+          </button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
+            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
+          </button>
+          <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
+            <span class="ico" id="side-google-ico"></span> Google-аккаунт
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-heading">
+          <span class="panel-heading-left">📊 Статистика сайта</span>
+        </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span>
+          <span><strong class="stat-num" id="stat-games-count">14</strong></span>
+        </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span>
+          <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
+        </div>
+        <div class="stat-row">
+          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
+          <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
+        </div>
+      </div>
+
+      <div class="tg-card-box">
+        <div style="font-size:0.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;">
+          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка Telegram
+        </div>
+        <div style="font-size:0.74rem; color:var(--text-muted);">Связь по заказам и пополнению</div>
+        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
+          <span class="ico" id="tg-btn-ico-1"></span> Telegram поддержка #1
+        </button>
+        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
+          <span class="ico" id="tg-btn-ico-2"></span> Telegram поддержка #2
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
   <div class="modal-backdrop" id="checkout-modal" onclick="if (event.target === this) closeCheckoutModal()">
     <div class="modal-card" style="max-width:480px;">
       <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
@@ -3308,7 +3364,7 @@
         btnEl.setAttribute('aria-expanded', String(categoriesOpen));
       }
       document.getElementById('stat-games-count').textContent = String(state.games.length);
-      document.getElementById('stat-accs-count').textContent = String(state.accounts.filter(a => a && a.status !== 'pending').length);
+      document.getElementById('stat-accs-count').textContent = String(state.accounts.length);
     }
 
     function filterByCategory(id) {
@@ -3720,67 +3776,29 @@
       }).join('');
     }
 
-    const openDealChats = {};
-
-    function normalizeAccountItem(raw, idx) {
-      const a = (raw && typeof raw === 'object') ? raw : {};
-      const status = a.status === 'pending' ? 'pending' : 'approved';
-      const msgs = asArray(a.chat).map((m, mIdx) => ({
-        id: (m && m.id) || ('msg_' + idx + '_' + mIdx),
-        senderName: (m && m.senderName) || 'Участник',
-        senderRole: (m && m.senderRole) || 'Покупатель',
-        text: (m && m.text) || '',
-        img: (m && m.img) || '',
-        createdAt: (m && m.createdAt) || ''
-      }));
-      return {
-        id: a.id || ('acc_' + idx + '_' + Date.now()),
-        game: a.game || 'PUBG Mobile',
-        level: a.level || '—',
-        price: a.price || '0 TJS',
-        img: status === 'approved' ? (a.img || '') : '',
-        desc: status === 'approved' ? (a.desc || '') : '',
-        sellerNote: a.sellerNote || a.desc || '',
-        sellerName: a.sellerName || 'Продавец',
-        sellerEmail: (a.sellerEmail || '').toLowerCase(),
-        status,
-        chat: msgs
-      };
-    }
-
-    const _origNormalizeState = normalizeState;
-    normalizeState = function (raw) {
-      const base = _origNormalizeState(raw);
-      base.accounts = asArray(raw && raw.accounts).map((acc, i) => normalizeAccountItem(acc, i));
-      return base;
-    };
-
     function addAccountListing(e) {
       e.preventDefault();
       if (!state.googleUser || !state.googleUser.email) {
         openGoogleModal();
         return;
       }
-      const sellerEmail = state.googleUser.email.toLowerCase();
+      const sellerEmail = state.googleUser.email;
       const sellerName = state.googleUser.fullName;
       const game = document.getElementById('acc-game').value;
       const level = document.getElementById('acc-level').value.trim();
       const price = document.getElementById('acc-price').value.trim();
-      const sellerNote = document.getElementById('acc-desc').value.trim();
-      if (!level || !price) return;
-
+      const img = document.getElementById('acc-img').value.trim();
+      const desc = document.getElementById('acc-desc').value.trim();
+      if (!level || !price || !img) return;
       state.accounts.unshift({
         id: 'acc_' + Date.now(),
         game,
         level,
         price,
-        img: '',
-        desc: '',
-        sellerNote,
+        img,
+        desc,
         sellerName,
-        sellerEmail,
-        status: 'pending',
-        chat: []
+        sellerEmail
       });
       saveState();
       renderAccountsList();
@@ -3788,242 +3806,59 @@
       e.target.reset();
     }
 
-    function approveAccountListing(id) {
-      if (!isAdminSession()) return;
-      const acc = state.accounts.find(x => x && x.id === id);
-      if (!acc) return;
-      const imgInput = document.getElementById('pend-img-' + id);
-      const descInput = document.getElementById('pend-desc-' + id);
-      const priceInput = document.getElementById('pend-price-' + id);
-      acc.img = imgInput ? imgInput.value.trim() : (acc.img || '');
-      acc.desc = descInput ? descInput.value.trim() : (acc.desc || acc.sellerNote || '');
-      if (priceInput && priceInput.value.trim()) acc.price = priceInput.value.trim();
-      acc.status = 'approved';
-      saveState();
-      renderAccountsList();
-      renderLeftCategories();
-    }
-
-    function adminUpdateApprovedAccount(id) {
-      if (!isAdminSession()) return;
-      const acc = state.accounts.find(x => x && x.id === id);
-      if (!acc) return;
-      const imgInput = document.getElementById('adm-acc-img-' + id);
-      const descInput = document.getElementById('adm-acc-desc-' + id);
-      if (imgInput) acc.img = imgInput.value.trim();
-      if (descInput) acc.desc = descInput.value.trim();
-      saveState();
-      renderAccountsList();
-    }
-
-    function adminDeleteAccountPhoto(id) {
-      if (!isAdminSession()) return;
-      const acc = state.accounts.find(x => x && x.id === id);
-      if (!acc) return;
-      acc.img = '';
-      saveState();
-      renderAccountsList();
-    }
-
     function canModifyAccount(acc) {
       if (isAdminSession()) return true;
       const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
-      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase() && acc.status === 'pending');
+      return Boolean(myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase());
+    }
+
+    function editAccountListing(id) {
+      const acc = state.accounts.find(x => x.id === id);
+      if (!acc || !canModifyAccount(acc)) return;
+      const newLevel = prompt('Новый уровень:', acc.level);
+      const newPrice = prompt('Новая цена:', acc.price);
+      if (newLevel !== null && newLevel.trim()) acc.level = newLevel.trim();
+      if (newPrice !== null && newPrice.trim()) acc.price = newPrice.trim();
+      saveState();
+      renderAccountsList();
     }
 
     function deleteAccountListing(id) {
-      const acc = state.accounts.find(x => x && x.id === id);
-      if (!acc) return;
-      if (!isAdminSession()) {
-        const myEmail = (state.googleUser && state.googleUser.email || '').toLowerCase();
-        const isOwnPending = myEmail && acc.sellerEmail && myEmail === acc.sellerEmail.toLowerCase() && acc.status === 'pending';
-        if (!isOwnPending) return;
-      }
-      state.accounts = state.accounts.filter(x => x && x.id !== id);
+      const acc = state.accounts.find(x => x.id === id);
+      if (!acc || !canModifyAccount(acc)) return;
+      state.accounts = state.accounts.filter(x => x.id !== id);
       saveState();
       renderAccountsList();
       renderLeftCategories();
-    }
-
-    function toggleDealChat(accId) {
-      openDealChats[accId] = !openDealChats[accId];
-      renderAccountsList();
-    }
-
-    function handleDealChatFile(e, accId) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const hid = document.getElementById('chat-img-data-' + accId);
-        const prev = document.getElementById('chat-img-preview-' + accId);
-        if (hid) hid.value = reader.result;
-        if (prev) {
-          prev.src = reader.result;
-          prev.style.display = 'block';
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function sendDealChatMessage(e, accId) {
-      e.preventDefault();
-      if (!state.googleUser || !state.googleUser.email) {
-        openGoogleModal();
-        return;
-      }
-      const acc = state.accounts.find(x => x && x.id === accId);
-      if (!acc || acc.status !== 'approved') return;
-
-      const textInp = document.getElementById('chat-text-' + accId);
-      const hidImg = document.getElementById('chat-img-data-' + accId);
-      const text = textInp ? textInp.value.trim() : '';
-      const img = hidImg ? hidImg.value.trim() : '';
-      if (!text && !img) return;
-
-      const userEmail = state.googleUser.email.toLowerCase();
-      let roleLabel = 'Покупатель';
-      if (isAdminSession()) roleLabel = 'Админ';
-      else if (acc.sellerEmail && userEmail === acc.sellerEmail.toLowerCase()) roleLabel = 'Продавец';
-
-      acc.chat = asArray(acc.chat);
-      acc.chat.push({
-        id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        senderName: state.googleUser.fullName || 'Пользователь',
-        senderRole: roleLabel,
-        text,
-        img,
-        createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-      });
-
-      openDealChats[accId] = true;
-      saveState();
-      renderAccountsList();
-    }
-
-    function renderDealChatHtml(acc) {
-      const isOpen = Boolean(openDealChats[acc.id]);
-      const msgs = asArray(acc.chat);
-      const msgsHtml = msgs.length
-        ? msgs.map(m => `
-            <div class="deal-msg-bubble">
-              <div class="deal-msg-meta">
-                <span>${escapeHtml(m.senderName)} · ${escapeHtml(m.senderRole)}</span>
-                <span>${escapeHtml(m.createdAt || '')}</span>
-              </div>
-              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
-              ${m.img ? `<img class="deal-msg-img" src="${escapeHtml(m.img)}" alt="Фото в чате">` : ''}
-            </div>
-          `).join('')
-        : '<div style="font-size:0.73rem; color:var(--text-muted);">Чат продавца, покупателя и администратора пуст. Напишите сообщение или отправьте фото.</div>';
-
-      return `
-        <button type="button" class="btn-ghost" style="width:100%; padding:0.36rem; font-size:0.75rem;" onclick="toggleDealChat('${escapeHtml(acc.id)}')">
-          💬 Чат сделки (${msgs.length}) ${isOpen ? '▲' : '▼'}
-        </button>
-        ${isOpen ? `
-          <div class="deal-chat-panel">
-            <div class="deal-chat-messages">${msgsHtml}</div>
-            <form onsubmit="sendDealChatMessage(event, '${escapeHtml(acc.id)}')" style="display:flex; flex-direction:column; gap:6px;">
-              <input type="text" id="chat-text-${escapeHtml(acc.id)}" class="input-dark" placeholder="Сообщение продавцу, покупателю и админу...">
-              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                <input type="file" accept="image/*" class="input-dark" style="flex:1; min-width:140px; padding:0.3rem;" onchange="handleDealChatFile(event, '${escapeHtml(acc.id)}')">
-                <button type="submit" class="btn-red" style="padding:0.36rem 0.7rem; font-size:0.74rem;">Отправить</button>
-              </div>
-              <input type="hidden" id="chat-img-data-${escapeHtml(acc.id)}" value="">
-              <img id="chat-img-preview-${escapeHtml(acc.id)}" class="deal-msg-img" src="" alt="" style="display:none;">
-            </form>
-          </div>
-        ` : ''}
-      `;
     }
 
     function renderAccountsList() {
       const box = document.getElementById('accounts-list');
-      const pendingWrap = document.getElementById('admin-pending-accounts-wrap');
-      const pendingList = document.getElementById('pending-accounts-list');
-      const adminOk = isAdminSession();
-
-      const pendingItems = state.accounts.filter(a => a && a.status === 'pending');
-      const approvedItems = state.accounts.filter(a => a && a.status !== 'pending');
-
-      if (pendingWrap && pendingList) {
-        if (adminOk) {
-          pendingWrap.style.display = 'block';
-          if (!pendingItems.length) {
-            pendingList.innerHTML = '<div class="empty-msg">Новых заявок на проверку нет.</div>';
-          } else {
-            pendingList.innerHTML = pendingItems.map(acc => `
-              <div class="market-card">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="pending-badge">На проверке у админа</span>
-                  <button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')">Удалить</button>
-                </div>
-                <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
-                <div style="font-size:0.74rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
-                ${acc.sellerNote ? `<div style="font-size:0.74rem; color:#fde047;">Заметка продавца: ${escapeHtml(acc.sellerNote)}</div>` : ''}
-                <div>
-                  <label class="label-dark">Цена (TJS)</label>
-                  <input type="text" id="pend-price-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.price)}">
-                </div>
-                <div>
-                  <label class="label-dark">Ссылка на фото аккаунта (ставит админ)</label>
-                  <input type="url" id="pend-img-${escapeHtml(acc.id)}" class="input-dark" placeholder="https://..." value="${escapeHtml(acc.img || '')}">
-                </div>
-                <div>
-                  <label class="label-dark">Описание аккаунта (пишет админ)</label>
-                  <input type="text" id="pend-desc-${escapeHtml(acc.id)}" class="input-dark" placeholder="Описание для покупателей..." value="${escapeHtml(acc.desc || acc.sellerNote || '')}">
-                </div>
-                <button type="button" class="btn-green" style="width:100%; padding:0.42rem;" onclick="approveAccountListing('${escapeHtml(acc.id)}')">
-                  ✓ Одобрить и опубликовать
-                </button>
-              </div>
-            `).join('');
-          }
-        } else {
-          pendingWrap.style.display = 'none';
-          pendingList.innerHTML = '';
-        }
-      }
-
-      if (!box) return;
-      if (!approvedItems.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет опубликованных аккаунтов.</div>';
+      if (!state.accounts.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет объявлений об аккаунтах. Добавьте первое выше.</div>';
         return;
       }
-
-      box.innerHTML = approvedItems.map(acc => `
-        <div class="market-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span class="approved-badge">В продаже</span>
-            ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить объявление">Удалить</button>` : ''}
-          </div>
-          ${acc.img ? `<img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">` : ''}
-          <div style="font-weight:800; font-size:0.94rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
-          <div style="font-size:0.78rem; color:#e5e7eb;">${escapeHtml(acc.desc || 'Аккаунт проверен администратором')}</div>
-          <div class="item-price">${escapeHtml(acc.price)}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
-
-          ${adminOk ? `
-            <div style="background:rgba(15,6,11,0.85); border:1px dashed rgba(248,113,113,0.35); border-radius:9px; padding:0.55rem; display:flex; flex-direction:column; gap:5px;">
-              <label class="label-dark" style="margin:0;">Фото аккаунта (админ)</label>
-              <input type="url" id="adm-acc-img-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.img || '')}" placeholder="https://...">
-              <label class="label-dark" style="margin:0;">Описание аккаунта (админ)</label>
-              <input type="text" id="adm-acc-desc-${escapeHtml(acc.id)}" class="input-dark" value="${escapeHtml(acc.desc || '')}" placeholder="Описание...">
-              <div style="display:flex; gap:5px;">
-                <button type="button" class="btn-red" style="flex:1; padding:0.32rem; font-size:0.73rem;" onclick="adminUpdateApprovedAccount('${escapeHtml(acc.id)}')">Сохранить</button>
-                <button type="button" class="btn-ghost" style="padding:0.32rem 0.55rem; font-size:0.73rem;" onclick="adminDeleteAccountPhoto('${escapeHtml(acc.id)}')">Убрать фото</button>
-              </div>
+      box.innerHTML = state.accounts.map(acc => {
+        const owner = canModifyAccount(acc);
+        return `
+          <div class="market-card">
+            <img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">
+            <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
+            <div class="item-price">${escapeHtml(acc.price)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Продавец: ${escapeHtml(acc.sellerName)}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn-red" style="flex:1; padding:0.38rem; font-size:0.76rem;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
+                Купить
+              </button>
+              ${owner ? `
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="editAccountListing('${escapeHtml(acc.id)}')" title="Изменить">✎</button>
+                <button type="button" class="btn-ghost" style="padding:0.34rem 0.55rem;" onclick="deleteAccountListing('${escapeHtml(acc.id)}')" title="Удалить">🗑</button>
+              ` : ''}
             </div>
-          ` : ''}
-
-          <button type="button" class="btn-red" style="width:100%; padding:0.38rem; font-size:0.76rem; margin-top:2px;" onclick="buyAccountItem('${escapeHtml(acc.id)}')">
-            Купить
-          </button>
-
-          ${renderDealChatHtml(acc)}
-        </div>
-      `).join('');
+          </div>
+        `;
+      }).join('');
     }
 
     function addReview(e) {
