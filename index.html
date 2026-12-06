@@ -2022,8 +2022,27 @@
                 <input type="text" id="acc-price" class="input-dark" placeholder="75 TJS" required>
               </div>
               <div>
-                <label class="label-dark">Фото аккаунта (ссылка)</label>
+                <label class="label-dark">Фото #1 (обязательно — ссылка)</label>
                 <input type="url" id="acc-img" class="input-dark" placeholder="https://..." required>
+              </div>
+            </div>
+            <div style="margin-bottom:9px;">
+              <label class="label-dark">Дополнительные фото по ссылке (от 1 до 15 фото всего — необязательно)</label>
+              <div class="form-row-2" id="acc-extra-photos-grid">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #2 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #3 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #4 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #5 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #6 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #7 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #8 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #9 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #10 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #11 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #12 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #13 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #14 (https://...)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Фото #15 (https://...)">
               </div>
             </div>
             <div style="margin-bottom:9px;">
@@ -4374,6 +4393,22 @@
       }).join('');
     }
 
+    function getAccCardPhotos(acc) {
+      if (!acc) return [];
+      const list = Array.isArray(acc.photos) ? acc.photos.filter(Boolean) : [];
+      if (list.length) return list.slice(0, 15);
+      return acc.img ? [acc.img] : [];
+    }
+
+    function setAccCardPhoto(accId, idx) {
+      const mainImg = document.getElementById('acc-main-img-' + accId);
+      const acc = state.accounts.find(x => x && String(x.id) === String(accId));
+      const photos = getAccCardPhotos(acc);
+      if (mainImg && photos[idx]) {
+        mainImg.src = photos[idx];
+      }
+    }
+
     function addAccountListing(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
@@ -4381,6 +4416,10 @@
       const level = document.getElementById('acc-level').value.trim();
       const price = document.getElementById('acc-price').value.trim();
       const img = document.getElementById('acc-img').value.trim();
+      const extraImgs = Array.from(document.querySelectorAll('#acc-extra-photos-grid .acc-extra-img'))
+        .map(inp => (inp.value || '').trim())
+        .filter(Boolean);
+      const photos = [img, ...extraImgs].slice(0, 15);
       const desc = document.getElementById('acc-desc').value.trim();
       if (!level || !price || !img) return;
 
@@ -4389,7 +4428,8 @@
         game,
         level,
         price,
-        img,
+        img: photos[0],
+        photos,
         desc,
         status: 'published',
         createdAt: new Date().toLocaleString('ru-RU')
@@ -4448,9 +4488,20 @@
         return;
       }
 
-      box.innerHTML = accList.map(acc => `
+      box.innerHTML = accList.map(acc => {
+        const photos = getAccCardPhotos(acc);
+        const mainPhoto = photos[0] || '';
+        return `
         <div class="market-card">
-          ${acc.img ? `<img src="${escapeHtml(acc.img)}" alt="${escapeHtml(acc.game)}">` : ''}
+          ${mainPhoto ? `<img id="acc-main-img-${escapeHtml(acc.id)}" src="${escapeHtml(mainPhoto)}" alt="${escapeHtml(acc.game)}">` : ''}
+          ${photos.length > 1 ? `
+            <div class="acc-thumbs-strip">
+              ${photos.map((u, idx) => `
+                <img src="${escapeHtml(u)}" alt="Фото ${idx + 1}" style="cursor:pointer;" onclick="setAccCardPhoto('${escapeHtml(acc.id)}', ${idx})">
+              `).join('')}
+            </div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">Фото: ${photos.length} / 15</div>
+          ` : ''}
           <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(acc.game)} · ${escapeHtml(acc.level)}</div>
           <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(acc.desc || 'Аккаунт игрока')}</div>
           <div class="item-price">${escapeHtml(acc.price)}</div>
@@ -4463,7 +4514,7 @@
             ` : ''}
           </div>
         </div>
-      `).join('');
+      `}).join('');
     }
 
     function selectReviewStars(starsNum) {
