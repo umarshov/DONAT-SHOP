@@ -1709,10 +1709,10 @@
     <aside class="side-panel">
       <div>
         <div class="panel-heading">
-          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Категории</span>
-          <button type="button" class="burger-cat-btn" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="false" aria-label="Показать категории" title="Категории">☰</button>
+          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Игры и категории</span>
+          <button type="button" class="burger-cat-btn open" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="true" aria-label="Показать категории" title="Категории">☰</button>
         </div>
-        <div class="cat-list" id="left-category-list"></div>
+        <div class="cat-list open" id="left-category-list"></div>
       </div>
     </aside>
 
@@ -1727,19 +1727,22 @@
             <button type="button" class="promo-arrow-btn right" onclick="nextAdSlide()" aria-label="Вперёд">›</button>
           </div>
           <div class="promo-footer-strip">
-            <div class="ad-dots" id="ad-dots"></div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="ad-dots" id="ad-dots"></div>
+              <span id="ad-slide-title" style="font-size:0.82rem; font-weight:800; color:#fde047;"></span>
+            </div>
             <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
               🖼 Реклама и товары
             </button>
           </div>
-          <span id="ad-slide-title" style="display:none;"></span>
         </section>
 
         <section class="section-box" id="catalog-section" style="margin-top:1rem;">
           <div class="section-top">
-            <div class="section-heading"><span class="ico" id="pop-ico"></span> Популярные игры</div>
-            <input type="text" id="game-search" class="search-inline" placeholder="Поиск игры..." oninput="renderGamesGrid()">
+            <div class="section-heading"><span class="ico" id="pop-ico"></span> Игры и категории</div>
+            <input type="text" id="game-search" class="search-inline" placeholder="Поиск игры или категории..." oninput="renderGamesGrid()">
           </div>
+          <div class="tabs-bar" id="main-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
           <div class="games-strip" id="games-grid"></div>
         </section>
 
@@ -2697,7 +2700,7 @@
     let activeAdIndex = 0;
     let adTimerId = null;
     let adHovered = false;
-    let categoriesOpen = false;
+    let categoriesOpen = true;
     let selectedGameId = 'ALL';
     let currentGamePageId = null;
     let currentGameCat = 'Все';
@@ -3719,26 +3722,29 @@
       const stage = document.getElementById('ad-media-stage');
       const titleEl = document.getElementById('ad-slide-title');
       const dotsEl = document.getElementById('ad-dots');
+      if (!stage || !dotsEl) return;
+
+      const currentAd = ads[activeAdIndex] || DEFAULT_ADS[0];
 
       const cardsHtml = PROMO_CARDS_PRESET.map((preset, idx) => {
-        const customAd = ads[(activeAdIndex + idx) % ads.length];
+        const customAd = ads[(activeAdIndex + idx) % ads.length] || currentAd;
         let bgMedia = '';
         if (customAd && customAd.url) {
           if (customAd.type === 'video') {
             if (isDirectVideoFile(customAd.url)) {
-              bgMedia = `<video class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" autoplay muted loop playsinline></video>`;
+              bgMedia = `<video class="promo-banner-media-bg" style="opacity:0.42;" src="${escapeHtml(customAd.url)}" autoplay muted loop playsinline></video>`;
             } else {
-              bgMedia = `<iframe class="promo-banner-media-bg" src="${escapeHtml(toEmbedVideoUrl(customAd.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+              bgMedia = `<iframe class="promo-banner-media-bg" style="opacity:0.42;" src="${escapeHtml(toEmbedVideoUrl(customAd.url))}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
             }
           } else {
-            bgMedia = `<img class="promo-banner-media-bg" src="${escapeHtml(customAd.url)}" alt="">`;
+            bgMedia = `<img class="promo-banner-media-bg" style="opacity:0.42;" src="${escapeHtml(customAd.url)}" alt="${escapeHtml(customAd.title || '')}">`;
           }
         }
         return `
           <div class="promo-banner-card ${preset.theme}" onclick="openGame('${escapeHtml(preset.gameId)}')">
             ${bgMedia}
             <div class="promo-banner-content">
-              <div class="promo-badge-pill">${escapeHtml(preset.badge)}</div>
+              <div class="promo-badge-pill">${escapeHtml((customAd && customAd.title) ? customAd.title : preset.badge)}</div>
               <div class="promo-big-title">${escapeHtml(preset.big)}</div>
               <div class="promo-sub-title">${escapeHtml(preset.sub)}</div>
             </div>
@@ -3754,8 +3760,7 @@
 
       stage.innerHTML = cardsHtml;
       if (titleEl) {
-        const current = ads[activeAdIndex];
-        titleEl.textContent = (current && current.title) || 'Реклама';
+        titleEl.textContent = (currentAd && currentAd.title) ? `📢 ${currentAd.title}` : '📢 Реклама';
       }
 
       dotsEl.innerHTML = ads.map((_, idx) => `
@@ -3896,32 +3901,80 @@
       renderGamesGrid();
     }
 
+    let activeMainGameCat = 'Все игры';
+
+    function renderMainGameCategoryTabs() {
+      const tabsEl = document.getElementById('main-game-category-tabs');
+      if (!tabsEl) return;
+      const cats = [
+        'Все игры',
+        'PUBG & Free Fire',
+        'Supercell (CoC, BS, CR)',
+        'Алмазы и UC',
+        'Подписки и Pass',
+        'Валюта и коды'
+      ];
+      tabsEl.innerHTML = cats.map(c => `
+        <button type="button" class="tab-btn ${activeMainGameCat === c ? 'active' : ''}" onclick="selectMainGameCategory('${escapeHtml(c)}')">
+          ${escapeHtml(c)}
+        </button>
+      `).join('');
+    }
+
+    function selectMainGameCategory(cat) {
+      activeMainGameCat = cat;
+      selectedGameId = 'ALL';
+      renderMainGameCategoryTabs();
+      renderLeftCategories();
+      renderGamesGrid();
+    }
+
+    function matchGameCategory(game, cat) {
+      if (!cat || cat === 'Все игры') return true;
+      const subLower = (game.sub || '').toLowerCase();
+      const nameLower = (game.name || '').toLowerCase();
+      if (cat === 'PUBG & Free Fire') return ['pubg', 'ff'].includes(game.id);
+      if (cat === 'Supercell (CoC, BS, CR)') return ['coc', 'bs', 'cr'].includes(game.id);
+      if (cat === 'Алмазы и UC') return subLower.includes('uc') || subLower.includes('алмаз') || subLower.includes('гем') || subLower.includes('кристалл');
+      if (cat === 'Подписки и Pass') return subLower.includes('подписк') || subLower.includes('pass') || subLower.includes('пропуск') || subLower.includes('луна');
+      if (cat === 'Валюта и коды') return subLower.includes('коды') || subLower.includes('монет') || subLower.includes('золот') || subLower.includes('звёзд') || subLower.includes('robux') || nameLower.includes('steam') || nameLower.includes('telegram');
+      return true;
+    }
+
     function renderGamesGrid() {
-      const q = (document.getElementById('game-search').value || '').trim().toLowerCase();
+      renderMainGameCategoryTabs();
+      const searchEl = document.getElementById('game-search');
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const list = state.games.filter(g => {
-        const okCat = selectedGameId === 'ALL' || g.id === selectedGameId;
+        const okId = selectedGameId === 'ALL' || g.id === selectedGameId;
+        const okCat = matchGameCategory(g, activeMainGameCat);
         const okQ = !q || g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q);
-        return okCat && okQ;
+        return okId && okCat && okQ;
       });
       const grid = document.getElementById('games-grid');
+      if (!grid) return;
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-msg">Игры не найдены.</div>';
+        grid.innerHTML = '<div class="empty-msg">Игры в этой категории не найдены.</div>';
         return;
       }
-      grid.innerHTML = list.map(g => `
-        <div class="game-tile" onclick="openGame('${escapeHtml(g.id)}')">
-          <span class="game-emblem-pill">${escapeHtml(g.sign || '🎮')} ${escapeHtml(g.badge || 'GAME')}</span>
-          <span class="game-currency-tag">${escapeHtml(g.sub.split('·')[0].trim())}</span>
-          <img class="game-cover" src="${escapeHtml(g.img)}" alt="${escapeHtml(g.name)}" loading="lazy">
-          <div class="game-tile-body">
-            <div class="game-tile-name">${escapeHtml(g.name)}</div>
-            <div class="game-tile-sub">${escapeHtml(g.sub)} · Товаров: ${(g.items || []).length}</div>
-            <button type="button" class="btn-red" style="padding:0.35rem 0.5rem; font-size:0.75rem;" onclick="event.stopPropagation(); openGame('${escapeHtml(g.id)}')">
-              Открыть →
-            </button>
+      grid.innerHTML = list.map(g => {
+        const itemCats = Array.from(new Set((g.items || []).map(it => (it && it.cat || '').trim()).filter(Boolean)));
+        const catsText = itemCats.length ? ` · Категории: ${itemCats.join(', ')}` : '';
+        return `
+          <div class="game-tile" onclick="openGame('${escapeHtml(g.id)}')">
+            <span class="game-emblem-pill">${escapeHtml(g.sign || '🎮')} ${escapeHtml(g.badge || 'GAME')}</span>
+            <span class="game-currency-tag">${escapeHtml(g.sub.split('·')[0].trim())}</span>
+            <img class="game-cover" src="${escapeHtml(g.img)}" alt="${escapeHtml(g.name)}" loading="lazy">
+            <div class="game-tile-body">
+              <div class="game-tile-name">${escapeHtml(g.name)}</div>
+              <div class="game-tile-sub">${escapeHtml(g.sub)} · Товаров: ${(g.items || []).length}${escapeHtml(catsText)}</div>
+              <button type="button" class="btn-red" style="padding:0.35rem 0.5rem; font-size:0.75rem;" onclick="event.stopPropagation(); openGame('${escapeHtml(g.id)}')">
+                Открыть →
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function openGame(id) {
@@ -4681,7 +4734,6 @@
     }
 
     function renderAll() {
-      ensureAutoDonators1M();
       updateGoogleLabel();
       updateWalletDisplays();
       syncAdminUiVisibility();
