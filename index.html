@@ -501,10 +501,11 @@
 
     .game-tile img.game-cover {
       width: 100%;
-      height: 116px;
-      object-fit: cover;
+      height: 124px;
+      object-fit: contain;
+      padding: 6px;
       display: block;
-      background: #1c0c12;
+      background: #14080e;
     }
 
     .game-emblem-pill {
@@ -675,7 +676,9 @@
       width: 60px;
       height: 60px;
       border-radius: 12px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 4px;
+      background: #14080e;
       border: 1px solid var(--red-border);
     }
 
@@ -1600,7 +1603,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v14';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v15';
 
     const DEFAULT_ADS = [
       {
@@ -1662,6 +1665,7 @@
         return {
           ...defGame,
           ...found,
+          img: defGame.img,
           subcats: ['Все'],
           items: asArray(found.items)
         };
