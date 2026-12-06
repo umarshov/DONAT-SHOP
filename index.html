@@ -225,16 +225,58 @@
       font-weight: 800;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       color: #ffffff;
       padding-bottom: 0.45rem;
       border-bottom: 1px solid rgba(248, 113, 113, 0.2);
     }
 
+    .panel-heading-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .burger-cat-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(34, 14, 21, 0.95);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.18s;
+      flex-shrink: 0;
+    }
+
+    .burger-cat-btn:hover,
+    .burger-cat-btn.open {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: #fca5a5;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    }
+
     .cat-list {
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 3px;
+      margin-top: 0.45rem;
+    }
+
+    .cat-list.open {
+      display: flex;
+      animation: catSlideIn 0.2s ease;
+    }
+
+    @keyframes catSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .cat-item {
@@ -1074,7 +1116,10 @@
     <!-- ЛЕВАЯ КОЛОНКА -->
     <aside class="side-panel">
       <div>
-        <div class="panel-heading"><span class="ico" id="left-cat-ico"></span> Категории</div>
+        <div class="panel-heading">
+          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Категории</span>
+          <button type="button" class="burger-cat-btn" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="false" aria-label="Показать категории" title="Категории">☰</button>
+        </div>
         <div class="cat-list" id="left-category-list"></div>
       </div>
 
@@ -1309,7 +1354,9 @@
     <!-- ПРАВАЯ КОЛОНКА -->
     <aside class="side-panel">
       <div>
-        <div class="panel-heading">👑 Личный кабинет</div>
+        <div class="panel-heading">
+          <span class="panel-heading-left">👑 Личный кабинет</span>
+        </div>
         <div class="right-menu-list">
           <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
             🛍 Каталог игр
@@ -1327,7 +1374,9 @@
       </div>
 
       <div>
-        <div class="panel-heading">📊 Статистика сайта</div>
+        <div class="panel-heading">
+          <span class="panel-heading-left">📊 Статистика сайта</span>
+        </div>
         <div class="stat-row">
           <span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span>
           <span><strong class="stat-num" id="stat-games-count">14</strong></span>
@@ -1774,12 +1823,24 @@
     let activeAdIndex = 0;
     let adTimerId = null;
     let adHovered = false;
+    let categoriesOpen = false;
     let selectedGameId = 'ALL';
     let currentGamePageId = null;
     let currentGameCat = 'Все';
     let selectedGameItemIdx = null;
     let selectedBankMethod = 'Душанбе Сити';
     let pendingOrderItem = null;
+
+    function toggleCategoriesDrawer() {
+      categoriesOpen = !categoriesOpen;
+      const listEl = document.getElementById('left-category-list');
+      const btnEl = document.getElementById('cat-burger-btn');
+      if (listEl) listEl.classList.toggle('open', categoriesOpen);
+      if (btnEl) {
+        btnEl.classList.toggle('open', categoriesOpen);
+        btnEl.setAttribute('aria-expanded', String(categoriesOpen));
+      }
+    }
 
     function escapeHtml(v) {
       return String(v ?? '')
@@ -2163,6 +2224,12 @@
         </div>
       `).join('');
       box.innerHTML = allHtml + itemsHtml;
+      box.classList.toggle('open', categoriesOpen);
+      const btnEl = document.getElementById('cat-burger-btn');
+      if (btnEl) {
+        btnEl.classList.toggle('open', categoriesOpen);
+        btnEl.setAttribute('aria-expanded', String(categoriesOpen));
+      }
       document.getElementById('stat-games-count').textContent = String(state.games.length);
       document.getElementById('stat-accs-count').textContent = String(state.accounts.length);
     }
