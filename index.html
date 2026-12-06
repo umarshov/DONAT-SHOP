@@ -1778,14 +1778,20 @@
 
           <div class="game-store-layout">
             <div>
-              <div class="player-id-card">
-                <div style="font-size:0.86rem; font-weight:800;">Данные аккаунта</div>
-                <label class="label-dark" id="game-player-id-label" style="margin-top:6px;">ID игрока</label>
-                <div class="player-id-row">
-                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
-                  <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
+              <div class="player-id-card" id="game-account-fields-card">
+                <div style="font-size:0.86rem; font-weight:800;" id="game-account-card-title">Данные аккаунта</div>
+                <div id="game-primary-field-wrap" style="margin-top:6px;">
+                  <label class="label-dark" id="game-primary-id-label">ID игрока</label>
+                  <div class="player-id-row">
+                    <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
+                    <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
+                  </div>
                 </div>
-                <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
+                <div id="game-zone-field-wrap" style="display:none; margin-top:8px;">
+                  <label class="label-dark" id="game-zone-id-label">Zone ID (ID сервера)</label>
+                  <input type="text" id="game-zone-id-input" class="input-dark" placeholder="Например: 1234" oninput="syncPlayerIdToOrder()">
+                </div>
+                <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; margin-top:6px; min-height:16px;"></div>
               </div>
 
               <div class="tabs-bar" id="game-page-cats"></div>
@@ -2317,20 +2323,20 @@
     }
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Подписка Prime · Наборы', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
-      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры · Пропуски', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск · Supercell ID', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты · По Email', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
-      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass · Supercell ID', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass · Supercell ID', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · Луна', badge: 'GI', sign: '✦', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fgenshin-impact.webp&w=128&q=75', subcats: ['Все'], items: [] }
+      { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · По ID игрока', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
+      { id: 'ff', name: 'Free Fire', sub: 'Алмазы · По ID игрока', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Через Supercell ID', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux · Через Email', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'so2', name: 'Standoff 2', sub: 'Gold · По ID игрока', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'steam', name: 'Пополнение Steam', sub: 'Донат по нику Steam', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды · По нику/ID', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · User ID + Zone ID', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Через Supercell ID', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Через Supercell ID', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'ab', name: 'Arena Breakout', sub: 'Облигации · По ID игрока', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'blood', name: 'Blood Strike', sub: 'Золото · По ID игрока', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'sus', name: 'Super Sus', sub: 'Монеты · По ID игрока', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
+      { id: 'genshin', name: 'Кристаллы Genshin Impact', sub: 'Кристаллы · По UID игрока', badge: 'GI', sign: '✦', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fgenshin-impact.webp&w=128&q=75', subcats: ['Все'], items: [] }
     ];
 
     function asArray(val) {
@@ -2775,16 +2781,13 @@
       document.getElementById('pay-item-kind').textContent = orderPayload.kindLabel;
       document.getElementById('pay-item-title').textContent = orderPayload.title;
       document.getElementById('pay-item-price').textContent = orderPayload.price;
-      const targetInput = document.getElementById('pay-target-id');
       document.getElementById('pay-target-label').textContent = orderPayload.isAccount
         ? 'Ваш контакт / ID для передачи аккаунта'
-        : (orderPayload.targetLabel || 'ID игрока / ник в игре');
-      if (targetInput) {
-        targetInput.type = orderPayload.isAccount ? 'text' : (orderPayload.inputType || 'text');
-        targetInput.placeholder = orderPayload.isAccount
-          ? 'Например: @username или +992...'
-          : (orderPayload.targetPlaceholder || 'Например: 5123456789');
-        targetInput.value = orderPayload.prefillId || '';
+        : (orderPayload.customTargetLabel || 'ID игрока / ник в игре');
+      const targetInp = document.getElementById('pay-target-id');
+      if (targetInp) {
+        targetInp.placeholder = orderPayload.customTargetPlaceholder || 'Например: 5123456789';
+        targetInp.value = orderPayload.prefillId || '';
       }
       document.getElementById('pay-method').value = orderPayload.prefillMethod || selectedBankMethod || 'Душанбе Сити';
       document.getElementById('pay-phone').value = '';
@@ -2813,7 +2816,10 @@
     function submitSitePayment(e) {
       e.preventDefault();
       if (!pendingOrderItem) return;
-      const targetId = document.getElementById('pay-target-id').value.trim();
+      const rawTargetInput = document.getElementById('pay-target-id').value.trim();
+      const targetId = (pendingOrderItem && pendingOrderItem.prefillFormattedId && rawTargetInput === (pendingOrderItem.prefillId || ''))
+        ? pendingOrderItem.prefillFormattedId
+        : rawTargetInput;
       const method = document.getElementById('pay-method').value;
       const phone = document.getElementById('pay-phone').value.trim();
       if (!targetId || !phone) return;
@@ -2937,71 +2943,150 @@
       });
     }
 
-    const SUPERCELL_GAME_IDS = new Set(['coc', 'bs', 'cr']);
+    const SUPERCELL_GAMES = new Set(['coc', 'bs', 'cr']);
 
-    function getGameInputConfig(gameId) {
-      if (SUPERCELL_GAME_IDS.has(gameId)) {
+    function getGameFieldConfig(gameId) {
+      if (SUPERCELL_GAMES.has(gameId)) {
         return {
-          mode: 'supercell',
-          label: 'Supercell ID игрока',
-          placeholder: 'Введите Supercell ID (например: player@gmail.com или #TAG)',
-          prefix: 'Supercell ID',
-          emptyText: 'Supercell ID: не указан',
-          checkoutLabel: 'Supercell ID игрока'
+          cardTitle: 'Данные Supercell ID',
+          primaryLabel: 'Supercell ID (Email или тег)',
+          primaryPlaceholder: 'Введите ваш Supercell ID / Email',
+          dockPrefix: 'Supercell ID',
+          missingDockText: 'Supercell ID: не указан',
+          checkoutLabel: 'Supercell ID игрока',
+          checkoutPlaceholder: 'Введите Supercell ID',
+          hasZone: false
         };
       }
       if (gameId === 'roblox') {
         return {
-          mode: 'email',
-          label: 'Email аккаунта Roblox',
-          placeholder: 'Введите Email аккаунта Roblox (name@example.com)',
-          prefix: 'Email Roblox',
-          emptyText: 'Email Roblox: не указан',
-          checkoutLabel: 'Email аккаунта Roblox'
+          cardTitle: 'Данные аккаунта Roblox',
+          primaryLabel: 'Email аккаунта Roblox',
+          primaryPlaceholder: 'Введите Email (например: player@gmail.com)',
+          dockPrefix: 'Email Roblox',
+          missingDockText: 'Email Roblox: не указан',
+          checkoutLabel: 'Email аккаунта Roblox',
+          checkoutPlaceholder: 'Введите Email аккаунта Roblox',
+          hasZone: false
+        };
+      }
+      if (gameId === 'mlbb') {
+        return {
+          cardTitle: 'Данные аккаунта Mobile Legends',
+          primaryLabel: 'User ID игрока',
+          primaryPlaceholder: 'Введите User ID',
+          zoneLabel: 'Zone ID (ID сервера)',
+          zonePlaceholder: 'Введите Zone ID (например: 1234)',
+          dockPrefix: 'MLBB ID',
+          missingDockText: 'User ID и Zone ID: не указаны',
+          checkoutLabel: 'User ID и Zone ID игрока',
+          checkoutPlaceholder: 'User ID / Zone ID',
+          hasZone: true
+        };
+      }
+      if (gameId === 'steam') {
+        return {
+          cardTitle: 'Данные аккаунта Steam',
+          primaryLabel: 'Ник игрока в Steam',
+          primaryPlaceholder: 'Введите ник игрока Steam (логин / ник)',
+          dockPrefix: 'Ник Steam',
+          missingDockText: 'Ник Steam: не указан',
+          checkoutLabel: 'Ник игрока в Steam',
+          checkoutPlaceholder: 'Введите ник игрока Steam',
+          hasZone: false
         };
       }
       return {
-        mode: 'id',
-        label: 'ID игрока',
-        placeholder: 'Введите ID игрока',
-        prefix: 'ID игрока',
-        emptyText: 'ID игрока: не указан',
-        checkoutLabel: 'ID игрока / ник в игре'
+        cardTitle: 'Данные аккаунта',
+        primaryLabel: 'ID игрока',
+        primaryPlaceholder: 'Введите ID игрока',
+        dockPrefix: 'ID игрока',
+        missingDockText: 'ID игрока: не указан',
+        checkoutLabel: 'ID игрока / ник в игре',
+        checkoutPlaceholder: 'Например: 5123456789',
+        hasZone: false
       };
     }
 
-    function applyGameInputMode(gameId) {
-      const cfg = getGameInputConfig(gameId);
-      const lbl = document.getElementById('game-player-id-label');
-      const inp = document.getElementById('game-player-id-input');
-      if (lbl) lbl.textContent = cfg.label;
-      if (inp) {
-        inp.type = cfg.mode === 'email' ? 'email' : 'text';
-        inp.placeholder = cfg.placeholder;
+    function configureGameAccountFields(gameId) {
+      const cfg = getGameFieldConfig(gameId);
+      const titleEl = document.getElementById('game-account-card-title');
+      const lblEl = document.getElementById('game-primary-id-label');
+      const inpEl = document.getElementById('game-player-id-input');
+      const zoneWrap = document.getElementById('game-zone-field-wrap');
+      const zoneLbl = document.getElementById('game-zone-id-label');
+      const zoneInp = document.getElementById('game-zone-id-input');
+
+      if (titleEl) titleEl.textContent = cfg.cardTitle;
+      if (lblEl) lblEl.textContent = cfg.primaryLabel;
+      if (inpEl) {
+        inpEl.placeholder = cfg.primaryPlaceholder;
+        inpEl.type = gameId === 'roblox' ? 'email' : 'text';
       }
+      if (zoneWrap) {
+        zoneWrap.style.display = cfg.hasZone ? 'block' : 'none';
+      }
+      if (zoneLbl && cfg.zoneLabel) zoneLbl.textContent = cfg.zoneLabel;
+      if (zoneInp && cfg.zonePlaceholder) zoneInp.placeholder = cfg.zonePlaceholder;
+    }
+
+    function getFormattedGamePlayerTarget(gameId) {
+      const cfg = getGameFieldConfig(gameId);
+      const primary = (document.getElementById('game-player-id-input')?.value || '').trim();
+      const zone = (document.getElementById('game-zone-id-input')?.value || '').trim();
+      if (cfg.hasZone) {
+        if (primary && zone) return `ID: ${primary} (Zone ID: ${zone})`;
+        if (primary) return `ID: ${primary} (Zone ID не указан)`;
+        if (zone) return `Zone ID: ${zone} (ID не указан)`;
+        return '';
+      }
+      return primary ? `${cfg.dockPrefix}: ${primary}` : '';
     }
 
     function syncPlayerIdToOrder() {
-      const cfg = getGameInputConfig(currentGamePageId);
-      const val = (document.getElementById('game-player-id-input').value || '').trim();
+      const cfg = getGameFieldConfig(currentGamePageId);
+      const formatted = getFormattedGamePlayerTarget(currentGamePageId);
       const el = document.getElementById('order-dock-id-line');
-      if (el) el.textContent = val ? `${cfg.prefix}: ${val}` : cfg.emptyText;
+      if (el) el.textContent = formatted || cfg.missingDockText;
     }
 
     function verifyPlayerId() {
-      const cfg = getGameInputConfig(currentGamePageId);
-      const val = (document.getElementById('game-player-id-input').value || '').trim();
+      const cfg = getGameFieldConfig(currentGamePageId);
+      const primary = (document.getElementById('game-player-id-input')?.value || '').trim();
+      const zone = (document.getElementById('game-zone-id-input')?.value || '').trim();
       const st = document.getElementById('player-id-status');
       if (!st) return;
-      if (!val) {
-        st.textContent = `${cfg.label} не введён`;
+
+      if (cfg.hasZone) {
+        if (!primary || !zone) {
+          st.style.color = '#fca5a5';
+          st.textContent = 'Укажите оба значения: User ID и Zone ID';
+          return;
+        }
+        st.style.color = '#4ade80';
+        st.textContent = `Данные зафиксированы: User ID «${primary}», Zone ID «${zone}»`;
         return;
       }
-      if (cfg.mode === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        st.textContent = 'Проверьте формат Email (например: name@example.com)';
+
+      if (currentGamePageId === 'roblox') {
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(primary);
+        if (!emailValid) {
+          st.style.color = '#fca5a5';
+          st.textContent = 'Введите корректный Email аккаунта Roblox';
+          return;
+        }
+        st.style.color = '#4ade80';
+        st.textContent = `Email Roblox «${primary}» зафиксирован для заказа`;
         return;
       }
-      st.textContent = `${cfg.prefix} «${val}» зафиксирован для заказа`;
+
+      if (!primary) {
+        st.style.color = '#fca5a5';
+        st.textContent = `Введите поле «${cfg.primaryLabel}» выше`;
+        return;
+      }
+      st.style.color = '#4ade80';
+      st.textContent = `${cfg.dockPrefix} «${primary}» зафиксирован для заказа`;
     }
 
     function selectGameProduct(realIdx) {
@@ -3029,21 +3114,25 @@
     function paySelectedGameOrder() {
       const game = state.games.find(x => x.id === currentGamePageId);
       if (!game || !game.items.length) return;
-      const cfg = getGameInputConfig(game.id);
       const idx = typeof selectedGameItemIdx === 'number' && game.items[selectedGameItemIdx] ? selectedGameItemIdx : 0;
       const item = game.items[idx];
-      const pid = (document.getElementById('game-player-id-input').value || '').trim();
+      const cfg = getGameFieldConfig(game.id);
+      const primary = (document.getElementById('game-player-id-input')?.value || '').trim();
+      const zone = (document.getElementById('game-zone-id-input')?.value || '').trim();
+      const formattedTarget = getFormattedGamePlayerTarget(game.id) || primary;
       openCheckoutModal({
         isAccount: false,
         gameId: game.id,
         gameName: game.name,
-        targetLabel: cfg.checkoutLabel,
-        targetPlaceholder: cfg.placeholder,
-        inputType: cfg.mode === 'email' ? 'email' : 'text',
         kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
         title: `${game.name} — ${item.name}`,
         price: item.price,
-        prefillId: pid,
+        customTargetLabel: cfg.checkoutLabel,
+        customTargetPlaceholder: cfg.hasZone
+          ? `${cfg.primaryPlaceholder} / ${cfg.zonePlaceholder}`
+          : cfg.checkoutPlaceholder,
+        prefillId: cfg.hasZone ? (primary && zone ? `${primary} / Zone ${zone}` : primary) : primary,
+        prefillFormattedId: formattedTarget,
         prefillMethod: selectedBankMethod
       });
     }
@@ -3312,11 +3401,13 @@
       currentGamePageId = game.id;
       currentGameCat = 'Все';
       selectedGameItemIdx = game.items.length ? 0 : null;
-      applyGameInputMode(game.id);
       const pidInput = document.getElementById('game-player-id-input');
+      const zoneInput = document.getElementById('game-zone-id-input');
       const pidStatus = document.getElementById('player-id-status');
       if (pidInput) pidInput.value = '';
+      if (zoneInput) zoneInput.value = '';
       if (pidStatus) pidStatus.textContent = '';
+      configureGameAccountFields(game.id);
       switchTopSection('GAME');
       loadFromFirebase();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3325,11 +3416,11 @@
     function renderGamePage() {
       const game = state.games.find(x => x.id === currentGamePageId);
       if (!game) return;
+      configureGameAccountFields(game.id);
       const adminOk = isAdminSession();
 
       document.getElementById('game-page-img').src = game.img;
       document.getElementById('game-page-img').alt = game.name;
-      applyGameInputMode(game.id);
       document.getElementById('game-page-title').textContent = game.name;
       document.getElementById('game-page-sub').textContent = game.sub;
 
