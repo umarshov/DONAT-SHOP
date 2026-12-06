@@ -2003,6 +2003,7 @@
             <div class="section-heading">🎮 Продажа аккаунтов по всем играм</div>
             <div id="acc-google-gate-status" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"></div>
           </div>
+          <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
           <div id="acc-google-login-banner" class="admin-panel-box" style="display:none; border-style:solid; border-color:#f59e0b;">
             <div style="font-weight:900; color:#fde047; font-size:0.95rem;">🔐 Сначала войдите через Google-аккаунт</div>
@@ -2067,6 +2068,7 @@
           <div class="section-top">
             <div class="section-heading">🏆 Топ донатеры</div>
           </div>
+          <div class="tabs-bar" id="don-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
           <div id="admin-donator-form-wrap" style="display:none;">
             <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
               <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
@@ -2701,15 +2703,24 @@
 
     window.__FIREBASE_APPLY_REMOTE__ = function (remote, fromRealtime) {
       if (!remote || typeof remote !== 'object') return;
-      if (!fromRealtime && (Date.now() - lastLocalMutationTs) < 4000) {
+      if (!fromRealtime && (Date.now() - lastLocalMutationTs) < 2500) {
         return;
       }
+      const prevDonators = asArray(state.donators);
       state = normalizeState({
         ...state,
         ...remote,
         wallet: state.wallet,
         googleUser: state.googleUser
       });
+      if (recentlyDeletedAccountIds.size > 0) {
+        state.accounts = asArray(state.accounts).filter(
+          a => a && !recentlyDeletedAccountIds.has(String(a.id || ''))
+        );
+      }
+      if (prevDonators.length && (!asArray(remote.donators).length)) {
+        state.donators = prevDonators;
+      }
       if (currentGamePageId) {
         const g = state.games.find(x => x.id === currentGamePageId);
         if (g && g.items.length && (selectedGameItemIdx === null || selectedGameItemIdx >= g.items.length)) {
@@ -4453,13 +4464,37 @@
       renderAccountsList();
     }
 
+    const recentlyDeletedAccountIds = new Set();
+
     function deleteAccountListing(id) {
-      const acc = state.accounts.find(x => x.id === id);
-      if (!acc || !canModifyAccount(acc)) return;
-      state.accounts = state.accounts.filter(x => x.id !== id);
-      saveState();
-      renderAccountsList();
-      renderLeftCategories();
+      try {
+        const targetId = String(id || '').trim();
+        if (!targetId) return;
+        const acc = state.accounts.find(x => x && String(x.id) === targetId);
+        if (acc && !canModifyAccount(acc) && !isAdminSession()) return;
+
+        recentlyDeletedAccountIds.add(targetId);
+        state.accounts = asArray(state.accounts).filter(x => x && String(x.id) !== targetId);
+        if (activeDealAccountId && String(activeDealAccountId) === targetId) {
+          activeDealAccountId = null;
+        }
+        saveLocalState();
+        renderAccountsList();
+        renderLeftCategories();
+
+        lastLocalMutationTs = Date.now();
+        const baseDbUrl = FIREBASE_DB_URL.replace(/\/siteState\.json$/, '');
+        fetch(baseDbUrl + '/siteState/accounts.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.accounts || [])
+        }).catch(() => {});
+        if (typeof window.__FIREBASE_SAVE_STATE__ === 'function') {
+          window.__FIREBASE_SAVE_STATE__(buildSharedPayload());
+        }
+      } catch (err) {
+        renderAccountsList();
+      }
     }
 
     function renderAccountsList() {
@@ -4477,8 +4512,12 @@
           : `<button type="button" class="btn-red" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="openGoogleModal()">Войти через Google</button>`;
       }
 
+      renderAccountsGameTabs();
       const box = document.getElementById('accounts-list');
-      const accList = asArray(state.accounts);
+      const allAccs = asArray(state.accounts);
+      const accList = selectedAccGameFilter === 'ALL'
+        ? allAccs
+        : allAccs.filter(a => a && String(a.game || '').trim().toLowerCase() === selectedAccGameFilter.trim().toLowerCase());
       if (!accList.length) {
         box.innerHTML = '<div class="empty-msg">Пока нет товаров от продавцов. Заполните форму выше и нажмите «+ Опубликовать товар и открыть чат».</div>';
         renderAccountDetailRoom();
@@ -4577,43 +4616,97 @@
       }).join('');
     }
 
+    let selectedAccGameFilter = 'ALL';
+    let selectedDonGameFilter = 'ALL';
+
+    function renderAccountsGameTabs() {
+      const tabsEl = document.getElementById('acc-game-category-tabs');
+      if (!tabsEl) return;
+      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...state.games.map(g => ({ id: g.name, name: g.name }))];
+      tabsEl.innerHTML = tabs.map(t => `
+        <button type="button" class="tab-btn ${selectedAccGameFilter === t.id ? 'active' : ''}" onclick="selectAccGameCategory('${escapeHtml(t.id)}')">
+          ${escapeHtml(t.name)}
+        </button>
+      `).join('');
+    }
+
+    function selectAccGameCategory(gameName) {
+      selectedAccGameFilter = gameName || 'ALL';
+      renderAccountsList();
+    }
+
+    function renderDonatorsGameTabs() {
+      const tabsEl = document.getElementById('don-game-category-tabs');
+      if (!tabsEl) return;
+      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
+      tabsEl.innerHTML = tabs.map(t => `
+        <button type="button" class="tab-btn ${selectedDonGameFilter === t.id ? 'active' : ''}" onclick="selectDonGameCategory('${escapeHtml(t.id)}')">
+          ${escapeHtml(t.name)}
+        </button>
+      `).join('');
+    }
+
+    function selectDonGameCategory(gameId) {
+      selectedDonGameFilter = gameId || 'ALL';
+      renderDonatorsList();
+    }
+
+    function normalizeDonorNameKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
     function syncRealDonatorsFromOrders() {
       const map = new Map();
+
       asArray(state.donators).forEach(d => {
         if (!d || d.fake || d.auto1m) return;
+        const cleanName = (d.name || 'Игрок').trim();
+        const nameKey = normalizeDonorNameKey(cleanName);
         const em = (d.email || '').trim().toLowerCase();
-        const key = d.donorKey || em || `name:${(d.name || '').trim().toLowerCase()}`;
+        const key = nameKey ? `donor:${nameKey}` : (d.donorKey || em);
         if (!key) return;
         const amt = Number(d.totalAmount) || parsePriceNumber(d.amount) || 0;
+        const prev = map.get(key);
+        const byGame = { ...(prev ? prev.byGame : {}), ...(d.byGame && typeof d.byGame === 'object' ? d.byGame : {}) };
         map.set(key, {
           donorKey: key,
-          email: em,
-          name: (d.name || 'Игрок').trim(),
-          totalAmount: Math.max(amt, (map.get(key) ? map.get(key).totalAmount : 0)),
-          games: Array.from(new Set([...(map.get(key) ? map.get(key).games : []), ...asArray(d.games)]))
+          email: em || (prev ? prev.email : ''),
+          name: cleanName,
+          totalAmount: Math.round(((prev ? prev.totalAmount : 0) + amt) * 100) / 100,
+          byGame,
+          games: Array.from(new Set([...(prev ? prev.games : []), ...asArray(d.games)]))
         });
       });
 
       asArray(state.orders).forEach(o => {
         if (!o || o.isAccount) return;
-        const paid = typeof o.paidAmountNum === 'number' && !Number.isNaN(o.paidAmountNum)
+        const paid = typeof o.paidAmountNum === 'number' && !Number.isNaN(o.paidAmountNum) && o.paidAmountNum > 0
           ? o.paidAmountNum
           : parsePriceNumber(o.price);
         if (paid <= 0) return;
+        const rawName = (o.buyerName && o.buyerName.trim())
+          ? o.buyerName.trim()
+          : (o.targetId ? `Игрок ${o.targetId}` : 'Игрок');
+        const nameKey = normalizeDonorNameKey(rawName);
         const em = (o.buyerEmail || '').trim().toLowerCase();
-        const key = em || (`id:${(o.targetId || o.buyerName || '').trim().toLowerCase()}`);
+        const key = nameKey ? `donor:${nameKey}` : (em || `id:${(o.targetId || '').trim().toLowerCase()}`);
         if (!key) return;
+
         const cur = map.get(key) || {
           donorKey: key,
           email: em,
-          name: (o.buyerName || (o.targetId ? `Игрок ${o.targetId}` : 'Игрок')).trim(),
+          name: rawName,
           totalAmount: 0,
+          byGame: {},
           games: []
         };
-        if (o.buyerName && o.buyerName.trim()) cur.name = o.buyerName.trim();
+        if (rawName) cur.name = rawName;
         cur.totalAmount = Math.round((cur.totalAmount + paid) * 100) / 100;
-        const gObj = state.games.find(g => g.id === o.gameId);
+
+        const gId = (o.gameId || 'other').trim();
+        const gObj = state.games.find(g => g.id === gId);
         const gLabel = gObj ? gObj.name : (o.gameName || 'Все игры');
+        cur.byGame[gId] = Math.round(((Number(cur.byGame[gId]) || 0) + paid) * 100) / 100;
         if (gLabel && !cur.games.includes(gLabel)) cur.games.push(gLabel);
         map.set(key, cur);
       });
@@ -4629,15 +4722,30 @@
       const name = document.getElementById('don-name').value.trim();
       const amountNum = parsePriceNumber(document.getElementById('don-amount').value.trim());
       if (!name || amountNum <= 0) return;
-      const key = `admin_donor:${name.toLowerCase()}:${Date.now()}`;
-      state.donators.push({
-        donorKey: key,
-        email: '',
-        name,
-        totalAmount: amountNum,
-        games: ['Все игры']
-      });
-      syncRealDonatorsFromOrders();
+      const nameKey = normalizeDonorNameKey(name);
+      const key = `donor:${nameKey}`;
+      const filterGid = (selectedDonGameFilter && selectedDonGameFilter !== 'ALL') ? selectedDonGameFilter : 'ff';
+      const gObj = state.games.find(g => g.id === filterGid) || state.games.find(g => g.id === 'ff');
+      const gLabel = gObj ? gObj.name : 'Free Fire';
+
+      let existing = state.donators.find(d => d && (d.donorKey === key || normalizeDonorNameKey(d.name) === nameKey));
+      if (!existing) {
+        existing = {
+          donorKey: key,
+          email: '',
+          name,
+          totalAmount: 0,
+          byGame: {},
+          games: []
+        };
+        state.donators.push(existing);
+      }
+      existing.totalAmount = Math.round(((Number(existing.totalAmount) || 0) + amountNum) * 100) / 100;
+      existing.byGame = existing.byGame && typeof existing.byGame === 'object' ? existing.byGame : {};
+      existing.byGame[filterGid] = Math.round(((Number(existing.byGame[filterGid]) || 0) + amountNum) * 100) / 100;
+      existing.games = asArray(existing.games);
+      if (gLabel && !existing.games.includes(gLabel)) existing.games.push(gLabel);
+
       saveState();
       renderDonatorsList();
       e.target.reset();
@@ -4653,29 +4761,44 @@
     }
 
     function renderDonatorsList() {
+      renderDonatorsGameTabs();
       syncRealDonatorsFromOrders();
       const box = document.getElementById('donators-list');
       if (!box) return;
       const adminOk = isAdminSession();
-      const list = asArray(state.donators);
-      if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет реальных донатеров. Топ формируется автоматически из реальных донатов в любых играх.</div>';
+
+      const rawList = asArray(state.donators);
+      const filtered = rawList
+        .map(d => {
+          if (selectedDonGameFilter === 'ALL') {
+            return { ...d, displayAmount: Number(d.totalAmount) || 0 };
+          }
+          const gAmt = d.byGame && typeof d.byGame === 'object' ? (Number(d.byGame[selectedDonGameFilter]) || 0) : 0;
+          return { ...d, displayAmount: gAmt };
+        })
+        .filter(d => d.displayAmount > 0)
+        .sort((a, b) => b.displayAmount - a.displayAmount);
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет донатеров по выбранной категории.</div>';
         return;
       }
-      box.innerHTML = list.map((d, idx) => {
+
+      box.innerHTML = filtered.map((d, idx) => {
         const isTop1 = idx === 0;
         const gamesLabel = asArray(d.games).length ? asArray(d.games).join(', ') : 'Все игры';
+        const realIdx = rawList.findIndex(x => x && x.donorKey === d.donorKey);
         return `
           <div class="market-card" style="${isTop1 ? 'border-color:#facc15; box-shadow:0 0 18px rgba(250,204,21,0.22);' : ''}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <span style="font-weight:900; color:#fde047; font-size:0.95rem;">
                 #${idx + 1} ${isTop1 ? '<span title="Лидер #1" style="font-size:1.1rem;">🏆</span> ' : ''}${escapeHtml(d.name)}
               </span>
-              ${adminOk ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${idx})">&times;</button>` : ''}
+              ${adminOk && realIdx >= 0 ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem;" onclick="deleteDonatorEntry(${realIdx})">&times;</button>` : ''}
             </div>
             <div style="font-size:0.74rem; color:var(--text-muted);">Игры: ${escapeHtml(gamesLabel)}</div>
-            <div class="item-price">${escapeHtml(formatTjs(d.totalAmount))}</div>
-            <div style="font-size:0.72rem; color:#4ade80;">Задоначено за всё время: ${escapeHtml(formatTjs(d.totalAmount))}</div>
+            <div class="item-price">${escapeHtml(formatTjs(d.displayAmount))}</div>
+            <div style="font-size:0.72rem; color:#4ade80;">Всего задоначено: ${escapeHtml(formatTjs(d.totalAmount))}</div>
           </div>
         `;
       }).join('');
