@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DONAT SHOP TJ — Магазин игрового доната</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
- 
+
   <style>
     :root {
       --bg-dark: #090507;
@@ -1138,29 +1138,6 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .ad-media-stage { height: 275px; }
     }
-
-    .topup-legal-note {
-      text-align: center !important;
-      font-size: 0.72rem !important;
-      color: #9e8c92 !important;
-      line-height: 1.45 !important;
-      margin-top: 0.85rem !important;
-    }
-
-    .topup-legal-note span {
-      text-decoration: underline !important;
-      color: #d6c5cb !important;
-    }
-
-    @media (max-width: 560px) {
-      .topup-banks-grid,
-      .topup-extra-banks {
-        grid-template-columns: 1fr !important;
-      }
-      .topup-amount-input {
-        font-size: 1.5rem !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -1293,142 +1270,36 @@
             </button>
           </div>
 
-       <div class="topup-screen">
-  <div class="topup-header">
-    <div class="topup-title">Пополнение баланса</div>
-    <div class="topup-badge-secure">🔒 Защищено</div>
-  </div>
-
-  <form onsubmit="submitTopupCard(event)">
-    <div class="topup-sublabel">Сумма пополнения</div>
-    <div class="topup-amount-box">
-      <input
-        type="number"
-        id="topup-amount-input"
-        class="topup-amount-input"
-        min="2"
-        max="5000"
-        step="1"
-        value="50"
-        oninput="syncTopupPresets()"
-        required
-      >
-      <span class="topup-currency-label">смн.</span>
-    </div>
-
-    <div class="topup-hint-row">Любая сумма от 2 до 5 000 смн. — или выберите:</div>
-
-    <div class="topup-presets-grid" id="topup-presets">
-      <button type="button" class="topup-preset-btn" data-val="10" onclick="selectTopupPreset(10)">10</button>
-      <button type="button" class="topup-preset-btn" data-val="20" onclick="selectTopupPreset(20)">20</button>
-      <button type="button" class="topup-preset-btn active" data-val="50" onclick="selectTopupPreset(50)">50</button>
-      <button type="button" class="topup-preset-btn" data-val="100" onclick="selectTopupPreset(100)">100</button>
-    </div>
-
-    <div class="topup-section-label">Как оплатить</div>
-
-    <div class="topup-banks-grid">
-      <button type="button" class="topup-method-tile active" data-method="Душанбе Сити" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-dc">DC</span>
-          <span class="topup-method-name">Душанбе Сити</span>
-        </span>
-      </button>
-
-      <button type="button" class="topup-method-tile" data-method="Алиф" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-alif">Λ</span>
-          <span class="topup-method-name">Алиф</span>
-        </span>
-      </button>
-
-      <button type="button" class="topup-method-tile" data-method="Эсхата" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-eskhata">Э</span>
-          <span class="topup-method-name">Эсхата</span>
-        </span>
-      </button>
-
-      <button type="button" class="topup-method-tile" data-method="Амонатбонк" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-amonat">А</span>
-          <span class="topup-method-name">Амонатбонк</span>
-        </span>
-      </button>
-    </div>
-
-    <button type="button" class="topup-method-tile topup-wide-tile" onclick="toggleExtraBanks()">
-      <span class="topup-method-left">
-        <span class="topup-bank-logo logo-multi">
-          <span class="mini-orb orb-1">◆</span>
-          <span class="mini-orb orb-2">Λ</span>
-          <span class="mini-orb orb-3">V</span>
-        </span>
-        <span>
-          <span class="topup-method-name">Показать все банки</span>
-          <span class="topup-method-sub">Ещё кошельки и банки</span>
-        </span>
-      </span>
-      <span id="extra-banks-arrow" class="topup-chevron">›</span>
-    </button>
-
-    <div class="topup-extra-banks" id="topup-extra-banks">
-      <button type="button" class="topup-method-tile" data-method="СБП / Перевод" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-sbp">СБ</span>
-          <span class="topup-method-name">СБП / Перевод</span>
-        </span>
-      </button>
-      <button type="button" class="topup-method-tile" data-method="Кошелёк TJ" onclick="selectTopupMethod(this)">
-        <span class="topup-method-left">
-          <span class="topup-bank-logo logo-tj">TJ</span>
-          <span class="topup-method-name">Кошелёк TJ</span>
-        </span>
-      </button>
-    </div>
-
-    <button type="button" class="topup-method-tile topup-wide-tile" data-method="Банковская карта" onclick="selectTopupMethod(this)">
-      <span class="topup-method-left">
-        <span class="topup-bank-logo logo-card">💳</span>
-        <span>
-          <span class="topup-method-name">Банковская карта</span>
-          <span class="card-brands-row">
-            <span class="card-brand-pill brand-visa">VISA</span>
-            <span class="card-brand-pill brand-mc">MC</span>
-            <span class="card-brand-pill brand-km">КОРТИ МИЛЛӢ</span>
-          </span>
-        </span>
-      </span>
-      <span class="topup-chevron">›</span>
-    </button>
-
-    <div class="topup-note-center">
-      Нажмите свой банк — откроется его приложение с суммой.<br>
-      Зачисление сразу.
-    </div>
-
-    <div class="topup-promo-wrap">
-      <button type="button" class="topup-promo-btn" onclick="togglePromoBox()">
-        <span class="topup-bank-logo logo-promo">🎟</span>
-        <span>У меня есть промокод</span>
-      </button>
-    </div>
-
-    <div class="topup-promo-box" id="topup-promo-box">
-      <input type="text" id="topup-promo-input" class="input-dark" placeholder="Введите промокод">
-    </div>
-
-    <button type="submit" class="btn-red topup-submit-btn" id="topup-submit-btn">
-      Пополнить на 50 смн. через Душанбе Сити
-    </button>
-
-    <div class="topup-legal-note">
-      🔒 Зачисление автоматически — обычно за 10 секунд<br>
-      Я вношу <span id="topup-legal-amount">50,00</span> сомони в качестве аванса для покупок в DONAT SHOP TJ.<br>
-      Пополнение само по себе не покупает товар. Неиспользованные собственные средства можно запросить к возврату по <span>Политике возврата</span>.
-    </div>
-  </form>
-</div>
+          <form onsubmit="topUpWalletBalance(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Пополнить баланс картой / кошельком</div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Способ оплаты / карта</label>
+                <select id="wallet-method-select" class="input-dark">
+                  <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
+                  <option value="Душанбе Сити">Душанбе Сити</option>
+                  <option value="Алиф Моби">Алиф Моби</option>
+                  <option value="Эсхата">Эсхата</option>
+                  <option value="Амонатбонк">Амонатбонк</option>
+                </select>
+              </div>
+              <div>
+                <label class="label-dark">Сумма пополнения (TJS)</label>
+                <input type="number" id="wallet-amount-input" class="input-dark" min="1" step="0.5" placeholder="Например: 50" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="label-dark">Номер карты / кошелька</label>
+                <input type="text" id="wallet-card-input" class="input-dark" placeholder="4100 •••• •••• 1234 или номер кошелька" required>
+              </div>
+              <div>
+                <label class="label-dark">Название / метка карты</label>
+                <input type="text" id="wallet-card-label" class="input-dark" placeholder="Например: Основная карта">
+              </div>
+            </div>
+            <button type="submit" class="btn-green">+ Пополнить баланс</button>
+          </form>
 
           <div class="cat-group-title" style="margin-top:0.6rem;">Сохранённые карты и история пополнений</div>
           <div class="cards-grid-2" id="wallet-cards-list"></div>
@@ -3358,76 +3229,6 @@
     startAdAutoPlay();
     loadFromFirebase();
     setInterval(loadFromFirebase, 6000);
-
-    if (typeof state === 'object' && state && !state.selectedTopupMethod) {
-      state.selectedTopupMethod = 'Душанбе Сити';
-    }
-
-    function selectTopupPreset(val) {
-      const input = document.getElementById('topup-amount-input');
-      if (input) input.value = String(val);
-      syncTopupPresets();
-    }
-
-    function syncTopupPresets() {
-      const input = document.getElementById('topup-amount-input');
-      const raw = parseFloat(input?.value || '0');
-      document.querySelectorAll('.topup-preset-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.val) === raw);
-      });
-      updateTopupButtonLabel();
-    }
-
-    function selectTopupMethod(el) {
-      document.querySelectorAll('.topup-method-tile[data-method]').forEach(tile => {
-        tile.classList.remove('active');
-      });
-      el.classList.add('active');
-      if (typeof state === 'object' && state) {
-        state.selectedTopupMethod = el.dataset.method || 'Душанбе Сити';
-      }
-      updateTopupButtonLabel();
-    }
-
-    function toggleExtraBanks() {
-      const box = document.getElementById('topup-extra-banks');
-      const arrow = document.getElementById('extra-banks-arrow');
-      if (!box) return;
-      const isOpen = box.classList.toggle('open');
-      if (arrow) arrow.textContent = isOpen ? '⌄' : '›';
-    }
-
-    function togglePromoBox() {
-      document.getElementById('topup-promo-box')?.classList.toggle('open');
-    }
-
-    function updateTopupButtonLabel() {
-      const raw = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
-      const safeVal = Number.isNaN(raw) || raw <= 0 ? 0 : raw;
-      const method = (typeof state === 'object' && state && state.selectedTopupMethod) || 'Душанбе Сити';
-      const btn = document.getElementById('topup-submit-btn');
-      const legalAmt = document.getElementById('topup-legal-amount');
-      if (btn) {
-        btn.textContent = `Пополнить на ${safeVal} смн. через ${method}`;
-      }
-      if (legalAmt) {
-        legalAmt.textContent = safeVal.toFixed(2).replace('.', ',');
-      }
-    }
-
-    function submitTopupCard(e) {
-      e.preventDefault();
-      const amount = parseFloat(document.getElementById('topup-amount-input')?.value || '0');
-      if (Number.isNaN(amount) || amount < 2 || amount > 5000) return;
-      if (typeof state === 'object' && state) {
-        state.walletTjs = (Number(state.walletTjs) || 0) + amount;
-      }
-      if (typeof saveState === 'function') saveState();
-      if (typeof updateWalletUI === 'function') updateWalletUI();
-      updateTopupButtonLabel();
-    }
-
-    syncTopupPresets();
   </script>
 </body>
 </html>
