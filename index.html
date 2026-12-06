@@ -1780,7 +1780,7 @@
             <div>
               <div class="player-id-card">
                 <div style="font-size:0.86rem; font-weight:800;">Данные аккаунта</div>
-                <label class="label-dark" style="margin-top:6px;">ID игрока</label>
+                <label class="label-dark" id="game-player-id-label" style="margin-top:6px;">ID игрока</label>
                 <div class="player-id-row">
                   <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
                   <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
@@ -2319,14 +2319,14 @@
     const DEFAULT_GAMES = [
       { id: 'pubg', name: 'PUBG Mobile', sub: 'UC · Подписка Prime · Наборы', badge: 'UC', sign: 'UC', img: 'https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp', subcats: ['Все'], items: [] },
       { id: 'ff', name: 'Free Fire', sub: 'Алмазы · Ваучеры · Пропуски', badge: 'FF', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'coc', name: 'Clash of Clans', sub: 'Гемы · Пропуск · Supercell ID', badge: 'COC', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'roblox', name: 'Roblox', sub: 'Robux · Карты · По Email', badge: 'R$', sign: 'R$', img: 'https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp', subcats: ['Все'], items: [] },
       { id: 'so2', name: 'Standoff 2', sub: 'Gold · Pass', badge: 'SO2', sign: '🟡', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', subcats: ['Все'], items: [] },
       { id: 'steam', name: 'Пополнение Steam', sub: 'Баланс · Коды', badge: 'STEAM', sign: '💳', img: 'https://i.pinimg.com/474x/fc/c9/ed/fcc9ed2a0ebcd6e057d722402198c75e.jpg', subcats: ['Все'], items: [] },
       { id: 'tgstars', name: 'Telegram Stars', sub: 'Звёзды', badge: 'STARS', sign: '⭐', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftelegram.webp&w=128&q=75', subcats: ['Все'], items: [] },
       { id: 'mlbb', name: 'Mobile Legends', sub: 'Алмазы · Ваучеры', badge: 'ML', sign: '💎', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Fmobile-legends.webp&w=128&q=75', subcats: ['Все'], items: [] },
-      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
-      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'bs', name: 'Brawl Stars', sub: 'Гемы · Pass · Supercell ID', badge: 'BS', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp', subcats: ['Все'], items: [] },
+      { id: 'cr', name: 'Clash Royale', sub: 'Гемы · Pass · Supercell ID', badge: 'CR', sign: '💎', img: 'https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp', subcats: ['Все'], items: [] },
       { id: 'ab', name: 'Arena Breakout', sub: 'Облигации', badge: 'AB', sign: '🎯', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', subcats: ['Все'], items: [] },
       { id: 'blood', name: 'Blood Strike', sub: 'Золото', badge: 'BS2', sign: '🟡', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_blood_strike.webp&w=128&q=75', subcats: ['Все'], items: [] },
       { id: 'sus', name: 'Super Sus', sub: 'Монеты', badge: 'SUS', sign: '🪙', img: 'https://persshop.com/_next/image?url=%2Fgame-icons%2Ftopup_super_sus.webp&w=128&q=75', subcats: ['Все'], items: [] },
@@ -2775,10 +2775,17 @@
       document.getElementById('pay-item-kind').textContent = orderPayload.kindLabel;
       document.getElementById('pay-item-title').textContent = orderPayload.title;
       document.getElementById('pay-item-price').textContent = orderPayload.price;
+      const targetInput = document.getElementById('pay-target-id');
       document.getElementById('pay-target-label').textContent = orderPayload.isAccount
         ? 'Ваш контакт / ID для передачи аккаунта'
-        : 'ID игрока / ник в игре';
-      document.getElementById('pay-target-id').value = orderPayload.prefillId || '';
+        : (orderPayload.targetLabel || 'ID игрока / ник в игре');
+      if (targetInput) {
+        targetInput.type = orderPayload.isAccount ? 'text' : (orderPayload.inputType || 'text');
+        targetInput.placeholder = orderPayload.isAccount
+          ? 'Например: @username или +992...'
+          : (orderPayload.targetPlaceholder || 'Например: 5123456789');
+        targetInput.value = orderPayload.prefillId || '';
+      }
       document.getElementById('pay-method').value = orderPayload.prefillMethod || selectedBankMethod || 'Душанбе Сити';
       document.getElementById('pay-phone').value = '';
       document.getElementById('pay-form').style.display = 'block';
@@ -2930,17 +2937,71 @@
       });
     }
 
+    const SUPERCELL_GAME_IDS = new Set(['coc', 'bs', 'cr']);
+
+    function getGameInputConfig(gameId) {
+      if (SUPERCELL_GAME_IDS.has(gameId)) {
+        return {
+          mode: 'supercell',
+          label: 'Supercell ID игрока',
+          placeholder: 'Введите Supercell ID (например: player@gmail.com или #TAG)',
+          prefix: 'Supercell ID',
+          emptyText: 'Supercell ID: не указан',
+          checkoutLabel: 'Supercell ID игрока'
+        };
+      }
+      if (gameId === 'roblox') {
+        return {
+          mode: 'email',
+          label: 'Email аккаунта Roblox',
+          placeholder: 'Введите Email аккаунта Roblox (name@example.com)',
+          prefix: 'Email Roblox',
+          emptyText: 'Email Roblox: не указан',
+          checkoutLabel: 'Email аккаунта Roblox'
+        };
+      }
+      return {
+        mode: 'id',
+        label: 'ID игрока',
+        placeholder: 'Введите ID игрока',
+        prefix: 'ID игрока',
+        emptyText: 'ID игрока: не указан',
+        checkoutLabel: 'ID игрока / ник в игре'
+      };
+    }
+
+    function applyGameInputMode(gameId) {
+      const cfg = getGameInputConfig(gameId);
+      const lbl = document.getElementById('game-player-id-label');
+      const inp = document.getElementById('game-player-id-input');
+      if (lbl) lbl.textContent = cfg.label;
+      if (inp) {
+        inp.type = cfg.mode === 'email' ? 'email' : 'text';
+        inp.placeholder = cfg.placeholder;
+      }
+    }
+
     function syncPlayerIdToOrder() {
+      const cfg = getGameInputConfig(currentGamePageId);
       const val = (document.getElementById('game-player-id-input').value || '').trim();
       const el = document.getElementById('order-dock-id-line');
-      if (el) el.textContent = val ? `ID игрока: ${val}` : 'ID игрока: не указан';
+      if (el) el.textContent = val ? `${cfg.prefix}: ${val}` : cfg.emptyText;
     }
 
     function verifyPlayerId() {
+      const cfg = getGameInputConfig(currentGamePageId);
       const val = (document.getElementById('game-player-id-input').value || '').trim();
       const st = document.getElementById('player-id-status');
       if (!st) return;
-      st.textContent = val ? `ID «${val}» зафиксирован для заказа` : 'Введите ID игрока выше';
+      if (!val) {
+        st.textContent = `${cfg.label} не введён`;
+        return;
+      }
+      if (cfg.mode === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        st.textContent = 'Проверьте формат Email (например: name@example.com)';
+        return;
+      }
+      st.textContent = `${cfg.prefix} «${val}» зафиксирован для заказа`;
     }
 
     function selectGameProduct(realIdx) {
@@ -2968,6 +3029,7 @@
     function paySelectedGameOrder() {
       const game = state.games.find(x => x.id === currentGamePageId);
       if (!game || !game.items.length) return;
+      const cfg = getGameInputConfig(game.id);
       const idx = typeof selectedGameItemIdx === 'number' && game.items[selectedGameItemIdx] ? selectedGameItemIdx : 0;
       const item = game.items[idx];
       const pid = (document.getElementById('game-player-id-input').value || '').trim();
@@ -2975,6 +3037,9 @@
         isAccount: false,
         gameId: game.id,
         gameName: game.name,
+        targetLabel: cfg.checkoutLabel,
+        targetPlaceholder: cfg.placeholder,
+        inputType: cfg.mode === 'email' ? 'email' : 'text',
         kindLabel: `ИГРА: ${game.name.toUpperCase()}`,
         title: `${game.name} — ${item.name}`,
         price: item.price,
@@ -3247,6 +3312,7 @@
       currentGamePageId = game.id;
       currentGameCat = 'Все';
       selectedGameItemIdx = game.items.length ? 0 : null;
+      applyGameInputMode(game.id);
       const pidInput = document.getElementById('game-player-id-input');
       const pidStatus = document.getElementById('player-id-status');
       if (pidInput) pidInput.value = '';
@@ -3263,6 +3329,7 @@
 
       document.getElementById('game-page-img').src = game.img;
       document.getElementById('game-page-img').alt = game.name;
+      applyGameInputMode(game.id);
       document.getElementById('game-page-title').textContent = game.name;
       document.getElementById('game-page-sub').textContent = game.sub;
 
