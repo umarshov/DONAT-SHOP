@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DONAT SHOP TJ — Магазин игрового доната</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
+ 
   <style>
     :root {
       --bg-dark: #090507;
@@ -1270,7 +1270,7 @@
             </button>
           </div>
 
-         <div class="topup-screen">
+       <div class="topup-screen">
   <div class="topup-header">
     <div class="topup-title">Пополнение баланса</div>
     <div class="topup-badge-secure">🔒 Защищено</div>
@@ -1336,25 +1336,29 @@
 
     <button type="button" class="topup-method-tile topup-wide-tile" onclick="toggleExtraBanks()">
       <span class="topup-method-left">
-        <span class="topup-bank-logo logo-card">•••</span>
+        <span class="topup-bank-logo logo-multi">
+          <span class="mini-orb orb-1">◆</span>
+          <span class="mini-orb orb-2">Λ</span>
+          <span class="mini-orb orb-3">V</span>
+        </span>
         <span>
           <span class="topup-method-name">Показать все банки</span>
-          <span class="topup-method-sub" style="display:block;">Ещё кошельки и банки</span>
+          <span class="topup-method-sub">Ещё кошельки и банки</span>
         </span>
       </span>
-      <span id="extra-banks-arrow" style="color:#b9a7ad; font-size:1.1rem;">›</span>
+      <span id="extra-banks-arrow" class="topup-chevron">›</span>
     </button>
 
     <div class="topup-extra-banks" id="topup-extra-banks">
       <button type="button" class="topup-method-tile" data-method="СБП / Перевод" onclick="selectTopupMethod(this)">
         <span class="topup-method-left">
-          <span class="topup-bank-logo logo-dc">СБ</span>
+          <span class="topup-bank-logo logo-sbp">СБ</span>
           <span class="topup-method-name">СБП / Перевод</span>
         </span>
       </button>
       <button type="button" class="topup-method-tile" data-method="Кошелёк TJ" onclick="selectTopupMethod(this)">
         <span class="topup-method-left">
-          <span class="topup-bank-logo logo-alif">TJ</span>
+          <span class="topup-bank-logo logo-tj">TJ</span>
           <span class="topup-method-name">Кошелёк TJ</span>
         </span>
       </button>
@@ -1365,14 +1369,14 @@
         <span class="topup-bank-logo logo-card">💳</span>
         <span>
           <span class="topup-method-name">Банковская карта</span>
-          <span class="card-brands-row" style="margin-top:4px;">
+          <span class="card-brands-row">
             <span class="card-brand-pill brand-visa">VISA</span>
             <span class="card-brand-pill brand-mc">MC</span>
             <span class="card-brand-pill brand-km">КОРТИ МИЛЛӢ</span>
           </span>
         </span>
       </span>
-      <span style="color:#b9a7ad; font-size:1.1rem;">›</span>
+      <span class="topup-chevron">›</span>
     </button>
 
     <div class="topup-note-center">
@@ -1380,9 +1384,12 @@
       Зачисление сразу.
     </div>
 
-    <button type="button" class="topup-promo-btn" onclick="togglePromoBox()">
-      🎟 У меня есть промокод
-    </button>
+    <div class="topup-promo-wrap">
+      <button type="button" class="topup-promo-btn" onclick="togglePromoBox()">
+        <span class="topup-bank-logo logo-promo">🎟</span>
+        <span>У меня есть промокод</span>
+      </button>
+    </div>
 
     <div class="topup-promo-box" id="topup-promo-box">
       <input type="text" id="topup-promo-input" class="input-dark" placeholder="Введите промокод">
