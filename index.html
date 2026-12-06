@@ -2423,8 +2423,22 @@
     const siteStateRef = ref(db, 'siteState');
 
     window.__FIREBASE_SAVE_STATE__ = async function (payload) {
+      const user = auth.currentUser;
+      const isAdm = Boolean(user && user.email && user.email.toLowerCase() === 'akhmedhalimov649@gmail.com');
       try {
-        await set(siteStateRef, payload);
+        if (isAdm) {
+          await set(siteStateRef, payload);
+        } else if (user) {
+          if (Array.isArray(payload.accounts)) {
+            await set(ref(db, 'siteState/accounts'), payload.accounts);
+          }
+          if (Array.isArray(payload.reviews)) {
+            await set(ref(db, 'siteState/reviews'), payload.reviews);
+          }
+          if (Array.isArray(payload.orders)) {
+            await set(ref(db, 'siteState/orders'), payload.orders);
+          }
+        }
       } catch {}
     };
 
@@ -2432,7 +2446,7 @@
       if (!snap.exists()) return;
       const remote = snap.val();
       if (remote && typeof window.__FIREBASE_APPLY_REMOTE__ === 'function') {
-        window.__FIREBASE_APPLY_REMOTE__(remote);
+        window.__FIREBASE_APPLY_REMOTE__(remote, true);
       }
     });
 
@@ -2641,17 +2655,40 @@
       };
     }
 
-    async function syncToFirebase() {
+    let lastLocalMutationTs = 0;
+
+    function syncToFirebase() {
+      lastLocalMutationTs = Date.now();
       const payload = buildSharedPayload();
       if (typeof window.__FIREBASE_SAVE_STATE__ === 'function') {
-        await window.__FIREBASE_SAVE_STATE__(payload);
+        window.__FIREBASE_SAVE_STATE__(payload);
       }
+      const isAdm = isAdminSession();
       try {
-        await fetch(FIREBASE_DB_URL, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        if (isAdm) {
+          fetch(FIREBASE_DB_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } else {
+          const baseDbUrl = FIREBASE_DB_URL.replace(/\/siteState\.json$/, '');
+          fetch(baseDbUrl + '/siteState/accounts.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload.accounts || [])
+          }).catch(() => {});
+          fetch(baseDbUrl + '/siteState/reviews.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload.reviews || [])
+          }).catch(() => {});
+          fetch(baseDbUrl + '/siteState/orders.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload.orders || [])
+          }).catch(() => {});
+        }
       } catch {}
     }
 
@@ -2662,8 +2699,11 @@
       return Boolean(active && adminWrap.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT'));
     }
 
-    window.__FIREBASE_APPLY_REMOTE__ = function (remote) {
+    window.__FIREBASE_APPLY_REMOTE__ = function (remote, fromRealtime) {
       if (!remote || typeof remote !== 'object') return;
+      if (!fromRealtime && (Date.now() - lastLocalMutationTs) < 4000) {
+        return;
+      }
       state = normalizeState({
         ...state,
         ...remote,
@@ -4438,13 +4478,14 @@
       }
 
       const box = document.getElementById('accounts-list');
-      if (!state.accounts.length) {
-        box.innerHTML = '<div class="empty-msg">Пока нет товаров от продавцов. Войдите через Google и опубликуйте первый товар выше.</div>';
+      const accList = asArray(state.accounts);
+      if (!accList.length) {
+        box.innerHTML = '<div class="empty-msg">Пока нет товаров от продавцов. Заполните форму выше и нажмите «+ Опубликовать товар и открыть чат».</div>';
         renderAccountDetailRoom();
         return;
       }
 
-      box.innerHTML = state.accounts.map(acc => {
+      box.innerHTML = accList.map(acc => {
         const canManage = canModifyAccount(acc);
         const photos = getAccountPhotos(acc);
         const msgCount = asArray(acc.dealChat).length;
