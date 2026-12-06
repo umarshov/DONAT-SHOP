@@ -1598,7 +1598,7 @@
       document.getElementById('tg-btn-ico-2').innerHTML = SVG_ICONS.tg;
     }
 
-    const STORAGE_KEY = 'donat_shop_tj_fb_v12';
+    const STORAGE_KEY = 'donat_shop_tj_fb_v13';
 
     const DEFAULT_ADS = [
       {
@@ -1713,6 +1713,13 @@
           body: JSON.stringify(payload)
         });
       } catch {}
+    }
+
+    function isTypingInGameAdminForm() {
+      const adminWrap = document.getElementById('game-page-admin-wrap');
+      if (!adminWrap) return false;
+      const active = document.activeElement;
+      return Boolean(active && adminWrap.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT'));
     }
 
     window.__FIREBASE_APPLY_REMOTE__ = function (remote) {
@@ -2216,32 +2223,38 @@
       const adminWrap = document.getElementById('game-page-admin-wrap');
       if (adminOk) {
         adminWrap.style.display = 'block';
-        adminWrap.innerHTML = `
-          <form onsubmit="addGamePageItem(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">+ Добавить категорию и товар в «${escapeHtml(game.name)}»</div>
-            <div class="form-row-2">
-              <div>
-                <label class="label-dark">Категория товара</label>
-                <input type="text" id="gp-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" required>
+        if (!isTypingInGameAdminForm()) {
+          const prevCat = document.getElementById('gp-cat') ? document.getElementById('gp-cat').value : '';
+          const prevName = document.getElementById('gp-name') ? document.getElementById('gp-name').value : '';
+          const prevPrice = document.getElementById('gp-price') ? document.getElementById('gp-price').value : '';
+          const prevImg = document.getElementById('gp-img') ? document.getElementById('gp-img').value : '';
+          adminWrap.innerHTML = `
+            <form onsubmit="addGamePageItem(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">+ Добавить категорию и товар в «${escapeHtml(game.name)}»</div>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Категория товара</label>
+                  <input type="text" id="gp-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" value="${escapeHtml(prevCat)}" required>
+                </div>
+                <div>
+                  <label class="label-dark">Название товара</label>
+                  <input type="text" id="gp-name" class="input-dark" placeholder="Например: 60 UC" value="${escapeHtml(prevName)}" required>
+                </div>
               </div>
-              <div>
-                <label class="label-dark">Название товара</label>
-                <input type="text" id="gp-name" class="input-dark" placeholder="Например: 60 UC" required>
+              <div class="form-row-2">
+                <div>
+                  <label class="label-dark">Цена (TJS)</label>
+                  <input type="text" id="gp-price" class="input-dark" placeholder="12 TJS" value="${escapeHtml(prevPrice)}" required>
+                </div>
+                <div>
+                  <label class="label-dark">Ссылка на фото товара</label>
+                  <input type="url" id="gp-img" class="input-dark" placeholder="https://..." value="${escapeHtml(prevImg)}">
+                </div>
               </div>
-            </div>
-            <div class="form-row-2">
-              <div>
-                <label class="label-dark">Цена (TJS)</label>
-                <input type="text" id="gp-price" class="input-dark" placeholder="12 TJS" required>
-              </div>
-              <div>
-                <label class="label-dark">Ссылка на фото товара</label>
-                <input type="url" id="gp-img" class="input-dark" placeholder="https://...">
-              </div>
-            </div>
-            <button type="submit" class="btn-red">+ Добавить товар</button>
-          </form>
-        `;
+              <button type="submit" class="btn-red">+ Добавить товар</button>
+            </form>
+          `;
+        }
       } else {
         adminWrap.style.display = 'none';
         adminWrap.innerHTML = '';
@@ -2303,6 +2316,7 @@
       if (!cat || !name || !price) return;
       game.items.push({ cat, name, price, img });
       selectedGameItemIdx = game.items.length - 1;
+      e.target.reset();
       saveState();
       renderGamesGrid();
       renderGamePage();
