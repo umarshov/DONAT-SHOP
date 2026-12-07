@@ -1123,122 +1123,14 @@
           </div>
         </section>
       </div>
-      <!-- СТРАНИЦА ПОПОЛНЕНИЯ БАЛАНСА -->
-      <div class="sub-view" id="view-WALLET">
-        <section class="section-box wallet-ref-card">
-          <div class="wallet-ref-top">
-            <div>
-              <div class="wallet-ref-title">Пополнение баланса</div>
-              <div class="wallet-ref-bal">Текущий баланс: <span id="wallet-balance-display">0 TJS</span></div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="wallet-secure-pill">🔒 Защищено</span>
-              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
-            </div>
-          </div>
-
-          <div class="wallet-ref-label">Сумма пополнения</div>
-          <div class="wallet-amount-box">
-            <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="2" max="5000" step="0.5" value="50" oninput="syncWalletAmountButtons()">
-            <span class="wallet-amount-unit">смн.</span>
-          </div>
-
-          <div class="wallet-hint-line">Любая сумма от 2 до 5 000 смн. — или выберите:</div>
-          <div class="wallet-presets-grid" id="wallet-presets-grid">
-            <button type="button" class="wallet-preset-btn" data-amt="10" onclick="selectWalletPreset(10)">10</button>
-            <button type="button" class="wallet-preset-btn" data-amt="20" onclick="selectWalletPreset(20)">20</button>
-            <button type="button" class="wallet-preset-btn active" data-amt="50" onclick="selectWalletPreset(50)">50</button>
-            <button type="button" class="wallet-preset-btn" data-amt="100" onclick="selectWalletPreset(100)">100</button>
-          </div>
-
-          <div class="wallet-ref-label" style="margin-top:1.15rem;">Как оплатить</div>
-          <div class="wallet-pay-grid">
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Душанбе Сити')">
-              <span class="wallet-pay-logo dc">DC</span>
-              <span>Душанбе Сити</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Алиф')">
-              <span class="wallet-pay-logo alif">Λ</span>
-              <span>Алиф</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Эсхата')">
-              <span class="wallet-pay-logo eskhata">Э</span>
-              <span>Эсхата</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Амонатбонк')">
-              <span class="wallet-pay-logo amonat">АБ</span>
-              <span>Амонатбонк</span>
-            </button>
-          </div>
-
-          <button type="button" class="wallet-pay-wide" onclick="toggleExtraBanksPanel()">
-            <span class="wallet-banks-stack">
-              <span class="stack-dot d1"></span>
-              <span class="stack-dot d2"></span>
-              <span class="stack-dot d3"></span>
-            </span>
-            <span style="flex:1; text-align:left;">
-              <div style="font-weight:800; font-size:0.92rem;">Показать все банки</div>
-              <div style="font-size:0.74rem; color:var(--text-muted);">Ещё 11 и поиск</div>
-            </span>
-            <span>›</span>
-          </button>
-
-          <div id="wallet-extra-banks-box" style="display:none; margin-top:0.55rem;" class="admin-panel-box">
-            <input type="text" id="wallet-bank-search" class="input-dark" placeholder="Поиск банка или кошелька..." oninput="filterExtraBanks()" style="margin-bottom:8px;">
-            <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
-          </div>
-
-          <button type="button" class="wallet-pay-wide" onclick="payWalletWithMethod('Банковская карта VISA / MasterCard / Корти Милли')">
-            <span class="wallet-pay-logo card">💳</span>
-            <span style="flex:1; text-align:left;">
-              <div style="font-weight:800; font-size:0.92rem;">Банковская карта</div>
-              <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">
-                <span class="card-brand-chip visa">VISA</span>
-                <span class="card-brand-chip mc">MC</span>
-                <span class="card-brand-chip korti">КОРТИ МИЛЛИ</span>
-              </div>
-            </span>
-            <span>›</span>
-          </button>
-
-          <div class="wallet-subhint-center">
-            Нажмите свой банк — откроется его приложение с суммой.<br>
-            Зачисление сразу.
-          </div>
-
-          <div style="margin-top:0.85rem;">
-            <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">
-              🎟 У меня есть промокод
-            </button>
-            <div id="wallet-promo-box" style="display:none; margin-top:8px; gap:8px;" class="player-id-row">
-              <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Введите промокод (например: TJ10)">
-              <button type="button" class="btn-red" onclick="applyWalletPromo()">Применить</button>
-            </div>
-            <div id="wallet-promo-status" style="font-size:0.76rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
-          </div>
-
-          <div class="wallet-legal-note">
-            🔒 Зачисление автоматически — обычно за 10 секунд<br>
-            Я вношу <strong id="wallet-legal-sum">50,00</strong> сомони в качестве аванса для покупок в DONAT SHOP TJ.<br>
-            Пополнение само по себе не покупает товар.
-          </div>
-
-          <div class="cat-group-title" style="margin-top:1.1rem;">История пополнений</div>
-          <div class="cards-grid-2" id="wallet-tx-list"></div>
-          <div id="wallet-cards-list" style="display:none;"></div>
-        </section>
-      </div>
-
-      <!-- СТРАНИЦА ВЫБРАННОЙ ИГРЫ -->
       <div class="sub-view" id="view-GAME">
         <section class="section-box">
           <div class="game-page-header">
             <div class="game-page-hero">
               <img id="game-page-img" src="" alt="">
               <div>
-                <h2 id="game-page-title" style="font-size:1.3rem; font-weight:900;">Игра</h2>
-                <div id="game-page-sub" style="font-size:0.8rem; color:var(--text-muted);"></div>
+                <h1 id="game-page-title" style="font-size:1.35rem; font-weight:900;"></h1>
+                <div id="game-page-sub" style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;"></div>
               </div>
             </div>
             <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Назад к играм</button>
@@ -1248,22 +1140,19 @@
             <div>
               <div class="player-id-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <div style="font-size:0.86rem; font-weight:800;">Данные аккаунта</div>
-                  <button type="button" class="btn-ghost" style="padding:0.28rem 0.62rem; font-size:0.74rem;" onclick="toggleGameIdHint()">
-                    💡 Подсказка: как найти ID / данные
-                  </button>
+                  <label class="label-dark" id="game-primary-label" for="game-player-id-input" style="margin-bottom:0; font-weight:700; color:#e5e7eb;">ID игрока / игровой тег</label>
+                  <button type="button" class="wallet-promo-toggle" style="font-size:0.76rem;" onclick="toggleGameIdHint()">Где найти ID / данные?</button>
                 </div>
-                <label class="label-dark" id="game-primary-label" style="margin-top:8px;">ID игрока</label>
                 <div class="player-id-row">
-                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока" oninput="syncPlayerIdToOrder()">
-                  <button type="button" class="btn-ghost" onclick="verifyPlayerId()">Проверить</button>
+                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока или игровой тег" oninput="syncPlayerIdToOrder()">
+                  <button type="button" class="btn-red" onclick="verifyPlayerId()">Проверить</button>
                 </div>
-                <div id="game-secondary-wrap" class="extra-field-row" style="display:none;">
-                  <label class="label-dark" id="game-secondary-label">Дополнительное поле</label>
+                <div class="extra-field-row" id="game-secondary-wrap" style="display:none;">
+                  <label class="label-dark" id="game-secondary-label" for="game-secondary-input" style="font-weight:700; color:#e5e7eb;"></label>
                   <input type="text" id="game-secondary-input" class="input-dark" placeholder="" oninput="syncPlayerIdToOrder()">
                 </div>
-                <div id="player-id-status" style="font-size:0.74rem; color:#4ade80; margin-top:5px; min-height:16px;"></div>
-                <div id="game-id-hint-box" class="id-hint-box" style="display:none;"></div>
+                <div class="id-hint-box" id="game-id-hint-box" style="display:none;"></div>
+                <div id="player-id-status" style="font-size:0.75rem; color:#4ade80; margin-top:6px;"></div>
               </div>
 
               <div class="tabs-bar" id="game-page-cats"></div>
@@ -1273,117 +1162,149 @@
 
             <aside class="order-dock-box">
               <div style="font-size:0.95rem; font-weight:900;">Ваш заказ</div>
-              <div id="order-dock-selected" style="font-size:0.8rem; color:var(--text-muted);">Выберите товар слева</div>
-              <div id="order-dock-id-line" style="font-size:0.76rem; color:#fca5a5;">ID игрока: не указан</div>
-              <div id="order-dock-price" class="item-price" style="font-size:1.15rem;">0 TJS</div>
+              <div id="order-dock-selected" style="font-size:0.84rem; font-weight:700; color:#fde047;">Выберите товар слева</div>
+              <div id="order-dock-id-line" style="font-size:0.76rem; color:var(--text-muted);">ID игрока: не указан</div>
+              <div id="order-dock-price" style="font-size:1.25rem; font-weight:900; color:#4ade80;">0 TJS</div>
 
-              <div class="bank-grid-2" id="order-bank-buttons">
-                <button type="button" class="bank-choice-btn active" data-bank="Душанбе Сити" onclick="chooseBankMethod('Душанбе Сити')">
-                  <span class="pay-badge pay-badge-dc">DC</span> Душанбе Сити
-                </button>
-                <button type="button" class="bank-choice-btn" data-bank="Алиф Моби" onclick="chooseBankMethod('Алиф Моби')">
-                  <span class="pay-badge pay-badge-alif">A</span> Алиф Моби
-                </button>
-                <button type="button" class="bank-choice-btn" data-bank="Эсхата" onclick="chooseBankMethod('Эсхата')">
-                  <span class="pay-badge pay-badge-eskhata">Э</span> Эсхата
-                </button>
-                <button type="button" class="bank-choice-btn" data-bank="Амонатбонк" onclick="chooseBankMethod('Амонатбонк')">
-                  <span class="pay-badge pay-badge-amonat">АБ</span> Амонатбонк
-                </button>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Способ оплаты:</div>
+              <div class="bank-grid-2">
+                <button type="button" class="bank-choice-btn active" data-bank="Душанбе Сити" onclick="chooseBankMethod('Душанбе Сити')"><span class="pay-badge pay-badge-dc">DC</span> Душанбе Сити</button>
+                <button type="button" class="bank-choice-btn" data-bank="Alif Mobi" onclick="chooseBankMethod('Alif Mobi')"><span class="pay-badge pay-badge-alif">A</span> Alif Mobi</button>
+                <button type="button" class="bank-choice-btn" data-bank="Эсхата" onclick="chooseBankMethod('Эсхата')"><span class="pay-badge pay-badge-eskhata">Э</span> Эсхата</button>
+                <button type="button" class="bank-choice-btn" data-bank="Амонатбонк" onclick="chooseBankMethod('Амонатбонк')"><span class="pay-badge pay-badge-amonat">А</span> Амонатбонк</button>
+                <button type="button" class="bank-choice-btn" data-bank="Карта Visa/MC/Корти Милли" onclick="chooseBankMethod('Карта Visa/MC/Корти Милли')"><span class="pay-badge pay-badge-card">💳</span> Карта</button>
+                <button type="button" class="bank-choice-btn" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">💰 Кошелёк (<span id="dock-wallet-bal">0 TJS</span>)</button>
               </div>
-              <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Банковская карта VISA / MasterCard" onclick="chooseBankMethod('Банковская карта VISA / MasterCard')">
-                <span class="pay-badge pay-badge-card">💳</span> Банковская карта VISA / MasterCard
-              </button>
-              <button type="button" class="bank-choice-btn" style="width:100%;" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">
-                💰 Баланс кошелька (<span id="dock-wallet-bal">0 TJS</span>)
-              </button>
 
-              <button type="button" class="btn-green" style="width:100%; padding:0.6rem;" onclick="paySelectedGameOrder()">
-                Оплатить заказ
-              </button>
+              <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Оплатить заказ</button>
+              <button type="button" class="btn-ghost" style="width:100%;" onclick="switchTopSection('WALLET')">Пополнить баланс</button>
             </aside>
           </div>
         </section>
       </div>
 
-      <!-- СТРАНИЦА МОИХ ПОКУПОК / ЗАКАЗОВ -->
-      <div class="sub-view" id="view-ORDERS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">🧾 Оплаченные заказы и чеки</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
-          </div>
-          <div class="cards-grid-2" id="orders-list"></div>
-        </section>
-      </div>
-
-      <!-- ОТЗЫВЫ -->
-      <div class="sub-view" id="view-REVIEWS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">★ Отзывы покупателей</div>
-          </div>
-          <form onsubmit="addReview(event)" class="admin-panel-box">
-            <div class="form-row-2">
-              <div>
-                <label class="label-dark">Оценка (звёзды от 1 до 5)</label>
-                <input type="hidden" id="rev-rating" value="5">
-                <div id="rev-stars-picker" style="display:flex; gap:6px; align-items:center; padding:0.35rem 0;">
-                  <button type="button" class="btn-ghost" data-star="1" onclick="selectReviewStars(1)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
-                  <button type="button" class="btn-ghost" data-star="2" onclick="selectReviewStars(2)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
-                  <button type="button" class="btn-ghost" data-star="3" onclick="selectReviewStars(3)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
-                  <button type="button" class="btn-ghost" data-star="4" onclick="selectReviewStars(4)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
-                  <button type="button" class="btn-red" data-star="5" onclick="selectReviewStars(5)" style="padding:0.35rem 0.6rem; font-size:1.05rem;">★</button>
-                  <span id="rev-stars-label" style="font-size:0.82rem; font-weight:800; color:#fde047; margin-left:4px;">5 из 5 звёзд</span>
-                </div>
-              </div>
-              <div>
-                <label class="label-dark">Комментарий / текст отзыва</label>
-                <input type="text" id="rev-text" class="input-dark" placeholder="Напишите ваш комментарий..." required>
-              </div>
+      <div class="sub-view" id="view-WALLET">
+        <section class="wallet-ref-card">
+          <div class="wallet-ref-top">
+            <div>
+              <div class="wallet-ref-title">Пополнение баланса</div>
+              <div class="wallet-ref-bal">Текущий баланс: <strong id="wallet-balance-display" style="color:#4ade80;">0 TJS</strong></div>
             </div>
-            <button type="submit" class="btn-red">Оставить отзыв</button>
-          </form>
-          <div class="cards-grid-2" id="reviews-list"></div>
+            <span class="wallet-secure-pill">🔒 Безопасная оплата</span>
+          </div>
+
+          <div class="wallet-ref-label">Сумма пополнения</div>
+          <div class="wallet-amount-box">
+            <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="2" max="5000" step="1" value="50" oninput="syncWalletAmountButtons()">
+            <span class="wallet-amount-unit">TJS</span>
+          </div>
+          <div class="wallet-hint-line">Минимум 2 TJS · Максимум 5000 TJS</div>
+
+          <div class="wallet-presets-grid" id="wallet-presets-grid">
+            <button type="button" class="wallet-preset-btn" data-amt="10" onclick="selectWalletPreset(10)">10 TJS</button>
+            <button type="button" class="wallet-preset-btn" data-amt="25" onclick="selectWalletPreset(25)">25 TJS</button>
+            <button type="button" class="wallet-preset-btn active" data-amt="50" onclick="selectWalletPreset(50)">50 TJS</button>
+            <button type="button" class="wallet-preset-btn" data-amt="100" onclick="selectWalletPreset(100)">100 TJS</button>
+          </div>
+
+          <div class="wallet-ref-label" style="margin-top:1rem;">Выберите способ оплаты</div>
+          <div class="wallet-pay-grid">
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Душанбе Сити')">
+              <span class="wallet-pay-logo dc">DC</span>
+              <span>Душанбе Сити</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Alif Mobi')">
+              <span class="wallet-pay-logo alif">alif</span>
+              <span>Alif Mobi</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Эсхата')">
+              <span class="wallet-pay-logo eskhata">Э</span>
+              <span>Эсхата</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Амонатбонк')">
+              <span class="wallet-pay-logo amonat">АБ</span>
+              <span>Амонатбонк</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Корти Милли')">
+              <span class="wallet-pay-logo card"><span class="card-brand-chip korti">КМ</span></span>
+              <span>Корти Милли</span>
+            </button>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Карта Visa / Mastercard')">
+              <span class="wallet-pay-logo card" style="width:auto; padding:0 6px; gap:3px;">
+                <span class="card-brand-chip visa">VISA</span>
+                <span class="card-brand-chip mc">MC</span>
+              </span>
+              <span>Visa / Mastercard</span>
+            </button>
+          </div>
+
+          <button type="button" class="wallet-pay-wide" onclick="toggleExtraBanksPanel()">
+            <span class="wallet-banks-stack">
+              <span class="stack-dot d1"></span>
+              <span class="stack-dot d2"></span>
+              <span class="stack-dot d3"></span>
+            </span>
+            <span style="text-align:left;">
+              <div style="font-size:0.9rem; font-weight:800;">Другие банки и кошельки РТ</div>
+              <div style="font-size:0.74rem; color:#9ca3af;">Спитамен, Хумо, Васл, МегаФон, Tcell и другие</div>
+            </span>
+          </button>
+
+          <div id="wallet-extra-banks-box" style="display:none; margin-top:0.65rem; background:#0d0c14; border:1px solid rgba(148,163,184,0.22); border-radius:12px; padding:0.75rem;">
+            <input type="text" id="wallet-bank-search" class="input-dark" style="margin-bottom:0.6rem;" placeholder="Поиск банка или кошелька (например: Хумо, Tcell, Спитамен)..." oninput="filterExtraBanks()">
+            <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
+          </div>
+
+          <div class="wallet-subhint-center">
+            После оплаты баланс мгновенно обновится на сайте.<br>
+            <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">Есть промокод?</button>
+          </div>
+
+          <div id="wallet-promo-box" style="display:none; margin-top:0.55rem; gap:8px; align-items:center;">
+            <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Введите промокод">
+            <button type="button" class="btn-red" onclick="applyWalletPromo()">Применить</button>
+          </div>
+          <div id="wallet-promo-status" style="text-align:center; font-size:0.78rem; color:#4ade80; margin-top:4px;"></div>
+
+          <div class="wallet-legal-note">
+            Нажимая на кнопку оплаты, вы соглашаетесь с правилами сервиса DONAT SHOP TJ.<br>
+            Сумма к зачислению: <strong id="wallet-legal-sum" style="color:#e5e7eb;">50,00</strong> смн.
+          </div>
+
+          <div style="margin-top:1.1rem;">
+            <div class="section-heading" style="font-size:0.95rem;">История пополнений и оплат</div>
+            <div class="cards-grid-2" id="wallet-tx-list"></div>
+          </div>
         </section>
       </div>
 
-      <!-- ПРОДАЖА АККАУНТОВ -->
       <div class="sub-view" id="view-ACCOUNTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">🎮 Продажа аккаунтов по всем играм</div>
-            <button type="button" class="acc-chat-btn" id="admin-all-acc-chats-btn" onclick="openAdminAccountsChatHub()" style="display:none;">
-              💬 Чаты покупателей (все игры) <span id="admin-acc-chats-count-badge" style="background:#ef4444; color:#fff; border-radius:999px; padding:1px 6px; font-size:0.7rem;">0</span>
-            </button>
+            <div class="section-heading">🎮 Продажа аккаунтов</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-ghost" id="admin-all-acc-chats-btn" style="display:none;" onclick="openAdminAccountsChatHub()">
+                💬 Чаты покупателей (<span id="admin-acc-chats-count-badge">0</span>)
+              </button>
+              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            </div>
           </div>
+
           <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
-          <form id="acc-publish-form" onsubmit="addAccountListing(event)" class="admin-panel-box" style="display:none;">
-            <div style="font-weight:800; margin-bottom:8px;">Добавить аккаунт / товар в каталог</div>
+          <form onsubmit="addAccountListing(event)" class="admin-panel-box" id="acc-publish-form" style="display:none;">
+            <div style="font-weight:800; margin-bottom:8px;">+ Выложить аккаунт в продажу (до 15 фото)</div>
             <div class="form-row-2">
-              <div>
-                <label class="label-dark">Игра</label>
-                <select id="acc-game" class="input-dark"></select>
-              </div>
-              <div>
-                <label class="label-dark">Название / уровень аккаунта</label>
-                <input type="text" id="acc-level" class="input-dark" placeholder="Например: 51 ур. · Prime 3" required>
-              </div>
+              <div><label class="label-dark">Игра</label><select id="acc-game" class="input-dark"></select></div>
+              <div><label class="label-dark">Уровень / Ранг</label><input type="text" id="acc-level" class="input-dark" placeholder="65 lvl · Conqueror" required></div>
             </div>
             <div class="form-row-2">
-              <div>
-                <label class="label-dark">Цена (TJS)</label>
-                <input type="text" id="acc-price" class="input-dark" placeholder="75 TJS" required>
-              </div>
-              <div>
-                <label class="label-dark">Фото #1 (обязательно — ссылка)</label>
-                <input type="url" id="acc-img" class="input-dark" placeholder="https://..." required>
-              </div>
+              <div><label class="label-dark">Цена (TJS)</label><input type="text" id="acc-price" class="input-dark" placeholder="180 TJS" required></div>
+              <div><label class="label-dark">Главное фото (ссылка)</label><input type="url" id="acc-img" class="input-dark" placeholder="https://..." required></div>
             </div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark">Дополнительные фото по ссылке (от 1 до 15 фото всего — необязательно)</label>
-              <div class="form-row-2" id="acc-extra-photos-grid">
+              <label class="label-dark">Дополнительные фото (до 14 штук, ссылки)</label>
+              <div class="form-row-2" id="acc-extra-photos-grid" style="margin-bottom:0;">
                 <input type="url" class="input-dark acc-extra-img" placeholder="Фото #2 (https://...)">
                 <input type="url" class="input-dark acc-extra-img" placeholder="Фото #3 (https://...)">
                 <input type="url" class="input-dark acc-extra-img" placeholder="Фото #4 (https://...)">
@@ -1400,198 +1321,125 @@
                 <input type="url" class="input-dark acc-extra-img" placeholder="Фото #15 (https://...)">
               </div>
             </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark">Описание аккаунта</label>
-              <input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, детали...">
-            </div>
-            <button type="submit" class="btn-red">+ Добавить аккаунт</button>
+            <div style="margin-bottom:9px;"><label class="label-dark">Описание аккаунта</label><input type="text" id="acc-desc" class="input-dark" placeholder="Скины, привязки, передача" required></div>
+            <button type="submit" class="btn-red">Опубликовать аккаунт</button>
           </form>
 
-          <div id="account-detail-panel" class="admin-panel-box" style="display:none;"></div>
           <div class="cards-grid-2" id="accounts-list"></div>
         </section>
       </div>
 
-      <!-- ТОП ДОНАТЕРЫ -->
+      <div class="sub-view" id="view-REVIEWS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">⭐ Отзывы покупателей</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+          <form onsubmit="addReview(event)" class="admin-panel-box">
+            <div style="font-weight:800; margin-bottom:8px;">Оставить отзыв</div>
+            <div style="margin-bottom:9px;">
+              <label class="label-dark">Оценка (от 1 до 5 звёзд)</label>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" id="rev-stars-picker">
+                <button type="button" class="btn-red" data-star="1" style="padding:0.35rem 0.65rem; color:#fde047;" onclick="selectReviewStars(1)">★</button>
+                <button type="button" class="btn-red" data-star="2" style="padding:0.35rem 0.65rem; color:#fde047;" onclick="selectReviewStars(2)">★</button>
+                <button type="button" class="btn-red" data-star="3" style="padding:0.35rem 0.65rem; color:#fde047;" onclick="selectReviewStars(3)">★</button>
+                <button type="button" class="btn-red" data-star="4" style="padding:0.35rem 0.65rem; color:#fde047;" onclick="selectReviewStars(4)">★</button>
+                <button type="button" class="btn-red" data-star="5" style="padding:0.35rem 0.65rem; color:#fde047;" onclick="selectReviewStars(5)">★</button>
+                <span id="rev-stars-label" style="font-size:0.82rem; font-weight:800; color:#fde047; margin-left:4px;">5 из 5 звёзд</span>
+              </div>
+              <input type="hidden" id="rev-rating" value="5">
+            </div>
+            <div style="margin-bottom:9px;"><label class="label-dark">Ваш отзыв</label><textarea id="rev-text" rows="2" class="input-dark" placeholder="Как прошло пополнение..." required></textarea></div>
+            <button type="submit" class="btn-red">Отправить отзыв</button>
+          </form>
+          <div class="cards-grid-2" id="reviews-list"></div>
+        </section>
+      </div>
+
       <div class="sub-view" id="view-DONATORS">
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🏆 Топ донатеры</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
           <div class="tabs-bar" id="don-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
           <div id="admin-donator-form-wrap" style="display:none;">
             <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Добавить в топ донатеров</div>
+              <div style="font-weight:800; margin-bottom:8px;">+ Добавить донатера в топ</div>
               <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Имя / Ник игрока</label>
-                  <input type="text" id="don-name" class="input-dark" placeholder="Ник игрока" required>
-                </div>
-                <div>
-                  <label class="label-dark">Сумма доната</label>
-                  <input type="text" id="don-amount" class="input-dark" placeholder="500 TJS" required>
-                </div>
+                <div><label class="label-dark">Ник / Имя игрока</label><input type="text" id="don-name" class="input-dark" placeholder="Имя донатера" required></div>
+                <div><label class="label-dark">Сумма (TJS)</label><input type="text" id="don-amount" class="input-dark" placeholder="250 TJS" required></div>
               </div>
-              <button type="submit" class="btn-red">+ Добавить донатера</button>
+              <button type="submit" class="btn-red">Добавить в топ</button>
             </form>
           </div>
           <div class="cards-grid-2" id="donators-list"></div>
         </section>
       </div>
 
-      <!-- ТУРНИРЫ -->
       <div class="sub-view" id="view-TOURNAMENTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">⚔ Турниры (участие за первое пополнение · до 48 игроков)</div>
+            <div class="section-heading">⚔ Турниры (до 48 игроков · автоматически за 1-й донат по игре)</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
-
           <div id="admin-tournament-form-wrap" style="display:none;">
             <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Управление турнирами — создать турнир</div>
+              <div style="font-weight:800; margin-bottom:8px;">+ Создать турнир</div>
               <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Игра</label>
-                  <select id="trn-game" class="input-dark"></select>
-                </div>
-                <div>
-                  <label class="label-dark">Название турнира</label>
-                  <input type="text" id="trn-title" class="input-dark" placeholder="Например: Зимний кубок Free Fire" required>
-                </div>
+                <div><label class="label-dark">Игра</label><select id="trn-game" class="input-dark"></select></div>
+                <div><label class="label-dark">Название турнира</label><input type="text" id="trn-title" class="input-dark" placeholder="Кубок DONAT SHOP TJ" required></div>
               </div>
               <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Ссылка на фото турнира</label>
-                  <input type="url" id="trn-img" class="input-dark" placeholder="https://..." required>
-                </div>
-                <div>
-                  <label class="label-dark">Макс. участников</label>
-                  <input type="number" id="trn-max" class="input-dark" value="48" min="2" max="48" required>
-                </div>
+                <div><label class="label-dark">Картинка турнира (ссылка)</label><input type="url" id="trn-img" class="input-dark" placeholder="https://..." required></div>
+                <div><label class="label-dark">Макс. участников (до 48)</label><input type="number" id="trn-max" class="input-dark" min="2" max="48" value="48" required></div>
               </div>
               <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Категория ссылки турнира</label>
-                  <select id="trn-link-cat" class="input-dark">
-                    <option value="Сайт">🌐 Ссылка на сайт</option>
-                    <option value="Telegram канал">📢 Telegram канал</option>
-                    <option value="YouTube">▶ YouTube</option>
-                    <option value="Другое">🔗 Другая ссылка</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="label-dark">Ссылка (сайт, Telegram канал, YouTube и т.д.)</label>
-                  <input type="url" id="trn-link-url" class="input-dark" placeholder="https://t.me/... или https://youtube.com/...">
-                </div>
+                <div><label class="label-dark">Категория ссылки</label><input type="text" id="trn-link-cat" class="input-dark" placeholder="Например: Сайт / Telegram / Правила"></div>
+                <div><label class="label-dark">Ссылка турнира</label><input type="url" id="trn-link-url" class="input-dark" placeholder="https://..."></div>
               </div>
-              <div style="margin-bottom:9px;">
-                <label class="label-dark">Призовые места</label>
-                <textarea id="trn-prizes" class="input-dark" rows="3" placeholder="Топ 1 — 1000 алмазов&#10;Топ 2 — 500 алмазов&#10;Топ 3 — 250 алмазов" required></textarea>
-              </div>
-              <button type="submit" class="btn-red">+ Создать турнир</button>
+              <div style="margin-bottom:9px;"><label class="label-dark">Призовые места</label><textarea id="trn-prizes" rows="2" class="input-dark" placeholder="1 место — ..." required></textarea></div>
+              <button type="submit" class="btn-red">Создать турнир</button>
             </form>
           </div>
-
           <div class="cards-grid-2" id="tournaments-list"></div>
         </section>
       </div>
 
-      <!-- РЕФЕРАЛЫ -->
       <div class="sub-view" id="view-REFERRALS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">🎁 Реферальная программа · Скидка 5% на первый донат</div>
+            <div class="section-heading">🎁 Реферальная программа — скидка 5% на 1-й донат</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
-
-          <div class="admin-panel-box" style="border-style:solid; border-color:#4ade80;">
-            <div style="font-weight:900; color:#4ade80; font-size:0.95rem;">Как работает скидка 5% на первый донат</div>
-            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; line-height:1.45;">
-1. Войдите в свой Google-аккаунт на сайте.<br>
-2. Приглашённый пользователь получает <strong>скидку 5% на свой первый донат</strong> по любой игре.<br>
-3. Скидка 5% срабатывает <strong>строго один раз на один Google-аккаунт / человека</strong>.
-            </div>
-            <div id="referral-user-discount-status" style="margin-top:8px; font-size:0.84rem; font-weight:800; color:#fde047;"></div>
-          </div>
-
+          <div id="referral-user-discount-status" class="pay-summary-box" style="font-size:0.84rem; color:#fde047;"></div>
           <div id="admin-referral-form-wrap" style="display:none;">
             <form onsubmit="addReferralLink(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">Админ: добавить реферальную ссылку</div>
+              <div style="font-weight:800; margin-bottom:8px;">+ Добавить реферальную ссылку</div>
               <div class="form-row-2">
-                <div>
-                  <label class="label-dark">Название / метка ссылки</label>
-                  <input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Реферальная ссылка #1" required>
-                </div>
-                <div>
-                  <label class="label-dark">Реферальная ссылка (URL)</label>
-                  <input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required>
-                </div>
+                <div><label class="label-dark">Название ссылки</label><input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Реферальная ссылка друга" required></div>
+                <div><label class="label-dark">Ссылка</label><input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required></div>
               </div>
-              <button type="submit" class="btn-red">+ Добавить реферальную ссылку</button>
+              <button type="submit" class="btn-red">Добавить ссылку</button>
             </form>
           </div>
-
-          <div class="cat-group-title" style="margin-top:0.5rem;">Доступные реферальные ссылки для Google-аккаунтов</div>
           <div class="cards-grid-2" id="referrals-list"></div>
+        </section>
+      </div>
+
+      <div class="sub-view" id="view-ORDERS">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">🧾 Мои покупки и чеки</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+          </div>
+          <div class="cards-grid-2" id="orders-list"></div>
         </section>
       </div>
     </main>
 
-    <!-- ПРАВАЯ КОЛОНКА: СТАТИСТИКА -> ПОДДЕРЖКА -> ЛИЧНЫЙ КАБИНЕТ -> ОБЩИЙ ОНЛАЙН-ЧАТ ВНИЗУ -->
+    <!-- ПРАВАЯ КОЛОНКА: ОБЩИЙ ОНЛАЙН-ЧАТ НА САМОМ ВЕРХУ -> ЛИЧНЫЙ КАБИНЕТ -> СТАТИСТИКА И ПОДДЕРЖКА ВНИЗУ -->
     <aside class="side-panel">
-      <div>
-        <div class="panel-heading">
-          <span class="panel-heading-left">📊 Статистика сайта</span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span>
-          <span><strong class="stat-num" id="stat-games-count">14</strong></span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span>
-          <span><strong class="stat-num" id="stat-accs-count">0</strong></span>
-        </div>
-        <div class="stat-row">
-          <span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span>
-          <span><strong class="stat-num" id="stat-orders-count">0</strong></span>
-        </div>
-      </div>
-
-      <div class="tg-card-box">
-        <div style="font-size:0.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;">
-          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка Telegram
-        </div>
-        <div style="font-size:0.74rem; color:var(--text-muted);">Связь по заказам и пополнению</div>
-        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)">
-          <span class="ico" id="tg-btn-ico-1"></span> Telegram поддержка #1
-        </button>
-        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)">
-          <span class="ico" id="tg-btn-ico-2"></span> Telegram поддержка #2
-        </button>
-      </div>
-
-      <div>
-        <div class="panel-heading">
-          <span class="panel-heading-left">👑 Личный кабинет</span>
-        </div>
-        <div class="right-menu-list">
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">
-            🛍 Каталог игр
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
-            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">
-            🎮 Аккаунты игроков
-          </button>
-          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
-            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
-          </button>
-          <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
-            <span class="ico" id="side-google-ico"></span> Google-аккаунт
-          </button>
-        </div>
-      </div>
-
       <section class="global-chat-box">
         <div style="display:flex; flex-direction:column; gap:2px;">
           <div style="font-size:0.84rem; font-weight:800;">💬 Общий онлайн-чат</div>
@@ -1603,241 +1451,175 @@
           <button type="submit" class="btn-red" style="width:100%; padding:0.36rem 0.6rem; font-size:0.74rem;">Отправить</button>
         </form>
       </section>
+
+      <div>
+        <div class="panel-heading"><span class="panel-heading-left">👑 Личный кабинет</span></div>
+        <div class="right-menu-list">
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('MAIN'); scrollToCatalog()">🛍 Каталог игр</button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)</button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ACCOUNTS')">🎮 Аккаунты игроков</button>
+          <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">🧾 Мои покупки (<span id="side-orders-badge">0</span>)</button>
+          <button type="button" class="right-menu-btn" onclick="openGoogleModal()"><span class="ico" id="side-google-ico"></span> Google-аккаунт</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-heading"><span class="panel-heading-left">📊 Статистика сайта</span></div>
+        <div class="stat-row"><span style="color:var(--text-muted); font-size:0.8rem;">Игр в каталоге</span><span><strong class="stat-num" id="stat-games-count">14</strong></span></div>
+        <div class="stat-row"><span style="color:var(--text-muted); font-size:0.8rem;">Аккаунтов в продаже</span><span><strong class="stat-num" id="stat-accs-count">0</strong></span></div>
+        <div class="stat-row"><span style="color:var(--text-muted); font-size:0.8rem;">Оплачено заказов</span><span><strong class="stat-num" id="stat-orders-count">0</strong></span></div>
+      </div>
+
+      <div class="tg-card-box">
+        <div style="font-size:0.9rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;"><span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка Telegram</div>
+        <div style="font-size:0.74rem; color:var(--text-muted);">Связь по заказам и пополнению</div>
+        <button type="button" class="btn-red" style="background:#0284c7; box-shadow:none;" onclick="openSupportLink(0)"><span class="ico" id="tg-btn-ico-1"></span> Telegram поддержка #1</button>
+        <button type="button" class="btn-red" style="background:#0369a1; box-shadow:none;" onclick="openSupportLink(1)"><span class="ico" id="tg-btn-ico-2"></span> Telegram поддержка #2</button>
+      </div>
     </aside>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
-  <div class="modal-backdrop" id="checkout-modal" onclick="if (event.target === this) closeCheckoutModal()">
-    <div class="modal-card" style="max-width:480px;">
-      <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
-      <h2 style="font-size:1.3rem; font-weight:900;">💳 Оплата на сайте</h2>
-
-      <div class="pay-summary-box" style="margin-top:0.85rem;">
-        <div id="pay-item-kind" style="font-size:0.72rem; color:#fca5a5; font-weight:700;">ТОВАР</div>
-        <div id="pay-item-title" style="font-size:1.05rem; font-weight:900; margin-top:2px;"></div>
-        <div id="pay-item-price" class="item-price" style="margin-top:4px;"></div>
-      </div>
-
-      <form id="pay-form" onsubmit="submitSitePayment(event)">
-        <div style="margin-bottom:9px;">
-          <label class="label-dark" id="pay-target-label">ID игрока / ник в игре</label>
-          <input type="text" id="pay-target-id" class="input-dark" placeholder="Например: 5123456789" required>
-        </div>
-
-        <div class="form-row-2">
-          <div>
-            <label class="label-dark">Способ оплаты</label>
-            <select id="pay-method" class="input-dark" onchange="updatePaymentDetails()">
-              <option value="Душанбе Сити">Душанбе Сити</option>
-              <option value="Алиф Моби">Алиф Моби</option>
-              <option value="Эсхата">Эсхата</option>
-              <option value="Амонатбонк">Амонатбонк</option>
-              <option value="Банковская карта VISA / MasterCard">Банковская карта VISA / MasterCard</option>
-              <option value="Баланс кошелька">Баланс кошелька</option>
-            </select>
-          </div>
-          <div>
-            <label class="label-dark">Телефон / контакт для чека</label>
-            <input type="text" id="pay-phone" class="input-dark" placeholder="+992 90 000 00 00" required>
-          </div>
-        </div>
-
-        <div id="pay-method-hint" style="font-size:0.76rem; color:#fde047; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:10px;"></div>
-
-        <button type="submit" class="btn-green" style="width:100%; padding:0.65rem 0.9rem; font-size:0.9rem;">
-          ✓ Оплатить заказ
-        </button>
-      </form>
-
-      <div id="pay-receipt-box" style="display:none; margin-top:0.85rem;"></div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО АДМИНА -->
-  <div class="modal-backdrop" id="admin-modal" onclick="if (event.target === this) closeAdminSiteModal()">
-    <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeAdminSiteModal()">&times;</button>
-      <h2 style="font-size:1.35rem; font-weight:900;">⚙ Панель администратора</h2>
-
-      <div class="admin-panel-box" style="margin-top:0.9rem;">
-        <div style="font-weight:800; margin-bottom:8px;">🎬 Рекламы (до 5 штук — фото или видео по ссылке)</div>
-        <form onsubmit="addPromoAd(event)">
-          <div class="form-row-2">
-            <div>
-              <label class="label-dark">Тип рекламы</label>
-              <select id="ad-type-input" class="input-dark">
-                <option value="image">Фото по ссылке / галерее</option>
-                <option value="video">Видео по ссылке (MP4 / YouTube / VK)</option>
-              </select>
-            </div>
-            <div>
-              <label class="label-dark">Название / подпись рекламы</label>
-              <input type="text" id="ad-title-input" class="input-dark" placeholder="Например: Акция Free Fire" required>
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div>
-              <label class="label-dark">Ссылка на фото или видео</label>
-              <input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required>
-            </div>
-            <div>
-              <label class="label-dark">Или загрузить фото из галереи</label>
-              <input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)">
-            </div>
-          </div>
-          <button type="submit" class="btn-red">+ Добавить рекламу (макс. 5)</button>
-        </form>
-        <div id="admin-ads-list" style="margin-top:0.6rem;"></div>
-      </div>
-
-      <div class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:8px;">📦 Добавить товар и категорию в игру</div>
-        <form onsubmit="addAdminItemFromPanel(event)">
-          <div class="form-row-2">
-            <div>
-              <label class="label-dark">Игра</label>
-              <select id="panel-item-game" class="input-dark"></select>
-            </div>
-            <div>
-              <label class="label-dark">Категория товара</label>
-              <input type="text" id="panel-item-cat" class="input-dark" placeholder="Например: UC / Подписка Prime / Наборы" required>
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div>
-              <label class="label-dark">Название товара</label>
-              <input type="text" id="panel-item-name" class="input-dark" placeholder="Например: 60 UC / Prime 1 мес." required>
-            </div>
-            <div>
-              <label class="label-dark">Цена (TJS)</label>
-              <input type="text" id="panel-item-price" class="input-dark" placeholder="12 TJS" required>
-            </div>
-          </div>
-          <div style="margin-bottom:9px;">
-            <label class="label-dark">Ссылка на фото товара</label>
-            <input type="url" id="panel-item-img" class="input-dark" placeholder="https://...">
-          </div>
-          <button type="submit" class="btn-red">+ Добавить товар</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ОКНО ПОДРОБНОЙ КАРТОЧКИ АККАУНТА -->
-  <div class="modal-backdrop" id="acc-detail-modal" onclick="if (event.target === this) closeAccDetailModal()">
-    <div class="modal-card" style="max-width:700px;">
-      <button type="button" class="modal-x" onclick="closeAccDetailModal()">&times;</button>
-      <div style="margin-bottom:0.75rem; padding-right:36px;">
-        <div style="font-size:0.72rem; color:#fde047; font-weight:800; text-transform:uppercase;">Информация об аккаунте</div>
-        <h2 id="acc-detail-title" style="font-size:1.2rem; font-weight:900; margin-top:2px;">Аккаунт</h2>
-      </div>
-
-      <img id="acc-modal-main-img" class="acc-gallery-main" src="" alt="" style="max-height:300px; display:none;">
-      <div id="acc-modal-thumbs" class="acc-thumbs-strip" style="margin-top:8px;"></div>
-
-      <div style="margin-top:0.85rem; border:1px solid rgba(248,113,113,0.25); border-radius:12px; overflow:hidden;">
-        <div class="acc-spec-row"><span>Игра</span><strong id="acc-modal-game">—</strong></div>
-        <div class="acc-spec-row"><span>Название / уровень аккаунта</span><strong id="acc-modal-level" style="color:#fde047;">—</strong></div>
-        <div class="acc-spec-row"><span>Цена</span><strong id="acc-modal-price" class="item-price" style="font-size:1.05rem;">—</strong></div>
-        <div class="acc-spec-row" style="border-bottom:none; flex-direction:column; gap:5px;">
-          <span style="color:var(--text-muted); font-size:0.78rem;">Описание аккаунта</span>
-          <div id="acc-modal-desc" style="font-size:0.86rem; color:#ffffff; white-space:pre-line; line-height:1.45;">—</div>
-        </div>
-      </div>
-
-      <div style="display:flex; gap:10px; margin-top:1rem; flex-wrap:wrap;">
-        <button type="button" class="acc-chat-btn" id="acc-detail-open-chat-btn" style="flex:1; min-width:190px; padding:0.62rem 0.9rem; font-size:0.88rem; justify-content:center;">
-          💬 Чат с администратором
-        </button>
-        <button type="button" id="acc-modal-buy-btn" class="btn-green" style="flex:1; min-width:190px; padding:0.62rem 0.9rem; font-size:0.88rem;">
-          Купить аккаунт
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ОКНО ЧАТА ПОКУПАТЕЛЯ С АДМИНИСТРАТОРОМ ПО АККАУНТУ -->
-  <div class="modal-backdrop" id="acc-chat-modal" onclick="if (event.target === this) closeAccChatModal()">
-    <div class="modal-card" style="max-width:540px;">
-      <button type="button" class="modal-x" onclick="closeAccChatModal()">&times;</button>
-      <div id="acc-chat-header-info" style="margin-bottom:0.65rem; padding-right:36px;">
-        <div style="font-size:0.72rem; color:#38bdf8; font-weight:800; text-transform:uppercase;">Чат с администратором</div>
-        <h2 id="acc-chat-title" style="font-size:1.12rem; font-weight:900; margin-top:2px;">Аккаунт</h2>
-        <div id="acc-chat-sub" style="font-size:0.76rem; color:var(--text-muted);"></div>
-      </div>
-
-      <div class="chat-messages-feed" id="acc-chat-messages-feed" style="max-height:300px;"></div>
-
-      <form id="acc-chat-form" onsubmit="sendAccountAdminMessage(event)" style="display:flex; flex-direction:column; gap:8px;">
-        <div style="display:flex; gap:8px; align-items:center;">
-          <input type="text" id="acc-chat-input" class="input-dark" placeholder="Напишите сообщение администратору..." required>
-          <button type="submit" class="btn-red" style="white-space:nowrap;">Отправить</button>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="url" id="acc-chat-photo-url" class="input-dark" style="flex:1; min-width:160px;" placeholder="Ссылка на фото (необязательно)">
-          <label class="btn-ghost" style="cursor:pointer; font-size:0.74rem; padding:0.4rem 0.65rem;">
-            📷 Фото
-            <input type="file" id="acc-chat-file" accept="image/*" style="display:none;" onchange="handleAccModalPhotoFile(event)">
-          </label>
-        </div>
-        <div id="acc-chat-photo-label" style="font-size:0.74rem; color:#4ade80;"></div>
-      </form>
-
-      <div style="display:flex; gap:8px; margin-top:0.85rem; flex-wrap:wrap;">
-        <button type="button" class="btn-ghost" style="flex:1;" onclick="backToAccDetailFromChat()">← Описание и фото</button>
-        <button type="button" class="btn-ghost" style="flex:1;" onclick="openStandaloneAccountChatTab()">↗ Отдельная вкладка</button>
-        <button type="button" id="acc-chat-buy-btn" class="btn-green" style="flex:1;">Купить аккаунт</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ХАБ ЧАТОВ АДМИНА ПО АККАУНТАМ -->
-  <div class="modal-backdrop" id="admin-acc-chats-modal" onclick="if (event.target === this) closeAdminAccountsChatHub()">
-    <div class="modal-card" style="max-width:740px;">
-      <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()">&times;</button>
-      <div style="font-size:0.72rem; color:#38bdf8; font-weight:800; text-transform:uppercase;">Отдельный раздел администратора</div>
-      <h2 style="font-size:1.25rem; font-weight:900; margin-top:2px;">💬 Чаты покупателей по продаже аккаунтов (все игры)</h2>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
-        Здесь собраны все обращения покупателей по аккаунтам из всех игр. Откройте нужный чат и ответьте покупателю.
-      </p>
-      <div id="admin-acc-chats-hub-body" style="margin-top:0.85rem;"></div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ВХОДА ЧЕРЕЗ GOOGLE -->
-  <div class="modal-backdrop" id="google-modal" onclick="if (event.target === this) closeGoogleModal()">
-    <div class="modal-card" style="max-width:440px; text-align:center;">
-      <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
-      <h2 style="font-size:1.3rem; font-weight:900;">Вход через Google</h2>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
-        Выберите аккаунт Google для входа. Полный ник берётся из вашего профиля Google.
-      </p>
-
-      <div style="margin-top:1.1rem; display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn-red" style="width:100%; padding:0.65rem 0.9rem; font-size:0.88rem;" onclick="signInWithGoogleAccount()">
-          <span class="ico" id="modal-google-ico"></span> Войти через аккаунт Google
-        </button>
-        <div id="google-auth-status" style="font-size:0.76rem; color:#fca5a5; min-height:18px;"></div>
-        <button type="button" class="btn-ghost" style="width:100%;" onclick="logoutGoogleProfile()">
-          Выйти из аккаунта Google
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ИНФОРМАЦИОННЫЙ БЛОК «О САЙТЕ» -->
-  <section class="about-site-box" id="about-site-section">
-    <div style="font-size:0.95rem; font-weight:900; margin-bottom:5px;">ℹ О сайте DONAT SHOP TJ</div>
-    <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
-      DONAT SHOP TJ — онлайн-сервис пополнения игровой валюты, подписок, турниров и торговли игровыми аккаунтами.
-      Зачисление по ID игрока или Supercell ID происходит без передачи пароля от аккаунта, с сохранением чеков и поддержкой популярных способов оплаты.
+  <section class="about-site-box">
+    <h2 style="font-size:1.05rem; font-weight:900; margin-bottom:0.45rem;">О сайте DONAT SHOP TJ</h2>
+    <p style="font-size:0.84rem; color:var(--text-muted); line-height:1.55;">
+      <strong>DONAT SHOP TJ</strong> — онлайн-сервис пополнения игровой валюты, подписок и внутриигровых наборов, а также площадка для торговли игровыми аккаунтами, участия в турнирах и общения игроков.
     </p>
   </section>
 
   <footer>
-    <div>DONAT SHOP TJ © 2026</div>
-    <div>Оплата: Душанбе Сити · Алиф Моби · Эсхата · Амонатбонк · Карта</div>
+    <div><strong>DONAT SHOP TJ</strong> — Магазин игрового доната · Зимний сезон</div>
+    <div>Способы оплаты: Душанбе Сити · Alif Mobi · Эсхата · Амонатбонк · Карты</div>
   </footer>
+
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card" style="max-width:480px;">
+      <button type="button" class="modal-x" onclick="closeCheckoutModal()">&times;</button>
+      <h2 style="font-size:1.15rem; font-weight:900; margin-bottom:0.75rem;">Оплата заказа на сайте</h2>
+      <div class="pay-summary-box">
+        <div id="pay-item-kind" style="font-size:0.72rem; color:#fca5a5; font-weight:800;"></div>
+        <div id="pay-item-title" style="font-size:1rem; font-weight:800; margin-top:2px;"></div>
+        <div id="pay-item-price" class="item-price" style="margin-top:4px;"></div>
+      </div>
+      <form id="pay-form" onsubmit="submitSitePayment(event)">
+        <div style="margin-bottom:9px;"><label class="label-dark" id="pay-target-label">ID игрока / ник в игре</label><input type="text" id="pay-target-id" class="input-dark" required></div>
+        <div style="margin-bottom:9px;">
+          <label class="label-dark">Способ оплаты</label>
+          <select id="pay-method" class="input-dark" onchange="updatePaymentDetails()">
+            <option value="Душанбе Сити">Душанбе Сити</option>
+            <option value="Alif Mobi">Alif Mobi</option>
+            <option value="Эсхата">Эсхата</option>
+            <option value="Амонатбонк">Амонатбонк</option>
+            <option value="Карта Visa/MC/Корти Милли">Карта Visa/MC/Корти Милли</option>
+            <option value="Баланс кошелька">Баланс кошелька</option>
+          </select>
+        </div>
+        <div id="pay-method-hint" class="pay-summary-box" style="font-size:0.78rem; color:#fde047; padding:0.65rem;"></div>
+        <div style="margin-bottom:10px;"><label class="label-dark">Номер телефона / подтверждение</label><input type="text" id="pay-phone" class="input-dark" placeholder="+992 ..." required></div>
+        <button type="submit" class="btn-green" style="width:100%;">Оплатить заказ</button>
+      </form>
+      <div id="pay-receipt-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="acc-detail-modal">
+    <div class="modal-card" style="max-width:640px;">
+      <button type="button" class="modal-x" onclick="closeAccDetailModal()">&times;</button>
+      <h2 id="acc-detail-title" style="font-size:1.12rem; font-weight:900; padding-right:38px;">Карточка аккаунта</h2>
+      <div style="margin-top:0.75rem;">
+        <img id="acc-modal-main-img" class="acc-gallery-main" src="" alt="">
+        <div class="acc-thumbs-strip" id="acc-modal-thumbs" style="margin-top:8px;"></div>
+      </div>
+      <div style="margin-top:0.8rem; background:rgba(11,5,9,0.88); border:1px solid rgba(248,113,113,0.25); border-radius:12px; overflow:hidden;">
+        <div class="acc-spec-row"><span style="color:var(--text-muted);">Игра</span><strong id="acc-modal-game">—</strong></div>
+        <div class="acc-spec-row"><span style="color:var(--text-muted);">Уровень / Ранг</span><strong id="acc-modal-level">—</strong></div>
+        <div class="acc-spec-row"><span style="color:var(--text-muted);">Цена</span><strong id="acc-modal-price" style="color:#4ade80;">—</strong></div>
+        <div class="acc-spec-row" style="border-bottom:none; flex-direction:column; gap:4px;"><span style="color:var(--text-muted);">Описание</span><div id="acc-modal-desc" style="font-size:0.84rem; line-height:1.45;">—</div></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.9rem;">
+        <button type="button" class="btn-green" id="acc-modal-buy-btn" style="flex:1;">Купить аккаунт</button>
+        <button type="button" class="acc-chat-btn" id="acc-detail-open-chat-btn" style="padding:0.48rem 0.85rem; font-size:0.8rem;">💬 Чат с админом</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="acc-chat-modal">
+    <div class="modal-card" style="max-width:560px;">
+      <button type="button" class="modal-x" onclick="closeAccChatModal()">&times;</button>
+      <h2 id="acc-chat-title" style="font-size:1.08rem; font-weight:900; padding-right:36px;">Чат по аккаунту</h2>
+      <div id="acc-chat-sub" style="font-size:0.78rem; color:#fde047; margin-top:2px;"></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" class="btn-ghost" style="padding:0.3rem 0.65rem; font-size:0.74rem;" onclick="backToAccDetailFromChat()">← К карточке аккаунта</button>
+        <button type="button" class="btn-ghost" style="padding:0.3rem 0.65rem; font-size:0.74rem;" onclick="openStandaloneAccountChatTab()">↗ Открыть в новом окне</button>
+        <button type="button" class="btn-green" id="acc-chat-buy-btn" style="padding:0.3rem 0.72rem; font-size:0.74rem;">Купить</button>
+      </div>
+      <div class="chat-messages-feed" id="acc-chat-messages-feed"></div>
+      <form onsubmit="sendAccountAdminMessage(event)" style="display:flex; flex-direction:column; gap:7px;">
+        <input type="text" id="acc-chat-input" class="input-dark" placeholder="Написать сообщение администратору...">
+        <div class="form-row-2" style="margin-bottom:0;">
+          <input type="url" id="acc-chat-photo-url" class="input-dark" placeholder="Ссылка на фото (необязательно)">
+          <input type="file" id="acc-chat-file" accept="image/*" class="input-dark" onchange="handleAccModalPhotoFile(event)">
+        </div>
+        <div id="acc-chat-photo-label" style="font-size:0.74rem; color:#4ade80;"></div>
+        <button type="submit" class="btn-red" style="width:100%;">Отправить сообщение</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="admin-acc-chats-modal">
+    <div class="modal-card" style="max-width:640px;">
+      <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()">&times;</button>
+      <h2 style="font-size:1.12rem; font-weight:900; margin-bottom:0.4rem;">💬 Все чаты покупателей по аккаунтам</h2>
+      <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">Выберите покупателя и аккаунт, чтобы ответить в личном чате.</div>
+      <div id="admin-acc-chats-hub-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="google-modal">
+    <div class="modal-card" style="max-width:440px;">
+      <button type="button" class="modal-x" onclick="closeGoogleModal()">&times;</button>
+      <h2 style="font-size:1.15rem; font-weight:900; margin-bottom:0.5rem;">Вход через Google</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;">Войдите через свой Google-аккаунт для работы с заказами, отзывами и чатами.</p>
+      <button type="button" class="btn-red" style="width:100%; margin-bottom:0.6rem;" onclick="signInWithGoogleAccount()"><span class="ico" id="modal-google-ico"></span> Войти через Google</button>
+      <button type="button" class="btn-ghost" style="width:100%;" onclick="logoutGoogleProfile()">Выйти из аккаунта</button>
+      <div id="google-auth-status" style="font-size:0.76rem; color:#fca5a5; margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-x" onclick="closeAdminSiteModal()">&times;</button>
+      <h2 style="font-size:1.15rem; font-weight:900; margin-bottom:0.8rem;">Панель администратора</h2>
+      <div class="admin-panel-box">
+        <div style="font-weight:800; margin-bottom:6px;">Реклама на главной (до 5 штук)</div>
+        <form onsubmit="addPromoAd(event)">
+          <div class="form-row-2">
+            <div><label class="label-dark">Тип</label><select id="ad-type-input" class="input-dark"><option value="image">Картинка</option><option value="video">Видео</option></select></div>
+            <div><label class="label-dark">Заголовок</label><input type="text" id="ad-title-input" class="input-dark" placeholder="Название акции" required></div>
+          </div>
+          <div class="form-row-2">
+            <div><label class="label-dark">Ссылка на фото или видео</label><input type="url" id="ad-url-input" class="input-dark" placeholder="https://..." required></div>
+            <div><label class="label-dark">Загрузить фото с ПК</label><input type="file" accept="image/*" class="input-dark" onchange="handleAdFileUpload(event)"></div>
+          </div>
+          <button type="submit" class="btn-red">+ Добавить рекламу</button>
+        </form>
+        <div id="admin-ads-list"></div>
+      </div>
+
+      <form onsubmit="addAdminItemFromPanel(event)" class="admin-panel-box" style="margin-bottom:0;">
+        <div style="font-weight:800; margin-bottom:6px;">Добавить категорию и товар в игру</div>
+        <div class="form-row-2">
+          <div><label class="label-dark">Игра</label><select id="panel-item-game" class="input-dark"></select></div>
+          <div><label class="label-dark">Категория товара</label><input type="text" id="panel-item-cat" class="input-dark" placeholder="Например: UC / Алмазы / Наборы" required></div>
+        </div>
+        <div class="form-row-2">
+          <div><label class="label-dark">Название товара</label><input type="text" id="panel-item-name" class="input-dark" placeholder="60 UC" required></div>
+          <div><label class="label-dark">Цена (TJS)</label><input type="text" id="panel-item-price" class="input-dark" placeholder="12 TJS" required></div>
+        </div>
+        <div style="margin-bottom:8px;"><label class="label-dark">Ссылка на фото товара</label><input type="url" id="panel-item-img" class="input-dark" placeholder="https://..."></div>
+        <button type="submit" class="btn-red">+ Сохранить товар</button>
+      </form>
+    </div>
+  </div>
   <!-- Firebase Auth Google + Realtime Database (real-time синхронизация для всех) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
