@@ -280,7 +280,7 @@
       margin: 0.85rem auto 1.4rem;
       padding: 0 0.55rem;
       display: grid;
-      grid-template-columns: 185px minmax(0, 1fr) 215px;
+      grid-template-columns: 185px minmax(0, 1fr) 245px;
       gap: 0.8rem;
       align-items: start;
       position: relative;
@@ -452,11 +452,11 @@
     }
 
     .global-chat-box {
-      background: var(--bg-panel);
+      background: rgba(24, 11, 17, 0.96);
       border: 1px solid var(--red-border);
-      border-radius: 15px;
-      padding: 0.7rem 0.85rem;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
+      padding: 0.6rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
     .global-chat-feed {
@@ -465,19 +465,20 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin: 0.45rem 0 0.55rem;
-      padding: 0.45rem;
-      background: rgba(9, 4, 7, 0.86);
-      border-radius: 10px;
+      margin: 0.4rem 0 0.45rem;
+      padding: 0.4rem;
+      background: rgba(9, 4, 7, 0.88);
+      border-radius: 9px;
       border: 1px solid rgba(248, 113, 113, 0.2);
     }
 
     .global-chat-line {
-      font-size: 0.78rem;
-      line-height: 1.35;
-      padding: 0.28rem 0.48rem;
-      border-radius: 7px;
-      background: rgba(28, 12, 18, 0.82);
+      font-size: 0.74rem;
+      line-height: 1.32;
+      padding: 0.26rem 0.44rem;
+      border-radius: 6px;
+      background: rgba(28, 12, 18, 0.85);
+      word-break: break-word;
     }
 
     .promo-strip-wrap {
@@ -1070,18 +1071,6 @@
     </aside>
 
     <main class="center-col">
-      <section class="global-chat-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div style="font-size:0.88rem; font-weight:800;">💬 Общий онлайн-чат</div>
-          <div id="global-chat-auth-hint" style="font-size:0.73rem; color:#fde047;"></div>
-        </div>
-        <div class="global-chat-feed" id="global-chat-feed"></div>
-        <form onsubmit="sendGlobalChatMessage(event)" style="display:flex; gap:6px;">
-          <input type="text" id="global-chat-input" class="input-dark" placeholder="Напишите сообщение в общий чат...">
-          <button type="submit" class="btn-red" style="padding:0.42rem 0.75rem; white-space:nowrap;">Отправить</button>
-        </form>
-      </section>
-
       <div class="sub-view active" id="view-MAIN">
         <section class="promo-strip-wrap" id="ad-carousel-box" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)">
           <div class="promo-garland" aria-hidden="true"></div>
@@ -1547,7 +1536,7 @@
       </div>
     </main>
 
-    <!-- ПРАВАЯ КОЛОНКА (ЛИЧНЫЙ КАБИНЕТ ВНИЗУ + СТАТИСТИКА + ПОДДЕРЖКА) -->
+    <!-- ПРАВАЯ КОЛОНКА: СТАТИСТИКА -> ПОДДЕРЖКА -> ЛИЧНЫЙ КАБИНЕТ -> ОБЩИЙ ОНЛАЙН-ЧАТ ВНИЗУ -->
     <aside class="side-panel">
       <div>
         <div class="panel-heading">
@@ -1602,6 +1591,18 @@
           </button>
         </div>
       </div>
+
+      <section class="global-chat-box">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-size:0.84rem; font-weight:800;">💬 Общий онлайн-чат</div>
+          <div id="global-chat-auth-hint" style="font-size:0.68rem; color:#fde047;"></div>
+        </div>
+        <div class="global-chat-feed" id="global-chat-feed"></div>
+        <form onsubmit="sendGlobalChatMessage(event)" style="display:flex; flex-direction:column; gap:5px;">
+          <input type="text" id="global-chat-input" class="input-dark" style="padding:0.38rem 0.52rem; font-size:0.76rem;" placeholder="Сообщение в чат...">
+          <button type="submit" class="btn-red" style="width:100%; padding:0.36rem 0.6rem; font-size:0.74rem;">Отправить</button>
+        </form>
+      </section>
     </aside>
   </div>
 
@@ -2239,14 +2240,14 @@
       if (!feed) return;
       const msgs = asArray(state.globalChat).slice(-60);
       if (!msgs.length) {
-        feed.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); text-align:center; padding:0.45rem;">Сообщений пока нет.</div>';
+        feed.innerHTML = '<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:0.45rem;">Сообщений пока нет.</div>';
         return;
       }
       feed.innerHTML = msgs.map(m => `
         <div class="global-chat-line">
           <strong style="color:#fde047;">${escapeHtml(m.senderName || 'Игрок')}:</strong>
           <span>${escapeHtml(m.text || '')}</span>
-          <span style="font-size:0.68rem; color:var(--text-muted); margin-left:6px;">${escapeHtml(m.createdAt || '')}</span>
+          <span style="font-size:0.66rem; color:var(--text-muted); margin-left:4px;">${escapeHtml(m.createdAt || '')}</span>
         </div>
       `).join('');
       feed.scrollTop = feed.scrollHeight;
