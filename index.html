@@ -4146,7 +4146,8 @@ New-Item -ItemType Directory -Force -Path .\public | Out-Null
     startAdAutoPlay();
     loadFromFirebase();
     setInterval(loadFromFirebase, 6000);
-  </script>
+  <'@ | Set-Content -Path .\public\index.html -Encoding UTF8
+    /script>
 </body>
 </html>
-'@ | Set-Content -Path .\public\index.html -Encoding UTF8
+
