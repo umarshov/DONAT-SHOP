@@ -1,5 +1,3 @@
-New-Item -ItemType Directory -Force -Path .\public | Out-Null
-@'
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4146,8 +4144,7 @@ New-Item -ItemType Directory -Force -Path .\public | Out-Null
     startAdAutoPlay();
     loadFromFirebase();
     setInterval(loadFromFirebase, 6000);
-  <'@ | Set-Content -Path .\public\index.html -Encoding UTF8
-    /script>
+/script>
 </body>
 </html>
 
