@@ -1769,7 +1769,23 @@
     window.__FIREBASE_DB_REF__ = ref(db, 'siteState');
     window.__FIREBASE_SET_STATE__ = (payload) => set(ref(db, 'siteState'), payload);
     window.__FIREBASE_ON_VALUE__ = (cb) => onValue(ref(db, 'siteState'), cb);
-    window.__FIREBASE_GOOGLE_SIGNIN__ = () => signInWithPopup(auth, provider).catch(() => {});
+    window.__FIREBASE_GOOGLE_SIGNIN__ = async () => {
+      try {
+        const res = await signInWithPopup(auth, provider);
+        if (res && res.user && res.user.email && typeof window.__ON_FIREBASE_GOOGLE_USER__ === 'function') {
+          window.__ON_FIREBASE_GOOGLE_USER__({
+            email: res.user.email,
+            displayName: res.user.displayName || '',
+            photoURL: res.user.photoURL || ''
+          });
+        }
+      } catch (err) {
+        const msg = (err && err.code) ? `${err.code}: ${err.message}` : String(err || 'Ошибка входа через Google');
+        const st = document.getElementById('google-auth-status');
+        if (st) st.textContent = `Ошибка входа: ${msg}`;
+        console.error('Google Sign-In error:', err);
+      }
+    };
     window.__FIREBASE_GOOGLE_SIGNOUT__ = () => signOut(auth).catch(() => {});
 
     onAuthStateChanged(auth, (user) => {
