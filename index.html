@@ -1683,45 +1683,8 @@
       <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()" aria-label="Закрыть хаб чатов">&times;</button>
       <h2 id="admin-acc-chats-title" style="margin-bottom:0.6rem;">Чаты покупателей по аккаунтам</h2>
       <div id="admin-acc-chats-hub-body"></div>
-
-<div id="admin-game-cover-box" style="margin-top:12px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);">
-  <div style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">🖼 Смена обложки игры (с ПК или по ссылке)</div>
-
-  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-    <select id="admin-cover-game-select" style="flex:1; min-width:180px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);"></select>
-    <input id="admin-cover-url-input" type="text" placeholder="Вставь ссылку https://... на картинку" style="flex:2; min-width:220px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+    </div>
   </div>
-
-  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-    <label style="padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.1); cursor:pointer; font-size:0.85rem; font-weight:700;">
-      📁 Выбрать фото с ПК
-      <input id="admin-cover-file-input" type="file" accept="image/*" style="display:none;">
-    </label>
-    <button type="button" id="admin-cover-apply-btn" style="padding:8px 14px; border-radius:8px; border:none; background:#e11d48; color:#fff; font-weight:800; cursor:pointer;">
-      Сохранить обложку
-    </button>
-    <span id="admin-cover-status" style="font-size:0.8rem; color:#a7f3d0;"></span>
-  </div>
-</div>
-<div id="admin-game-cover-box" style="margin-top:12px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);">
-  <div style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">🖼 Obloshka igri v okne tovarov (s PK ili po ssilke)</div>
-
-  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-    <select id="admin-cover-game-select" style="flex:1; min-width:180px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);"></select>
-    <input id="admin-cover-url-input" type="text" placeholder="Ssilka https://... na kartinku igri" style="flex:2; min-width:220px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);">
-  </div>
-
-  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-    <label style="padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.1); cursor:pointer; font-size:0.85rem; font-weight:700;">
-      📁 Foto s PK
-      <input id="admin-cover-file-input" type="file" accept="image/*" style="display:none;">
-    </label>
-    <button type="button" id="admin-cover-apply-btn" style="padding:8px 14px; border-radius:8px; border:none; background:#e11d48; color:#fff; font-weight:800; cursor:pointer;">
-      Sohranit' obloshku
-    </button>
-    <span id="admin-cover-status" style="font-size:0.8rem; color:#a7f3d0;"></span>
-  </div>
-</div>
 
   <div class="modal-backdrop" id="google-modal" role="dialog" aria-modal="true" aria-labelledby="google-modal-title">
     <div class="modal-card" style="max-width:520px;">
@@ -1885,21 +1848,21 @@
     ];
 
     const DEFAULT_GAMES = [
-  { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [] },
-  { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://play-lh.googleusercontent.com/hnnIRd5AAf7T2gWzwki00aA9aWMX9JUbr8N42WjGqSVEq36Ey5_T0GCvyekeBkn_rSknR3vXvF4zTkZh4j-KRw=s48-rw', items: [] },
-  { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Гемы и Gold Pass · по тегу', img: 'https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s48-rw', items: [] },
-  { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · по аккаунту / Email', img: 'https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s48-rw', items: [] },
-  { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://play-lh.googleusercontent.com/ZkqAnO0IfcLGSln-tZfFXSrnUPs9aOrjBokhHB6BIEv6_UCfdQISbGnQztK80ceCZ915U3Pkj-ZeLH9xTVUzFw=w240-h480-rw', items: [] },
-  { id: 'steam', name: 'Пополнение Steam', badge: 'WALLET', sign: '💨', sub: 'Пополнение кошелька и коды', img: 'https://static.vecteezy.com/system/resources/previews/020/975/558/non_2x/steam-logo-steam-icon-transparent-free-png.png', items: [] },
-  { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Звёзды Telegram · по @username', img: 'https://play-lh.googleusercontent.com/PyZ3akMGXPV0tKKirKNwfO--PSQW3FHR6rD_H9mAaukZ8LiHyYFuBLeU8UZ2ok6r5SP79-3prkfybWKh98AZAD0=w240-h480-rw', items: [] },
-  { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Алмазы · ID и Zone ID', img: 'https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=s48-rw', items: [] },
-  { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Гемы и Brawl Pass', img: 'https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s48-rw', items: [] },
-  { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Гемы и Pass Royale', img: 'https://play-lh.googleusercontent.com/z0rspJKftanEI7MA4WOdypbaaHfeKy4UjoawRGKf4Ys3v6LrrcleZWOfms7XK-J33Oqyfm3DlFd4Z_eKWafVFg=s48-rw', items: [] },
-  { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s48-rw', items: [] },
-  { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Золото · по ID игрока', img: 'https://play-lh.googleusercontent.com/pcsb/AEecphabVQajrH-RKz1DCtRd4rZownWjm8YlUejU-BzsuI8sk2fLUBnynMSCM7qxwwUMusLKmt6jyAbq9DMw3nKbb5Ypb0IjExM=s48-rw', items: [] },
-  { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Золотые звёзды · по ID', img: 'https://play-lh.googleusercontent.com/tAVkllG0IjoaIwE_NXDo8D7LPPonuyXhaD5JT002E3IM8gk5co26H4oC257MFI_bqhBi9zIMVTwxpQMhm7JFIXQ=s48-rw', items: [] },
-  { id: 'genshin', name: 'Genshin Impact', badge: 'CRYSTALS', sign: '✨', sub: 'Кристаллы Сотворения · UID', img: 'https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s48-rw', items: [] }
-];
+      { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80', items: [] },
+      { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80', items: [] },
+      { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Гемы и Gold Pass · по тегу', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&q=80', items: [] },
+      { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · по аккаунту / Email', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600&q=80', items: [] },
+      { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', items: [] },
+      { id: 'steam', name: 'Steam', badge: 'WALLET', sign: '💨', sub: 'Пополнение кошелька и коды', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80', items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Звёзды Telegram · по @username', img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=600&q=80', items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Алмазы · ID и Zone ID', img: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?w=600&q=80', items: [] },
+      { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Гемы и Brawl Pass', img: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80', items: [] },
+      { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Гемы и Pass Royale', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80', items: [] },
+      { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', items: [] },
+      { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Золото · по ID игрока', img: 'https://images.unsplash.com/photo-1511882150382-421056c89033?w=600&q=80', items: [] },
+      { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Золотые звёзды · по ID', img: 'https://cdn-v2.kupikod.com/gold-legacy/search/super-sus.webp', items: [] },
+      { id: 'genshin', name: 'Genshin Impact', badge: 'CRYSTALS', sign: '✨', sub: 'Кристаллы Сотворения · UID', img: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=600&q=80', items: [] }
+    ];
 
     const DEFAULT_ADS = [
       { id: 'ad_1', type: 'image', title: 'Пополнение по ID и аккаунту', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80' },
@@ -4034,7 +3997,7 @@
       syncAdminUiVisibility();
     }
 
-  window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       initKeyboardAccessibility();
       initSnowEffect();
       loadFromFirebase();
@@ -4042,187 +4005,6 @@
       initCookieBanner();
       setTimeout(hideSplashScreen, 450);
     });
-
-    (function initGameProductsCoverManager() {
-      const COVER_KEYS = ['cover', 'image', 'img', 'icon', 'iconUrl', 'thumb', 'thumbnail', 'poster'];
-
-      function isAdminUser() {
-        if (typeof window.isAdmin === 'function') {
-          try { return Boolean(window.isAdmin()); } catch (_) {}
-        }
-        const fbUser = window.__FIREBASE_AUTH__ && window.__FIREBASE_AUTH__.currentUser;
-        const email = (fbUser && fbUser.email) || (window.state && window.state.googleUser && window.state.googleUser.email) || '';
-        const adminEmail = typeof ADMIN_GOOGLE_EMAIL === 'string' ? ADMIN_GOOGLE_EMAIL : 'akhmedhalimov649@gmail.com';
-        return String(email).trim().toLowerCase() === String(adminEmail).trim().toLowerCase();
-      }
-
-      function getGamesList() {
-        if (!window.state) return [];
-        if (Array.isArray(window.state.games)) return window.state.games;
-        if (window.state.games && typeof window.state.games === 'object') {
-          return Object.values(window.state.games);
-        }
-        return [];
-      }
-
-      function getGameTitle(game, idx) {
-        return game && (game.name || game.title || game.label || game.id)
-          ? String(game.name || game.title || game.label || game.id)
-          : `Igra #${idx + 1}`;
-      }
-
-      function setGameCoverValue(game, urlOrDataUrl) {
-        if (!game || typeof game !== 'object') return;
-        let updatedExistingKey = false;
-        for (const key of COVER_KEYS) {
-          if (Object.prototype.hasOwnProperty.call(game, key) && typeof game[key] === 'string') {
-            game[key] = urlOrDataUrl;
-            updatedExistingKey = true;
-          }
-        }
-        if (!updatedExistingKey) {
-          game.image = urlOrDataUrl;
-          game.icon = urlOrDataUrl;
-          game.cover = urlOrDataUrl;
-        }
-      }
-
-      function syncOpenGameShopView(game, newSrc) {
-        const title = String((game && (game.name || game.title || game.label)) || '').trim().toLowerCase();
-        const gameId = String((game && (game.id || game.slug || game.code)) || '').trim().toLowerCase();
-
-        const containers = Array.from(document.querySelectorAll('[id*="game"], [class*="game"], [id*="shop"], [class*="shop"], [id*="product"], [class*="product"], [role="dialog"], .modal-card'));
-        containers.forEach((box) => {
-          if (!box || box.id === 'admin-game-cover-box') return;
-          const boxText = (box.textContent || '').toLowerCase();
-          const boxAttr = `${box.id || ''} ${box.className || ''} ${box.dataset ? (box.dataset.game || box.dataset.gameId || '') : ''}`.toLowerCase();
-          const matchesGame = (title && boxText.includes(title)) || (gameId && (boxAttr.includes(gameId) || boxText.includes(gameId)));
-          if (!matchesGame) return;
-
-          box.querySelectorAll('img').forEach((img) => {
-            const alt = (img.alt || '').toLowerCase();
-            const cls = (img.className || '').toLowerCase();
-            const isProductThumb = cls.includes('product') || cls.includes('item') || cls.includes('pack') || cls.includes('uc') || cls.includes('diamond');
-            if (!isProductThumb && (!alt || (title && alt.includes(title)) || cls.includes('cover') || cls.includes('banner') || cls.includes('icon') || cls.includes('hero'))) {
-              img.src = newSrc;
-            }
-          });
-        });
-
-        if (typeof window.renderCatalog === 'function') {
-          try { window.renderCatalog(); } catch (_) {}
-        }
-        if (typeof window.renderAll === 'function') {
-          try { window.renderAll(); } catch (_) {}
-        }
-        if (typeof window.saveState === 'function') {
-          try { window.saveState(); } catch (_) {}
-        }
-        if (typeof window.writeSubpathToRtdb === 'function' && window.state && window.state.games) {
-          try { window.writeSubpathToRtdb('games', window.state.games); } catch (_) {}
-        }
-      }
-
-      function compressImageFileToDataUrl(file, maxSize = 720, quality = 0.84) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Ne udalos prochitat fayl'));
-          reader.onload = () => {
-            const img = new Image();
-            img.onerror = () => reject(new Error('Ne udalos zagruzit foto'));
-            img.onload = () => {
-              let w = img.width || maxSize;
-              let h = img.height || maxSize;
-              if (w > h && w > maxSize) {
-                h = Math.round((h * maxSize) / w);
-                w = maxSize;
-              } else if (h >= w && h > maxSize) {
-                w = Math.round((w * maxSize) / h);
-                h = maxSize;
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              if (!ctx) return reject(new Error('Canvas nedostupen'));
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            };
-            img.src = reader.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function populateGameSelect() {
-        const box = document.getElementById('admin-game-cover-box');
-        const select = document.getElementById('admin-cover-game-select');
-        if (!box || !select) return;
-
-        box.style.display = isAdminUser() ? 'block' : 'none';
-        const games = getGamesList();
-        const prevVal = select.value;
-        select.innerHTML = games.map((g, i) => `<option value="${i}">${getGameTitle(g, i)}</option>`).join('');
-        if (prevVal && Number(prevVal) < games.length) {
-          select.value = prevVal;
-        }
-      }
-
-      function bindEvents() {
-        const select = document.getElementById('admin-cover-game-select');
-        const urlInput = document.getElementById('admin-cover-url-input');
-        const fileInput = document.getElementById('admin-cover-file-input');
-        const applyBtn = document.getElementById('admin-cover-apply-btn');
-        const statusEl = document.getElementById('admin-cover-status');
-        if (!select || !urlInput || !fileInput || !applyBtn) return;
-
-        let pendingFileDataUrl = '';
-
-        fileInput.addEventListener('change', async (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          try {
-            if (statusEl) statusEl.textContent = 'Sjimaem foto...';
-            pendingFileDataUrl = await compressImageFileToDataUrl(file);
-            urlInput.value = pendingFileDataUrl;
-            if (statusEl) statusEl.textContent = `Foto vibrano: ${file.name}`;
-          } catch (err) {
-            if (statusEl) statusEl.textContent = err.message || 'Oshibka fayla';
-          }
-        });
-
-        applyBtn.addEventListener('click', () => {
-          if (!isAdminUser()) {
-            if (statusEl) statusEl.textContent = 'Dostupno tolko dlya admina';
-            return;
-          }
-          const games = getGamesList();
-          const idx = Number(select.value);
-          const game = games[idx];
-          const chosenUrl = (urlInput.value || pendingFileDataUrl || '').trim();
-          if (!game) {
-            if (statusEl) statusEl.textContent = 'Igra ne naydena';
-            return;
-          }
-          if (!chosenUrl) {
-            if (statusEl) statusEl.textContent = 'Vstav ssilku ili viberi foto s PK';
-            return;
-          }
-          setGameCoverValue(game, chosenUrl);
-          pendingFileDataUrl = '';
-          fileInput.value = '';
-          syncOpenGameShopView(game, chosenUrl);
-          populateGameSelect();
-          if (statusEl) statusEl.textContent = 'Obloshka igri obnovlena!';
-        });
-      }
-
-      window.addEventListener('DOMContentLoaded', () => {
-        bindEvents();
-        populateGameSelect();
-        setTimeout(populateGameSelect, 800);
-      });
-    })();
   </script>
 </body>
 </html>
