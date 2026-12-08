@@ -1750,16 +1750,16 @@
     import { getDatabase, ref, set, onValue } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
-   const firebaseConfig = { 
-  apiKey : "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0" , 
-  authDomain : "donat-shop-tj.firebaseapp.com" , 
-  databaseURL : "https://donat-shop-tj-default-rtdb.firebaseio.com" , 
-  projectId : "donat-shop-tj" , 
-  storageBucket : "donat-shop-tj.firebasestorage.app" , 
-  messagingSenderId : "384015757551" , 
-  appId : "1:384015757551:web:4f4701dd9d4b0c33842b1a" , 
-  measurementId : "G-0JXGSMXLPK" 
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
+      authDomain: "donat-shop-tj.firebaseapp.com",
+      databaseURL: "https://donat-shop-tj-default-rtdb.firebaseio.com",
+      projectId: "donat-shop-tj",
+      storageBucket: "donat-shop-tj.firebasestorage.app",
+      messagingSenderId: "384015757551",
+      appId: "1:384015757551:web:4f4701dd9d4b0c33842b1a",
+      measurementId: "G-0JXGSMXLPK"
+    };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
