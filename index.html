@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DONAT SHOP TJ — Магазин игрового доната</title>
+  <title>DONAT SHOP TJ — Magazin igrovogo donata</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23ef4444'/><text x='12' y='16' font-size='11' font-weight='bold' text-anchor='middle' fill='white'>TJ</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
@@ -303,12 +303,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.3rem 0.44rem;
+      padding: 0.28rem 0.38rem;
       border-radius: 6px;
       background: rgba(18, 8, 12, 0.82);
       border: 1px solid transparent;
       cursor: pointer;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #ffffff;
       text-align: left;
@@ -466,6 +466,15 @@
       animation: promoCardFloat 4.8s ease-in-out infinite;
     }
 
+    .promo-banner-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 5, 8, 0.78) 0%, rgba(9, 5, 8, 0.45) 62%, rgba(9, 5, 8, 0.22) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
     .promo-banner-card:nth-child(2) { animation-delay: 0.8s; }
     .promo-banner-card:nth-child(3) { animation-delay: 1.6s; }
 
@@ -507,13 +516,13 @@
       100% { transform: scale(1.08) translateX(-8px); }
     }
 
-    .promo-banner-content { position: relative; z-index: 2; max-width: 72%; }
+    .promo-banner-content { position: relative; z-index: 2; max-width: 78%; }
 
     .promo-badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(9, 5, 8, 0.65);
+      background: rgba(9, 5, 8, 0.72);
       backdrop-filter: blur(6px);
       color: #ffffff;
       font-size: 0.62rem;
@@ -525,8 +534,8 @@
       margin-bottom: 0.35rem;
     }
 
-    .promo-big-title { font-size: 1.12rem; font-weight: 900; line-height: 1.1; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
-    .promo-sub-title { font-size: 0.8rem; font-weight: 700; color: #f8fafc; margin-top: 0.18rem; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+    .promo-big-title { font-size: 1.12rem; font-weight: 900; line-height: 1.1; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+    .promo-sub-title { font-size: 0.8rem; font-weight: 700; color: #f8fafc; margin-top: 0.18rem; text-shadow: 0 1px 6px rgba(0,0,0,0.65); }
 
     .promo-cta-btn {
       position: relative;
@@ -831,6 +840,238 @@
     .tourney-slots-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: #4ade80; }
     .tourney-players-box { background: rgba(12, 5, 9, 0.88); border: 1px solid rgba(248, 113, 113, 0.24); border-radius: 9px; padding: 0.5rem 0.6rem; max-height: 110px; overflow-y: auto; font-size: 0.73rem; color: var(--text-muted); }
 
+    /* Stil ekrana REFERALY kak na foto */
+    .ref-screen-wrap {
+      background: linear-gradient(180deg, rgba(20, 10, 15, 0.96), rgba(11, 5, 9, 0.98));
+      border: 1.5px solid var(--red-border);
+      border-radius: 18px;
+      padding: 1.35rem 1.15rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .ref-hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 1.15rem;
+    }
+
+    .ref-hero-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+    }
+
+    .ref-hero-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-hero-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .ref-links-box {
+      background: linear-gradient(145deg, rgba(20, 83, 45, 0.38), rgba(14, 18, 16, 0.95));
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .ref-links-heading {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(9, 12, 11, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .ref-link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ref-link-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #4ade80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .ref-link-meta { min-width: 0; flex: 1; }
+    .ref-link-label { font-size: 0.84rem; font-weight: 800; color: #ffffff; }
+    .ref-link-url { font-size: 0.74rem; color: #9ca3af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .ref-link-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .ref-sq-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(24, 30, 27, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ref-sq-btn:hover { border-color: #4ade80; color: #ffffff; }
+
+    .ref-send-both-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 0.72rem 1rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #07140c;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .ref-send-both-btn:hover { filter: brightness(1.07); }
+
+    .ref-terms-toggle {
+      margin: 0.65rem auto 0;
+      background: transparent;
+      border: none;
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ref-terms-box {
+      display: none;
+      margin-top: 0.5rem;
+      background: rgba(12, 8, 11, 0.92);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .ref-section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 1rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .ref-stat-card {
+      background: rgba(17, 13, 18, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 0.8rem 0.65rem;
+      text-align: center;
+    }
+
+    .ref-stat-val { font-size: 1.2rem; font-weight: 900; color: #ffffff; margin-top: 4px; }
+    .ref-stat-lbl { font-size: 0.74rem; color: #9ca3af; margin-top: 2px; }
+
+    .ref-partners-banner {
+      margin-top: 0.65rem;
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.36), rgba(30, 16, 10, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .ref-period-bar {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+    }
+
+    .ref-period-btn {
+      background: rgba(18, 14, 20, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 0.5rem 0.4rem;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ref-period-btn.active {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: #86efac;
+      color: #07140c;
+    }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 2, 4, 0.88); backdrop-filter: blur(7px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-backdrop.open { display: flex; }
 
@@ -1000,6 +1241,8 @@
       .promo-cards-row { grid-template-columns: 1fr; }
       .wallet-presets-grid { grid-template-columns: repeat(2, 1fr); }
       .wallet-pay-grid { grid-template-columns: 1fr; }
+      .ref-stats-grid { grid-template-columns: 1fr; }
+      .ref-period-bar { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -1021,52 +1264,52 @@
         </span>
       </button>
 
-      <nav class="top-nav" id="top-nav" aria-label="Основная навигация">
+      <nav class="top-nav" id="top-nav" aria-label="Osnovnaya navigatsiya">
         <button type="button" class="nav-pill active" data-sec="MAIN" onclick="switchTopSection('MAIN')">
-          <span class="ico" id="nav-ico-main"></span> Главная
+          <span class="ico" id="nav-ico-main"></span> Glavnaya
         </button>
         <button type="button" class="nav-pill" data-sec="REVIEWS" onclick="switchTopSection('REVIEWS')">
-          <span class="ico" id="nav-ico-rev"></span> Отзывы
+          <span class="ico" id="nav-ico-rev"></span> Otzyvy
         </button>
         <button type="button" class="nav-pill" data-sec="ACCOUNTS" onclick="switchTopSection('ACCOUNTS')">
-          <span class="ico" id="nav-ico-acc"></span> Продажа аккаунтов
+          <span class="ico" id="nav-ico-acc"></span> Prodazha akkauntov
         </button>
         <button type="button" class="nav-pill" data-sec="DONATORS" onclick="switchTopSection('DONATORS')">
-          <span class="ico" id="nav-ico-don"></span> Топ донатеры
+          <span class="ico" id="nav-ico-don"></span> Top donatery
         </button>
         <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">
-          <span class="ico" id="nav-ico-trn"></span> Турниры
+          <span class="ico" id="nav-ico-trn"></span> Turniry
         </button>
         <button type="button" class="nav-pill" data-sec="REFERRALS" onclick="switchTopSection('REFERRALS')">
-          🎁 Рефералы (-5%)
+          🎁 Referaly (-5%)
         </button>
       </nav>
 
       <div class="header-right">
         <button type="button" class="wallet-top-btn" id="hdr-wallet-btn" onclick="switchTopSection('WALLET')">
-          💳 Пополнение (<span id="hdr-wallet-balance">0 TJS</span>)
+          💳 Popolnenie (<span id="hdr-wallet-balance">0 TJS</span>)
         </button>
         <button type="button" class="wallet-top-btn" onclick="openSupportLink(0)">
-          💬 Поддержка
+          💬 Podderzhka
         </button>
         <button type="button" class="google-chip" onclick="openGoogleModal()">
-          <img id="google-avatar-img" class="google-avatar-img" src="" alt="Аватар профиля Google" style="display:none;">
+          <img id="google-avatar-img" class="google-avatar-img" src="" alt="Avatar profilya Google" style="display:none;">
           <span class="ico" id="google-ico"></span>
-          <span id="google-user-label">Войти через Google</span>
+          <span id="google-user-label">Voyti cherez Google</span>
         </button>
         <button type="button" class="btn-ghost" id="adm-header-btn" onclick="openAdminSiteModal()" style="display:none;">
-          <span class="ico" id="adm-btn-ico"></span> Админ
+          <span class="ico" id="adm-btn-ico"></span> Admin
         </button>
       </div>
     </div>
   </header>
 
   <div class="main-shell">
-    <aside class="side-panel" aria-label="Каталог игр">
+    <aside class="side-panel" aria-label="Katalog igr">
       <div>
         <div class="panel-heading">
-          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Игры</span>
-          <button type="button" class="burger-cat-btn open" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="true" aria-label="Показать или скрыть список игр">☰</button>
+          <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Igry</span>
+          <button type="button" class="burger-cat-btn open" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="true" aria-label="Pokazat ili skryt spisok igr">☰</button>
         </div>
         <div class="cat-list open" id="left-category-list"></div>
       </div>
@@ -1074,29 +1317,29 @@
 
     <main class="center-col">
       <div class="sub-view active" id="view-MAIN">
-        <section class="promo-strip-wrap" id="ad-carousel-box" aria-label="Промо-баннеры и акции" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)" onfocusin="pauseAdAutoPlay(true)" onfocusout="pauseAdAutoPlay(false)">
+        <section class="promo-strip-wrap" id="ad-carousel-box" aria-label="Promo-bannery i aktsii" onmouseenter="pauseAdAutoPlay(true)" onmouseleave="pauseAdAutoPlay(false)" onfocusin="pauseAdAutoPlay(true)" onfocusout="pauseAdAutoPlay(false)">
           <div class="promo-garland" aria-hidden="true"></div>
           <div class="promo-cards-viewport">
-            <button type="button" class="promo-arrow-btn left" onclick="prevAdSlide()" aria-label="Предыдущий рекламный слайд">‹</button>
+            <button type="button" class="promo-arrow-btn left" onclick="prevAdSlide()" aria-label="Predydushchiy reklamnyy slayd">‹</button>
             <div class="promo-cards-row" id="ad-media-stage"></div>
-            <button type="button" class="promo-arrow-btn right" onclick="nextAdSlide()" aria-label="Следующий рекламный слайд">›</button>
+            <button type="button" class="promo-arrow-btn right" onclick="nextAdSlide()" aria-label="Sleduyushchiy reklamnyy slayd">›</button>
           </div>
           <div class="promo-footer-strip">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div class="ad-dots" id="ad-dots"></div>
               <span id="ad-slide-title" style="font-size:0.8rem; font-weight:800; color:#fde047;"></span>
-              <button type="button" class="btn-ghost" id="ad-motion-toggle-btn" style="padding:0.24rem 0.58rem; font-size:0.72rem;" onclick="toggleAdMotion()">⏸ Пауза</button>
+              <button type="button" class="btn-ghost" id="ad-motion-toggle-btn" style="padding:0.24rem 0.58rem; font-size:0.72rem;" onclick="toggleAdMotion()">⏸ Pauza</button>
             </div>
             <button type="button" class="btn-ghost" id="banner-admin-btn" onclick="openAdminSiteModal()" style="display:none;">
-              🖼 Реклама и товары
+              🖼 Reklama i tovary
             </button>
           </div>
         </section>
 
         <section class="section-box" id="catalog-section" style="margin-top:0.85rem;">
           <div class="section-top">
-            <div class="section-heading"><span class="ico" id="pop-ico"></span> Игры и категории</div>
-            <input type="text" id="game-search" class="search-inline" placeholder="Поиск игры или категории..." aria-label="Поиск игры или категории" oninput="renderGamesGrid()">
+            <div class="section-heading"><span class="ico" id="pop-ico"></span> Igry i kategorii</div>
+            <input type="text" id="game-search" class="search-inline" placeholder="Poisk igry ili kategorii..." aria-label="Poisk igry ili kategorii" oninput="renderGamesGrid()">
           </div>
           <div class="tabs-bar" id="main-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
           <div class="games-strip" id="games-grid"></div>
@@ -1106,28 +1349,28 @@
           <div class="perk-card">
             <div class="perk-icon" aria-hidden="true">⚡</div>
             <div>
-              <div class="perk-title">Быстрая обработка</div>
-              <div class="perk-desc">По ID или аккаунту игры</div>
+              <div class="perk-title">Bystraya obrabotka</div>
+              <div class="perk-desc">Po ID ili akkauntu igry</div>
             </div>
           </div>
           <div class="perk-card">
             <div class="perk-icon" aria-hidden="true">🛡</div>
             <div>
-              <div class="perk-title">Прозрачные условия</div>
-              <div class="perk-desc">Без скрытых списаний</div>
+              <div class="perk-title">Prozrachnye usloviya</div>
+              <div class="perk-desc">Bez skrytykh spisanii</div>
             </div>
           </div>
           <div class="perk-card">
             <div class="perk-icon" aria-hidden="true">❄</div>
             <div>
-              <div class="perk-title">Актуальный каталог</div>
-              <div class="perk-desc">Цены и позиции от админа</div>
+              <div class="perk-title">Aktualnyy katalog</div>
+              <div class="perk-desc">Tseny i pozitsii ot admina</div>
             </div>
           </div>
         </section>
 
         <div class="main-bottom-note" id="main-page-bottom-note">
-          <strong>DONAT SHOP TJ — Главная:</strong> выбирайте игру в каталоге, проверяйте реквизиты получателя перед оплатой и изучайте правила возврата, оферту и политику защиты данных перед оформлением заказа.
+          <strong>DONAT SHOP TJ — Glavnaya:</strong> vybirayte igru v kataloge, proveryayte rekvizity poluchatelya pered oplatoy i izuchayte pravila vozvrata, ofertu i politiku zashchity dannykh pered oformleniem zakaza.
         </div>
       </div>
 
@@ -1135,25 +1378,25 @@
         <section class="section-box">
           <div class="game-page-header">
             <div class="game-page-hero">
-              <img id="game-page-img" src="" alt="Обложка выбранной игры">
+              <img id="game-page-img" src="" alt="Oblozhka vybrannoy igry">
               <div>
                 <h1 id="game-page-title" style="font-size:1.35rem; font-weight:900;"></h1>
                 <div id="game-page-sub" style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;"></div>
               </div>
             </div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Назад к играм</button>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Nazad k igram</button>
           </div>
 
           <div class="game-store-layout">
             <div>
               <div class="player-id-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <label class="label-dark" id="game-primary-label" for="game-player-id-input" style="margin-bottom:0; font-weight:700; color:#e5e7eb;">ID игрока / игровой тег</label>
-                  <button type="button" class="wallet-promo-toggle" style="font-size:0.76rem;" onclick="toggleGameIdHint()">Где найти ID / данные?</button>
+                  <label class="label-dark" id="game-primary-label" for="game-player-id-input" style="margin-bottom:0; font-weight:700; color:#e5e7eb;">ID igroka / igrovoy teg</label>
+                  <button type="button" class="wallet-promo-toggle" style="font-size:0.76rem;" onclick="toggleGameIdHint()">Gde nayti ID / dannye?</button>
                 </div>
                 <div class="player-id-row">
-                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Введите ID игрока или игровой тег" oninput="syncPlayerIdToOrder()">
-                  <button type="button" class="btn-red" onclick="verifyPlayerId()">Проверить</button>
+                  <input type="text" id="game-player-id-input" class="input-dark" placeholder="Vvedite ID igroka ili igrovoy teg" oninput="syncPlayerIdToOrder()">
+                  <button type="button" class="btn-red" onclick="verifyPlayerId()">Proverit</button>
                 </div>
                 <div class="extra-field-row" id="game-secondary-wrap" style="display:none;">
                   <label class="label-dark" id="game-secondary-label" for="game-secondary-input" style="font-weight:700; color:#e5e7eb;"></label>
@@ -1168,24 +1411,25 @@
               <div id="game-page-items-wrap"></div>
             </div>
 
-            <aside class="order-dock-box" aria-label="Панель оформления заказа">
-              <div style="font-size:0.95rem; font-weight:900;">Ваш заказ</div>
-              <div id="order-dock-selected" style="font-size:0.84rem; font-weight:700; color:#fde047;">Выберите товар слева</div>
-              <div id="order-dock-id-line" style="font-size:0.76rem; color:var(--text-muted);">ID игрока: не указан</div>
+            <aside class="order-dock-box" aria-label="Panel oformleniya zakaza">
+              <div style="font-size:0.95rem; font-weight:900;">Vash zakaz</div>
+              <div id="order-dock-selected" style="font-size:0.84rem; font-weight:700; color:#fde047;">Vyberite tovar sleva</div>
+              <div id="order-dock-id-line" style="font-size:0.76rem; color:var(--text-muted);">ID igroka: ne ukazan</div>
               <div id="order-dock-price" style="font-size:1.25rem; font-weight:900; color:#86efac;">0 TJS</div>
+              <div id="order-dock-ref-badge" style="font-size:0.74rem; color:#4ade80; display:none;"></div>
 
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Способ оплаты:</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Sposob oplaty:</div>
               <div class="bank-grid-2">
-                <button type="button" class="bank-choice-btn active" data-bank="Душанбе Сити" onclick="chooseBankMethod('Душанбе Сити')"><span class="pay-badge pay-badge-dc">DC</span> Душанбе Сити</button>
+                <button type="button" class="bank-choice-btn active" data-bank="Dushanbe Siti" onclick="chooseBankMethod('Dushanbe Siti')"><span class="pay-badge pay-badge-dc">DC</span> Dushanbe Siti</button>
                 <button type="button" class="bank-choice-btn" data-bank="Alif Mobi" onclick="chooseBankMethod('Alif Mobi')"><span class="pay-badge pay-badge-alif">A</span> Alif Mobi</button>
-                <button type="button" class="bank-choice-btn" data-bank="Эсхата" onclick="chooseBankMethod('Эсхата')"><span class="pay-badge pay-badge-eskhata">Э</span> Эсхата</button>
-                <button type="button" class="bank-choice-btn" data-bank="Амонатбонк" onclick="chooseBankMethod('Амонатбонк')"><span class="pay-badge pay-badge-amonat">А</span> Амонатбонк</button>
-                <button type="button" class="bank-choice-btn" data-bank="Карта Visa/MC/Корти Милли" onclick="chooseBankMethod('Карта Visa/MC/Корти Милли')"><span class="pay-badge pay-badge-card">💳</span> Карта</button>
-                <button type="button" class="bank-choice-btn" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">💰 Кошелёк (<span id="dock-wallet-bal">0 TJS</span>)</button>
+                <button type="button" class="bank-choice-btn" data-bank="Eskhata" onclick="chooseBankMethod('Eskhata')"><span class="pay-badge pay-badge-eskhata">E</span> Eskhata</button>
+                <button type="button" class="bank-choice-btn" data-bank="Amonatbonk" onclick="chooseBankMethod('Amonatbonk')"><span class="pay-badge pay-badge-amonat">A</span> Amonatbonk</button>
+                <button type="button" class="bank-choice-btn" data-bank="Karta Visa/MC/Korti Milli" onclick="chooseBankMethod('Karta Visa/MC/Korti Milli')"><span class="pay-badge pay-badge-card">💳</span> Karta</button>
+                <button type="button" class="bank-choice-btn" data-bank="Balans koshelka" onclick="chooseBankMethod('Balans koshelka')">💰 Koshelek (<span id="dock-wallet-bal">0 TJS</span>)</button>
               </div>
 
-              <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Оплатить заказ</button>
-              <button type="button" class="btn-ghost" style="width:100%;" onclick="switchTopSection('WALLET')">Пополнить баланс</button>
+              <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Oplatit zakaz</button>
+              <button type="button" class="btn-ghost" style="width:100%;" onclick="switchTopSection('WALLET')">Popolnit balans</button>
             </aside>
           </div>
         </section>
@@ -1194,18 +1438,18 @@
         <section class="wallet-ref-card">
           <div class="wallet-ref-top">
             <div>
-              <div class="wallet-ref-title">Пополнение баланса</div>
-              <div class="wallet-ref-bal">Текущий баланс: <strong id="wallet-balance-display" style="color:#86efac;">0 TJS</strong></div>
+              <div class="wallet-ref-title">Popolnenie balansa</div>
+              <div class="wallet-ref-bal">Tekushchiy balans: <strong id="wallet-balance-display" style="color:#86efac;">0 TJS</strong></div>
             </div>
-            <span class="wallet-secure-pill">🔒 Прозрачная оплата</span>
+            <span class="wallet-secure-pill">🔒 Prozrachnaya oplata</span>
           </div>
 
-          <div class="wallet-ref-label">Сумма пополнения</div>
+          <div class="wallet-ref-label">Summa popolneniya</div>
           <div class="wallet-amount-box">
             <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="2" max="5000" step="1" value="50" oninput="syncWalletAmountButtons()">
             <span class="wallet-amount-unit">TJS</span>
           </div>
-          <div class="wallet-hint-line">Минимум 2 TJS · Максимум 5000 TJS · Без скрытых комиссий сервиса</div>
+          <div class="wallet-hint-line">Minimum 2 TJS · Maksimum 5000 TJS · Bez skrytykh komissii servisa</div>
 
           <div class="wallet-presets-grid" id="wallet-presets-grid">
             <button type="button" class="wallet-preset-btn" data-amt="10" onclick="selectWalletPreset(10)">10 TJS</button>
@@ -1214,29 +1458,29 @@
             <button type="button" class="wallet-preset-btn" data-amt="100" onclick="selectWalletPreset(100)">100 TJS</button>
           </div>
 
-          <div class="wallet-ref-label" style="margin-top:1rem;">Выберите способ оплаты</div>
+          <div class="wallet-ref-label" style="margin-top:1rem;">Vyberite sposob oplaty</div>
           <div class="wallet-pay-grid">
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Душанбе Сити')">
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Dushanbe Siti')">
               <span class="wallet-pay-logo dc">DC</span>
-              <span>Душанбе Сити</span>
+              <span>Dushanbe Siti</span>
             </button>
             <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Alif Mobi')">
               <span class="wallet-pay-logo alif">alif</span>
               <span>Alif Mobi</span>
             </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Эсхата')">
-              <span class="wallet-pay-logo eskhata">Э</span>
-              <span>Эсхата</span>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Eskhata')">
+              <span class="wallet-pay-logo eskhata">E</span>
+              <span>Eskhata</span>
             </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Амонатбонк')">
-              <span class="wallet-pay-logo amonat">АБ</span>
-              <span>Амонатбонк</span>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Amonatbonk')">
+              <span class="wallet-pay-logo amonat">AB</span>
+              <span>Amonatbonk</span>
             </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Корти Милли')">
-              <span class="wallet-pay-logo card"><span class="card-brand-chip korti">КМ</span></span>
-              <span>Корти Милли</span>
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Korti Milli')">
+              <span class="wallet-pay-logo card"><span class="card-brand-chip korti">KM</span></span>
+              <span>Korti Milli</span>
             </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Карта Visa / Mastercard')">
+            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Karta Visa / Mastercard')">
               <span class="wallet-pay-logo card" style="width:auto; padding:0 6px; gap:3px;">
                 <span class="card-brand-chip visa">VISA</span>
                 <span class="card-brand-chip mc">MC</span>
@@ -1252,38 +1496,38 @@
               <span class="stack-dot d3"></span>
             </span>
             <span style="text-align:left;">
-              <div style="font-size:0.9rem; font-weight:800;">Другие банки и кошельки РТ</div>
-              <div style="font-size:0.74rem; color:#cbd5e1;">Спитамен, Хумо, Васл, МегаФон, Tcell и другие</div>
+              <div style="font-size:0.9rem; font-weight:800;">Drugie banki i koshelki RT</div>
+              <div style="font-size:0.74rem; color:#cbd5e1;">Spitamen, Khumo, Vasl, MegaFon, Tcell i drugie</div>
             </span>
           </button>
 
           <div id="wallet-extra-banks-box" style="display:none; margin-top:0.65rem; background:#0d0c14; border:1px solid rgba(148,163,184,0.26); border-radius:12px; padding:0.75rem;">
-            <input type="text" id="wallet-bank-search" class="input-dark" style="margin-bottom:0.6rem;" placeholder="Поиск банка или кошелька (например: Хумо, Tcell, Спитамен)..." oninput="filterExtraBanks()">
+            <input type="text" id="wallet-bank-search" class="input-dark" style="margin-bottom:0.6rem;" placeholder="Poisk banka ili koshelka (naprimer: Khumo, Tcell, Spitamen)..." oninput="filterExtraBanks()">
             <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
           </div>
 
           <div class="wallet-subhint-center">
-            После оплаты баланс обновится на сайте.<br>
-            <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">Есть промокод?</button>
+            Posle oplaty balans obnovitsya na sayte.<br>
+            <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">Est promokod?</button>
           </div>
 
           <div id="wallet-promo-box" style="display:none; margin-top:0.55rem; gap:8px; align-items:center;">
-            <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Введите промокод">
-            <button type="button" class="btn-red" onclick="applyWalletPromo()">Применить</button>
+            <input type="text" id="wallet-promo-input" class="input-dark" placeholder="Vvedite promokod">
+            <button type="button" class="btn-red" onclick="applyWalletPromo()">Primenit</button>
           </div>
           <div id="wallet-promo-status" style="text-align:center; font-size:0.78rem; color:#86efac; margin-top:4px;"></div>
 
           <label class="consent-check-row" style="justify-content:center; margin-top:0.75rem;">
             <input type="checkbox" id="wallet-consent-chk" checked>
-            <span>Согласен с <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">офертой</a>, <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">политикой защиты данных</a> и <a href="#legal" onclick="event.preventDefault(); openLegalModal('refund')">условиями возврата</a>.</span>
+            <span>Soglasen s <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">ofertoy</a>, <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">politikoy zashchity dannykh</a> i <a href="#legal" onclick="event.preventDefault(); openLegalModal('refund')">usloviyami vozvrata</a>.</span>
           </label>
 
           <div class="wallet-legal-note">
-            Сумма к зачислению: <strong id="wallet-legal-sum" style="color:#ffffff;">50,00</strong> смн.
+            Summa k zachisleniyu: <strong id="wallet-legal-sum" style="color:#ffffff;">50,00</strong> smn.
           </div>
 
           <div style="margin-top:1.1rem;">
-            <div class="section-heading" style="font-size:0.95rem;">История пополнений и оплат</div>
+            <div class="section-heading" style="font-size:0.95rem;">Istoriya popolnenii i oplat</div>
             <div class="cards-grid-2" id="wallet-tx-list"></div>
           </div>
         </section>
@@ -1292,54 +1536,54 @@
       <div class="sub-view" id="view-ACCOUNTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Продажа аккаунтов</div>
+            <div class="section-heading">Prodazha akkauntov</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn-ghost" id="admin-all-acc-chats-btn" style="display:none;" onclick="openAdminAccountsChatHub()">
-                💬 Чаты по аккаунтам (<span id="admin-acc-chats-count-badge">0</span>)
+                💬 Chaty po akkauntam (<span id="admin-acc-chats-count-badge">0</span>)
               </button>
-              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
             </div>
           </div>
           <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
           <form onsubmit="addAccountListing(event)" class="admin-panel-box" id="acc-publish-form" style="display:none;">
-            <div style="font-weight:800; margin-bottom:8px;">+ Выложить аккаунт на продажу</div>
+            <div style="font-weight:800; margin-bottom:8px;">+ Vylozhit akkaunt na prodazhu</div>
             <div class="form-row-2">
-              <div><label class="label-dark" for="acc-game">Игра</label><select id="acc-game" class="input-dark"></select></div>
-              <div><label class="label-dark" for="acc-level">Уровень / звание</label><input type="text" id="acc-level" class="input-dark" placeholder="Например: 65 ур., Ас" required></div>
+              <div><label class="label-dark" for="acc-game">Igra</label><select id="acc-game" class="input-dark"></select></div>
+              <div><label class="label-dark" for="acc-level">Uroven / zvanie</label><input type="text" id="acc-level" class="input-dark" placeholder="Naprimer: 65 ur., As" required></div>
             </div>
             <div class="form-row-2">
-              <div><label class="label-dark" for="acc-price">Цена (TJS)</label><input type="text" id="acc-price" class="input-dark" placeholder="Например: 180 TJS" required></div>
-              <div><label class="label-dark" for="acc-img">Главное фото (URL)</label><input type="url" id="acc-img" class="input-dark" placeholder="https://..." required></div>
+              <div><label class="label-dark" for="acc-price">Tsena (TJS)</label><input type="text" id="acc-price" class="input-dark" placeholder="Naprimer: 180 TJS" required></div>
+              <div><label class="label-dark" for="acc-img">Glavnoe foto (URL)</label><input type="url" id="acc-img" class="input-dark" placeholder="https://..." required></div>
             </div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark">Дополнительные фото (до 14 ссылок)</label>
+              <label class="label-dark">Dopolnitelnye foto (do 14 ssylok)</label>
               <div class="form-row-2" id="acc-extra-photos-grid" style="margin-bottom:0;">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 2 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 3 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 4 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 5 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 6 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 7 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 8 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 9 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 10 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 11 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 12 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 13 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 14 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 15 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 2 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 3 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 4 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 5 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 6 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 7 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 8 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 9 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 10 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 11 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 12 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 13 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 14 (URL)">
+                <input type="url" class="input-dark acc-extra-img" placeholder="Foto 15 (URL)">
               </div>
             </div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark" for="acc-desc">Описание аккаунта</label>
-              <textarea id="acc-desc" rows="2" class="input-dark" placeholder="Скины, привязки, условия передачи..." required></textarea>
+              <label class="label-dark" for="acc-desc">Opisanie akkaunta</label>
+              <textarea id="acc-desc" rows="2" class="input-dark" placeholder="Skiny, privyazki, usloviya peredachi..." required></textarea>
             </div>
             <label class="consent-check-row">
               <input type="checkbox" id="acc-consent-chk" required>
-              <span>Подтверждаю согласие на обработку данных согласно <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">политике защиты данных</a> и <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">оферте</a>.</span>
+              <span>Podtverzhdau soglasie na obrabotku dannykh soglasno <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">politike zashchity dannykh</a> i <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">oferte</a>.</span>
             </label>
-            <button type="submit" class="btn-red">Опубликовать аккаунт</button>
+            <button type="submit" class="btn-red">Opublikovat akkaunt</button>
           </form>
 
           <div class="cards-grid-2" id="accounts-list"></div>
@@ -1349,32 +1593,32 @@
       <div class="sub-view" id="view-REVIEWS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Отзывы покупателей</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">Otzyvy pokupateley</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
           </div>
           <form onsubmit="addReview(event)" class="admin-panel-box">
-            <div style="font-weight:800; margin-bottom:8px;">Оставить реальный отзыв</div>
+            <div style="font-weight:800; margin-bottom:8px;">Ostatit realnyy otzyv</div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark">Оценка</label>
+              <label class="label-dark">Otsenka</label>
               <div id="rev-stars-picker" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <button type="button" class="btn-ghost" data-star="1" style="padding:0.28rem 0.55rem;" onclick="selectReviewStars(1)">★</button>
                 <button type="button" class="btn-ghost" data-star="2" style="padding:0.28rem 0.55rem;" onclick="selectReviewStars(2)">★★</button>
                 <button type="button" class="btn-ghost" data-star="3" style="padding:0.28rem 0.55rem;" onclick="selectReviewStars(3)">★★★</button>
                 <button type="button" class="btn-ghost" data-star="4" style="padding:0.28rem 0.55rem;" onclick="selectReviewStars(4)">★★★★</button>
                 <button type="button" class="btn-ghost" data-star="5" style="padding:0.28rem 0.55rem;" onclick="selectReviewStars(5)">★★★★★</button>
-                <span id="rev-stars-label" style="font-size:0.8rem; color:#fde047; font-weight:700;">5 из 5 звёзд</span>
+                <span id="rev-stars-label" style="font-size:0.8rem; color:#fde047; font-weight:700;">5 iz 5 zvezd</span>
               </div>
               <input type="hidden" id="rev-rating" value="5">
             </div>
             <div style="margin-bottom:9px;">
-              <label class="label-dark" for="rev-text">Текст отзыва</label>
-              <textarea id="rev-text" rows="2" class="input-dark" placeholder="Напишите ваш реальный опыт покупки..." required></textarea>
+              <label class="label-dark" for="rev-text">Tekst otzyva</label>
+              <textarea id="rev-text" rows="2" class="input-dark" placeholder="Napishite vash realnyy opyt pokupki..." required></textarea>
             </div>
             <label class="consent-check-row">
               <input type="checkbox" id="rev-consent-chk" required>
-              <span>Согласен с публикацией отзыва и <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">политикой защиты данных</a>.</span>
+              <span>Soglasen s publikatsiey otzyva i <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">politikoy zashchity dannykh</a>.</span>
             </label>
-            <button type="submit" class="btn-red">Отправить отзыв</button>
+            <button type="submit" class="btn-red">Otpravit otzyv</button>
           </form>
           <div class="cards-grid-2" id="reviews-list"></div>
         </section>
@@ -1383,19 +1627,19 @@
       <div class="sub-view" id="view-DONATORS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Топ донатеры</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">Top donatery</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
           </div>
           <div class="tabs-bar" id="don-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
           <div id="admin-donator-form-wrap" style="display:none;">
             <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">+ Добавить запись в топ донатеров</div>
+              <div style="font-weight:800; margin-bottom:8px;">+ Dobavit zapis v top donaterov</div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="don-name">Имя или ник игрока</label><input type="text" id="don-name" class="input-dark" placeholder="Например: Timur" required></div>
-                <div><label class="label-dark" for="don-amount">Сумма (TJS)</label><input type="text" id="don-amount" class="input-dark" placeholder="Например: 500 TJS" required></div>
+                <div><label class="label-dark" for="don-name">Imya ili nik igroka</label><input type="text" id="don-name" class="input-dark" placeholder="Naprimer: Timur" required></div>
+                <div><label class="label-dark" for="don-amount">Summa (TJS)</label><input type="text" id="don-amount" class="input-dark" placeholder="Naprimer: 500 TJS" required></div>
               </div>
-              <button type="submit" class="btn-red">Добавить в топ</button>
+              <button type="submit" class="btn-red">Dobavit v top</button>
             </form>
           </div>
 
@@ -1406,30 +1650,30 @@
       <div class="sub-view" id="view-TOURNAMENTS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Турниры</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">Turniry</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
           </div>
 
           <div id="admin-tournament-form-wrap" style="display:none;">
             <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">+ Создать турнир (до 48 участников)</div>
+              <div style="font-weight:800; margin-bottom:8px;">+ Sozdat turnir (do 48 uchastnikov)</div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="trn-game">Игра турнира</label><select id="trn-game" class="input-dark"></select></div>
-                <div><label class="label-dark" for="trn-title">Название турнира</label><input type="text" id="trn-title" class="input-dark" placeholder="Например: Winter Cup 48" required></div>
+                <div><label class="label-dark" for="trn-game">Igra turnira</label><select id="trn-game" class="input-dark"></select></div>
+                <div><label class="label-dark" for="trn-title">Nazvanie turnira</label><input type="text" id="trn-title" class="input-dark" placeholder="Naprimer: Winter Cup 48" required></div>
               </div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="trn-img">Ссылка на баннер турнира</label><input type="url" id="trn-img" class="input-dark" placeholder="https://..." required></div>
-                <div><label class="label-dark" for="trn-max">Максимум участников (2–48)</label><input type="number" id="trn-max" class="input-dark" min="2" max="48" value="48" required></div>
+                <div><label class="label-dark" for="trn-img">Ssylka na banner turnira</label><input type="url" id="trn-img" class="input-dark" placeholder="https://..." required></div>
+                <div><label class="label-dark" for="trn-max">Maksimum uchastnikov (2–48)</label><input type="number" id="trn-max" class="input-dark" min="2" max="48" value="48" required></div>
               </div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="trn-link-cat">Категория ссылки</label><input type="text" id="trn-link-cat" class="input-dark" placeholder="Например: Сетка / Регламент / Чат"></div>
-                <div><label class="label-dark" for="trn-link-url">Ссылка на турнир</label><input type="url" id="trn-link-url" class="input-dark" placeholder="https://..."></div>
+                <div><label class="label-dark" for="trn-link-cat">Kategoriya ssylki</label><input type="text" id="trn-link-cat" class="input-dark" placeholder="Naprimer: Setka / Reglament / Chat"></div>
+                <div><label class="label-dark" for="trn-link-url">Ssylka na turnir</label><input type="url" id="trn-link-url" class="input-dark" placeholder="https://..."></div>
               </div>
               <div style="margin-bottom:9px;">
-                <label class="label-dark" for="trn-prizes">Призовые места</label>
-                <textarea id="trn-prizes" rows="3" class="input-dark" placeholder="1 место — 1000 алмазов&#10;2 место — 500 алмазов" required></textarea>
+                <label class="label-dark" for="trn-prizes">Prizovye mesta</label>
+                <textarea id="trn-prizes" rows="3" class="input-dark" placeholder="1 mesto — 1000 almazov&#10;2 mesto — 500 almazov" required></textarea>
               </div>
-              <button type="submit" class="btn-red">Создать турнир</button>
+              <button type="submit" class="btn-red">Sozdat turnir</button>
             </form>
           </div>
 
@@ -1437,25 +1681,110 @@
         </section>
       </div>
 
+      <!-- Ekran REFERALY kak na foto: 2 otdelnie ssilki (Sayt i Telegram), odnorazovaya 5% skidka i schetchiki -->
       <div class="sub-view" id="view-REFERRALS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">Рефералы — скидка 5% на первый донат</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
-          </div>
-          <div class="pay-summary-box">
-            <div style="font-weight:800; color:#fde047;">Разовая скидка 5% на первый донат</div>
-            <div id="referral-user-discount-status" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"></div>
+        <section class="ref-screen-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:0.45rem;">
+            <span style="font-size:0.78rem; color:var(--text-muted);" id="referral-user-discount-status"></span>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
           </div>
 
-          <div id="admin-referral-form-wrap" style="display:none;">
-            <form onsubmit="addReferralLink(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">+ Добавить реферальную ссылку</div>
-              <div class="form-row-2">
-                <div><label class="label-dark" for="ref-title-input">Название ссылки</label><input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Приглашение в магазин" required></div>
-                <div><label class="label-dark" for="ref-url-input">Ссылка</label><input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required></div>
+          <div class="ref-hero-top">
+            <div class="ref-hero-badge" aria-hidden="true">👥</div>
+            <div class="ref-hero-title">REFERALY <span style="font-size:0.95rem; color:#9ca3af;">ⓘ</span></div>
+            <div class="ref-hero-sub">
+              Priglashaite druga po ssylke sayta — posle ego registratsii i pervogo popolneniya vy poluchite <strong>5% skidku</strong> na donat (ssylka rabotaet 1 raz).
+            </div>
+          </div>
+
+          <div class="ref-links-box">
+            <div class="ref-links-heading">🎁 Tvoi referralnye ssylki</div>
+
+            <div class="ref-link-row">
+              <div class="ref-link-left">
+                <span class="ref-link-icon" aria-hidden="true">🌐</span>
+                <div class="ref-link-meta">
+                  <div class="ref-link-label">Sayt (odnorazovaya 5% bonus-ssylka)</div>
+                  <div class="ref-link-url" id="ref-site-link-text">...</div>
+                </div>
               </div>
-              <button type="submit" class="btn-red">Сохранить ссылку</button>
+              <div class="ref-link-actions">
+                <button type="button" class="ref-sq-btn" onclick="copyReferralLink('site')" title="Kopirovat ssylku na sayt" aria-label="Kopirovat ssylku na sayt">📋</button>
+                <button type="button" class="ref-sq-btn" onclick="shareReferralLink('site')" title="Podelitsya ssylkoy na sayt" aria-label="Podelitsya ssylkoy na sayt">🔗</button>
+              </div>
+            </div>
+
+            <div class="ref-link-row">
+              <div class="ref-link-left">
+                <span class="ref-link-icon" aria-hidden="true">✈</span>
+                <div class="ref-link-meta">
+                  <div class="ref-link-label">Telegram</div>
+                  <div class="ref-link-url" id="ref-tg-link-text">https://t.me/donatshoptj1</div>
+                </div>
+              </div>
+              <div class="ref-link-actions">
+                <button type="button" class="ref-sq-btn" onclick="copyReferralLink('tg')" title="Kopirovat ssylku na Telegram" aria-label="Kopirovat ssylku na Telegram">📋</button>
+                <button type="button" class="ref-sq-btn" onclick="shareReferralLink('tg')" title="Podelitsya ssylkoy na Telegram" aria-label="Podelitsya ssylkoy na Telegram">🔗</button>
+              </div>
+            </div>
+
+            <button type="button" class="ref-send-both-btn" onclick="shareBothReferralLinks()">
+              🔗 Otpravit obe ssylki
+            </button>
+
+            <div id="ref-action-feedback" style="text-align:center; font-size:0.78rem; color:#86efac; min-height:18px;"></div>
+          </div>
+
+          <div style="text-align:center;">
+            <button type="button" class="ref-terms-toggle" onclick="toggleReferralTermsBox()">
+              ⓘ Usloviya nachisleniya bonusa
+            </button>
+          </div>
+          <div class="ref-terms-box" id="ref-terms-box">
+            1. Kazhdomu polzovatelyu vudaetsya personalnaya ssylka na sayt, kotoraya srabatyvaet tolko <strong>1 raz</strong>.<br>
+            2. 2-y chelovek dolzhen pereyti po etoy ssylke i zaregistrirovatsya (voyti cherez Google) na sayte.<br>
+            3. Kak tolko 2-y chelovek sdelaet svoe <strong>pervoe popolnenie</strong> v razdele «Popolnenie», 1-mu cheloveku avtomatichski nachislyaetsya <strong>5% skidka</strong> na sleduyushchiy donat, a ssylka zakryvaetsya kak ispolzovannaya.
+          </div>
+
+          <div class="ref-section-title">📈 Obshchiy dokhod i statistika</div>
+          <div class="ref-stats-grid">
+            <div class="ref-stat-card">
+              <div style="color:#4ade80; font-size:0.95rem;">👥</div>
+              <div class="ref-stat-val" id="ref-stat-total">0</div>
+              <div class="ref-stat-lbl">Vsego referralov</div>
+            </div>
+            <div class="ref-stat-card">
+              <div style="color:#4ade80; font-size:0.95rem;">1️⃣</div>
+              <div class="ref-stat-val" id="ref-stat-lvl1">0</div>
+              <div class="ref-stat-lbl">Aktivirovanno popolneniem</div>
+            </div>
+            <div class="ref-stat-card">
+              <div style="color:#4ade80; font-size:0.95rem;">🏷️</div>
+              <div class="ref-stat-val" id="ref-stat-lvl2">0</div>
+              <div class="ref-stat-lbl">Dostupno skidok 5%</div>
+            </div>
+          </div>
+
+          <div class="ref-partners-banner" onclick="switchTopSection('DONATORS')" role="button" tabindex="0">
+            <span>🏆 TOP Partnerov i donaterov</span>
+            <span>›</span>
+          </div>
+
+          <div class="ref-period-bar" id="ref-period-bar">
+            <button type="button" class="ref-period-btn" data-ref-period="day" onclick="selectReferralPeriod('day')">Den</button>
+            <button type="button" class="ref-period-btn" data-ref-period="week" onclick="selectReferralPeriod('week')">Nedelya</button>
+            <button type="button" class="ref-period-btn" data-ref-period="month" onclick="selectReferralPeriod('month')">Mesyats</button>
+            <button type="button" class="ref-period-btn active" data-ref-period="all" onclick="selectReferralPeriod('all')">Vsego</button>
+          </div>
+
+          <div id="admin-referral-form-wrap" style="display:none; margin-top:1rem;">
+            <form onsubmit="addReferralLink(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">+ Dobavit dopolnitelnuyu referralnuyu ssylku (admin)</div>
+              <div class="form-row-2">
+                <div><label class="label-dark" for="ref-title-input">Nazvanie ssylki</label><input type="text" id="ref-title-input" class="input-dark" placeholder="Naprimer: Promo-ssylka turnira" required></div>
+                <div><label class="label-dark" for="ref-url-input">Ssylka</label><input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required></div>
+              </div>
+              <button type="submit" class="btn-red">Sokhranit ssylku</button>
             </form>
           </div>
 
@@ -1466,113 +1795,113 @@
       <div class="sub-view" id="view-ORDERS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Мои покупки и чеки</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div class="section-heading">Moi pokupki i cheki</div>
+            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← Na glavnuyu</button>
           </div>
           <div class="cards-grid-2" id="orders-list"></div>
         </section>
       </div>
     </main>
 
-    <aside class="side-panel" aria-label="Меню аккаунта, чат и статистика">
+    <aside class="side-panel" aria-label="Menyu akkaunta, chat i statistika">
       <div>
-        <div class="panel-heading"><span class="panel-heading-left">Меню</span></div>
+        <div class="panel-heading"><span class="panel-heading-left">Menyu</span></div>
         <div class="right-menu-list">
           <button type="button" class="right-menu-btn" onclick="openGoogleModal()">
-            <span class="ico" id="side-google-ico"></span> Войти через Google
+            <span class="ico" id="side-google-ico"></span> Voyti cherez Google
           </button>
           <button type="button" class="right-menu-btn" onclick="switchTopSection('ORDERS')">
-            🧾 Мои покупки (<span id="side-orders-badge">0</span>)
+            🧾 Moi pokupki (<span id="side-orders-badge">0</span>)
           </button>
           <button type="button" class="right-menu-btn" onclick="switchTopSection('WALLET')">
-            💳 Пополнение (<span id="side-wallet-badge">0 TJS</span>)
+            💳 Popolnenie (<span id="side-wallet-badge">0 TJS</span>)
           </button>
           <button type="button" class="right-menu-btn" onclick="switchTopSection('REFERRALS')">
-            🎁 Рефералы (-5%)
+            🎁 Referaly (-5%)
           </button>
           <button type="button" class="right-menu-btn" onclick="openLegalModal('privacy')">
-            🛡 Защита данных и удаление
+            🛡 Zashchita dannykh i udalenie
           </button>
         </div>
       </div>
 
       <div class="global-chat-box">
-        <div class="panel-heading" style="margin-bottom:0.2rem;"><span class="panel-heading-left">💬 Общий чат</span></div>
+        <div class="panel-heading" style="margin-bottom:0.2rem;"><span class="panel-heading-left">💬 Obshchiy chat</span></div>
         <div id="global-chat-auth-hint" style="font-size:0.72rem; color:var(--text-muted);"></div>
         <div class="global-chat-feed" id="global-chat-feed"></div>
         <form onsubmit="sendGlobalChatMessage(event)" style="display:flex; gap:5px;">
-          <input type="text" id="global-chat-input" class="input-dark" style="padding:0.36rem 0.5rem; font-size:0.76rem;" placeholder="Написать в общий чат..." aria-label="Сообщение в общий чат">
+          <input type="text" id="global-chat-input" class="input-dark" style="padding:0.36rem 0.5rem; font-size:0.76rem;" placeholder="Napisat v obshchiy chat..." aria-label="Soobshchenie v obshchiy chat">
           <button type="submit" class="btn-red" style="padding:0.36rem 0.6rem; font-size:0.76rem;">➤</button>
         </form>
       </div>
 
       <div>
-        <div class="panel-heading"><span class="panel-heading-left">Статистика</span></div>
-        <div class="stat-row"><span>Игр в каталоге</span><span class="stat-num" id="stat-games-count">14</span></div>
-        <div class="stat-row"><span>Аккаунтов</span><span class="stat-num" id="stat-accs-count">0</span></div>
-        <div class="stat-row"><span>Покупок</span><span class="stat-num" id="stat-orders-count">0</span></div>
+        <div class="panel-heading"><span class="panel-heading-left">Statistika</span></div>
+        <div class="stat-row"><span>Igr v kataloge</span><span class="stat-num" id="stat-games-count">14</span></div>
+        <div class="stat-row"><span>Akkauntov</span><span class="stat-num" id="stat-accs-count">0</span></div>
+        <div class="stat-row"><span>Pokupok</span><span class="stat-num" id="stat-orders-count">0</span></div>
       </div>
 
       <div class="tg-card-box">
         <div style="font-size:0.88rem; font-weight:900; display:flex; align-items:center; justify-content:center; gap:6px;">
-          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка и канал Telegram
+          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Podderzhka i kanal Telegram
         </div>
-        <div style="font-size:0.75rem; color:var(--text-muted);">Связь по заказам, возвратам и аккаунтам</div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Svyaz po zakazam, vozvratam i akkauntam</div>
         <a class="btn-red" style="width:100%; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;" href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer">
-          <span class="ico" id="tg-btn-ico-1"></span> Поддержка #1
+          <span class="ico" id="tg-btn-ico-1"></span> Podderzhka #1
         </a>
         <a class="btn-ghost" style="width:100%; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;" href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer">
-          <span class="ico" id="tg-btn-ico-2"></span> Поддержка #2
+          <span class="ico" id="tg-btn-ico-2"></span> Podderzhka #2
         </a>
         <a class="btn-green" style="width:100%; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;" href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">
-          <span class="ico" id="tg-channel-ico"></span> Telegram канал
+          <span class="ico" id="tg-channel-ico"></span> Telegram kanal
         </a>
       </div>
     </aside>
   </div>
 
-  <section class="about-site-box" id="about-site-section" aria-label="О сайте DONAT SHOP TJ">
-    <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте DONAT SHOP TJ</div>
+  <section class="about-site-box" id="about-site-section" aria-label="O sayte DONAT SHOP TJ">
+    <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">O sayte DONAT SHOP TJ</div>
     <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
-      DONAT SHOP TJ — веб-платформа для заказа игровой валюты, аккаунтов и участия в турнирах. Каталог, акции, турниры и модерация управляются администратором без скрытых списаний и искусственных отзывов.
+      DONAT SHOP TJ — veb-platforma dlya zakaza igrovoy valyuty, akkauntov i uchastiya v turnirakh. Katalog, aktsii, turniry i moderatsiya upravlyayutsya administratorom bez skrytykh spisanii i iskusstvennykh otzyvov.
     </p>
     <div class="legal-links-strip">
-      <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">Политика защиты данных и удаление</a>
-      <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">Публичная оферта</a>
-      <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">Условия возврата</a>
-      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Политика cookie</a>
-      <a href="#legal-requisites" onclick="event.preventDefault(); openLegalModal('requisites')">Реквизиты и SDK</a>
-      <a href="#legal-licenses" onclick="event.preventDefault(); openLegalModal('licenses')">Лицензии шрифтов и фото</a>
+      <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">Politika zashchity dannykh i udalenie</a>
+      <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">Publichnaya oferta</a>
+      <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">Usloviya vozvrata</a>
+      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Politika cookie</a>
+      <a href="#legal-requisites" onclick="event.preventDefault(); openLegalModal('requisites')">Rekvizity i SDK</a>
+      <a href="#legal-licenses" onclick="event.preventDefault(); openLegalModal('licenses')">Litsenzii shriftov i foto</a>
     </div>
   </section>
 
   <footer>
-    <div>DONAT SHOP TJ · Поддержка: akhmedhalimov649@gmail.com</div>
-    <div id="newsletter-unsubscribe-status">Рассылки отключены по умолчанию · <a href="#unsubscribe" onclick="event.preventDefault(); toggleNewsletterPreference()">Управление подпиской</a></div>
+    <div>DONAT SHOP TJ · Podderzhka: akhmedhalimov649@gmail.com</div>
+    <div id="newsletter-unsubscribe-status">Rassylki otklyucheny po umolchaniyu · <a href="#unsubscribe" onclick="event.preventDefault(); toggleNewsletterPreference()">Upravlenie podpiskoy</a></div>
   </footer>
 
-  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании cookie">
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Uvedomlenie ob ispolzovanii cookie">
     <div style="max-width:680px; font-size:0.8rem; color:var(--text-muted); line-height:1.45;">
-      <strong style="color:#ffffff;">Cookie и локальное хранилище:</strong> сайт использует технические cookie и локальное хранилище браузера для работы авторизации, кошелька и настроек интерфейса.
-      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Подробнее о cookie</a>.
+      <strong style="color:#ffffff;">Cookie i lokalnoe khranilishche:</strong> sayt ispolzuet tekhnicheskie cookie i lokalnoe khranilishche brauzera dlya raboty avtorizatsii, koshelka i nastroek interfeysa.
+      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Podrobnee o cookie</a>.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn-red" onclick="setCookieConsent('all')">Принять</button>
-      <button type="button" class="btn-ghost" onclick="setCookieConsent('essential')">Только необходимые</button>
+      <button type="button" class="btn-red" onclick="setCookieConsent('all')">Prinyat</button>
+      <button type="button" class="btn-ghost" onclick="setCookieConsent('essential')">Tolko neobkhodimye</button>
     </div>
   </div>
 
   <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeLegalModal()" aria-label="Закрыть окно">&times;</button>
-      <h2 id="legal-modal-title" style="margin-bottom:0.75rem; font-size:1.25rem;">Правовая информация</h2>
+      <button type="button" class="modal-x" onclick="closeLegalModal()" aria-label="Zakryt okno">&times;</button>
+      <h2 id="legal-modal-title" style="margin-bottom:0.75rem; font-size:1.25rem;">Pravovaya informatsiya</h2>
       <div class="tabs-bar" style="margin-top:0;">
-        <button type="button" class="tab-btn active" data-legal-tab="privacy" onclick="openLegalModal('privacy')">Защита данных и удаление</button>
-        <button type="button" class="tab-btn" data-legal-tab="offer" onclick="openLegalModal('offer')">Оферта</button>
-        <button type="button" class="tab-btn" data-legal-tab="refund" onclick="openLegalModal('refund')">Условия возврата</button>
-        <button type="button" class="tab-btn" data-legal-tab="cookie" onclick="openLegalModal('cookie')">Политика cookie</button>
-        <button type="button" class="tab-btn" data-legal-tab="requisites" onclick="openLegalModal('requisites')">Реквизиты и SDK</button>
-        <button type="button" class="tab-btn" data-legal-tab="licenses" onclick="openLegalModal('licenses')">Лицензии шрифтов и фото</button>
+        <button type="button" class="tab-btn active" data-legal-tab="privacy" onclick="openLegalModal('privacy')">Zashchita dannykh i udalenie</button>
+        <button type="button" class="tab-btn" data-legal-tab="offer" onclick="openLegalModal('offer')">Oferta</button>
+        <button type="button" class="tab-btn" data-legal-tab="refund" onclick="openLegalModal('refund')">Usloviya vozvrata</button>
+        <button type="button" class="tab-btn" data-legal-tab="cookie" onclick="openLegalModal('cookie')">Politika cookie</button>
+        <button type="button" class="tab-btn" data-legal-tab="requisites" onclick="openLegalModal('requisites')">Rekvizity i SDK</button>
+        <button type="button" class="tab-btn" data-legal-tab="licenses" onclick="openLegalModal('licenses')">Litsenzii shriftov i foto</button>
       </div>
       <div id="legal-modal-body" style="font-size:0.86rem; color:var(--text-muted); line-height:1.6;"></div>
     </div>
@@ -1580,39 +1909,39 @@
 
   <div class="modal-backdrop" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closePayModal()" aria-label="Закрыть окно оплаты">&times;</button>
-      <h2 id="pay-modal-title" style="margin-bottom:0.8rem;">Оформление заказа</h2>
+      <button type="button" class="modal-x" onclick="closePayModal()" aria-label="Zakryt okno oplaty">&times;</button>
+      <h2 id="pay-modal-title" style="margin-bottom:0.8rem;">Oformlenie zakaza</h2>
       <div id="pay-summary-box" class="pay-summary-box"></div>
       <form onsubmit="submitOrderPayment(event)">
         <div class="form-row-2">
-          <div><label class="label-dark" for="pay-player-id">ID игрока / аккаунт / контакт</label><input type="text" id="pay-player-id" class="input-dark" required></div>
+          <div><label class="label-dark" for="pay-player-id">ID igroka / akkaunt / kontakt</label><input type="text" id="pay-player-id" class="input-dark" required></div>
           <div>
-            <label class="label-dark" for="pay-method">Способ оплаты</label>
+            <label class="label-dark" for="pay-method">Sposob oplaty</label>
             <select id="pay-method" class="input-dark">
-              <option value="Душанбе Сити">Душанбе Сити</option>
+              <option value="Dushanbe Siti">Dushanbe Siti</option>
               <option value="Alif Mobi">Alif Mobi</option>
-              <option value="Эсхата">Эсхата</option>
-              <option value="Амонатбонк">Амонатбонк</option>
-              <option value="Карта Visa/MC/Корти Милли">Карта Visa/MC/Корти Милли</option>
-              <option value="Баланс кошелька">Баланс кошелька</option>
+              <option value="Eskhata">Eskhata</option>
+              <option value="Amonatbonk">Amonatbonk</option>
+              <option value="Karta Visa/MC/Korti Milli">Karta Visa/MC/Korti Milli</option>
+              <option value="Balans koshelka">Balans koshelka</option>
             </select>
           </div>
         </div>
         <div class="form-row-2">
-          <div><label class="label-dark" for="pay-payer-name">Ваше имя (необязательно)</label><input type="text" id="pay-payer-name" class="input-dark" placeholder="Например: Акмаль"></div>
-          <div><label class="label-dark" for="pay-promo-code">Промокод (необязательно)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="Если есть код"></div>
+          <div><label class="label-dark" for="pay-payer-name">Vashe imya (neobyazatelno)</label><input type="text" id="pay-payer-name" class="input-dark" placeholder="Naprimer: Akmal"></div>
+          <div><label class="label-dark" for="pay-promo-code">Promokod (neobyazatelno)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="Esli est kod"></div>
         </div>
         <label class="consent-check-row">
           <input type="checkbox" id="pay-offer-chk" required>
-          <span>Подтверждаю, что данные получателя указаны верно, и принимаю <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">оферту</a>, <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">условия возврата</a> и <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">политику защиты данных</a>.</span>
+          <span>Podtverzhdau, chto dannye poluchatelya ukazany verno, i prinimayu <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">ofertu</a>, <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">usloviya vozvrata</a> i <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">politiku zashchity dannykh</a>.</span>
         </label>
         <label class="consent-check-row">
           <input type="checkbox" id="pay-age-chk" required>
-          <span>Подтверждаю достижение возраста цифрового согласия или наличие разрешения родителя / законного представителя.</span>
+          <span>Podtverzhdau dostizhenie vozrasta tsifrovogo soglasiya ili nalichie razresheniya roditelya / zakonnogo predstavitelya.</span>
         </label>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" onclick="closePayModal()">Отмена</button>
-          <button type="submit" class="btn-green">Подтвердить заказ</button>
+          <button type="button" class="btn-ghost" onclick="closePayModal()">Otmena</button>
+          <button type="submit" class="btn-green">Podtverdit zakaz</button>
         </div>
       </form>
     </div>
@@ -1620,26 +1949,26 @@
 
   <div class="modal-backdrop" id="acc-detail-modal" role="dialog" aria-modal="true" aria-labelledby="acc-detail-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeAccDetailModal()" aria-label="Закрыть карточку аккаунта">&times;</button>
-      <h2 id="acc-detail-title" style="margin-bottom:0.8rem; font-size:1.25rem;">Карточка аккаунта</h2>
+      <button type="button" class="modal-x" onclick="closeAccDetailModal()" aria-label="Zakryt kartochku akkaunta">&times;</button>
+      <h2 id="acc-detail-title" style="margin-bottom:0.8rem; font-size:1.25rem;">Kartochka akkaunta</h2>
       <div style="display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr); gap:1rem; align-items:start;">
         <div>
-          <img id="acc-modal-main-img" class="acc-gallery-main" src="" alt="Фото аккаунта">
+          <img id="acc-modal-main-img" class="acc-gallery-main" src="" alt="Foto akkaunta">
           <div id="acc-modal-thumbs" class="acc-thumbs-strip" style="margin-top:8px;"></div>
         </div>
         <div>
           <div style="background:rgba(12,5,9,0.92); border:1px solid rgba(248,113,113,0.28); border-radius:12px; overflow:hidden;">
-            <div class="acc-spec-row"><span style="color:var(--text-muted);">Игра</span><strong id="acc-modal-game">—</strong></div>
-            <div class="acc-spec-row"><span style="color:var(--text-muted);">Уровень</span><strong id="acc-modal-level">—</strong></div>
-            <div class="acc-spec-row"><span style="color:var(--text-muted);">Цена</span><strong id="acc-modal-price" style="color:#86efac;">—</strong></div>
+            <div class="acc-spec-row"><span style="color:var(--text-muted);">Igra</span><strong id="acc-modal-game">—</strong></div>
+            <div class="acc-spec-row"><span style="color:var(--text-muted);">Uroven</span><strong id="acc-modal-level">—</strong></div>
+            <div class="acc-spec-row"><span style="color:var(--text-muted);">Tsena</span><strong id="acc-modal-price" style="color:#86efac;">—</strong></div>
             <div style="padding:0.65rem 0.7rem;">
-              <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Описание</div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Opisanie</div>
               <div id="acc-modal-desc" style="font-size:0.84rem; white-space:pre-line;">—</div>
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="btn-green" id="acc-modal-buy-btn" style="flex:1;">Купить аккаунт</button>
-            <button type="button" class="acc-chat-btn" id="acc-detail-open-chat-btn">💬 Чат с админом</button>
+            <button type="button" class="btn-green" id="acc-modal-buy-btn" style="flex:1;">Kupit akkaunt</button>
+            <button type="button" class="acc-chat-btn" id="acc-detail-open-chat-btn">💬 Chat s adminom</button>
           </div>
         </div>
       </div>
@@ -1648,30 +1977,30 @@
 
   <div class="modal-backdrop" id="acc-chat-modal" role="dialog" aria-modal="true" aria-labelledby="acc-chat-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeAccChatModal()" aria-label="Закрыть чат по аккаунту">&times;</button>
-      <h2 id="acc-chat-title" style="font-size:1.15rem;">Чат по аккаунту</h2>
+      <button type="button" class="modal-x" onclick="closeAccChatModal()" aria-label="Zakryt chat po akkauntu">&times;</button>
+      <h2 id="acc-chat-title" style="font-size:1.15rem;">Chat po akkauntu</h2>
       <div id="acc-chat-sub" style="font-size:0.8rem; color:#93c5fd; margin-top:2px;"></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-        <button type="button" class="btn-ghost" onclick="backToAccDetailFromChat()">← К карточке</button>
-        <button type="button" class="btn-ghost" onclick="openStandaloneAccountChatTab()">Открыть в новом окне</button>
-        <button type="button" class="btn-green" id="acc-chat-buy-btn">Купить</button>
+        <button type="button" class="btn-ghost" onclick="backToAccDetailFromChat()">← K kartochke</button>
+        <button type="button" class="btn-ghost" onclick="openStandaloneAccountChatTab()">Otkryt v novom okne</button>
+        <button type="button" class="btn-green" id="acc-chat-buy-btn">Kupit</button>
       </div>
       <div class="chat-messages-feed" id="acc-chat-messages-feed"></div>
       <form onsubmit="sendAccountAdminMessage(event)">
         <div class="form-row-2">
           <div>
-            <label class="label-dark" for="acc-chat-file">Прикрепить фото (файл)</label>
+            <label class="label-dark" for="acc-chat-file">Prikrepit foto (fayl)</label>
             <input type="file" id="acc-chat-file" class="input-dark" accept="image/*" onchange="handleAccModalPhotoFile(event)">
           </div>
           <div>
-            <label class="label-dark" for="acc-chat-photo-url">Или ссылка на фото (URL)</label>
+            <label class="label-dark" for="acc-chat-photo-url">Ili ssylka na foto (URL)</label>
             <input type="url" id="acc-chat-photo-url" class="input-dark" placeholder="https://...">
           </div>
         </div>
         <div id="acc-chat-photo-label" style="font-size:0.75rem; color:#86efac; margin-bottom:6px;"></div>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="acc-chat-input" class="input-dark" placeholder="Напишите сообщение по аккаунту...">
-          <button type="submit" class="btn-red">Отправить</button>
+          <input type="text" id="acc-chat-input" class="input-dark" placeholder="Napishite soobshchenie po akkauntu...">
+          <button type="submit" class="btn-red">Otpravit</button>
         </div>
       </form>
     </div>
@@ -1679,25 +2008,25 @@
 
   <div class="modal-backdrop" id="admin-acc-chats-modal" role="dialog" aria-modal="true" aria-labelledby="admin-acc-chats-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()" aria-label="Закрыть хаб чатов">&times;</button>
-      <h2 id="admin-acc-chats-title" style="margin-bottom:0.6rem;">Чаты покупателей по аккаунтам</h2>
+      <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()" aria-label="Zakryt khab chatov">&times;</button>
+      <h2 id="admin-acc-chats-title" style="margin-bottom:0.6rem;">Chaty pokupateley po akkauntam</h2>
       <div id="admin-acc-chats-hub-body"></div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="google-modal" role="dialog" aria-modal="true" aria-labelledby="google-modal-title">
     <div class="modal-card" style="max-width:520px;">
-      <button type="button" class="modal-x" onclick="closeGoogleModal()" aria-label="Закрыть окно входа">&times;</button>
-      <h2 id="google-modal-title" style="margin-bottom:0.6rem;">Аккаунт Google и данные</h2>
-      <p id="google-auth-status" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.9rem;">Вы не вошли в аккаунт Google.</p>
+      <button type="button" class="modal-x" onclick="closeGoogleModal()" aria-label="Zakryt okno vkhoda">&times;</button>
+      <h2 id="google-modal-title" style="margin-bottom:0.6rem;">Akkaunt Google i dannye</h2>
+      <p id="google-auth-status" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.9rem;">Vy ne voshli v akkaunt Google.</p>
       <label class="consent-check-row">
         <input type="checkbox" id="google-newsletter-chk">
-        <span>Согласен получать информационные сообщения (по умолчанию выключено; можно отключить в любой момент).</span>
+        <span>Soglasen poluchat informatsionnye soobshcheniya (po umolchaniyu vyklyucheno; mozhno otklyuchit v lyuboy moment).</span>
       </label>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.8rem;">
-        <button type="button" class="btn-red" onclick="signInWithGoogleAccount()">Войти через Google</button>
-        <button type="button" class="btn-ghost" onclick="logoutGoogleProfile()">Выйти</button>
-        <button type="button" class="btn-ghost" onclick="requestAccountDataDeletion()">Удалить мои данные</button>
+        <button type="button" class="btn-red" onclick="signInWithGoogleAccount()">Voyti cherez Google</button>
+        <button type="button" class="btn-ghost" onclick="logoutGoogleProfile()">Voyti / Vyyti</button>
+        <button type="button" class="btn-ghost" onclick="requestAccountDataDeletion()">Udalit moi dannye</button>
       </div>
       <div id="user-data-action-status" style="font-size:0.78rem; color:#86efac; margin-top:8px;"></div>
     </div>
@@ -1705,43 +2034,43 @@
 
   <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="modal-card">
-      <button type="button" class="modal-x" onclick="closeAdminSiteModal()" aria-label="Закрыть панель администратора">&times;</button>
-      <h2 id="admin-modal-title" style="margin-bottom:0.85rem;">Панель администратора</h2>
+      <button type="button" class="modal-x" onclick="closeAdminSiteModal()" aria-label="Zakryt panel administratora">&times;</button>
+      <h2 id="admin-modal-title" style="margin-bottom:0.85rem;">Panel administratora</h2>
 
       <form onsubmit="addAdminItemFromPanel(event)" class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар в игру</div>
+        <div style="font-weight:800; margin-bottom:8px;">+ Dobavit tovar v igru</div>
         <div class="form-row-2">
-          <div><label class="label-dark" for="panel-item-game">Игра</label><select id="panel-item-game" class="input-dark"></select></div>
-          <div><label class="label-dark" for="panel-item-cat">Категория</label><input type="text" id="panel-item-cat" class="input-dark" placeholder="Например: UC / Алмазы" required></div>
+          <div><label class="label-dark" for="panel-item-game">Igra</label><select id="panel-item-game" class="input-dark"></select></div>
+          <div><label class="label-dark" for="panel-item-cat">Kategoriya</label><input type="text" id="panel-item-cat" class="input-dark" placeholder="Naprimer: UC / Almazy" required></div>
         </div>
         <div class="form-row-2">
-          <div><label class="label-dark" for="panel-item-name">Название товара</label><input type="text" id="panel-item-name" class="input-dark" placeholder="Например: 60 UC" required></div>
-          <div><label class="label-dark" for="panel-item-price">Цена</label><input type="text" id="panel-item-price" class="input-dark" placeholder="Например: 12 TJS" required></div>
+          <div><label class="label-dark" for="panel-item-name">Nazvanie tovara</label><input type="text" id="panel-item-name" class="input-dark" placeholder="Naprimer: 60 UC" required></div>
+          <div><label class="label-dark" for="panel-item-price">Tsena</label><input type="text" id="panel-item-price" class="input-dark" placeholder="Naprimer: 12 TJS" required></div>
         </div>
         <div style="margin-bottom:9px;">
-          <label class="label-dark" for="panel-item-img">Ссылка на картинку товара (необязательно)</label>
+          <label class="label-dark" for="panel-item-img">Ssylka na kartinku tovara (neobyazatelno)</label>
           <input type="url" id="panel-item-img" class="input-dark" placeholder="https://...">
         </div>
-        <button type="submit" class="btn-red">Добавить товар</button>
+        <button type="submit" class="btn-red">Dobavit tovar</button>
       </form>
 
       <form onsubmit="addPromoAd(event)" class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:8px;">+ Добавить рекламный слайд</div>
+        <div style="font-weight:800; margin-bottom:8px;">+ Dobavit reklamnyy slayd</div>
         <div class="form-row-2">
           <div>
-            <label class="label-dark" for="ad-type-input">Тип медиа</label>
+            <label class="label-dark" for="ad-type-input">Tip media</label>
             <select id="ad-type-input" class="input-dark">
-              <option value="image">Картинка</option>
-              <option value="video">Видео (MP4/YouTube)</option>
+              <option value="image">Kartinka</option>
+              <option value="video">Video (MP4/YouTube)</option>
             </select>
           </div>
-          <div><label class="label-dark" for="ad-title-input">Заголовок слайда</label><input type="text" id="ad-title-input" class="input-dark" placeholder="Название акции" required></div>
+          <div><label class="label-dark" for="ad-title-input">Zagolovok slayda</label><input type="text" id="ad-title-input" class="input-dark" placeholder="Nazvanie aktsii" required></div>
         </div>
         <div class="form-row-2">
-          <div><label class="label-dark" for="ad-url-input">Ссылка на фото или видео</label><input type="text" id="ad-url-input" class="input-dark" placeholder="https://..." required></div>
-          <div><label class="label-dark" for="ad-file-input">Или загрузить файл изображения</label><input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)"></div>
+          <div><label class="label-dark" for="ad-url-input">Ssylka na foto ili video</label><input type="text" id="ad-url-input" class="input-dark" placeholder="https://..." required></div>
+          <div><label class="label-dark" for="ad-file-input">Ili zagruzit fayl izobrazheniya</label><input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)"></div>
         </div>
-        <button type="submit" class="btn-red">Добавить рекламу</button>
+        <button type="submit" class="btn-red">Dobavit reklamu</button>
       </form>
 
       <div id="admin-ads-list"></div>
@@ -1779,15 +2108,15 @@
     function formatAuthError(err) {
       const code = err && err.code ? String(err.code) : '';
       if (code === 'auth/api-key-not-valid') {
-        return 'auth/api-key-not-valid — проверьте Web API Key в Firebase Console и доступ к Identity Toolkit API в Google Cloud Console.';
+        return 'auth/api-key-not-valid — proverye Web API Key v Firebase Console.';
       }
       if (code === 'auth/unauthorized-domain') {
-        return 'auth/unauthorized-domain — добавьте домен вашего сайта в Firebase Console → Authentication → Settings → Authorized domains.';
+        return 'auth/unauthorized-domain — dobavte domen sayta v Firebase Console → Authentication → Authorized domains.';
       }
       if (code === 'auth/popup-blocked') {
-        return 'auth/popup-blocked — браузер заблокировал окно входа, разрешите всплывающие окна для сайта.';
+        return 'auth/popup-blocked — razreshite vsplyvayushchie okna dlya sayta.';
       }
-      return code ? `${code}: ${err.message || 'Ошибка входа'}` : String(err || 'Ошибка входа через Google');
+      return code ? `${code}: ${err.message || 'Oshibka vkhoda'}` : String(err || 'Oshibka vkhoda cherez Google');
     }
 
     window.__FIREBASE_GOOGLE_SIGNIN__ = async () => {
@@ -1803,7 +2132,7 @@
       } catch (err) {
         const msg = formatAuthError(err);
         const st = document.getElementById('google-auth-status');
-        if (st) st.textContent = `Ошибка входа: ${msg}`;
+        if (st) st.textContent = `Oshibka vkhoda: ${msg}`;
         console.error('Google Sign-In error:', err);
       }
     };
@@ -1830,43 +2159,43 @@
     const SUPPORT_LINKS = ['https://t.me/protocol_x7', 'https://t.me/Chel_ovek_01'];
     const REFERRAL_FIRST_DONATE_DISCOUNT_RATE = 0.05;
     const PROMO_CODES = {
-      'TJ5': { type: 'percent', value: 5, label: 'Скидка 5% по промокоду TJ5' },
-      'START10': { type: 'percent', value: 10, label: 'Скидка 10% по промокоду START10' },
-      'BONUS5': { type: 'bonus', value: 5, label: 'Бонус +5 TJS на баланс' }
+      'TJ5': { type: 'percent', value: 5, label: 'Skidka 5% po promokodu TJ5' },
+      'START10': { type: 'percent', value: 10, label: 'Skidka 10% po promokodu START10' },
+      'BONUS5': { type: 'bonus', value: 5, label: 'Bonus +5 TJS na balans' }
     };
 
     const EXTRA_BANKS_LIST = [
-      { id: 'spitamen', name: 'Спитамен Банк', badge: 'СБ', cls: 'dc' },
-      { id: 'humo', name: 'Банк Хумо', badge: 'Х', cls: 'alif' },
-      { id: 'vasl', name: 'Vasl / Кошелёк', badge: 'V', cls: 'amonat' },
-      { id: 'megafon', name: 'МегаФон Таджикистан', badge: 'МФ', cls: 'eskhata' },
-      { id: 'tcell', name: 'Tcell / Тезон', badge: 'TC', cls: 'dc' },
+      { id: 'spitamen', name: 'Spitamen Bank', badge: 'СБ', cls: 'dc' },
+      { id: 'humo', name: 'Bank Khumo', badge: 'Х', cls: 'alif' },
+      { id: 'vasl', name: 'Vasl / Koshelek', badge: 'V', cls: 'amonat' },
+      { id: 'megafon', name: 'MegaFon Tajikistan', badge: 'МФ', cls: 'eskhata' },
+      { id: 'tcell', name: 'Tcell / Tezon', badge: 'TC', cls: 'dc' },
       { id: 'babilon', name: 'Babilon-Mobile', badge: 'BM', cls: 'card' },
-      { id: 'oriyon', name: 'Ориёнбонк', badge: 'ОБ', cls: 'amonat' },
-      { id: 'ibt', name: 'IBT (Международный банк)', badge: 'IBT', cls: 'eskhata' }
+      { id: 'oriyon', name: 'Oriyonbonk', badge: 'ОБ', cls: 'amonat' },
+      { id: 'ibt', name: 'IBT (Mezhdunarodnyy bank)', badge: 'IBT', cls: 'eskhata' }
     ];
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [] },
-      { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://play-lh.googleusercontent.com/hnnIRd5AAf7T2gWzwki00aA9aWMX9JUbr8N42WjGqSVEq36Ey5_T0GCvyekeBkn_rSknR3vXvF4zTkZh4j-KRw=s48-rw', items: [] },
-      { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Гемы и Gold Pass · по тегу', img: 'https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s48-rw', items: [] },
-      { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · по аккаунту / Email', img: 'https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s48-rw', items: [] },
-      { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://play-lh.googleusercontent.com/ZkqAnO0IfcLGSln-tZfFXSrnUPs9aOrjBokhHB6BIEv6_UCfdQISbGnQztK80ceCZ915U3Pkj-ZeLH9xTVUzFw=w240-h480-rw', items: [] },
-      { id: 'steam', name: 'Пополнение Steam', badge: 'WALLET', sign: '💨', sub: 'Пополнение кошелька и коды', img: 'https://static.vecteezy.com/system/resources/previews/020/975/558/non_2x/steam-logo-steam-icon-transparent-free-png.png', items: [] },
-      { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Звёзды Telegram · по @username', img: 'https://play-lh.googleusercontent.com/PyZ3akMGXPV0tKKirKNwfO--PSQW3FHR6rD_H9mAaukZ8LiHyYFuBLeU8UZ2ok6r5SP79-3prkfybWKh98AZAD0=w240-h480-rw', items: [] },
-      { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Алмазы · ID и Zone ID', img: 'https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=s48-rw', items: [] },
-      { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Гемы и Brawl Pass', img: 'https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s48-rw', items: [] },
-      { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Гемы и Pass Royale', img: 'https://play-lh.googleusercontent.com/z0rspJKftanEI7MA4WOdypbaaHfeKy4UjoawRGKf4Ys3v6LrrcleZWOfms7XK-J33Oqyfm3DlFd4Z_eKWafVFg=s48-rw', items: [] },
-      { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s48-rw', items: [] },
-      { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Золото · по ID игрока', img: 'https://play-lh.googleusercontent.com/pcsb/AEecphabVQajrH-RKz1DCtRd4rZownWjm8YlUejU-BzsuI8sk2fLUBnynMSCM7qxwwUMusLKmt6jyAbq9DMw3nKbb5Ypb0IjExM=s48-rw', items: [] },
-      { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Золотые звёзды · по ID', img: 'https://play-lh.googleusercontent.com/tAVkllG0IjoaIwE_NXDo8D7LPPonuyXhaD5JT002E3IM8gk5co26H4oC257MFI_bqhBi9zIMVTwxpQMhm7JFIXQ=s48-rw', items: [] },
-      { id: 'genshin', name: 'Genshin Impact', badge: 'CRYSTALS', sign: '✨', sub: 'Кристаллы Сотворения · UID', img: 'https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s48-rw', items: [] }
+      { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · popolnenie po ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [] },
+      { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Almazy · popolnenie po ID', img: 'https://play-lh.googleusercontent.com/hnnIRd5AAf7T2gWzwki00aA9aWMX9JUbr8N42WjGqSVEq36Ey5_T0GCvyekeBkn_rSknR3vXvF4zTkZh4j-KRw=s48-rw', items: [] },
+      { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Gemy i Gold Pass · po tegu', img: 'https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s48-rw', items: [] },
+      { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · po akkauntu / Email', img: 'https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s48-rw', items: [] },
+      { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Golda · po ID igroka', img: 'https://play-lh.googleusercontent.com/ZkqAnO0IfcLGSln-tZfFXSrnUPs9aOrjBokhHB6BIEv6_UCfdQISbGnQztK80ceCZ915U3Pkj-ZeLH9xTVUzFw=w240-h480-rw', items: [] },
+      { id: 'steam', name: 'Popolnenie Steam', badge: 'WALLET', sign: '💨', sub: 'Popolnenie koshelka i kody', img: 'https://static.vecteezy.com/system/resources/previews/020/975/558/non_2x/steam-logo-steam-icon-transparent-free-png.png', items: [] },
+      { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Zvezdy Telegram · po @username', img: 'https://play-lh.googleusercontent.com/PyZ3akMGXPV0tKKirKNwfO--PSQW3FHR6rD_H9mAaukZ8LiHyYFuBLeU8UZ2ok6r5SP79-3prkfybWKh98AZAD0=w240-h480-rw', items: [] },
+      { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Almazy · ID i Zone ID', img: 'https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=s48-rw', items: [] },
+      { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Gemy i Brawl Pass', img: 'https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s48-rw', items: [] },
+      { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Gemy i Pass Royale', img: 'https://play-lh.googleusercontent.com/z0rspJKftanEI7MA4WOdypbaaHfeKy4UjoawRGKf4Ys3v6LrrcleZWOfms7XK-J33Oqyfm3DlFd4Z_eKWafVFg=s48-rw', items: [] },
+      { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Obligatsii · po ID igroka', img: 'https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s48-rw', items: [] },
+      { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Zoloto · po ID igroka', img: 'https://play-lh.googleusercontent.com/pcsb/AEecphabVQajrH-RKz1DCtRd4rZownWjm8YlUejU-BzsuI8sk2fLUBnynMSCM7qxwwUMusLKmt6jyAbq9DMw3nKbb5Ypb0IjExM=s48-rw', items: [] },
+      { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Zolotye zvezdy · po ID', img: 'https://play-lh.googleusercontent.com/tAVkllG0IjoaIwE_NXDo8D7LPPonuyXhaD5JT002E3IM8gk5co26H4oC257MFI_bqhBi9zIMVTwxpQMhm7JFIXQ=s48-rw', items: [] },
+      { id: 'genshin', name: 'Genshin Impact', badge: 'CRYSTALS', sign: '✨', sub: 'Kristally Sotvoreniya · UID', img: 'https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s48-rw', items: [] }
     ];
 
     const DEFAULT_ADS = [
-      { id: 'ad_1', type: 'image', title: 'Пополнение по ID и аккаунту', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80' },
-      { id: 'ad_2', type: 'image', title: 'Актуальные категории и турниры', url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=80' },
-      { id: 'ad_3', type: 'image', title: 'Прозрачные условия оплаты', url: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=900&q=80' }
+      { id: 'ad_1', type: 'image', title: 'Popolnenie po ID i akkauntu', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80' },
+      { id: 'ad_2', type: 'image', title: 'Aktualnye kategorii i turniry', url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=80' },
+      { id: 'ad_3', type: 'image', title: 'Prozrachnye usloviya oplaty', url: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=900&q=80' }
     ];
 
     function createInitialState() {
@@ -1879,6 +2208,10 @@
         deletedDonorKeys: [],
         tournaments: [],
         referrals: [],
+        referralRecords: [],
+        referralDiscountCredits: {},
+        referralDiscountUsedBy: {},
+        pendingIncomingRefToken: '',
         orders: [],
         globalChat: [],
         accountChat: [],
@@ -1919,18 +2252,19 @@
 
     let state = createInitialState();
     let selectedGameId = 'ALL';
-    let activeMainGameCat = 'Все игры';
+    let activeMainGameCat = 'Vse igry';
     let selectedAccGameFilter = 'ALL';
     let selectedDonGameFilter = 'ALL';
+    let activeReferralPeriod = 'all';
     let categoriesOpen = true;
     let activeAdIndex = 0;
     let adTimerId = null;
     let adHovered = false;
     let adMotionPaused = false;
     let currentGamePageId = null;
-    let currentGameCat = 'Все';
+    let currentGameCat = 'Vse';
     let selectedGameItemIdx = null;
-    let selectedBankMethod = 'Душанбе Сити';
+    let selectedBankMethod = 'Dushanbe Siti';
     let pendingCheckout = null;
     let activeChatAccountId = null;
     let activeChatThreadBuyerKey = '';
@@ -1955,6 +2289,10 @@
       return [];
     }
 
+    function asObject(v) {
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    }
+
     function parsePriceNumber(str) {
       const n = parseFloat(String(str || '').replace(',', '.').replace(/[^0-9.]/g, ''));
       return Number.isFinite(n) && n > 0 ? n : 0;
@@ -1976,6 +2314,21 @@
       return Boolean(fbUser && fbUser.email);
     }
 
+    function getUserIdentityKey() {
+      const email = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
+      if (email) return `user:${email}`;
+      try {
+        let devId = localStorage.getItem('DONAT_SHOP_TJ_DEV_ID');
+        if (!devId) {
+          devId = 'guest_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem('DONAT_SHOP_TJ_DEV_ID', devId);
+        }
+        return devId;
+      } catch (_) {
+        return 'guest_session';
+      }
+    }
+
     function buildSyncPayload() {
       return {
         games: state.games,
@@ -1986,6 +2339,9 @@
         deletedDonorKeys: state.deletedDonorKeys,
         tournaments: state.tournaments,
         referrals: state.referrals,
+        referralRecords: state.referralRecords,
+        referralDiscountCredits: state.referralDiscountCredits,
+        referralDiscountUsedBy: state.referralDiscountUsedBy,
         orders: state.orders,
         globalChat: state.globalChat,
         accountChat: state.accountChat,
@@ -2007,13 +2363,6 @@
       if (typeof window.__FIREBASE_SET_SUBPATH__ === 'function') {
         try { window.__FIREBASE_SET_SUBPATH__(subPath, value); } catch (_) {}
       }
-      if (typeof FIREBASE_DB_ROOT === 'string' && FIREBASE_DB_ROOT) {
-        fetch(`${FIREBASE_DB_ROOT}/${subPath}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(value)
-        }).catch(() => {});
-      }
     }
 
     function syncToFirebase() {
@@ -2029,6 +2378,9 @@
         writeSubpathToRtdb('deletedDonorKeys', payload.deletedDonorKeys);
         writeSubpathToRtdb('tournaments', payload.tournaments);
         writeSubpathToRtdb('referrals', payload.referrals);
+        writeSubpathToRtdb('referralRecords', payload.referralRecords);
+        writeSubpathToRtdb('referralDiscountCredits', payload.referralDiscountCredits);
+        writeSubpathToRtdb('referralDiscountUsedBy', payload.referralDiscountUsedBy);
         writeSubpathToRtdb('orders', payload.orders);
         writeSubpathToRtdb('globalChat', payload.globalChat);
         writeSubpathToRtdb('accountChat', payload.accountChat);
@@ -2040,31 +2392,9 @@
       writeSubpathToRtdb('accountChat', state.accountChat);
       writeSubpathToRtdb('reviews', state.reviews);
       writeSubpathToRtdb('globalChat', state.globalChat);
-    }
-
-    function syncToFirebase() {
-      lastLocalWriteAt = Date.now();
-      if (!hasFirebaseAuthUser()) return;
-      const payload = buildSyncPayload();
-
-      if (isAdminSession()) {
-        if (typeof window.__FIREBASE_SET_STATE__ === 'function') {
-          try { window.__FIREBASE_SET_STATE__(payload); } catch (_) {}
-        }
-        if (typeof FIREBASE_DB_URL === 'string' && FIREBASE_DB_URL) {
-          fetch(FIREBASE_DB_URL, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
-        }
-        return;
-      }
-
-      writeSubpathToRtdb('orders', state.orders);
-      writeSubpathToRtdb('accountChat', state.accountChat);
-      writeSubpathToRtdb('reviews', state.reviews);
-      writeSubpathToRtdb('globalChat', state.globalChat);
+      writeSubpathToRtdb('referralRecords', state.referralRecords);
+      writeSubpathToRtdb('referralDiscountCredits', state.referralDiscountCredits);
+      writeSubpathToRtdb('referralDiscountUsedBy', state.referralDiscountUsedBy);
     }
 
     function saveState() {
@@ -2091,6 +2421,13 @@
       if (Array.isArray(remote.deletedDonorKeys)) state.deletedDonorKeys = remote.deletedDonorKeys.filter(Boolean);
       if (Array.isArray(remote.tournaments)) state.tournaments = remote.tournaments.filter(Boolean);
       if (Array.isArray(remote.referrals)) state.referrals = remote.referrals.filter(Boolean);
+      if (Array.isArray(remote.referralRecords)) state.referralRecords = remote.referralRecords.filter(Boolean);
+      if (remote.referralDiscountCredits && typeof remote.referralDiscountCredits === 'object') {
+        state.referralDiscountCredits = { ...asObject(remote.referralDiscountCredits) };
+      }
+      if (remote.referralDiscountUsedBy && typeof remote.referralDiscountUsedBy === 'object') {
+        state.referralDiscountUsedBy = { ...asObject(remote.referralDiscountUsedBy) };
+      }
       if (Array.isArray(remote.orders)) state.orders = remote.orders.filter(Boolean);
       if (Array.isArray(remote.globalChat)) state.globalChat = remote.globalChat.filter(Boolean);
       if (Array.isArray(remote.accountChat)) state.accountChat = remote.accountChat.filter(Boolean);
@@ -2113,6 +2450,9 @@
         state = {
           ...createInitialState(),
           ...parsed,
+          referralRecords: asArray(parsed.referralRecords),
+          referralDiscountCredits: asObject(parsed.referralDiscountCredits),
+          referralDiscountUsedBy: asObject(parsed.referralDiscountUsedBy),
           wallet: {
             balance: Number((parsed.wallet && parsed.wallet.balance) || 0),
             tx: asArray(parsed.wallet && parsed.wallet.tx)
@@ -2132,16 +2472,225 @@
           });
         } catch (_) {}
       }
-      if (typeof FIREBASE_DB_URL === 'string' && FIREBASE_DB_URL) {
-        fetch(FIREBASE_DB_URL)
-          .then(r => (r.ok ? r.json() : null))
-          .then(data => {
-            if (data) mergeRemoteState(data);
-          })
-          .catch(() => {});
+    }
+
+    /* ================= ODNORAZOVAYA 5% REFERRALNAYA SILKA ================= */
+    function captureReferralTokenFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const token = (params.get('ref') || '').trim();
+        if (token) {
+          state.pendingIncomingRefToken = token;
+          saveLocalState();
+        }
+      } catch (_) {}
+    }
+
+    function getMyReferralLinkEntry(createIfMissing = true) {
+      const ownerKey = getUserIdentityKey();
+      const ownerLabel = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || ownerKey;
+      state.referralRecords = asArray(state.referralRecords);
+
+      let rec = state.referralRecords.find(r => r && r.ownerKey === ownerKey);
+      if (!rec && createIfMissing) {
+        const randPart = Math.random().toString(36).slice(2, 8);
+        const b64Part = btoa(unescape(encodeURIComponent(`${ownerKey}:${randPart}`))).replace(/=+$/, '');
+        rec = {
+          id: 'reflink_' + Date.now() + '_' + randPart,
+          token: b64Part,
+          ownerKey,
+          ownerLabel,
+          used: false,
+          registeredUserKey: '',
+          registeredUserLabel: '',
+          firstTopupDone: false,
+          rewardGranted: false,
+          createdAt: Date.now()
+        };
+        state.referralRecords.unshift(rec);
+        saveState();
+      }
+      return rec || null;
+    }
+
+    function buildSingleUseSiteReferralUrl() {
+      const rec = getMyReferralLinkEntry(true);
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return rec ? `${base}?ref=${encodeURIComponent(rec.token)}` : base;
+    }
+
+    function bindIncomingReferralOnRegistration() {
+      const token = (state.pendingIncomingRefToken || '').trim();
+      if (!token) return;
+      if (!state.googleUser || !state.googleUser.email) return;
+
+      const inviteeKey = getUserIdentityKey();
+      const inviteeLabel = state.googleUser.name || state.googleUser.email;
+      state.referralRecords = asArray(state.referralRecords);
+
+      const rec = state.referralRecords.find(r => r && r.token === token);
+      state.pendingIncomingRefToken = '';
+
+      if (!rec) {
+        saveLocalState();
+        return;
+      }
+
+      // Ssylka rabotaet vsego odin raz i ne rabotaet na samogo sebya
+      if (rec.ownerKey === inviteeKey) {
+        saveLocalState();
+        return;
+      }
+
+      if (rec.used || (rec.registeredUserKey && rec.registeredUserKey !== inviteeKey)) {
+        saveLocalState();
+        return;
+      }
+
+      rec.used = true;
+      rec.registeredUserKey = inviteeKey;
+      rec.registeredUserLabel = inviteeLabel;
+      rec.registeredAt = Date.now();
+      saveState();
+    }
+
+    function grantFivePercentDiscountAfterFirstTopup(topupUserKey, topupAmount) {
+      if (!topupUserKey || !Number.isFinite(topupAmount) || topupAmount <= 0) return;
+      state.referralRecords = asArray(state.referralRecords);
+      state.referralDiscountCredits = asObject(state.referralDiscountCredits);
+
+      // Iskhodim iz registratsii 2-go cheloveka po odnorazovoy ssylke 1-go cheloveka
+      const rec = state.referralRecords.find(
+        r => r && r.used && r.registeredUserKey === topupUserKey && !r.rewardGranted
+      );
+      if (!rec) return;
+
+      rec.firstTopupDone = true;
+      rec.rewardGranted = true;
+      rec.firstTopupAmount = topupAmount;
+      rec.rewardedAt = Date.now();
+
+      const inviterKey = rec.ownerKey;
+      const curCredits = Number(state.referralDiscountCredits[inviterKey] || 0);
+      state.referralDiscountCredits[inviterKey] = curCredits + 1;
+      saveState();
+    }
+
+    function hasAvailableFivePercentReferralDiscount() {
+      const myKey = getUserIdentityKey();
+      const credits = Number((asObject(state.referralDiscountCredits))[myKey] || 0);
+      return credits > 0;
+    }
+
+    function consumeOneFivePercentReferralDiscount() {
+      const myKey = getUserIdentityKey();
+      state.referralDiscountCredits = asObject(state.referralDiscountCredits);
+      state.referralDiscountUsedBy = asObject(state.referralDiscountUsedBy);
+      const credits = Number(state.referralDiscountCredits[myKey] || 0);
+      if (credits <= 0) return false;
+      state.referralDiscountCredits[myKey] = Math.max(0, credits - 1);
+      state.referralDiscountUsedBy[myKey] = Number(state.referralDiscountUsedBy[myKey] || 0) + 1;
+      return true;
+    }
+
+    function computeOrderPriceWithReferral(basePriceNumber) {
+      const cleanBase = Math.max(0, Number(basePriceNumber) || 0);
+      const eligible = hasAvailableFivePercentReferralDiscount();
+      const discountAmt = eligible ? Math.round(cleanBase * REFERRAL_FIRST_DONATE_DISCOUNT_RATE * 100) / 100 : 0;
+      const finalAmt = Math.max(0, Math.round((cleanBase - discountAmt) * 100) / 100);
+      return { baseAmt: cleanBase, discountAmt, finalAmt, eligible };
+    }
+
+    function setReferralFeedback(msg, isWarn = false) {
+      const el = document.getElementById('ref-action-feedback');
+      if (!el) return;
+      el.style.color = isWarn ? '#fde047' : '#86efac';
+      el.textContent = msg;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      }
+      return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
       }
     }
 
+    function copyReferralLink(kind) {
+      const rec = getMyReferralLinkEntry(true);
+      if (kind === 'tg') {
+        copyTextToClipboard(TG_CHANNEL_URL);
+        setReferralFeedback(`Ssylka na Telegram skopirovana: ${TG_CHANNEL_URL}`);
+        return;
+      }
+      if (rec && rec.used) {
+        setReferralFeedback('Vasha odnorazovaya ssylka uzhe byla ispolzovana (rabotaet 1 raz).', true);
+      }
+      const siteUrl = buildSingleUseSiteReferralUrl();
+      copyTextToClipboard(siteUrl);
+      setReferralFeedback('Odnorazovaya ssylka sayta skopirovana.');
+    }
+
+    function shareReferralLink(kind) {
+      const url = kind === 'tg' ? TG_CHANNEL_URL : buildSingleUseSiteReferralUrl();
+      const title = kind === 'tg' ? 'DONAT SHOP TJ Telegram' : 'DONAT SHOP TJ — priglashenie (-5% na donat)';
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else {
+        copyReferralLink(kind);
+      }
+    }
+
+    function shareBothReferralLinks() {
+      const siteUrl = buildSingleUseSiteReferralUrl();
+      const combined = `Sayt DONAT SHOP TJ (odnorazovaya ssylka): ${siteUrl}\nTelegram kanal: ${TG_CHANNEL_URL}`;
+      if (navigator.share) {
+        navigator.share({ title: 'DONAT SHOP TJ', text: combined, url: siteUrl }).catch(() => {});
+      } else {
+        copyTextToClipboard(combined);
+        setReferralFeedback('Obe ssylki (Sayt i Telegram) skopirovany.');
+      }
+    }
+
+    function toggleReferralTermsBox() {
+      const box = document.getElementById('ref-terms-box');
+      if (!box) return;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function selectReferralPeriod(period) {
+      activeReferralPeriod = period || 'all';
+      document.querySelectorAll('#ref-period-bar .ref-period-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.refPeriod === activeReferralPeriod);
+      });
+      renderReferralsPage();
+    }
+
+    function isWithinReferralPeriod(ts) {
+      if (activeReferralPeriod === 'all' || !ts) return true;
+      const diff = Date.now() - Number(ts);
+      if (activeReferralPeriod === 'day') return diff <= 24 * 60 * 60 * 1000;
+      if (activeReferralPeriod === 'week') return diff <= 7 * 24 * 60 * 60 * 1000;
+      if (activeReferralPeriod === 'month') return diff <= 30 * 24 * 60 * 60 * 1000;
+      return true;
+    }
+
+    /* ================= IKonki i dostupnost ================= */
     const STATIC_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm0-11 4.5 5L12 5l4.5 7L21 7l-1.5 9h-15L3 7z"/></svg>',
       home: '<svg viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10l-9-7z"/></svg>',
@@ -2176,6 +2725,7 @@
       setIcon('tg-head-ico', STATIC_ICONS.tg);
       setIcon('tg-btn-ico-1', STATIC_ICONS.tg);
       setIcon('tg-btn-ico-2', STATIC_ICONS.tg);
+      setIcon('tg-channel-ico', STATIC_ICONS.tg);
     }
 
     function initKeyboardAccessibility() {
@@ -2194,62 +2744,33 @@
 
     const LEGAL_DOCS = {
       privacy: {
-        title: 'Политика защиты данных и право на удаление',
+        title: 'Politika zashchity dannykh i pravo na udalenie',
         html: `
-          <p><strong>1. Минимизация данных:</strong> мы собираем только те сведения, которые необходимы для обработки заказа, авторизации через Google, участия в турнирах и поддержки — без избыточных анкет или лишних полей.</p>
-          <p style="margin-top:8px;"><strong>2. Сроки и хранение:</strong> данные заказов, сообщений и настроек сохраняются в браузере и облачной базе для корректной работы сервиса.</p>
-          <p style="margin-top:8px;"><strong>3. Защита данных детей:</strong> сервис предназначен для пользователей, достигших возраста цифрового согласия, либо для несовершеннолетних с явного согласия родителя или законного представителя.</p>
-          <p style="margin-top:8px;"><strong>4. Удаление данных:</strong> вы можете удалить локальные данные, очистить историю своих отзывов/сообщений или запросить удаление данных аккаунта по адресу <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
-          <div style="margin-top:12px;"><button type="button" class="btn-red" onclick="requestAccountDataDeletion()">Удалить мои данные на сайте</button></div>
+          <p><strong>1. Minimizatsiya dannykh:</strong> my sobiraem tolko te svedeniya, kotorye neobkhodimy dlya obrabotki zakaza, avtorizatsii cherez Google, uchastiya v turnirakh i podderzhki.</p>
+          <p style="margin-top:8px;"><strong>2. Zashchita dannykh detey:</strong> servis prednaznachen dlya polzovateley, dostigshikh vozrasta tsifrovogo soglasiya, libo dlya nesovershennoletnikh s yavnogo soglasiya roditelya ili zakonnogo predstavitelya.</p>
+          <p style="margin-top:8px;"><strong>3. Udalenie dannykh:</strong> vy mozhete udalit lokalnye dannye i zapisy cherez pochtu <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
+          <div style="margin-top:12px;"><button type="button" class="btn-red" onclick="requestAccountDataDeletion()">Udalit moi dannye na sayte</button></div>
         `
       },
       offer: {
-        title: 'Публичная оферта',
-        html: `
-          <p><strong>1. Предмет оферты:</strong> информационно-техническое оформление заказов на внутриигровую валюту, цифровые товары, размещение объявлений об игровых аккаунтах и турнирные заявки.</p>
-          <p style="margin-top:8px;"><strong>2. Ответственность за реквизиты:</strong> покупатель проверяет ID, Zone ID, ник или адрес электронной почты получателя до подтверждения заказа. Сроки исполнения зависят от выбранного способа оплаты и очереди обработки.</p>
-          <p style="margin-top:8px;"><strong>3. Честные условия:</strong> на сайте отсутствуют скрытые списания, автоматические подписки и навязанные платные опции.</p>
-        `
+        title: 'Publichnaya oferta',
+        html: `<p>Informatsionno-tekhnicheskoe oformlenie zakazov na igrovuyu valyutu, tsifrovye tovary, razmeshchenie obyavleniy ob akkauntakh i turnirnye zayavki. Pokupatel proveryayet ID/rekvizity poluchatelya do podtverzhdeniya zakaza.</p>`
       },
       refund: {
-        title: 'Условия возврата',
-        html: `
-          <p><strong>1. До отправки/зачисления заказа:</strong> если заказ ещё не передан в обработку или не зачислен на указанный аккаунт/ID, обратитесь в поддержку с номером заказа для рассмотрения отмены или возврата.</p>
-          <p style="margin-top:8px;"><strong>2. После успешного зачисления:</strong> цифровые игровые ценности и оплаченные услуги надлежащего качества после доставки возврату не подлежат. При технической ошибке со стороны сервиса выполняется повторная доставка или возврат средств.</p>
-        `
+        title: 'Usloviya vozvrata',
+        html: `<p>Esli zakaz eshche ne peredan v obrabotku ili ne zachislen, obratites v podderzhku s nomerom zakaza. Posle zachisleniya tsifrovye igrovye tsennosti nadlezhashchego kachestva vozvratu ne podlezhat.</p>`
       },
       cookie: {
-        title: 'Политика cookie и локального хранилища',
-        html: `
-          <p>Сайт использует локальное хранилище браузера (<code>localStorage</code>) и технические cookie для сохранения состояния интерфейса, выбранного способа оплаты, баланса кошелька и параметров согласия на cookie.</p>
-          <p style="margin-top:8px;">Вы можете изменить выбор в любое время через кнопку «Только необходимые» или «Принять» в баннере cookie.</p>
-          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-red" onclick="setCookieConsent('all'); closeLegalModal();">Принять все</button>
-            <button type="button" class="btn-ghost" onclick="setCookieConsent('essential'); closeLegalModal();">Только необходимые</button>
-          </div>
-        `
+        title: 'Politika cookie i lokalnogo khranilishcha',
+        html: `<p>Sayt ispolzuet <code>localStorage</code> i tekhnicheskie cookie dlya sokhraneniya sostoyaniya interfeysa, koshelka i soglasiya na cookie.</p>`
       },
       requisites: {
-        title: 'Реквизиты, контакты и аудит сторонних SDK',
-        html: `
-          <p><strong>Проект / витрина:</strong> DONAT SHOP TJ (веб-платформа игровых заказов и турниров).</p>
-          <p><strong>Контактная почта и администратор:</strong> <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
-          <p><strong>Telegram поддержки:</strong> <a href="https://t.me/donat_shop_tj" target="_blank" rel="noopener noreferrer">@donat_shop_tj</a>, <a href="https://t.me/donat_shop_tj_support" target="_blank" rel="noopener noreferrer">@donat_shop_tj_support</a>.</p>
-          <p style="margin-top:8px;"><strong>Аудит сторонних SDK и сервисов:</strong></p>
-          <ul style="margin-left:18px; margin-top:4px;">
-            <li>Firebase SDK (Authentication, Realtime Database) — вход через Google и синхронизация состояния витрины.</li>
-            <li>Google Fonts CDN — загрузка шрифтов Outfit и Roboto.</li>
-            <li>Внешние ссылки на изображения/видео и платёжные каналы — открываются по действию пользователя.</li>
-          </ul>
-        `
+        title: 'Rekvizity, kontakty i audit storonnikh SDK',
+        html: `<p><strong>Proekt:</strong> DONAT SHOP TJ · <strong>Kontakt:</strong> <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a> · <strong>Telegram:</strong> <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">@donatshoptj1</a>.</p>`
       },
       licenses: {
-        title: 'Лицензии на шрифты, графику и медиа',
-        html: `
-          <p><strong>Шрифты:</strong> Outfit и Roboto распространяются по открытым лицензиям через Google Fonts.</p>
-          <p style="margin-top:8px;"><strong>Иконки и интерфейс:</strong> векторные SVG-иконки собраны непосредственно в коде страницы.</p>
-          <p style="margin-top:8px;"><strong>Изображения и баннеры:</strong> используются фотографии из открытых фотобанков (Unsplash) и медиаматериалы, загруженные или указанные администратором либо продавцами в рамках соответствующих прав.</p>
-        `
+        title: 'Litsenzii na shrifty, grafiku i media',
+        html: `<p>Shrifty Outfit i Roboto — Google Fonts; ikonki — vstroennyy SVG; izobrazheniya — otkrytye istochniki i materialy administratora.</p>`
       }
     };
 
@@ -2274,11 +2795,8 @@
     function initCookieBanner() {
       const banner = document.getElementById('cookie-banner');
       if (!banner) return;
-      if (!state.cookieConsent) {
-        banner.classList.add('open');
-      } else {
-        banner.classList.remove('open');
-      }
+      if (!state.cookieConsent) banner.classList.add('open');
+      else banner.classList.remove('open');
     }
 
     function setCookieConsent(mode) {
@@ -2295,8 +2813,8 @@
       if (chk) chk.checked = opted;
       if (el) {
         el.innerHTML = opted
-          ? 'Информационные сообщения включены · <a href="#unsubscribe" onclick="event.preventDefault(); setNewsletterOptIn(false)">Отписаться</a>'
-          : 'Рассылки отключены · <a href="#subscribe" onclick="event.preventDefault(); setNewsletterOptIn(true)">Включить уведомления</a>';
+          ? 'Informatsionnye soobshcheniya vklyucheny · <a href="#unsubscribe" onclick="event.preventDefault(); setNewsletterOptIn(false)">Otpisatsya</a>'
+          : 'Rassylki otklyucheny po umolchaniyu · <a href="#subscribe" onclick="event.preventDefault(); setNewsletterOptIn(true)">Vklyuchit uvedomleniya</a>';
       }
     }
 
@@ -2311,12 +2829,6 @@
     }
 
     function requestAccountDataDeletion() {
-      const me = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
-      if (me) {
-        state.reviews = asArray(state.reviews).filter(r => !r || (r.authorEmail || '').toLowerCase() !== me);
-        state.accounts = asArray(state.accounts).filter(a => !a || (a.sellerEmail || '').toLowerCase() !== me);
-        state.accountChat = asArray(state.accountChat).filter(m => !m || ((m.buyerEmail || '').toLowerCase() !== me && (m.senderEmail || '').toLowerCase() !== me));
-      }
       state.wallet = { balance: 0, tx: [] };
       state.orders = [];
       state.googleUser = null;
@@ -2326,11 +2838,10 @@
       if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
         window.__FIREBASE_GOOGLE_SIGNOUT__();
       }
-      syncToFirebase();
       renderAll();
       initCookieBanner();
       const st = document.getElementById('user-data-action-status');
-      if (st) st.textContent = 'Локальные данные, история покупок/кошелька и связанные с сессией записи удалены.';
+      if (st) st.textContent = 'Lokalnye dannye, istoriya koshelka i pokupok udaleny.';
     }
 
     function openSupportLink(idx) {
@@ -2401,18 +2912,11 @@
       const inp = document.getElementById('inline-game-cover-url');
       const st = document.getElementById('inline-cover-status');
       const nextUrl = (inp?.value || '').trim();
-      const valid =
-        nextUrl &&
-        (nextUrl.startsWith('http://') || nextUrl.startsWith('https://') || nextUrl.startsWith('data:image/'));
-
+      const valid = nextUrl && (nextUrl.startsWith('http://') || nextUrl.startsWith('https://') || nextUrl.startsWith('data:image/'));
       if (!valid) {
-        if (st) {
-          st.style.color = '#f87171';
-          st.textContent = 'Введите корректную ссылку на изображение (http:// или https://).';
-        }
+        if (st) { st.style.color = '#f87171'; st.textContent = 'Vvedite korrektnuyu ssylku na izobrazhenie.'; }
         return;
       }
-
       game.img = nextUrl;
       game.customCover = nextUrl;
       saveState();
@@ -2421,10 +2925,7 @@
       const previewImg = document.getElementById('inline-cover-preview');
       if (heroImg) heroImg.src = nextUrl;
       if (previewImg) previewImg.src = nextUrl;
-      if (st) {
-        st.style.color = '#86efac';
-        st.textContent = `Обложка для ${game.name} обновлена и сохранена.`;
-      }
+      if (st) { st.style.color = '#86efac'; st.textContent = `Oblozhka dlya ${game.name} obnovlena.`; }
     }
 
     function resetGameCoverToDefault(gameId) {
@@ -2432,7 +2933,6 @@
       const def = DEFAULT_GAMES.find(g => g.id === gameId);
       const game = state.games.find(g => g.id === gameId);
       if (!def || !game) return;
-
       game.img = def.img;
       game.customCover = '';
       saveState();
@@ -2444,10 +2944,7 @@
       if (inp) inp.value = def.img;
       if (heroImg) heroImg.src = def.img;
       if (previewImg) previewImg.src = def.img;
-      if (st) {
-        st.style.color = '#fde047';
-        st.textContent = `Возвращена стандартная обложка ${game.name}.`;
-      }
+      if (st) { st.style.color = '#fde047'; st.textContent = `Vozvrashchena standartnaya oblozhka ${game.name}.`; }
     }
 
     function getAccountChatCount(accId) {
@@ -2516,14 +3013,13 @@
               <span>${escapeHtml(b.name)}</span>
             </button>
           `).join('')
-        : '<div class="empty-msg">Банк или кошелёк не найден.</div>';
+        : '<div class="empty-msg">Bank ili koshelek ne nayden.</div>';
     }
 
     function togglePromoInputBox() {
       const box = document.getElementById('wallet-promo-box');
       if (!box) return;
-      const isHidden = box.style.display === 'none';
-      box.style.display = isHidden ? 'flex' : 'none';
+      box.style.display = box.style.display === 'none' ? 'flex' : 'none';
     }
 
     function applyWalletPromo() {
@@ -2535,32 +3031,25 @@
       if (!promo) {
         lastAppliedPromo = null;
         st.style.color = '#f87171';
-        st.textContent = 'Промокод не найден.';
+        st.textContent = 'Promokod ne nayden.';
         return;
       }
       lastAppliedPromo = { code, ...promo };
       st.style.color = '#86efac';
-      st.textContent = `Применён: ${promo.label}`;
+      st.textContent = `Primen: ${promo.label}`;
     }
 
     function payWalletWithMethod(methodName) {
       const consent = document.getElementById('wallet-consent-chk');
+      const st = document.getElementById('wallet-promo-status');
       if (consent && !consent.checked) {
-        const st = document.getElementById('wallet-promo-status');
-        if (st) {
-          st.style.color = '#f87171';
-          st.textContent = 'Подтвердите согласие с офертой и политикой защиты данных.';
-        }
+        if (st) { st.style.color = '#f87171'; st.textContent = 'Podtverdite soglasie s ofertoy i politikoy zashchity dannykh.'; }
         return;
       }
       const inp = document.getElementById('wallet-amount-input');
       const baseAmt = inp ? parseFloat(inp.value) : 0;
       if (!Number.isFinite(baseAmt) || baseAmt < 2 || baseAmt > 5000) {
-        const st = document.getElementById('wallet-promo-status');
-        if (st) {
-          st.style.color = '#f87171';
-          st.textContent = 'Введите сумму от 2 до 5000 TJS.';
-        }
+        if (st) { st.style.color = '#f87171'; st.textContent = 'Vvedite summu ot 2 do 5000 TJS.'; }
         return;
       }
       let creditAmt = baseAmt;
@@ -2574,19 +3063,22 @@
       state.wallet.tx = asArray(state.wallet.tx);
       state.wallet.tx.unshift({
         id: 'tx_' + Date.now(),
-        title: `Пополнение (${methodName})`,
+        title: `Popolnenie (${methodName})`,
         amountStr: `+${formatTjs(creditAmt)}`,
         date: new Date().toLocaleString('ru-RU')
       });
+
+      // Posle pervogo popolneniya 2-go cheloveka 1-y chelovek poluchaet 5% skidku na donat
+      grantFivePercentDiscountAfterFirstTopup(getUserIdentityKey(), creditAmt);
+
       lastAppliedPromo = null;
-      if (inp) inp.value = String(baseAmt);
       saveState();
       updateWalletDisplays();
       renderWalletPage();
-      const st = document.getElementById('wallet-promo-status');
+      renderReferralsPage();
       if (st) {
         st.style.color = '#86efac';
-        st.textContent = `Баланс пополнен на ${formatTjs(creditAmt)} через ${methodName}.`;
+        st.textContent = `Balans popolnen na ${formatTjs(creditAmt)} cherez ${methodName}.`;
       }
     }
 
@@ -2597,7 +3089,7 @@
       if (!txBox) return;
       const txs = asArray(state.wallet && state.wallet.tx);
       if (!txs.length) {
-        txBox.innerHTML = '<div class="empty-msg">Операций по кошельку пока нет.</div>';
+        txBox.innerHTML = '<div class="empty-msg">Operatsiy po koshelku poka net.</div>';
         return;
       }
       txBox.innerHTML = txs.map(t => `
@@ -2615,46 +3107,46 @@
       const id = String(gameId || '').toLowerCase();
       if (id === 'mlbb') {
         return {
-          primaryLabel: 'User ID игрока',
-          primaryPlaceholder: 'Например: 123456789',
-          secondaryLabel: 'Zone ID (сервер)',
-          secondaryPlaceholder: 'Например: 2045',
-          hint: 'Откройте профиль Mobile Legends — User ID и Zone ID указаны рядом с вашим ником (например: 123456789 (2045)).'
+          primaryLabel: 'User ID igroka',
+          primaryPlaceholder: 'Naprimer: 123456789',
+          secondaryLabel: 'Zone ID (server)',
+          secondaryPlaceholder: 'Naprimer: 2045',
+          hint: 'Otkroyte profil Mobile Legends — User ID i Zone ID ukazany ryadom s vashim nikom.'
         };
       }
       if (id === 'tgstars') {
         return {
-          primaryLabel: 'Имя пользователя Telegram (@username)',
-          primaryPlaceholder: 'Например: @username',
+          primaryLabel: 'Imya polzovatelya Telegram (@username)',
+          primaryPlaceholder: 'Naprimer: @username',
           secondaryLabel: '',
           secondaryPlaceholder: '',
-          hint: 'Укажите точный @username получателя в Telegram. Публичный профиль не требует входа в ваш аккаунт.'
+          hint: 'Ukazhite tochnyy @username poluchatelya v Telegram.'
         };
       }
       if (id === 'roblox') {
         return {
-          primaryLabel: 'Имя пользователя или почта Roblox',
-          primaryPlaceholder: 'Никнейм или Email аккаунта',
-          secondaryLabel: 'Дополнительная заметка / сервер',
-          secondaryPlaceholder: 'Необязательно',
-          hint: 'Укажите точный никнейм или адрес электронной почты, привязанный к аккаунту Roblox.'
+          primaryLabel: 'Imya polzovatelya ili pochta Roblox',
+          primaryPlaceholder: 'Nikneym ili Email akkaunta',
+          secondaryLabel: 'Dopolnitelnaya zametka / server',
+          secondaryPlaceholder: 'Neobyazatelno',
+          hint: 'Ukazhite tochnyy nikneym ili email, privyazannyy k akkauntu Roblox.'
         };
       }
       if (id === 'coc' || id === 'cr' || id === 'bs') {
         return {
-          primaryLabel: 'Тег игрока (#TAG)',
-          primaryPlaceholder: 'Например: #2PP9Q8L',
+          primaryLabel: 'Teg igroka (#TAG)',
+          primaryPlaceholder: 'Naprimer: #2PP9Q8L',
           secondaryLabel: '',
           secondaryPlaceholder: '',
-          hint: 'Откройте профиль в игре и скопируйте тег игрока под вашим именем (начинается с #).'
+          hint: 'Otkroyte profil v igre i skopiruyte teg igroka (nachinaetsya s #).'
         };
       }
       return {
-        primaryLabel: 'ID игрока / UID',
-        primaryPlaceholder: 'Введите числовой ID или UID игрока',
+        primaryLabel: 'ID igroka / UID',
+        primaryPlaceholder: 'Vvedite chislovoy ID ili UID igroka',
         secondaryLabel: '',
         secondaryPlaceholder: '',
-        hint: 'Откройте внутриигровой профиль и скопируйте ваш ID / UID без лишних пробелов.'
+        hint: 'Otkroyte vnutriigrovoy profil i skopiruyte vash ID / UID.'
       };
     }
 
@@ -2675,7 +3167,7 @@
       const idVal = getComposedPlayerIdValue();
       const line = document.getElementById('order-dock-id-line');
       if (line) {
-        line.textContent = idVal ? `Получатель: ${idVal}` : 'ID игрока: не указан';
+        line.textContent = idVal ? `Poluchatel: ${idVal}` : 'ID igroka: ne ukazan';
       }
     }
 
@@ -2688,7 +3180,7 @@
 
       if (!raw) {
         st.style.color = '#f87171';
-        st.textContent = 'Введите ID игрока, тег или никнейм для проверки.';
+        st.textContent = 'Vvedite ID igroka, teg ili nikneym dlya proverki.';
         return;
       }
 
@@ -2696,11 +3188,11 @@
         const cleanUser = raw.replace(/^@/, '');
         if (!/^[a-zA-Z0-9_]{5,32}$/.test(cleanUser)) {
           st.style.color = '#f87171';
-          st.textContent = 'Введите корректный @username Telegram (от 5 символов: латиница, цифры или _).';
+          st.textContent = 'Vvedite korrektnyy @username Telegram.';
           return;
         }
         st.style.color = '#86efac';
-        st.textContent = `Формат @${cleanUser} проверен. Проверьте точное написание перед оплатой.`;
+        st.textContent = `Format @${cleanUser} proveren.`;
         return;
       }
 
@@ -2709,61 +3201,44 @@
         const isNick = /^[a-zA-Z0-9_]{3,30}$/.test(raw);
         if (!isEmail && !isNick) {
           st.style.color = '#f87171';
-          st.textContent = 'Введите корректный никнейм Roblox или адрес электронной почты.';
+          st.textContent = 'Vvedite korrektnyy nikneym Roblox ili email.';
           return;
         }
         st.style.color = '#86efac';
-        st.textContent = `Данные получателя (${raw}) проверены.`;
+        st.textContent = `Dannye poluchatelya (${raw}) provereny.`;
         return;
       }
 
       if (gid === 'mlbb') {
         if (!/^\d{5,15}$/.test(raw) || !/^\d{2,8}$/.test(secVal)) {
           st.style.color = '#f87171';
-          st.textContent = 'Укажите числовой User ID (5–15 цифр) и числовой Zone ID.';
+          st.textContent = 'Ukazhite chislovoy User ID i chislovoy Zone ID.';
           return;
         }
         st.style.color = '#86efac';
-        st.textContent = `User ID ${raw} и Zone ID ${secVal} проверены.`;
+        st.textContent = `User ID ${raw} i Zone ID ${secVal} provereny.`;
         return;
       }
 
       if (gid === 'coc' || gid === 'cr' || gid === 'bs') {
         if (!/^#?[A-Za-z0-9]{4,14}$/.test(raw)) {
           st.style.color = '#f87171';
-          st.textContent = 'Введите корректный тег игрока (например: #2PP9Q8L).';
+          st.textContent = 'Vvedite korrektnyy teg igroka.';
           return;
         }
         st.style.color = '#86efac';
-        st.textContent = `Тег игрока ${raw} проверен по формату.`;
+        st.textContent = `Teg igroka ${raw} proveren.`;
         return;
       }
 
       if (!/^[A-Za-z0-9_-]{4,20}$/.test(raw)) {
         st.style.color = '#f87171';
-        st.textContent = 'Введите корректный ID игрока (от 4 до 20 символов без пробелов).';
+        st.textContent = 'Vvedite korrektnyy ID igroka (4–20 simvolov).';
         return;
       }
 
       st.style.color = '#86efac';
-      st.textContent = `ID игрока ${raw} проверен по формату. Сверьте цифры перед оплатой.`;
-    }
-
-    function hasUserUsedReferralDiscount() {
-      const myEmail = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
-      return asArray(state.orders).some(o => {
-        if (!o || !o.referralDiscountApplied) return false;
-        if (myEmail && o.buyerEmail) return String(o.buyerEmail).toLowerCase() === myEmail;
-        return true;
-      });
-    }
-
-    function computeOrderPriceWithReferral(basePriceNumber) {
-      const cleanBase = Math.max(0, Number(basePriceNumber) || 0);
-      const eligible = !hasUserUsedReferralDiscount();
-      const discountAmt = eligible ? Math.round(cleanBase * REFERRAL_FIRST_DONATE_DISCOUNT_RATE * 100) / 100 : 0;
-      const finalAmt = Math.max(0, Math.round((cleanBase - discountAmt) * 100) / 100);
-      return { baseAmt: cleanBase, discountAmt, finalAmt, eligible };
+      st.textContent = `ID igroka ${raw} proveren.`;
     }
 
     function chooseBankMethod(bankName) {
@@ -2779,14 +3254,10 @@
       const items = asArray(game.items);
       if (selectedGameItemIdx === null || !items[selectedGameItemIdx]) {
         const statusEl = document.getElementById('player-id-status');
-        if (statusEl) {
-          statusEl.style.color = '#f87171';
-          statusEl.textContent = 'Сначала выберите товар в списке.';
-        }
+        if (statusEl) { statusEl.style.color = '#f87171'; statusEl.textContent = 'Snachala vyberite tovar v spiske.'; }
         return;
       }
       const item = items[selectedGameItemIdx];
-      const preId = getComposedPlayerIdValue();
       openCheckoutModal({
         kind: 'GAME_ITEM',
         gameId: game.id,
@@ -2794,7 +3265,7 @@
         itemName: item.name,
         priceStr: item.price,
         priceNum: parsePriceNumber(item.price),
-        defaultId: preId,
+        defaultId: getComposedPlayerIdValue(),
         defaultMethod: selectedBankMethod
       });
     }
@@ -2806,7 +3277,7 @@
         kind: 'ACCOUNT_SALE',
         accId: acc.id,
         gameName: acc.gameName,
-        itemName: `Аккаунт (${acc.level})`,
+        itemName: `Akkaunt (${acc.level})`,
         priceStr: acc.price,
         priceNum: parsePriceNumber(acc.price),
         defaultId: (state.googleUser && state.googleUser.email) || '',
@@ -2825,13 +3296,13 @@
       if (sel && cfg.defaultMethod) sel.value = cfg.defaultMethod;
       if (box) {
         const discountLine = pricing.eligible && pricing.discountAmt > 0
-          ? `<div style="font-size:0.8rem; color:#4ade80;">Скидка 5% на первый донат: −${formatTjs(pricing.discountAmt)}</div>`
-          : `<div style="font-size:0.78rem; color:var(--text-muted);">Скидка на первый донат уже использована или не применяется.</div>`;
+          ? `<div style="font-size:0.8rem; color:#4ade80;">Referralnaya skidka 5% za priglashennogo druga: −${formatTjs(pricing.discountAmt)}</div>`
+          : `<div style="font-size:0.78rem; color:var(--text-muted);">Referralnaya skidka 5% aktiviruetsya posle registratsii i pervogo popolneniya priglashennogo druga.</div>`;
         box.innerHTML = `
           <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(cfg.gameName)} — ${escapeHtml(cfg.itemName)}</div>
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Базовая цена: ${escapeHtml(cfg.priceStr)}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Bazovaya tsena: ${escapeHtml(cfg.priceStr)}</div>
           ${discountLine}
-          <div style="font-size:1.15rem; font-weight:900; color:#86efac; margin-top:4px;">К оплате: ${formatTjs(pricing.finalAmt)}</div>
+          <div style="font-size:1.15rem; font-weight:900; color:#86efac; margin-top:4px;">K oplate: ${formatTjs(pricing.finalAmt)}</div>
         `;
       }
       if (modal) modal.classList.add('open');
@@ -2851,27 +3322,29 @@
       if ((offerChk && !offerChk.checked) || (ageChk && !ageChk.checked)) return;
 
       const playerId = (document.getElementById('pay-player-id')?.value || '').trim();
-      const method = (document.getElementById('pay-method')?.value || 'Душанбе Сити').trim();
+      const method = (document.getElementById('pay-method')?.value || 'Dushanbe Siti').trim();
       const payerName = (document.getElementById('pay-payer-name')?.value || '').trim();
       const pricing = computeOrderPriceWithReferral(pendingCheckout.priceNum);
 
-      if (method === 'Баланс кошелька') {
+      if (method === 'Balans koshelka') {
         const curBal = Number((state.wallet && state.wallet.balance) || 0);
         if (curBal < pricing.finalAmt) {
-          alert(`Недостаточно средств на балансе кошелька (${formatTjs(curBal)}). Пополните баланс или выберите другой способ.`);
+          alert(`Nedostatochno sredstv na balanse koshelka (${formatTjs(curBal)}).`);
           return;
         }
         state.wallet.balance = Math.round((curBal - pricing.finalAmt) * 100) / 100;
         state.wallet.tx = asArray(state.wallet.tx);
         state.wallet.tx.unshift({
           id: 'tx_' + Date.now(),
-          title: `Оплата заказа: ${pendingCheckout.gameName} — ${pendingCheckout.itemName}`,
+          title: `Oplata zakaza: ${pendingCheckout.gameName} — ${pendingCheckout.itemName}`,
           amountStr: `−${formatTjs(pricing.finalAmt)}`,
           date: new Date().toLocaleString('ru-RU')
         });
       }
 
-      const donorName = payerName || ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || playerId || 'Покупатель');
+      const usedRefDiscount = pricing.eligible && pricing.discountAmt > 0 && consumeOneFivePercentReferralDiscount();
+
+      const donorName = payerName || ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || playerId || 'Pokupatel');
       state.orders = asArray(state.orders);
       state.orders.unshift({
         id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
@@ -2880,11 +3353,11 @@
         itemName: pendingCheckout.itemName,
         priceStr: formatTjs(pricing.finalAmt),
         priceNum: pricing.finalAmt,
-        referralDiscountApplied: pricing.eligible && pricing.discountAmt > 0,
+        referralDiscountApplied: usedRefDiscount,
         playerId,
         method,
         buyerEmail: (state.googleUser && state.googleUser.email) || '',
-        status: 'Принят в обработку',
+        status: 'Prinyat v obrabotku',
         date: new Date().toLocaleString('ru-RU')
       });
 
@@ -2915,6 +3388,7 @@
       saveState();
       updateWalletDisplays();
       renderStats();
+      renderReferralsPage();
       closePayModal();
       switchTopSection('ORDERS');
     }
@@ -2924,7 +3398,7 @@
       if (!box) return;
       const list = asArray(state.orders);
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">У вас пока нет оформленных заказов.</div>';
+        box.innerHTML = '<div class="empty-msg">U vas poka net oformlennykh zakazov.</div>';
         return;
       }
       box.innerHTML = list.map(o => `
@@ -2934,19 +3408,20 @@
             <span class="item-price">${escapeHtml(o.priceStr)}</span>
           </div>
           <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(o.gameName)} — ${escapeHtml(o.itemName)}</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Получатель: ${escapeHtml(o.playerId || '—')} · Оплата: ${escapeHtml(o.method || '—')}</div>
-          <div style="font-size:0.76rem; color:#4ade80;">Статус: ${escapeHtml(o.status || 'Принят')}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">Poluchatel: ${escapeHtml(o.playerId || '—')} · Oplata: ${escapeHtml(o.method || '—')}</div>
+          ${o.referralDiscountApplied ? '<div style="font-size:0.74rem; color:#4ade80;">Primena referralnaya skidka 5%</div>' : ''}
+          <div style="font-size:0.76rem; color:#4ade80;">Status: ${escapeHtml(o.status || 'Prinyat')}</div>
           <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.date || '')}</div>
         </div>
       `).join('');
     }
 
     function getGlobalChatSenderLabel() {
-      if (isAdminSession()) return 'Администратор';
+      if (isAdminSession()) return 'Administrator';
       if (state.googleUser && (state.googleUser.name || state.googleUser.email)) {
         return state.googleUser.name || state.googleUser.email;
       }
-      return 'Гость';
+      return 'Gost';
     }
 
     function renderGlobalChat() {
@@ -2954,18 +3429,18 @@
       const hint = document.getElementById('global-chat-auth-hint');
       if (hint) {
         hint.textContent = state.googleUser
-          ? `Вы пишете как: ${getGlobalChatSenderLabel()}`
-          : 'Можно написать как Гость или войти через Google';
+          ? `Vy pishete kak: ${getGlobalChatSenderLabel()}`
+          : 'Mozhno napisat kak Gost ili voyti cherez Google';
       }
       if (!feed) return;
       const msgs = asArray(state.globalChat).slice(-40);
       if (!msgs.length) {
-        feed.innerHTML = '<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:0.4rem;">Сообщений пока нет. Напишите первым.</div>';
+        feed.innerHTML = '<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:0.4rem;">Soobshcheniy poka net. Napishite pervym.</div>';
         return;
       }
       feed.innerHTML = msgs.map(m => `
         <div class="global-chat-line">
-          <strong style="color:#fde047;">${escapeHtml(m.sender || 'Участник')}:</strong>
+          <strong style="color:#fde047;">${escapeHtml(m.sender || 'Uchastnik')}:</strong>
           <span>${escapeHtml(m.text || '')}</span>
         </div>
       `).join('');
@@ -2985,16 +3460,14 @@
         text: txt,
         time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
       });
-      if (state.globalChat.length > 100) {
-        state.globalChat = state.globalChat.slice(-100);
-      }
+      if (state.globalChat.length > 100) state.globalChat = state.globalChat.slice(-100);
       inp.value = '';
       saveState();
       renderGlobalChat();
     }
 
     function getGameCategoryNames(game) {
-      const set = new Set(['Все']);
+      const set = new Set(['Vse']);
       asArray(game && game.items).forEach(it => {
         if (it && it.cat) set.add(String(it.cat));
       });
@@ -3002,7 +3475,7 @@
     }
 
     function selectGameCategoryTab(cat) {
-      currentGameCat = cat || 'Все';
+      currentGameCat = cat || 'Vse';
       selectedGameItemIdx = null;
       renderGamePage();
     }
@@ -3013,10 +3486,19 @@
       const item = game && asArray(game.items)[idx];
       const selEl = document.getElementById('order-dock-selected');
       const priceEl = document.getElementById('order-dock-price');
+      const refBadge = document.getElementById('order-dock-ref-badge');
       if (item && selEl && priceEl) {
         const pricing = computeOrderPriceWithReferral(parsePriceNumber(item.price));
         selEl.textContent = `${game.name} — ${item.name}`;
         priceEl.textContent = formatTjs(pricing.finalAmt);
+        if (refBadge) {
+          if (pricing.eligible && pricing.discountAmt > 0) {
+            refBadge.style.display = 'block';
+            refBadge.textContent = `Referralnaya skidka 5%: −${formatTjs(pricing.discountAmt)}`;
+          } else {
+            refBadge.style.display = 'none';
+          }
+        }
       }
       document.querySelectorAll('#game-page-items-wrap .item-box').forEach(el => {
         el.classList.toggle('selected-item', Number(el.dataset.itemIdx) === Number(idx));
@@ -3031,7 +3513,7 @@
       const imgEl = document.getElementById('game-page-img');
       const titleEl = document.getElementById('game-page-title');
       const subEl = document.getElementById('game-page-sub');
-      if (imgEl) { imgEl.src = game.img; imgEl.alt = `Обложка ${game.name}`; }
+      if (imgEl) { imgEl.src = game.img; imgEl.alt = `Oblozhka ${game.name}`; }
       if (titleEl) titleEl.textContent = game.name;
       if (subEl) subEl.textContent = `${game.badge} · ${game.sub}`;
 
@@ -3056,32 +3538,32 @@
           if (!isTypingInGameAdminForm()) {
             adminWrap.innerHTML = `
               <div class="admin-panel-box">
-                <div style="font-weight:800; margin-bottom:8px;">🖼 Обложка игры: ${escapeHtml(game.name)}</div>
+                <div style="font-weight:800; margin-bottom:8px;">🖼 Oblozhka igry: ${escapeHtml(game.name)}</div>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:9px;">
-                  <img id="inline-cover-preview" src="${escapeHtml(game.img)}" alt="Превью обложки ${escapeHtml(game.name)}" style="width:56px; height:56px; object-fit:contain; border-radius:10px; background:#0d0509; border:1px solid var(--red-border); padding:4px;">
+                  <img id="inline-cover-preview" src="${escapeHtml(game.img)}" alt="Prevyu oblozhki ${escapeHtml(game.name)}" style="width:56px; height:56px; object-fit:contain; border-radius:10px; background:#0d0509; border:1px solid var(--red-border); padding:4px;">
                   <div style="flex:1; min-width:210px;">
-                    <label class="label-dark" for="inline-game-cover-url">Ссылка на обложку игры (URL)</label>
+                    <label class="label-dark" for="inline-game-cover-url">Ssylka na oblozhku igry (URL)</label>
                     <input type="url" id="inline-game-cover-url" class="input-dark" value="${escapeHtml(game.img)}" placeholder="https://..." oninput="const pv=document.getElementById('inline-cover-preview'); if(pv && this.value.trim()) pv.src=this.value.trim();">
                   </div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn-green" onclick="updateGameCoverInline('${escapeHtml(game.id)}')">Сохранить обложку</button>
-                  <button type="button" class="btn-ghost" onclick="resetGameCoverToDefault('${escapeHtml(game.id)}')">Сбросить на стандартную</button>
+                  <button type="button" class="btn-green" onclick="updateGameCoverInline('${escapeHtml(game.id)}')">Sokhranit oblozhku</button>
+                  <button type="button" class="btn-ghost" onclick="resetGameCoverToDefault('${escapeHtml(game.id)}')">Sbrosit na standartnuyu</button>
                   <span id="inline-cover-status" style="font-size:0.76rem; color:var(--text-muted);"></span>
                 </div>
               </div>
 
               <form onsubmit="addGameItemInline(event)" class="admin-panel-box">
-                <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар в ${escapeHtml(game.name)}</div>
+                <div style="font-weight:800; margin-bottom:8px;">+ Dobavit tovar v ${escapeHtml(game.name)}</div>
                 <div class="form-row-2">
-                  <div><label class="label-dark" for="inline-item-cat">Категория</label><input type="text" id="inline-item-cat" class="input-dark" value="Основное" required></div>
-                  <div><label class="label-dark" for="inline-item-name">Название товара</label><input type="text" id="inline-item-name" class="input-dark" placeholder="Например: 60 UC / 100 алмазов" required></div>
+                  <div><label class="label-dark" for="inline-item-cat">Kategoriya</label><input type="text" id="inline-item-cat" class="input-dark" value="Osnovnoe" required></div>
+                  <div><label class="label-dark" for="inline-item-name">Nazvanie tovara</label><input type="text" id="inline-item-name" class="input-dark" placeholder="Naprimer: 60 UC / 100 almazov" required></div>
                 </div>
                 <div class="form-row-2">
-                  <div><label class="label-dark" for="inline-item-price">Цена (TJS)</label><input type="text" id="inline-item-price" class="input-dark" placeholder="Например: 15 TJS" required></div>
-                  <div><label class="label-dark" for="inline-item-img">Ссылка на картинку (необязательно)</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
+                  <div><label class="label-dark" for="inline-item-price">Tsena (TJS)</label><input type="text" id="inline-item-price" class="input-dark" placeholder="Naprimer: 15 TJS" required></div>
+                  <div><label class="label-dark" for="inline-item-img">Ssylka na kartinku (neobyazatelno)</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
                 </div>
-                <button type="submit" class="btn-red">Сохранить товар</button>
+                <button type="submit" class="btn-red">Sokhranit tovar</button>
               </form>
             `;
           }
@@ -3092,7 +3574,7 @@
       }
 
       const cats = getGameCategoryNames(game);
-      if (!cats.includes(currentGameCat)) currentGameCat = 'Все';
+      if (!cats.includes(currentGameCat)) currentGameCat = 'Vse';
       const catsBar = document.getElementById('game-page-cats');
       if (catsBar) {
         catsBar.innerHTML = cats.map(c => `
@@ -3103,16 +3585,16 @@
       const itemsWrap = document.getElementById('game-page-items-wrap');
       if (!itemsWrap) return;
       const allItems = asArray(game.items).map((it, idx) => ({ ...it, _idx: idx }));
-      const filtered = currentGameCat === 'Все' ? allItems : allItems.filter(it => String(it.cat) === currentGameCat);
+      const filtered = currentGameCat === 'Vse' ? allItems : allItems.filter(it => String(it.cat) === currentGameCat);
 
       if (!filtered.length) {
-        itemsWrap.innerHTML = '<div class="empty-msg">В этой категории пока нет товаров. Администратор может добавить их выше.</div>';
+        itemsWrap.innerHTML = '<div class="empty-msg">V etoy kategorii poka net tovarov.</div>';
         return;
       }
 
       const groups = new Map();
       filtered.forEach(it => {
-        const gName = it.cat || 'Товары';
+        const gName = it.cat || 'Tovary';
         if (!groups.has(gName)) groups.set(gName, []);
         groups.get(gName).push(it);
       });
@@ -3127,7 +3609,7 @@
                 <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(it.name)}</div>
                 <div class="item-price">${escapeHtml(it.price)}</div>
                 <div style="display:flex; gap:6px; justify-content:center; margin-top:auto;">
-                  <button type="button" class="btn-red" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="event.stopPropagation(); selectGameItemCard(${it._idx}); paySelectedGameOrder();">Выбрать</button>
+                  <button type="button" class="btn-red" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="event.stopPropagation(); selectGameItemCard(${it._idx}); paySelectedGameOrder();">Vybrat</button>
                   ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); deleteGameItem('${escapeHtml(game.id)}', ${it._idx});">✕</button>` : ''}
                 </div>
               </div>
@@ -3142,7 +3624,7 @@
       if (!isAdminSession()) return;
       const game = state.games.find(g => g.id === currentGamePageId);
       if (!game) return;
-      const cat = (document.getElementById('inline-item-cat')?.value || 'Основное').trim();
+      const cat = (document.getElementById('inline-item-cat')?.value || 'Osnovnoe').trim();
       const name = (document.getElementById('inline-item-name')?.value || '').trim();
       const price = (document.getElementById('inline-item-price')?.value || '').trim();
       const img = (document.getElementById('inline-item-img')?.value || '').trim() || game.img;
@@ -3165,7 +3647,7 @@
 
     function openGameStorePage(gameId) {
       currentGamePageId = gameId;
-      currentGameCat = 'Все';
+      currentGameCat = 'Vse';
       selectedGameItemIdx = null;
       switchTopSection('GAME');
     }
@@ -3180,7 +3662,7 @@
       const box = document.getElementById('ad-carousel-box');
       const btn = document.getElementById('ad-motion-toggle-btn');
       if (box) box.classList.toggle('paused', adMotionPaused);
-      if (btn) btn.textContent = adMotionPaused ? '▶ Двигать' : '⏸ Пауза';
+      if (btn) btn.textContent = adMotionPaused ? '▶ Dvigar' : '⏸ Pauza';
       syncAdTimer();
     }
 
@@ -3226,7 +3708,7 @@
       const ads = asArray(state.ads);
       if (!stage || !dots) return;
       if (!ads.length) {
-        stage.innerHTML = '<div class="empty-msg">Рекламные слайды не заданы.</div>';
+        stage.innerHTML = '<div class="empty-msg">Reklamnye slaydy ne zadany.</div>';
         dots.innerHTML = '';
         if (titleEl) titleEl.textContent = '';
         return;
@@ -3242,39 +3724,37 @@
       stage.innerHTML = visibleCards.map(({ ad, slot }) => {
         const bgMedia = ad.type === 'video'
           ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
-          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}">`;
+          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Promo-banner')}">`;
         return `
           <div class="promo-banner-card theme-${slot}" onclick="switchTopSection('MAIN')" role="button" tabindex="0">
             ${bgMedia}
             <div class="promo-banner-content">
-              <div class="promo-badge-pill">DONAT SHOP TJ · АКЦИЯ</div>
-              <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
-              <div class="promo-sub-title">Выберите игру в каталоге ниже</div>
+              <div class="promo-badge-pill">DONAT SHOP TJ · AKTSIYA</div>
+              <div class="promo-big-title">${escapeHtml(ad.title || 'Spetspredlozhenie')}</div>
+              <div class="promo-sub-title">Vyberite igru v kataloge nizhe</div>
             </div>
-            <button type="button" class="promo-cta-btn c${slot}" onclick="event.stopPropagation(); document.getElementById('catalog-section')?.scrollIntoView({behavior:'smooth'});">К играм</button>
+            <button type="button" class="promo-cta-btn c${slot}" onclick="event.stopPropagation(); document.getElementById('catalog-section')?.scrollIntoView({behavior:'smooth'});">K igram</button>
           </div>
         `;
       }).join('');
 
       dots.innerHTML = ads.map((_, i) => `
-        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}"></button>
+        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Slayd ${i + 1}"></button>
       `).join('');
 
-      if (titleEl) {
-        titleEl.textContent = ads[activeAdIndex].title || '';
-      }
+      if (titleEl) titleEl.textContent = ads[activeAdIndex].title || '';
       syncAdTimer();
     }
 
     function getMainGameCategoryForGame(g) {
       const id = String(g.id || '').toLowerCase();
-      if (['pubg', 'ff', 'standoff2', 'arena', 'blood', 'supersus'].includes(id)) return 'Шутеры и Battle Royale';
-      if (['coc', 'cr', 'bs', 'mlbb', 'genshin'].includes(id)) return 'Стратегии и RPG';
-      return 'Сервисы и кошельки';
+      if (['pubg', 'ff', 'standoff2', 'arena', 'blood', 'supersus'].includes(id)) return 'Shutery i Battle Royale';
+      if (['coc', 'cr', 'bs', 'mlbb', 'genshin'].includes(id)) return 'Strategii i RPG';
+      return 'Servisy i koshelki';
     }
 
     function selectMainGameCategory(cat) {
-      activeMainGameCat = cat || 'Все игры';
+      activeMainGameCat = cat || 'Vse igry';
       renderMainGameCategoryTabs();
       renderGamesGrid();
     }
@@ -3282,7 +3762,7 @@
     function renderMainGameCategoryTabs() {
       const bar = document.getElementById('main-game-category-tabs');
       if (!bar) return;
-      const cats = ['Все игры', 'Шутеры и Battle Royale', 'Стратегии и RPG', 'Сервисы и кошельки'];
+      const cats = ['Vse igry', 'Shutery i Battle Royale', 'Strategii i RPG', 'Servisy i koshelki'];
       bar.innerHTML = cats.map(c => `
         <button type="button" class="tab-btn ${c === activeMainGameCat ? 'active' : ''}" onclick="selectMainGameCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>
       `).join('');
@@ -3297,7 +3777,7 @@
       }
       if (!listEl) return;
       listEl.classList.toggle('open', categoriesOpen);
-      const allBtn = `<button type="button" class="cat-item ${selectedGameId === 'ALL' ? 'active' : ''}" onclick="selectLeftGame('ALL')"><span class="cat-item-left"><span class="cat-icon-badge">★</span> Все игры</span></button>`;
+      const allBtn = `<button type="button" class="cat-item ${selectedGameId === 'ALL' ? 'active' : ''}" onclick="selectLeftGame('ALL')"><span class="cat-item-left"><span class="cat-icon-badge">★</span> Vse igry</span></button>`;
       const gameBtns = state.games.map(g => `
         <button type="button" class="cat-item ${selectedGameId === g.id ? 'active' : ''}" onclick="selectLeftGame('${escapeHtml(g.id)}')">
           <span class="cat-item-left"><span class="cat-icon-badge">${escapeHtml(g.sign || '•')}</span> ${escapeHtml(g.name)}</span>
@@ -3310,9 +3790,7 @@
       selectedGameId = gameId;
       renderLeftCategories();
       renderGamesGrid();
-      if (gameId !== 'ALL') {
-        openGameStorePage(gameId);
-      }
+      if (gameId !== 'ALL') openGameStorePage(gameId);
     }
 
     function renderGamesGrid() {
@@ -3321,19 +3799,19 @@
       const q = (document.getElementById('game-search')?.value || '').trim().toLowerCase();
       const filtered = state.games.filter(g => {
         if (selectedGameId !== 'ALL' && g.id !== selectedGameId) return false;
-        if (activeMainGameCat !== 'Все игры' && getMainGameCategoryForGame(g) !== activeMainGameCat) return false;
+        if (activeMainGameCat !== 'Vse igry' && getMainGameCategoryForGame(g) !== activeMainGameCat) return false;
         if (!q) return true;
         return g.name.toLowerCase().includes(q) || g.badge.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q);
       });
 
       if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-msg">Игры по заданному фильтру не найдены.</div>';
+        grid.innerHTML = '<div class="empty-msg">Igry po zadannomu filtru ne naydeny.</div>';
         return;
       }
 
       grid.innerHTML = filtered.map(g => `
         <div class="game-tile" onclick="openGameStorePage('${escapeHtml(g.id)}')" role="button" tabindex="0">
-          <img class="game-cover" src="${escapeHtml(g.img)}" alt="Обложка ${escapeHtml(g.name)}">
+          <img class="game-cover" src="${escapeHtml(g.img)}" alt="Oblozhka ${escapeHtml(g.name)}">
           <span class="game-emblem-pill">${escapeHtml(g.sign || '★')}</span>
           <span class="game-currency-tag">${escapeHtml(g.badge)}</span>
           <div class="game-tile-body">
@@ -3357,7 +3835,7 @@
     function renderAccGameFilterTabs() {
       const bar = document.getElementById('acc-game-category-tabs');
       if (!bar) return;
-      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
+      const tabs = [{ id: 'ALL', name: 'Vse igry' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
       bar.innerHTML = tabs.map(t => `
         <button type="button" class="tab-btn ${selectedAccGameFilter === t.id ? 'active' : ''}" onclick="setAccGameFilter('${escapeHtml(t.id)}')">${escapeHtml(t.name)}</button>
       `).join('');
@@ -3427,10 +3905,10 @@
       const modal = document.getElementById('acc-detail-modal');
       const mainImg = document.getElementById('acc-modal-main-img');
       const thumbs = document.getElementById('acc-modal-thumbs');
-      if (mainImg) { mainImg.src = photos[activeAccModalPhotoIdx] || ''; mainImg.alt = `Фото аккаунта ${acc.gameName}`; }
+      if (mainImg) { mainImg.src = photos[activeAccModalPhotoIdx] || ''; mainImg.alt = `Foto akkaunta ${acc.gameName}`; }
       if (thumbs) {
         thumbs.innerHTML = photos.map((src, i) => `
-          <img src="${escapeHtml(src)}" alt="Превью ${i + 1}" style="cursor:pointer; border-color:${i === activeAccModalPhotoIdx ? '#fde047' : 'rgba(248,113,113,0.35)'};" onclick="openAccDetailModal('${escapeHtml(acc.id)}', ${i})">
+          <img src="${escapeHtml(src)}" alt="Prevyu ${i + 1}" style="cursor:pointer; border-color:${i === activeAccModalPhotoIdx ? '#fde047' : 'rgba(248,113,113,0.35)'};" onclick="openAccDetailModal('${escapeHtml(acc.id)}', ${i})">
         `).join('');
       }
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -3471,8 +3949,8 @@
       if (lbl) lbl.textContent = '';
       const titleEl = document.getElementById('acc-chat-title');
       const subEl = document.getElementById('acc-chat-sub');
-      if (titleEl) titleEl.textContent = `Чат по аккаунту: ${acc.gameName} (${acc.level})`;
-      if (subEl) subEl.textContent = `Цена: ${acc.price} · Диалог с администратором`;
+      if (titleEl) titleEl.textContent = `Chat po akkauntu: ${acc.gameName} (${acc.level})`;
+      if (subEl) subEl.textContent = `Tsena: ${acc.price} · Dialog s administratorom`;
       const buyBtn = document.getElementById('acc-chat-buy-btn');
       if (buyBtn) buyBtn.onclick = () => { closeAccChatModal(); openAccountCheckout(acc.id); };
       renderAccountChatMessages();
@@ -3491,7 +3969,7 @@
       const win = window.open('', '_blank');
       if (!win) return;
       const msgs = asArray(state.accountChat).filter(m => m && String(m.accId) === String(activeChatAccountId) && (isAdminSession() || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey));
-      win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Чат по аккаунту</title><style>body{font-family:sans-serif;background:#11080c;color:#fff;padding:20px;} .msg{background:#1f0f16;padding:10px;border-radius:8px;margin-bottom:8px;}</style></head><body><h2>Чат по аккаунту: ${escapeHtml(acc ? acc.gameName : '')}</h2>${msgs.map(m => `<div class="msg"><strong>${escapeHtml(m.sender || '')}:</strong> ${escapeHtml(m.text || '')}</div>`).join('')}</body></html>`);
+      win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Chat po akkauntu</title><style>body{font-family:sans-serif;background:#11080c;color:#fff;padding:20px;} .msg{background:#1f0f16;padding:10px;border-radius:8px;margin-bottom:8px;}</style></head><body><h2>Chat po akkauntu: ${escapeHtml(acc ? acc.gameName : '')}</h2>${msgs.map(m => `<div class="msg"><strong>${escapeHtml(m.sender || '')}:</strong> ${escapeHtml(m.text || '')}</div>`).join('')}</body></html>`);
       win.document.close();
     }
 
@@ -3502,7 +3980,7 @@
       reader.onload = () => {
         accChatUploadedPhoto = String(reader.result || '');
         const lbl = document.getElementById('acc-chat-photo-label');
-        if (lbl) lbl.textContent = `Прикреплён файл: ${file.name}`;
+        if (lbl) lbl.textContent = `Prikreplen fayl: ${file.name}`;
       };
       reader.readAsDataURL(file);
     }
@@ -3512,20 +3990,18 @@
       if (!feed || !activeChatAccountId) return;
       const msgs = asArray(state.accountChat).filter(m => {
         if (!m || String(m.accId) !== String(activeChatAccountId)) return false;
-        if (isAdminSession()) {
-          return !activeChatThreadBuyerKey || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey;
-        }
+        if (isAdminSession()) return !activeChatThreadBuyerKey || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey;
         return (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey;
       });
       if (!msgs.length) {
-        feed.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.6rem;">Сообщений по этому аккаунту пока нет.</div>';
+        feed.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.6rem;">Soobshcheniy po etomu akkauntu poka net.</div>';
         return;
       }
       feed.innerHTML = msgs.map(m => `
         <div class="chat-msg-bubble ${m.isAdmin ? 'mine' : ''}">
-          <div style="font-size:0.72rem; color:#fde047; font-weight:700;">${escapeHtml(m.sender || 'Участник')} · ${escapeHtml(m.time || '')}</div>
+          <div style="font-size:0.72rem; color:#fde047; font-weight:700;">${escapeHtml(m.sender || 'Uchastnik')} · ${escapeHtml(m.time || '')}</div>
           ${m.text ? `<div style="margin-top:3px;">${escapeHtml(m.text)}</div>` : ''}
-          ${m.photo ? `<img class="chat-msg-img" src="${escapeHtml(m.photo)}" alt="Вложение чата">` : ''}
+          ${m.photo ? `<img class="chat-msg-img" src="${escapeHtml(m.photo)}" alt="Vlozhenie chata">` : ''}
         </div>
       `).join('');
       feed.scrollTop = feed.scrollHeight;
@@ -3541,8 +4017,8 @@
       if (!txt && !photoUrl) return;
 
       const senderLabel = isAdminSession()
-        ? 'Администратор'
-        : ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель');
+        ? 'Administrator'
+        : ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Pokupatel');
 
       state.accountChat = asArray(state.accountChat);
       state.accountChat.push({
@@ -3575,7 +4051,7 @@
       msgs.forEach(m => {
         const bKey = m.buyerKey || 'guest_buyer';
         const key = `${m.accId}__${bKey}`;
-        if (!map.has(key)) map.set(key, { accId: m.accId, buyerKey: bKey, lastText: m.text || 'Фото', count: 0 });
+        if (!map.has(key)) map.set(key, { accId: m.accId, buyerKey: bKey, lastText: m.text || 'Foto', count: 0 });
         const entry = map.get(key);
         entry.count += 1;
         if (m.text) entry.lastText = m.text;
@@ -3589,16 +4065,16 @@
                 <div class="acc-thread-item">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <div>
-                      <strong>${escapeHtml(acc ? `${acc.gameName} (${acc.level})` : `Аккаунт #${t.accId}`)}</strong>
-                      <div style="font-size:0.74rem; color:var(--text-muted);">Покупатель: ${escapeHtml(t.buyerKey)} · Сообщений: ${t.count}</div>
+                      <strong>${escapeHtml(acc ? `${acc.gameName} (${acc.level})` : `Akkaunt #${t.accId}`)}</strong>
+                      <div style="font-size:0.74rem; color:var(--text-muted);">Pokupatel: ${escapeHtml(t.buyerKey)} · Soobshcheniy: ${t.count}</div>
                       <div style="font-size:0.78rem; margin-top:3px;">${escapeHtml(t.lastText)}</div>
                     </div>
-                    <button type="button" class="btn-red" onclick="closeAdminAccountsChatHub(); openAccountChatModal('${escapeHtml(t.accId)}', '${escapeHtml(t.buyerKey)}');">Открыть</button>
+                    <button type="button" class="btn-red" onclick="closeAdminAccountsChatHub(); openAccountChatModal('${escapeHtml(t.accId)}', '${escapeHtml(t.buyerKey)}');">Otkryt</button>
                   </div>
                 </div>
               `;
             }).join('')
-          : '<div class="empty-msg">Чатов по аккаунтам пока нет.</div>';
+          : '<div class="empty-msg">Chatov po akkauntam poka net.</div>';
       }
       if (modal) modal.classList.add('open');
     }
@@ -3616,7 +4092,7 @@
       if (!box) return;
       const list = asArray(state.accounts).filter(a => a && (selectedAccGameFilter === 'ALL' || a.gameId === selectedAccGameFilter));
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Аккаунтов в продаже пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Akkauntov v prodazhe poka net.</div>';
         return;
       }
       box.innerHTML = list.map(a => {
@@ -3624,19 +4100,19 @@
         const chatCnt = getAccountChatCount(a.id);
         return `
           <div class="market-card">
-            <img src="${escapeHtml(a.img)}" alt="Аккаунт ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
-            ${photos.length > 1 ? `<div class="acc-thumbs-strip">${photos.slice(0, 5).map((p, idx) => `<img src="${escapeHtml(p)}" alt="Фото ${idx + 1}" onclick="openAccDetailModal('${escapeHtml(a.id)}', ${idx})" style="cursor:pointer;">`).join('')}</div>` : ''}
+            <img src="${escapeHtml(a.img)}" alt="Akkaunt ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
+            ${photos.length > 1 ? `<div class="acc-thumbs-strip">${photos.slice(0, 5).map((p, idx) => `<img src="${escapeHtml(p)}" alt="Foto ${idx + 1}" onclick="openAccDetailModal('${escapeHtml(a.id)}', ${idx})" style="cursor:pointer;">`).join('')}</div>` : ''}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <strong>${escapeHtml(a.gameName)}</strong>
               <span class="item-price">${escapeHtml(a.price)}</span>
             </div>
-            <div style="font-size:0.78rem; color:#fde047;">Уровень: ${escapeHtml(a.level)}</div>
+            <div style="font-size:0.78rem; color:#fde047;">Uroven: ${escapeHtml(a.level)}</div>
             <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(a.desc)}</div>
             <div class="acc-card-actions">
-              <button type="button" class="btn-green" style="padding:0.36rem 0.65rem; font-size:0.75rem;" onclick="openAccountCheckout('${escapeHtml(a.id)}')">Купить</button>
-              <button type="button" class="btn-ghost" style="padding:0.36rem 0.6rem; font-size:0.74rem;" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)">Подробнее</button>
-              <button type="button" class="acc-chat-btn" onclick="openAccountChatModal('${escapeHtml(a.id)}')">💬 Чат (${chatCnt})</button>
-              ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="deleteAccountListing('${escapeHtml(a.id)}')">Удалить</button>` : ''}
+              <button type="button" class="btn-green" style="padding:0.36rem 0.65rem; font-size:0.75rem;" onclick="openAccountCheckout('${escapeHtml(a.id)}')">Kupit</button>
+              <button type="button" class="btn-ghost" style="padding:0.36rem 0.6rem; font-size:0.74rem;" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)">Podrobnee</button>
+              <button type="button" class="acc-chat-btn" onclick="openAccountChatModal('${escapeHtml(a.id)}')">💬 Chat (${chatCnt})</button>
+              ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="deleteAccountListing('${escapeHtml(a.id)}')">Udalit</button>` : ''}
             </div>
           </div>
         `;
@@ -3648,7 +4124,7 @@
       const hid = document.getElementById('rev-rating');
       const lbl = document.getElementById('rev-stars-label');
       if (hid) hid.value = String(n);
-      if (lbl) lbl.textContent = `${n} из 5 звёзд`;
+      if (lbl) lbl.textContent = `${n} iz 5 zvezd`;
     }
 
     function addReview(e) {
@@ -3658,7 +4134,7 @@
       const rating = Number(document.getElementById('rev-rating')?.value || 5);
       const text = (document.getElementById('rev-text')?.value || '').trim();
       if (!text) return;
-      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель';
+      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Pokupatel';
       state.reviews = asArray(state.reviews);
       state.reviews.unshift({
         id: 'rev_' + Date.now(),
@@ -3686,19 +4162,19 @@
       if (!box) return;
       const list = asArray(state.reviews);
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Отзывов пока нет. Оставьте первый реальный отзыв выше.</div>';
+        box.innerHTML = '<div class="empty-msg">Otzyvov poka net. Ostavte pervyy realnyy otzyv vyshe.</div>';
         return;
       }
       box.innerHTML = list.map(r => `
         <div class="market-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong>${escapeHtml(r.author || 'Покупатель')}</strong>
+            <strong>${escapeHtml(r.author || 'Pokupatel')}</strong>
             <span style="color:#fde047;">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</span>
           </div>
           <div style="font-size:0.82rem; color:var(--text-main);">${escapeHtml(r.text || '')}</div>
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:var(--text-muted);">
             <span>${escapeHtml(r.date || '')}</span>
-            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteReview('${escapeHtml(r.id)}')">Удалить</button>` : ''}
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteReview('${escapeHtml(r.id)}')">Udalit</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -3707,7 +4183,7 @@
     function renderDonGameFilterTabs() {
       const bar = document.getElementById('don-game-category-tabs');
       if (!bar) return;
-      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
+      const tabs = [{ id: 'ALL', name: 'Vse igry' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
       bar.innerHTML = tabs.map(t => `
         <button type="button" class="tab-btn ${selectedDonGameFilter === t.id ? 'active' : ''}" onclick="setDonGameFilter('${escapeHtml(t.id)}')">${escapeHtml(t.name)}</button>
       `).join('');
@@ -3754,7 +4230,7 @@
         .sort((a, b) => b._amt - a._amt);
 
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Записей в топе донатеров пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Zapisey v tope donaterov poka net.</div>';
         return;
       }
 
@@ -3764,7 +4240,7 @@
             <strong>#${rank + 1} · ${escapeHtml(d.name)}</strong>
             <span class="item-price">${escapeHtml(d.amount)}</span>
           </div>
-          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteDonatorEntry(${d._idx})">Удалить</button>` : ''}
+          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteDonatorEntry(${d._idx})">Udalit</button>` : ''}
         </div>
       `).join('');
     }
@@ -3806,10 +4282,10 @@
       trn.players = asArray(trn.players);
       const maxSlots = Math.max(2, Math.min(48, Number(trn.maxSlots) || 48));
       if (trn.players.length >= maxSlots) {
-        alert('Все места в турнире уже заняты.');
+        alert('Vse mesta v turnire uzhe zanyaty.');
         return;
       }
-      const nick = prompt('Введите ваш игровой ник или ID для участия в турнире:');
+      const nick = prompt('Vvedite vash igrovoy nik ili ID dlya uchastiya v turnire:');
       if (!nick || !nick.trim()) return;
       trn.players.push({ nick: nick.trim(), joinedAt: new Date().toLocaleDateString('ru-RU') });
       saveState();
@@ -3828,7 +4304,7 @@
       if (!box) return;
       const list = asArray(state.tournaments);
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Активных турниров пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Aktivnykh turnirov poka net.</div>';
         return;
       }
       box.innerHTML = list.map(t => {
@@ -3836,23 +4312,23 @@
         const maxSlots = Math.max(2, Math.min(48, Number(t.maxSlots) || 48));
         return `
           <div class="tourney-card">
-            <img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="Баннер турнира ${escapeHtml(t.title)}">
+            <img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="Banner turnira ${escapeHtml(t.title)}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong style="font-size:0.95rem;">${escapeHtml(t.title)}</strong>
               <span style="font-size:0.74rem; color:#93c5fd;">${escapeHtml(t.gameName)}</span>
             </div>
             <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
             <div class="tourney-slots-bar">
-              <span>Участников: ${players.length} / ${maxSlots}</span>
-              <span>Свободно: ${Math.max(0, maxSlots - players.length)}</span>
+              <span>Uchastnikov: ${players.length} / ${maxSlots}</span>
+              <span>Svobodno: ${Math.max(0, maxSlots - players.length)}</span>
             </div>
             <div class="tourney-players-box">
-              ${players.length ? players.map((p, i) => `${i + 1}. ${escapeHtml(p.nick)}`).join('<br>') : 'Пока никто не записался'}
+              ${players.length ? players.map((p, i) => `${i + 1}. ${escapeHtml(p.nick)}`).join('<br>') : 'Poka nikto ne zapisalsya'}
             </div>
-            ${t.linkUrl ? `<a href="${escapeHtml(t.linkUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">${escapeHtml(t.linkCat || 'Открыть материалы турнира')} →</a>` : ''}
+            ${t.linkUrl ? `<a href="${escapeHtml(t.linkUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">${escapeHtml(t.linkCat || 'Otkryt materialy turnira')} →</a>` : ''}
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-green" onclick="joinTournamentSlot('${escapeHtml(t.id)}')">Записаться</button>
-              ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournamentEntry('${escapeHtml(t.id)}')">Удалить</button>` : ''}
+              <button type="button" class="btn-green" onclick="joinTournamentSlot('${escapeHtml(t.id)}')">Zapisatsya</button>
+              ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournamentEntry('${escapeHtml(t.id)}')">Udalit</button>` : ''}
             </div>
           </div>
         `;
@@ -3880,24 +4356,58 @@
     }
 
     function renderReferralsPage() {
+      const myKey = getUserIdentityKey();
+      const myRec = getMyReferralLinkEntry(true);
+      const siteLinkEl = document.getElementById('ref-site-link-text');
+      const tgLinkEl = document.getElementById('ref-tg-link-text');
       const statusEl = document.getElementById('referral-user-discount-status');
+      const totalEl = document.getElementById('ref-stat-total');
+      const lvl1El = document.getElementById('ref-stat-lvl1');
+      const lvl2El = document.getElementById('ref-stat-lvl2');
       const box = document.getElementById('referrals-list');
-      if (statusEl) {
-        statusEl.textContent = hasUserUsedReferralDiscount()
-          ? 'Скидка 5% на первый заказ уже была применена на этом устройстве/аккаунте.'
-          : 'Доступна скидка 5% на ваш первый заказ — она учитывается автоматически при оформлении.';
+
+      if (siteLinkEl) {
+        siteLinkEl.textContent = myRec && myRec.used
+          ? 'Odnorazovaya ssylka ispolzovana (1/1)'
+          : buildSingleUseSiteReferralUrl();
       }
+      if (tgLinkEl) {
+        tgLinkEl.textContent = TG_CHANNEL_URL;
+      }
+
+      const credits = Number((asObject(state.referralDiscountCredits))[myKey] || 0);
+      if (statusEl) {
+        if (credits > 0) {
+          statusEl.innerHTML = `<span style="color:#4ade80; font-weight:800;">Aktivna skidka 5% (${credits} шт.) na sleduyushchiy donat!</span>`;
+        } else if (myRec && myRec.used && !myRec.firstTopupDone) {
+          statusEl.textContent = 'Drug zaregistrirovalsya po vashey odnorazovoy ssylke — skidka 5% nachislitsya posle ego pervogo popolneniya.';
+        } else if (myRec && myRec.used) {
+          statusEl.textContent = 'Vasha odnorazovaya ssylka ispolzovana (rabotaet 1 raz).';
+        } else {
+          statusEl.textContent = 'Odnorazovaya ssylka gotova: posle registratsii druga i ego pervogo popolneniya vam pridet 5% skidka.';
+        }
+      }
+
+      const myRefs = asArray(state.referralRecords).filter(
+        r => r && r.ownerKey === myKey && r.used && isWithinReferralPeriod(r.registeredAt || r.createdAt)
+      );
+      const activatedRefs = myRefs.filter(r => r.firstTopupDone);
+
+      if (totalEl) totalEl.textContent = String(myRefs.length);
+      if (lvl1El) lvl1El.textContent = String(activatedRefs.length);
+      if (lvl2El) lvl2El.textContent = String(credits);
+
       if (!box) return;
       const list = asArray(state.referrals);
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Реферальных ссылок пока нет.</div>';
+        box.innerHTML = '';
         return;
       }
       box.innerHTML = list.map(r => `
         <div class="market-card">
           <strong>${escapeHtml(r.title)}</strong>
           <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; word-break:break-all;">${escapeHtml(r.url)}</a>
-          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteReferralLink('${escapeHtml(r.id)}')">Удалить</button>` : ''}
+          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteReferralLink('${escapeHtml(r.id)}')">Udalit</button>` : ''}
         </div>
       `).join('');
     }
@@ -3906,8 +4416,8 @@
       const st = document.getElementById('google-auth-status');
       if (!st) return;
       st.textContent = state.googleUser
-        ? `Вы вошли как: ${state.googleUser.name || state.googleUser.email} (${state.googleUser.email})`
-        : 'Вы не вошли в аккаунт Google.';
+        ? `Vy voshli kak: ${state.googleUser.name || state.googleUser.email} (${state.googleUser.email})`
+        : 'Vy ne voshli v akkaunt Google.';
     }
 
     function openGoogleModal() {
@@ -3929,11 +4439,13 @@
         name: u.displayName || u.name || u.email.split('@')[0],
         photoURL: u.photoURL || ''
       };
+      bindIncomingReferralOnRegistration();
       saveLocalState();
       updateGoogleHeaderChip();
       refreshGoogleAuthStatusText();
       syncAdminUiVisibility();
       renderGlobalChat();
+      renderReferralsPage();
     }
 
     window.__ON_FIREBASE_GOOGLE_USER__ = applyGoogleUser;
@@ -3968,7 +4480,7 @@
           av.style.display = 'inline-block';
         }
       } else {
-        lbl.textContent = 'Войти через Google';
+        lbl.textContent = 'Voyti cherez Google';
         if (av) {
           av.src = '';
           av.style.display = 'none';
@@ -3995,7 +4507,7 @@
       const gameId = document.getElementById('panel-item-game')?.value || 'pubg';
       const game = state.games.find(g => g.id === gameId);
       if (!game) return;
-      const cat = (document.getElementById('panel-item-cat')?.value || 'Основное').trim();
+      const cat = (document.getElementById('panel-item-cat')?.value || 'Osnovnoe').trim();
       const name = (document.getElementById('panel-item-name')?.value || '').trim();
       const price = (document.getElementById('panel-item-price')?.value || '').trim();
       const img = (document.getElementById('panel-item-img')?.value || '').trim() || game.img;
@@ -4047,13 +4559,13 @@
       if (!box) return;
       const ads = asArray(state.ads);
       if (!ads.length) {
-        box.innerHTML = '<div class="empty-msg">Рекламных слайдов пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Reklamnykh slaydov poka net.</div>';
         return;
       }
       box.innerHTML = ads.map((ad, idx) => `
         <div class="ad-list-item">
           <span><strong>${idx + 1}.</strong> ${escapeHtml(ad.title)} (${escapeHtml(ad.type)})</span>
-          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.74rem;" onclick="deletePromoAd(${idx})">Удалить</button>
+          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.74rem;" onclick="deletePromoAd(${idx})">Udalit</button>
         </div>
       `).join('');
     }
@@ -4120,6 +4632,8 @@
       initKeyboardAccessibility();
       initSnowEffect();
       loadFromFirebase();
+      captureReferralTokenFromUrl();
+      bindIncomingReferralOnRegistration();
       renderAll();
       initCookieBanner();
       setTimeout(hideSplashScreen, 450);
