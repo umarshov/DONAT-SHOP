@@ -1683,6 +1683,26 @@
       <button type="button" class="modal-x" onclick="closeAdminAccountsChatHub()" aria-label="Закрыть хаб чатов">&times;</button>
       <h2 id="admin-acc-chats-title" style="margin-bottom:0.6rem;">Чаты покупателей по аккаунтам</h2>
       <div id="admin-acc-chats-hub-body"></div>
+
+<div id="admin-game-cover-box" style="margin-top:12px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);">
+  <div style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">🖼 Смена обложки игры (с ПК или по ссылке)</div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+    <select id="admin-cover-game-select" style="flex:1; min-width:180px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);"></select>
+    <input id="admin-cover-url-input" type="text" placeholder="Вставь ссылку https://... на картинку" style="flex:2; min-width:220px; padding:8px; border-radius:8px; background:#141418; color:#fff; border:1px solid rgba(255,255,255,0.18);">
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+    <label style="padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.1); cursor:pointer; font-size:0.85rem; font-weight:700;">
+      📁 Выбрать фото с ПК
+      <input id="admin-cover-file-input" type="file" accept="image/*" style="display:none;">
+    </label>
+    <button type="button" id="admin-cover-apply-btn" style="padding:8px 14px; border-radius:8px; border:none; background:#e11d48; color:#fff; font-weight:800; cursor:pointer;">
+      Сохранить обложку
+    </button>
+    <span id="admin-cover-status" style="font-size:0.8rem; color:#a7f3d0;"></span>
+  </div>
+</div>
     </div>
   </div>
 
