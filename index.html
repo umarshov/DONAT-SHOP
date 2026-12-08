@@ -1,147 +1,158 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DONAT SHOP TJ — Пополнение игр, аккаунты и турниры</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DONAT SHOP TJ — Магазин игрового доната</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23ef4444'/><text x='12' y='16' font-size='11' font-weight='bold' text-anchor='middle' fill='white'>TJ</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-body: #090507;
-      --bg-panel: rgba(20, 9, 14, 0.94);
-      --bg-card: rgba(31, 13, 21, 0.95);
-      --red-border: rgba(239, 68, 68, 0.42);
-      --red-glow: rgba(239, 68, 68, 0.25);
+      --bg-dark: #090507;
+      --bg-panel: rgba(20, 10, 15, 0.94);
+      --bg-card: rgba(28, 12, 18, 0.96);
+      --red-main: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.45);
+      --red-border: rgba(248, 113, 113, 0.45);
+      --gold: #f59e0b;
+      --green: #22c55e;
       --text-main: #ffffff;
-      --text-muted: #d6c4cc;
-      --accent-green: #22c55e;
-      --accent-emerald: #10b981;
-      --accent-gold: #facc15;
+      --text-muted: #d4c4ca;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Outfit', 'Roboto', sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
+    :focus-visible {
+      outline: 2px solid #fde047;
+      outline-offset: 2px;
     }
 
     body {
-      font-family: 'Outfit', 'Roboto', sans-serif;
-      background-color: var(--bg-body);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.12), transparent 38%),
-        radial-gradient(circle at 50% 85%, rgba(153, 27, 27, 0.18), transparent 45%);
-      color: var(--text-main);
       min-height: 100vh;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(220, 38, 38, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 35%, rgba(153, 27, 27, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 35%, rgba(185, 28, 28, 0.22), transparent 40%),
+        linear-gradient(180deg, #0b0508 0%, #14070c 50%, #090407 100%);
       overflow-x: hidden;
-      position: relative;
     }
 
-    a {
-      color: #93c5fd;
-      text-decoration: none;
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.34), #070305 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    a:hover {
-      text-decoration: underline;
+
+    #splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-title {
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: splashPulse 1.35s ease-in-out infinite alternate;
+      text-shadow: 0 0 28px rgba(239, 68, 68, 0.75);
+    }
+
+    .splash-title span { color: #ef4444; }
+
+    .splash-bar {
+      width: 210px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .splash-bar-fill {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #fde047);
+      animation: splashSlide 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes splashPulse {
+      from { transform: scale(0.96); opacity: 0.85; }
+      to { transform: scale(1.03); opacity: 1; }
+    }
+
+    @keyframes splashSlide {
+      from { transform: translateX(-20%); width: 35%; }
+      to { transform: translateX(130%); width: 65%; }
     }
 
     .ico {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 16px;
-      height: 16px;
       flex-shrink: 0;
-    }
-    .ico svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
+      line-height: 1;
     }
 
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #090407;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-    #splash-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-title {
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-    .splash-title span {
-      color: #ef4444;
-    }
-    .splash-bar {
-      width: 220px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .splash-bar-fill {
-      height: 100%;
-      width: 75%;
-      background: linear-gradient(90deg, #ef4444, #facc15);
-      border-radius: 999px;
-      animation: splashPulse 1s infinite alternate;
-    }
-    @keyframes splashPulse {
-      0% { width: 35%; }
-      100% { width: 100%; }
+    .ico svg {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+      display: block;
     }
 
     #snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 95;
       overflow: hidden;
     }
+
     .snowflake {
       position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.35);
+      top: -12px;
+      color: rgba(255, 255, 255, 0.72);
       user-select: none;
       animation: snowFall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
     }
+
     @keyframes snowFall {
-      0% { transform: translateY(-20px) rotate(0deg); }
-      100% { transform: translateY(105vh) rotate(360deg); }
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+      100% { transform: translate3d(28px, 105vh, 0) rotate(360deg); }
     }
+
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 90;
-      background: rgba(14, 6, 10, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 80;
+      background: rgba(12, 6, 9, 0.96);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--red-border);
-      padding: 0.55rem 0.9rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
     }
 
     .header-inner {
-      max-width: 1480px;
+      width: 100%;
       margin: 0 auto;
+      padding: 0.55rem 0.65rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,170 +161,91 @@
     }
 
     .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
       background: transparent;
       border: none;
       color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
       text-align: left;
     }
+
     .brand-crown {
-      color: #facc15;
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-    }
-    .brand-name {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-    }
-    .brand-name span {
-      color: #ef4444;
-    }
-    .brand-sub {
-      font-size: 0.62rem;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      font-weight: 700;
+      color: #fde047;
+      box-shadow: 0 0 16px var(--red-glow);
     }
 
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .brand-name { font-size: 1.2rem; font-weight: 900; letter-spacing: 0.5px; line-height: 1; }
+    .brand-name span { color: #ef4444; }
+    .brand-sub { font-size: 0.62rem; letter-spacing: 1.1px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+    .top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
     .nav-pill {
-      background: rgba(28, 12, 19, 0.9);
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      color: #e2d5db;
-      padding: 0.38rem 0.68rem;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      background: rgba(34, 14, 21, 0.92);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: var(--text-main);
+      padding: 0.36rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: 0.18s;
+      white-space: nowrap;
     }
-    .nav-pill:hover, .nav-pill.active {
-      background: #dc2626;
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
       border-color: #fca5a5;
-      color: #ffffff;
+      box-shadow: 0 0 12px var(--red-glow);
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .wallet-top-btn {
-      background: rgba(22, 101, 52, 0.35);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #bbf7d0;
-      padding: 0.36rem 0.65rem;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.18s;
-    }
-    .wallet-top-btn:hover, .wallet-top-btn.active {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .google-chip {
-      background: rgba(30, 14, 21, 0.95);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: #ffffff;
-      padding: 0.34rem 0.65rem;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+    .wallet-top-btn, .google-chip {
+      background: rgba(34, 14, 21, 0.94);
+      border: 1px solid var(--red-border);
+      border-radius: 9px;
+      padding: 0.34rem 0.68rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .google-avatar-img {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .btn-red {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      border: 1px solid rgba(254, 202, 202, 0.35);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 0.46rem 0.82rem;
-      font-size: 0.8rem;
-      font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.18s;
-    }
-    .btn-red:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      border: 1px solid rgba(187, 247, 208, 0.4);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 0.46rem 0.82rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.18s;
-    }
-    .btn-green:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-ghost {
-      background: rgba(26, 11, 18, 0.9);
-      border: 1px solid rgba(248, 113, 113, 0.32);
-      color: #f3e8ee;
-      border-radius: 10px;
-      padding: 0.44rem 0.75rem;
       font-size: 0.78rem;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      color: #ffffff;
       transition: 0.18s;
     }
-    .btn-ghost:hover {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #f87171;
+
+    .wallet-top-btn:hover,
+    .wallet-top-btn.active,
+    .google-chip:hover {
+      border-color: #fca5a5;
+      background: rgba(185, 28, 28, 0.32);
     }
+
+    .google-avatar-img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 
     .main-shell {
-      max-width: 1480px;
-      margin: 0.9rem auto;
-      padding: 0 0.9rem;
+      width: 100%;
+      margin: 0.85rem auto 1.2rem;
+      padding: 0 0.55rem;
       display: grid;
-      grid-template-columns: 235px minmax(0, 1fr) 275px;
-      gap: 0.9rem;
+      grid-template-columns: 185px minmax(0, 1fr) 245px;
+      gap: 0.8rem;
       align-items: start;
       position: relative;
       z-index: 2;
@@ -322,158 +254,255 @@
     .side-panel {
       background: var(--bg-panel);
       border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 0.8rem;
+      border-radius: 14px;
+      padding: 0.65rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      gap: 0.75rem;
     }
 
     .panel-heading {
+      font-size: 0.84rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 0.45rem;
-    }
-    .panel-heading-left {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
+      color: #ffffff;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid rgba(248, 113, 113, 0.24);
     }
+
+    .panel-heading-left { display: inline-flex; align-items: center; gap: 6px; }
 
     .burger-cat-btn {
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: #ffffff;
-      border-radius: 7px;
       width: 26px;
-      height: 26px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .cat-list {
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .cat-list.open {
-      display: flex;
-    }
-
-    .cat-item {
-      width: 100%;
-      background: rgba(16, 7, 11, 0.8);
-      border: 1px solid transparent;
-      color: var(--text-main);
-      border-radius: 9px;
-      padding: 0.42rem 0.55rem;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-    .cat-item:hover, .cat-item.active {
-      background: rgba(220, 38, 38, 0.28);
-      border-color: rgba(248, 113, 113, 0.55);
-    }
-    .cat-item-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .cat-icon-badge {
-      width: 20px;
-      height: 20px;
+      height: 24px;
       border-radius: 6px;
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(34, 14, 21, 0.95);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      transition: 0.18s;
+      flex-shrink: 0;
     }
 
+    .burger-cat-btn:hover,
+    .burger-cat-btn.open { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fca5a5; }
+
+    .cat-list { display: none; flex-direction: column; gap: 2px; margin-top: 0.35rem; }
+    .cat-list.open { display: flex; }
+
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.3rem 0.44rem;
+      border-radius: 6px;
+      background: rgba(18, 8, 12, 0.82);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: left;
+      width: 100%;
+      transition: 0.15s;
+    }
+
+    .cat-item:hover,
+    .cat-item.active { background: rgba(220, 38, 38, 0.25); border-color: rgba(248, 113, 113, 0.55); color: #fde047; }
+
+    .cat-item-left { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .cat-icon-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      border: 1px solid rgba(254, 202, 202, 0.4);
+      border-radius: 9px;
+      padding: 0.46rem 0.78rem;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-red:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: 1px solid rgba(187, 247, 208, 0.45);
+      border-radius: 9px;
+      padding: 0.48rem 0.82rem;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: rgba(16, 8, 14, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 9px;
+      padding: 0.44rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover { background: rgba(45, 16, 28, 0.95); }
+
+    .center-col { display: flex; flex-direction: column; gap: 1rem; width: 100%; min-width: 0; }
+
     .global-chat-box {
+      background: rgba(24, 11, 17, 0.96);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 0.6rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .global-chat-feed {
+      max-height: 155px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 5px;
+      margin: 0.4rem 0 0.45rem;
+      padding: 0.4rem;
+      background: rgba(9, 4, 7, 0.9);
+      border-radius: 9px;
+      border: 1px solid rgba(248, 113, 113, 0.24);
     }
-    .global-chat-feed {
-      max-height: 175px;
-      overflow-y: auto;
-      background: rgba(10, 4, 7, 0.9);
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      border-radius: 10px;
-      padding: 0.45rem;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+
     .global-chat-line {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       line-height: 1.35;
+      padding: 0.28rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(28, 12, 18, 0.9);
       word-break: break-word;
     }
 
-    .center-col {
-      min-width: 0;
+    .promo-strip-wrap {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 12, 22, 0.96), rgba(14, 7, 13, 0.98));
+      border: 1.5px solid var(--red-border);
+      border-radius: 18px;
+      padding: 0.58rem 0.65rem 0.55rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
 
-    .promo-strip-wrap {
-      background: var(--bg-panel);
-      border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 0.75rem;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    }
     .promo-garland {
-      height: 4px;
-      background: repeating-linear-gradient(90deg, #ef4444 0 12px, #facc15 12px 24px, #22c55e 24px 36px, #38bdf8 36px 48px);
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
+      height: 8px;
+      margin: -0.58rem -0.65rem 0.5rem;
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444 0 12px,
+        #22c55e 12px 24px,
+        #facc15 24px 36px,
+        #38bdf8 36px 48px
+      );
+      opacity: 0.9;
     }
-    .promo-cards-viewport {
-      position: relative;
-    }
+
+    .promo-cards-viewport { position: relative; display: flex; align-items: center; overflow: hidden; }
+
     .promo-cards-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.65rem;
+      width: 100%;
     }
+
     .promo-banner-card {
       position: relative;
-      height: 148px;
-      border-radius: 13px;
-      overflow: hidden;
-      padding: 0.8rem;
+      border-radius: 14px;
+      min-height: 146px;
+      padding: 0.78rem 0.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.35s ease, box-shadow 0.25s ease, filter 0.35s ease;
+      animation: promoCardFloat 4.8s ease-in-out infinite;
     }
+
+    .promo-banner-card:nth-child(2) { animation-delay: 0.8s; }
+    .promo-banner-card:nth-child(3) { animation-delay: 1.6s; }
+
+    .promo-strip-wrap.paused .promo-banner-card {
+      animation-play-state: paused;
+    }
+
+    @keyframes promoCardFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.012); }
+    }
+
+    .promo-banner-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .promo-banner-card.theme-0 { background: linear-gradient(115deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%); }
+    .promo-banner-card.theme-1 { background: linear-gradient(115deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%); }
+    .promo-banner-card.theme-2 { background: linear-gradient(115deg, #450a0a 0%, #991b1b 55%, #dc2626 100%); }
+
     .promo-banner-media-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.58) contrast(1.08);
-      animation: promoZoom 9s ease-in-out infinite alternate;
+      opacity: 0.32;
+      pointer-events: none;
+      animation: promoBgPan 10s ease-in-out infinite alternate;
     }
+
     .promo-strip-wrap.paused .promo-banner-media-bg {
       animation-play-state: paused;
     }
-    @keyframes promoZoom {
-      @keyframes promoZoom {
+
+    @keyframes promoBgPan {
       0% { transform: scale(1) translateX(0); }
       100% { transform: scale(1.08) translateX(-8px); }
     }
@@ -548,7 +577,6 @@
     .ad-dots { display: flex; align-items: center; gap: 6px; margin: 0 4px; }
     .ad-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.32); cursor: pointer; }
     .ad-dot.active { background: #ef4444; transform: scale(1.2); }
-
     .section-box {
       background: var(--bg-panel);
       border: 1px solid var(--red-border);
@@ -803,242 +831,6 @@
     .tourney-slots-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: #4ade80; }
     .tourney-players-box { background: rgba(12, 5, 9, 0.88); border: 1px solid rgba(248, 113, 113, 0.24); border-radius: 9px; padding: 0.5rem 0.6rem; max-height: 110px; overflow-y: auto; font-size: 0.73rem; color: var(--text-muted); }
 
-    /* Стили реферального раздела в стиле со скриншота */
-    .ref-hub-shell {
-      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), rgba(10, 14, 15, 0.98) 55%);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      border-radius: 18px;
-      padding: 1.35rem 1.1rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-    }
-    .ref-hero-top {
-      text-align: center;
-      margin-bottom: 1.15rem;
-    }
-    .ref-hero-badge {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 0.5rem;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #34d399;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 900;
-    }
-    .ref-hero-title {
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-    .ref-hero-sub {
-      font-size: 0.84rem;
-      color: #a7f3d0;
-      margin-top: 0.25rem;
-    }
-    .ref-links-box {
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(11, 20, 18, 0.96));
-      border: 1px solid rgba(52, 211, 153, 0.42);
-      border-radius: 16px;
-      padding: 1rem;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .ref-links-heading {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ecfdf5;
-      margin-bottom: 0.7rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .ref-link-row {
-      background: rgba(6, 12, 11, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.26);
-      border-radius: 12px;
-      padding: 0.6rem 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 0.6rem;
-    }
-    .ref-link-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-    .ref-link-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #34d399;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
-    .ref-link-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .ref-link-url {
-      font-size: 0.75rem;
-      color: #9ca3af;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-    .ref-icon-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .ref-mini-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      background: rgba(17, 29, 27, 0.95);
-      color: #e5e7eb;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-    }
-    .ref-mini-btn:hover {
-      border-color: #34d399;
-      color: #34d399;
-    }
-    .ref-send-both-btn {
-      width: 100%;
-      margin-top: 0.25rem;
-      background: linear-gradient(90deg, #10b981, #34d399);
-      border: none;
-      border-radius: 12px;
-      padding: 0.72rem 1rem;
-      color: #062218;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
-    }
-    .ref-send-both-btn:hover {
-      filter: brightness(1.06);
-    }
-    .ref-terms-toggle-wrap {
-      text-align: center;
-      margin-top: 0.75rem;
-    }
-    .ref-terms-link {
-      background: transparent;
-      border: none;
-      color: #34d399;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ref-terms-panel {
-      display: none;
-      max-width: 720px;
-      margin: 0.55rem auto 0;
-      background: rgba(11, 19, 18, 0.94);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      border-radius: 12px;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.78rem;
-      color: #d1fae5;
-      line-height: 1.5;
-    }
-    .ref-terms-panel.open {
-      display: block;
-    }
-    .ref-stats-block {
-      max-width: 720px;
-      margin: 1.15rem auto 0;
-    }
-    .ref-sub-heading {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #e5e7eb;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .ref-3col-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-    }
-    .ref-stat-card {
-      background: rgba(15, 22, 22, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 12px;
-      padding: 0.75rem 0.8rem;
-    }
-    .ref-stat-val {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 0.25rem;
-    }
-    .ref-stat-lbl {
-      font-size: 0.72rem;
-      color: #9ca3af;
-      margin-top: 0.1rem;
-    }
-    .ref-top-partners-banner {
-      max-width: 720px;
-      margin: 0.85rem auto 0;
-      background: linear-gradient(90deg, rgba(120, 53, 15, 0.38), rgba(24, 18, 12, 0.95));
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 12px;
-      padding: 0.72rem 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .ref-period-bar {
-      max-width: 720px;
-      margin: 0.85rem auto 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-    }
-    .ref-period-btn {
-      background: rgba(15, 22, 22, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 9px;
-      padding: 0.45rem 0.5rem;
-      color: #d1d5db;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ref-period-btn.active {
-      background: #10b981;
-      border-color: #6ee7b7;
-      color: #052016;
-    }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(6, 2, 4, 0.88); backdrop-filter: blur(7px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-backdrop.open { display: flex; }
 
@@ -1054,6 +846,7 @@
       position: relative;
       box-shadow: 0 0 36px rgba(239, 68, 68, 0.3);
     }
+
     .modal-x { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #dc2626; color: #ffffff; font-size: 1.2rem; cursor: pointer; }
 
     .tabs-bar { display: flex; gap: 7px; flex-wrap: wrap; margin: 0.75rem 0; padding-bottom: 0.55rem; border-bottom: 1px solid rgba(248, 113, 113, 0.24); }
@@ -1207,7 +1000,6 @@
       .promo-cards-row { grid-template-columns: 1fr; }
       .wallet-presets-grid { grid-template-columns: repeat(2, 1fr); }
       .wallet-pay-grid { grid-template-columns: 1fr; }
-      .ref-3col-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1243,7 +1035,7 @@
           <span class="ico" id="nav-ico-don"></span> Топ донатеры
         </button>
         <button type="button" class="nav-pill" data-sec="TOURNAMENTS" onclick="switchTopSection('TOURNAMENTS')">
-          <span class="ico" id="nav-ico-trn"></span> 🏆 Турниры
+          <span class="ico" id="nav-ico-trn"></span> Турниры
         </button>
         <button type="button" class="nav-pill" data-sec="REFERRALS" onclick="switchTopSection('REFERRALS')">
           🎁 Рефералы (-5%)
@@ -1255,11 +1047,8 @@
           💳 Пополнение (<span id="hdr-wallet-balance">0 TJS</span>)
         </button>
         <button type="button" class="wallet-top-btn" onclick="openSupportLink(0)">
-          💬 Поддержка (@protocol_x7)
+          💬 Поддержка
         </button>
-        <a class="wallet-top-btn" href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">
-          📢 Канал TJ
-        </a>
         <button type="button" class="google-chip" onclick="openGoogleModal()">
           <img id="google-avatar-img" class="google-avatar-img" src="" alt="Аватар профиля Google" style="display:none;">
           <span class="ico" id="google-ico"></span>
@@ -1271,6 +1060,7 @@
       </div>
     </div>
   </header>
+
   <div class="main-shell">
     <aside class="side-panel" aria-label="Каталог игр">
       <div>
@@ -1330,8 +1120,8 @@
           <div class="perk-card">
             <div class="perk-icon" aria-hidden="true">❄</div>
             <div>
-              <div class="perk-title">Реферальный бонус 5%</div>
-              <div class="perk-desc">Разовая скидка после первого пополнения друга</div>
+              <div class="perk-title">Актуальный каталог</div>
+              <div class="perk-desc">Цены и позиции от админа</div>
             </div>
           </div>
         </section>
@@ -1649,118 +1439,31 @@
       </div>
 
       <div class="sub-view" id="view-REFERRALS">
-        <section class="ref-hub-shell">
-          <div style="display:flex; justify-content:flex-end; margin-bottom:0.4rem;">
+        <section class="section-box">
+          <div class="section-top">
+            <div class="section-heading">Рефералы — скидка 5% на первый донат</div>
             <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
-
-          <div class="ref-hero-top">
-            <div class="ref-hero-badge">👥</div>
-            <div class="ref-hero-title">РЕФЕРАЛЫ 5%</div>
-            <div class="ref-hero-sub">Приглашай друзей по ссылке DONAT SHOP TJ и получай разовую скидку 5% на все товары после первого пополнения друга через Google</div>
+          <div class="pay-summary-box">
+            <div style="font-weight:800; color:#fde047;">Разовая скидка 5% на первый донат</div>
+            <div id="referral-user-discount-status" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"></div>
           </div>
 
-          <div class="ref-links-box">
-            <div class="ref-links-heading">🎁 Твои реферальные ссылки</div>
-
-            <div class="ref-link-row">
-              <div class="ref-link-meta">
-                <div class="ref-link-icon">🌐</div>
-                <div style="min-width:0;">
-                  <div class="ref-link-title">Сайт DONAT SHOP TJ</div>
-                  <div class="ref-link-url" id="ref-site-link-text">https://donatshoptj.com/?ref=USER</div>
-                </div>
+          <div id="admin-referral-form-wrap" style="display:none;">
+            <form onsubmit="addReferralLink(event)" class="admin-panel-box">
+              <div style="font-weight:800; margin-bottom:8px;">+ Добавить реферальную ссылку</div>
+              <div class="form-row-2">
+                <div><label class="label-dark" for="ref-title-input">Название ссылки</label><input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Приглашение в магазин" required></div>
+                <div><label class="label-dark" for="ref-url-input">Ссылка</label><input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required></div>
               </div>
-              <div class="ref-icon-actions">
-                <button type="button" class="ref-mini-btn" onclick="copyReferralLink('site')" title="Копировать ссылку сайта" aria-label="Копировать ссылку сайта">📋</button>
-                <button type="button" class="ref-mini-btn" onclick="shareReferralLink('site')" title="Поделиться ссылкой сайта" aria-label="Поделиться ссылкой сайта">📤</button>
-              </div>
-            </div>
-
-            <div class="ref-link-row">
-              <div class="ref-link-meta">
-                <div class="ref-link-icon">✈</div>
-                <div style="min-width:0;">
-                  <div class="ref-link-title">Telegram канал DONAT SHOP TJ</div>
-                  <div class="ref-link-url" id="ref-tg-link-text">https://t.me/donatshoptj1</div>
-                </div>
-              </div>
-              <div class="ref-icon-actions">
-                <button type="button" class="ref-mini-btn" onclick="copyReferralLink('tg')" title="Копировать ссылку Telegram" aria-label="Копировать ссылку Telegram">📋</button>
-                <button type="button" class="ref-mini-btn" onclick="shareReferralLink('tg')" title="Поделиться ссылкой Telegram" aria-label="Поделиться ссылкой Telegram">📤</button>
-              </div>
-            </div>
-
-            <button type="button" class="ref-send-both-btn" onclick="sendBothReferralLinks()">📤 Отправить обе ссылки</button>
-            <div id="ref-copy-feedback" style="text-align:center; font-size:0.78rem; color:#6ee7b7; margin-top:0.45rem; min-height:18px;"></div>
+              <button type="submit" class="btn-red">Сохранить ссылку</button>
+            </form>
           </div>
 
-          <div class="ref-terms-toggle-wrap">
-            <button type="button" class="ref-terms-link" onclick="toggleReferralTermsPanel()">ⓘ Условия начисления скидки 5%</button>
-          </div>
-          <div class="ref-terms-panel" id="ref-terms-panel">
-            <strong>Как работает скидка 5%:</strong>
-            <br>1. Отправь другу свою реферальную ссылку на сайт <strong>DONAT SHOP TJ</strong>.
-            <br>2. Друг переходит по ссылке и входит в свой аккаунт через <strong>Google</strong>.
-            <br>3. Когда приглашённый друг совершает <strong>первое пополнение</strong> (на любую игру без разницы), тебе (пригласившему другу) автоматически открывается <strong>разовая скидка 5% на все товары</strong> в магазине.
-            <br>4. Скидка срабатывает <strong>один раз</strong> и применяется автоматически при оформлении заказа.
-          </div>
-
-          <div class="ref-stats-block">
-            <div class="ref-sub-heading">📈 Общий доход и приглашения</div>
-            <div class="ref-3col-grid">
-              <div class="ref-stat-card">
-                <div style="font-size:0.82rem; color:#34d399;">👥</div>
-                <div class="ref-stat-val" id="ref-stat-total">0</div>
-                <div class="ref-stat-lbl">Всего рефералов</div>
-              </div>
-              <div class="ref-stat-card">
-                <div style="font-size:0.82rem; color:#34d399;">👤</div>
-                <div class="ref-stat-val" id="ref-stat-lvl1">0</div>
-                <div class="ref-stat-lbl">1 уровень (Google)</div>
-              </div>
-              <div class="ref-stat-card">
-                <div style="font-size:0.82rem; color:#34d399;">💸</div>
-                <div class="ref-stat-val" id="ref-stat-bonus">5% (1 раз)</div>
-                <div class="ref-stat-lbl" id="referral-user-discount-status">Статус скидки проверяется</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ref-top-partners-banner" onclick="switchTopSection('DONATORS')">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size:1.1rem;">🏆</span>
-              <strong style="font-size:0.86rem; color:#fde68a;">ТОП Партнёров и донатеров</strong>
-            </div>
-            <span style="color:#fbbf24; font-weight:900;">›</span>
-          </div>
-
-          <div class="ref-period-bar" id="ref-period-bar">
-            <button type="button" class="ref-period-btn" data-period="day" onclick="setReferralPeriod('day')">День</button>
-            <button type="button" class="ref-period-btn" data-period="week" onclick="setReferralPeriod('week')">Неделя</button>
-            <button type="button" class="ref-period-btn" data-period="month" onclick="setReferralPeriod('month')">Месяц</button>
-            <button type="button" class="ref-period-btn active" data-period="all" onclick="setReferralPeriod('all')">Всего</button>
-          </div>
-
-          <div class="ref-stats-block" style="margin-top:0.9rem;">
-            <div class="ref-sub-heading">📈 Доходы и активность за период</div>
-            <div class="pay-summary-box" id="ref-period-summary-box" style="margin-bottom:0.65rem;"></div>
-
-            <div id="admin-referral-form-wrap" style="display:none;">
-              <form onsubmit="addReferralLink(event)" class="admin-panel-box">
-                <div style="font-weight:800; margin-bottom:8px;">+ Добавить дополнительную ссылку в раздел</div>
-                <div class="form-row-2">
-                  <div><label class="label-dark" for="ref-title-input">Название ссылки</label><input type="text" id="ref-title-input" class="input-dark" placeholder="Например: Канал или акция" required></div>
-                  <div><label class="label-dark" for="ref-url-input">Ссылка</label><input type="url" id="ref-url-input" class="input-dark" placeholder="https://..." required></div>
-                </div>
-                <button type="submit" class="btn-red">Сохранить ссылку</button>
-              </form>
-            </div>
-
-            <div class="cards-grid-2" id="referrals-list"></div>
-          </div>
+          <div class="cards-grid-2" id="referrals-list"></div>
         </section>
       </div>
+
       <div class="sub-view" id="view-ORDERS">
         <section class="section-box">
           <div class="section-top">
@@ -1813,18 +1516,15 @@
 
       <div class="tg-card-box">
         <div style="font-size:0.88rem; font-weight:900; display:flex; align-items:center; justify-content:center; gap:6px;">
-          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка и канал Telegram
+          <span class="ico" id="tg-head-ico" style="color:#38bdf8;"></span> Поддержка в Telegram
         </div>
         <div style="font-size:0.75rem; color:var(--text-muted);">Связь по заказам, возвратам и аккаунтам</div>
         <button type="button" class="btn-red" style="width:100%;" onclick="openSupportLink(0)">
-          <span class="ico" id="tg-btn-ico-1"></span> Поддержка @protocol_x7
+          <span class="ico" id="tg-btn-ico-1"></span> Поддержка #1
         </button>
         <button type="button" class="btn-ghost" style="width:100%;" onclick="openSupportLink(1)">
-          <span class="ico" id="tg-btn-ico-2"></span> Поддержка @Chel_ovek_01
+          <span class="ico" id="tg-btn-ico-2"></span> Поддержка #2
         </button>
-        <a class="btn-green" style="width:100%;" href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">
-          📢 Канал t.me/donatshoptj1
-        </a>
       </div>
     </aside>
   </div>
@@ -1845,9 +1545,10 @@
   </section>
 
   <footer>
-    <div>DONAT SHOP TJ · Поддержка: @protocol_x7, @Chel_ovek_01 · Канал: <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">t.me/donatshoptj1</a> · akhmedhalimov649@gmail.com</div>
+    <div>DONAT SHOP TJ · Поддержка: akhmedhalimov649@gmail.com</div>
     <div id="newsletter-unsubscribe-status">Рассылки отключены по умолчанию · <a href="#unsubscribe" onclick="event.preventDefault(); toggleNewsletterPreference()">Управление подпиской</a></div>
   </footer>
+
   <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании cookie">
     <div style="max-width:680px; font-size:0.8rem; color:var(--text-muted); line-height:1.45;">
       <strong style="color:#ffffff;">Cookie и локальное хранилище:</strong> сайт использует технические cookie и локальное хранилище браузера для работы авторизации, кошелька и настроек интерфейса.
@@ -2044,7 +1745,6 @@
       <div id="admin-ads-list"></div>
     </div>
   </div>
-
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
     import { getDatabase, ref, set, onValue } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
@@ -2126,14 +1826,14 @@
     const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
     const FIREBASE_DB_ROOT = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState';
     const MAX_ADS = 12;
-    const SUPPORT_LINKS = ['https://t.me/protocol_x7', 'https://t.me/Chel_ovek_01'];
-    const TG_CHANNEL_URL = 'https://t.me/donatshoptj1';
+    const SUPPORT_LINKS = ['https://t.me/donat_shop_tj', 'https://t.me/donat_shop_tj_support'];
     const REFERRAL_FIRST_DONATE_DISCOUNT_RATE = 0.05;
     const PROMO_CODES = {
       'TJ5': { type: 'percent', value: 5, label: 'Скидка 5% по промокоду TJ5' },
       'START10': { type: 'percent', value: 10, label: 'Скидка 10% по промокоду START10' },
       'BONUS5': { type: 'bonus', value: 5, label: 'Бонус +5 TJS на баланс' }
     };
+
     const EXTRA_BANKS_LIST = [
       { id: 'spitamen', name: 'Спитамен Банк', badge: 'СБ', cls: 'dc' },
       { id: 'humo', name: 'Банк Хумо', badge: 'Х', cls: 'alif' },
@@ -2150,15 +1850,15 @@
       { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80', items: [] },
       { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Гемы и Gold Pass · по тегу', img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&q=80', items: [] },
       { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · по аккаунту / Email', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600&q=80', items: [] },
-      { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp', items: [] },
+      { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&q=80', items: [] },
       { id: 'steam', name: 'Steam', badge: 'WALLET', sign: '💨', sub: 'Пополнение кошелька и коды', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80', items: [] },
       { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Звёзды Telegram · по @username', img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=600&q=80', items: [] },
       { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Алмазы · ID и Zone ID', img: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?w=600&q=80', items: [] },
       { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Гемы и Brawl Pass', img: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80', items: [] },
       { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Гемы и Pass Royale', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80', items: [] },
-      { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://cdn-v2.kupikod.com/gold-legacy/arena-breakout/logo.webp', items: [] },
+      { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80', items: [] },
       { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Золото · по ID игрока', img: 'https://images.unsplash.com/photo-1511882150382-421056c89033?w=600&q=80', items: [] },
-      { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Золотые звёзды · по ID', img: 'https://cdn-v2.kupikod.com/gold-legacy/search/super-sus.webp', items: [] },
+      { id: 'supersus', name: 'Super Sus', badge: 'GOLDSTARS', sign: '🎭', sub: 'Золотые звёзды · по ID', img: 'https://images.unsplash.com/photo-1580234811497-9df7fd2f357e?w=600&q=80', items: [] },
       { id: 'genshin', name: 'Genshin Impact', badge: 'CRYSTALS', sign: '✨', sub: 'Кристаллы Сотворения · UID', img: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=600&q=80', items: [] }
     ];
 
@@ -2178,8 +1878,6 @@
         deletedDonorKeys: [],
         tournaments: [],
         referrals: [],
-        referralRecords: [],
-        referralDiscountUsedBy: {},
         orders: [],
         globalChat: [],
         accountChat: [],
@@ -2195,7 +1893,6 @@
     let activeMainGameCat = 'Все игры';
     let selectedAccGameFilter = 'ALL';
     let selectedDonGameFilter = 'ALL';
-    let activeReferralPeriod = 'all';
     let categoriesOpen = true;
     let activeAdIndex = 0;
     let adTimerId = null;
@@ -2260,8 +1957,6 @@
         deletedDonorKeys: state.deletedDonorKeys,
         tournaments: state.tournaments,
         referrals: state.referrals,
-        referralRecords: state.referralRecords,
-        referralDiscountUsedBy: state.referralDiscountUsedBy,
         orders: state.orders,
         globalChat: state.globalChat,
         accountChat: state.accountChat,
@@ -2315,14 +2010,13 @@
       writeSubpathToRtdb('accountChat', state.accountChat);
       writeSubpathToRtdb('reviews', state.reviews);
       writeSubpathToRtdb('globalChat', state.globalChat);
-      writeSubpathToRtdb('referralRecords', state.referralRecords);
-      writeSubpathToRtdb('referralDiscountUsedBy', state.referralDiscountUsedBy);
     }
 
     function saveState() {
       saveLocalState();
       syncToFirebase();
     }
+
     function mergeRemoteState(remote) {
       if (!remote || typeof remote !== 'object') return;
       if (Date.now() - lastLocalWriteAt < 1200) return;
@@ -2346,10 +2040,6 @@
       if (Array.isArray(remote.deletedDonorKeys)) state.deletedDonorKeys = remote.deletedDonorKeys.filter(Boolean);
       if (Array.isArray(remote.tournaments)) state.tournaments = remote.tournaments.filter(Boolean);
       if (Array.isArray(remote.referrals)) state.referrals = remote.referrals.filter(Boolean);
-      if (Array.isArray(remote.referralRecords)) state.referralRecords = remote.referralRecords.filter(Boolean);
-      if (remote.referralDiscountUsedBy && typeof remote.referralDiscountUsedBy === 'object') {
-        state.referralDiscountUsedBy = { ...state.referralDiscountUsedBy, ...remote.referralDiscountUsedBy };
-      }
       if (Array.isArray(remote.orders)) state.orders = remote.orders.filter(Boolean);
       if (Array.isArray(remote.globalChat)) state.globalChat = remote.globalChat.filter(Boolean);
       if (Array.isArray(remote.accountChat)) state.accountChat = remote.accountChat.filter(Boolean);
@@ -2372,7 +2062,6 @@
         state = {
           ...createInitialState(),
           ...parsed,
-          referralDiscountUsedBy: (parsed.referralDiscountUsedBy && typeof parsed.referralDiscountUsedBy === 'object') ? parsed.referralDiscountUsedBy : {},
           wallet: {
             balance: Number((parsed.wallet && parsed.wallet.balance) || 0),
             tx: asArray(parsed.wallet && parsed.wallet.tx)
@@ -2459,32 +2148,33 @@
       privacy: {
         title: 'Политика защиты данных и право на удаление',
         html: `
-          <p><strong>1. Минимизация данных:</strong> мы собираем только те сведения, которые необходимы для обработки заказа, авторизации через Google, участия в турнирах и поддержки.</p>
+          <p><strong>1. Минимизация данных:</strong> мы собираем только те сведения, которые необходимы для обработки заказа, авторизации через Google, участия в турнирах и поддержки — без избыточных анкет или лишних полей.</p>
           <p style="margin-top:8px;"><strong>2. Сроки и хранение:</strong> данные заказов, сообщений и настроек сохраняются в браузере и облачной базе для корректной работы сервиса.</p>
           <p style="margin-top:8px;"><strong>3. Защита данных детей:</strong> сервис предназначен для пользователей, достигших возраста цифрового согласия, либо для несовершеннолетних с явного согласия родителя или законного представителя.</p>
-          <p style="margin-top:8px;"><strong>4. Удаление данных:</strong> вы можете удалить локальные данные или запросить удаление данных аккаунта по адресу <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
+          <p style="margin-top:8px;"><strong>4. Удаление данных:</strong> вы можете удалить локальные данные, очистить историю своих отзывов/сообщений или запросить удаление данных аккаунта по адресу <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
           <div style="margin-top:12px;"><button type="button" class="btn-red" onclick="requestAccountDataDeletion()">Удалить мои данные на сайте</button></div>
         `
       },
       offer: {
         title: 'Публичная оферта',
         html: `
-          <p><strong>1. Предмет оферты:</strong> информационно-техническое оформление заказов на внутриигровую валюту, цифровые товары, аккаунты и турнирные заявки.</p>
-          <p style="margin-top:8px;"><strong>2. Ответственность за реквизиты:</strong> покупатель проверяет ID, Zone ID, ник или адрес электронной почты получателя до подтверждения заказа.</p>
+          <p><strong>1. Предмет оферты:</strong> информационно-техническое оформление заказов на внутриигровую валюту, цифровые товары, размещение объявлений об игровых аккаунтах и турнирные заявки.</p>
+          <p style="margin-top:8px;"><strong>2. Ответственность за реквизиты:</strong> покупатель проверяет ID, Zone ID, ник или адрес электронной почты получателя до подтверждения заказа. Сроки исполнения зависят от выбранного способа оплаты и очереди обработки.</p>
           <p style="margin-top:8px;"><strong>3. Честные условия:</strong> на сайте отсутствуют скрытые списания, автоматические подписки и навязанные платные опции.</p>
         `
       },
       refund: {
         title: 'Условия возврата',
         html: `
-          <p><strong>1. До отправки/зачисления заказа:</strong> если заказ ещё не передан в обработку или не зачислен, обратитесь в поддержку (@protocol_x7 или @Chel_ovek_01) с номером заказа.</p>
-          <p style="margin-top:8px;"><strong>2. После успешного зачисления:</strong> цифровые игровые ценности и оплаченные услуги надлежащего качества после доставки возврату не подлежат.</p>
+          <p><strong>1. До отправки/зачисления заказа:</strong> если заказ ещё не передан в обработку или не зачислен на указанный аккаунт/ID, обратитесь в поддержку с номером заказа для рассмотрения отмены или возврата.</p>
+          <p style="margin-top:8px;"><strong>2. После успешного зачисления:</strong> цифровые игровые ценности и оплаченные услуги надлежащего качества после доставки возврату не подлежат. При технической ошибке со стороны сервиса выполняется повторная доставка или возврат средств.</p>
         `
       },
       cookie: {
         title: 'Политика cookie и локального хранилища',
         html: `
-          <p>Сайт использует локальное хранилище браузера (<code>localStorage</code>) и технические cookie для сохранения состояния интерфейса, способа оплаты, баланса кошелька и реферальных данных.</p>
+          <p>Сайт использует локальное хранилище браузера (<code>localStorage</code>) и технические cookie для сохранения состояния интерфейса, выбранного способа оплаты, баланса кошелька и параметров согласия на cookie.</p>
+          <p style="margin-top:8px;">Вы можете изменить выбор в любое время через кнопку «Только необходимые» или «Принять» в баннере cookie.</p>
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-red" onclick="setCookieConsent('all'); closeLegalModal();">Принять все</button>
             <button type="button" class="btn-ghost" onclick="setCookieConsent('essential'); closeLegalModal();">Только необходимые</button>
@@ -2494,16 +2184,23 @@
       requisites: {
         title: 'Реквизиты, контакты и аудит сторонних SDK',
         html: `
-          <p><strong>Проект / витрина:</strong> DONAT SHOP TJ.</p>
+          <p><strong>Проект / витрина:</strong> DONAT SHOP TJ (веб-платформа игровых заказов и турниров).</p>
           <p><strong>Контактная почта и администратор:</strong> <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a>.</p>
-          <p><strong>Telegram поддержки и канал:</strong> <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer">@protocol_x7</a>, <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer">@Chel_ovek_01</a>, канал <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">t.me/donatshoptj1</a>.</p>
+          <p><strong>Telegram поддержки:</strong> <a href="https://t.me/donat_shop_tj" target="_blank" rel="noopener noreferrer">@donat_shop_tj</a>, <a href="https://t.me/donat_shop_tj_support" target="_blank" rel="noopener noreferrer">@donat_shop_tj_support</a>.</p>
+          <p style="margin-top:8px;"><strong>Аудит сторонних SDK и сервисов:</strong></p>
+          <ul style="margin-left:18px; margin-top:4px;">
+            <li>Firebase SDK (Authentication, Realtime Database) — вход через Google и синхронизация состояния витрины.</li>
+            <li>Google Fonts CDN — загрузка шрифтов Outfit и Roboto.</li>
+            <li>Внешние ссылки на изображения/видео и платёжные каналы — открываются по действию пользователя.</li>
+          </ul>
         `
       },
       licenses: {
         title: 'Лицензии на шрифты, графику и медиа',
         html: `
           <p><strong>Шрифты:</strong> Outfit и Roboto распространяются по открытым лицензиям через Google Fonts.</p>
-          <p style="margin-top:8px;"><strong>Иконки и интерфейс:</strong> векторные SVG-иконки собраны в коде страницы.</p>
+          <p style="margin-top:8px;"><strong>Иконки и интерфейс:</strong> векторные SVG-иконки собраны непосредственно в коде страницы.</p>
+          <p style="margin-top:8px;"><strong>Изображения и баннеры:</strong> используются фотографии из открытых фотобанков (Unsplash) и медиаматериалы, загруженные или указанные администратором либо продавцами в рамках соответствующих прав.</p>
         `
       }
     };
@@ -2529,8 +2226,11 @@
     function initCookieBanner() {
       const banner = document.getElementById('cookie-banner');
       if (!banner) return;
-      if (!state.cookieConsent) banner.classList.add('open');
-      else banner.classList.remove('open');
+      if (!state.cookieConsent) {
+        banner.classList.add('open');
+      } else {
+        banner.classList.remove('open');
+      }
     }
 
     function setCookieConsent(mode) {
@@ -2575,7 +2275,9 @@
       state.newsletterOptIn = false;
       state.cookieConsent = '';
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') window.__FIREBASE_GOOGLE_SIGNOUT__();
+      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNOUT__();
+      }
       syncToFirebase();
       renderAll();
       initCookieBanner();
@@ -2627,7 +2329,9 @@
       if (trnWrap) trnWrap.style.display = adminOk ? 'block' : 'none';
       if (refWrap) refWrap.style.display = adminOk ? 'block' : 'none';
       if (accChatsBtn) accChatsBtn.style.display = adminOk ? 'inline-flex' : 'none';
-      if (currentGamePageId && document.getElementById('view-GAME').classList.contains('active')) renderGamePage();
+      if (currentGamePageId && document.getElementById('view-GAME').classList.contains('active')) {
+        renderGamePage();
+      }
       renderAccountsList();
       renderReviewsList();
       renderDonatorsList();
@@ -2735,103 +2439,6 @@
       st.textContent = `Применён: ${promo.label}`;
     }
 
-    function getUserIdentityKey() {
-      const email = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
-      if (email) return email;
-      return 'guest_user';
-    }
-
-    function getMyReferralCode() {
-      const base = getUserIdentityKey().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'tjuser';
-      return 'ref_' + base;
-    }
-
-    function captureReferralFromUrl() {
-      try {
-        const params = new URLSearchParams(window.location.search || '');
-        const refCode = (params.get('ref') || '').trim();
-        if (!refCode) return;
-        localStorage.setItem('DONAT_SHOP_TJ_PENDING_REF', refCode);
-      } catch (_) {}
-    }
-
-    function bindPendingReferralToGoogleUser() {
-      const email = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
-      if (!email) return;
-      let pendingRef = '';
-      try {
-        pendingRef = (localStorage.getItem('DONAT_SHOP_TJ_PENDING_REF') || '').trim();
-      } catch (_) {}
-      if (!pendingRef) return;
-      if (pendingRef === getMyReferralCode() || pendingRef === email) return;
-
-      state.referralRecords = asArray(state.referralRecords);
-      const already = state.referralRecords.find(r => r && String(r.refereeEmail || '').toLowerCase() === email);
-      if (!already) {
-        state.referralRecords.push({
-          id: 'refrec_' + Date.now(),
-          referrerCode: pendingRef,
-          refereeEmail: email,
-          refereeName: (state.googleUser && (state.googleUser.name || email)) || email,
-          joinedViaGoogle: true,
-          firstDepositDone: false,
-          firstDepositAmount: 0,
-          discountGrantedToReferrer: false,
-          createdAt: Date.now(),
-          dateStr: new Date().toLocaleString('ru-RU')
-        });
-        saveState();
-      }
-    }
-
-    function triggerReferrerFivePercentOnceOnFirstDeposit(refereeEmail, depositAmount) {
-      const cleanReferee = String(refereeEmail || '').trim().toLowerCase();
-      if (!cleanReferee || !(depositAmount > 0)) return;
-      state.referralRecords = asArray(state.referralRecords);
-      state.referralDiscountUsedBy = state.referralDiscountUsedBy || {};
-
-      const rec = state.referralRecords.find(r => r && String(r.refereeEmail || '').toLowerCase() === cleanReferee && r.joinedViaGoogle);
-      if (!rec || rec.firstDepositDone) return;
-
-      rec.firstDepositDone = true;
-      rec.firstDepositAmount = Math.round(depositAmount * 100) / 100;
-      rec.firstDepositAt = Date.now();
-      rec.discountGrantedToReferrer = true;
-
-      const referrerKey = String(rec.referrerCode || '').trim().toLowerCase();
-      if (referrerKey && !state.referralDiscountUsedBy[referrerKey]) {
-        state.referralDiscountUsedBy[referrerKey] = {
-          grantedAt: Date.now(),
-          used: false,
-          fromRefereeEmail: cleanReferee,
-          rate: REFERRAL_FIRST_DONATE_DISCOUNT_RATE
-        };
-      }
-      saveState();
-    }
-
-    function hasAvailableOneTimeReferralDiscount() {
-      const myCode = getMyReferralCode().toLowerCase();
-      const myEmail = getUserIdentityKey().toLowerCase();
-      const usedMap = state.referralDiscountUsedBy || {};
-      const entry = usedMap[myCode] || usedMap[myEmail];
-      return Boolean(entry && entry.grantedAt && !entry.used);
-    }
-
-    function markOneTimeReferralDiscountUsed() {
-      const myCode = getMyReferralCode().toLowerCase();
-      const myEmail = getUserIdentityKey().toLowerCase();
-      state.referralDiscountUsedBy = state.referralDiscountUsedBy || {};
-      if (state.referralDiscountUsedBy[myCode]) {
-        state.referralDiscountUsedBy[myCode].used = true;
-        state.referralDiscountUsedBy[myCode].usedAt = Date.now();
-      }
-      if (state.referralDiscountUsedBy[myEmail]) {
-        state.referralDiscountUsedBy[myEmail].used = true;
-        state.referralDiscountUsedBy[myEmail].usedAt = Date.now();
-      }
-    }
-
     function payWalletWithMethod(methodName) {
       const consent = document.getElementById('wallet-consent-chk');
       if (consent && !consent.checked) {
@@ -2867,17 +2474,11 @@
         amountStr: `+${formatTjs(creditAmt)}`,
         date: new Date().toLocaleString('ru-RU')
       });
-
-      if (state.googleUser && state.googleUser.email) {
-        triggerReferrerFivePercentOnceOnFirstDeposit(state.googleUser.email, creditAmt);
-      }
-
       lastAppliedPromo = null;
       if (inp) inp.value = String(baseAmt);
       saveState();
       updateWalletDisplays();
       renderWalletPage();
-      renderReferralsPage();
       const st = document.getElementById('wallet-promo-status');
       if (st) {
         st.style.color = '#86efac';
@@ -2905,6 +2506,7 @@
         </div>
       `).join('');
     }
+
     function getGameFieldConfig(gameId) {
       const id = String(gameId || '').toLowerCase();
       if (id === 'mlbb') {
@@ -3043,9 +2645,18 @@
       st.textContent = `ID игрока ${raw} проверен по формату. Сверьте цифры перед оплатой.`;
     }
 
+    function hasUserUsedReferralDiscount() {
+      const myEmail = ((state.googleUser && state.googleUser.email) || '').trim().toLowerCase();
+      return asArray(state.orders).some(o => {
+        if (!o || !o.referralDiscountApplied) return false;
+        if (myEmail && o.buyerEmail) return String(o.buyerEmail).toLowerCase() === myEmail;
+        return true;
+      });
+    }
+
     function computeOrderPriceWithReferral(basePriceNumber) {
       const cleanBase = Math.max(0, Number(basePriceNumber) || 0);
-      const eligible = hasAvailableOneTimeReferralDiscount();
+      const eligible = !hasUserUsedReferralDiscount();
       const discountAmt = eligible ? Math.round(cleanBase * REFERRAL_FIRST_DONATE_DISCOUNT_RATE * 100) / 100 : 0;
       const finalAmt = Math.max(0, Math.round((cleanBase - discountAmt) * 100) / 100);
       return { baseAmt: cleanBase, discountAmt, finalAmt, eligible };
@@ -3110,8 +2721,8 @@
       if (sel && cfg.defaultMethod) sel.value = cfg.defaultMethod;
       if (box) {
         const discountLine = pricing.eligible && pricing.discountAmt > 0
-          ? `<div style="font-size:0.8rem; color:#4ade80;">Разовая реферальная скидка 5% (за первое пополнение приглашённого друга): −${formatTjs(pricing.discountAmt)}</div>`
-          : `<div style="font-size:0.78rem; color:var(--text-muted);">Разовая реферальная скидка 5% недоступна или уже использована.</div>`;
+          ? `<div style="font-size:0.8rem; color:#4ade80;">Скидка 5% на первый донат: −${formatTjs(pricing.discountAmt)}</div>`
+          : `<div style="font-size:0.78rem; color:var(--text-muted);">Скидка на первый донат уже использована или не применяется.</div>`;
         box.innerHTML = `
           <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(cfg.gameName)} — ${escapeHtml(cfg.itemName)}</div>
           <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Базовая цена: ${escapeHtml(cfg.priceStr)}</div>
@@ -3156,11 +2767,6 @@
         });
       }
 
-      const usedRefDiscount = Boolean(pricing.eligible && pricing.discountAmt > 0);
-      if (usedRefDiscount) {
-        markOneTimeReferralDiscountUsed();
-      }
-
       const donorName = payerName || ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || playerId || 'Покупатель');
       state.orders = asArray(state.orders);
       state.orders.unshift({
@@ -3170,18 +2776,13 @@
         itemName: pendingCheckout.itemName,
         priceStr: formatTjs(pricing.finalAmt),
         priceNum: pricing.finalAmt,
-        referralDiscountApplied: usedRefDiscount,
+        referralDiscountApplied: pricing.eligible && pricing.discountAmt > 0,
         playerId,
         method,
         buyerEmail: (state.googleUser && state.googleUser.email) || '',
         status: 'Принят в обработку',
-        createdAt: Date.now(),
         date: new Date().toLocaleString('ru-RU')
       });
-
-      if (state.googleUser && state.googleUser.email && pricing.finalAmt > 0) {
-        triggerReferrerFivePercentOnceOnFirstDeposit(state.googleUser.email, pricing.finalAmt);
-      }
 
       if (pricing.finalAmt > 0) {
         state.donators = asArray(state.donators);
@@ -3210,7 +2811,6 @@
       saveState();
       updateWalletDisplays();
       renderStats();
-      renderReferralsPage();
       closePayModal();
       switchTopSection('ORDERS');
     }
@@ -3231,12 +2831,12 @@
           </div>
           <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(o.gameName)} — ${escapeHtml(o.itemName)}</div>
           <div style="font-size:0.76rem; color:var(--text-muted);">Получатель: ${escapeHtml(o.playerId || '—')} · Оплата: ${escapeHtml(o.method || '—')}</div>
-          ${o.referralDiscountApplied ? `<div style="font-size:0.74rem; color:#4ade80;">Применена разовая реферальная скидка 5%</div>` : ''}
           <div style="font-size:0.76rem; color:#4ade80;">Статус: ${escapeHtml(o.status || 'Принят')}</div>
           <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.date || '')}</div>
         </div>
       `).join('');
     }
+
     function getGlobalChatSenderLabel() {
       if (isAdminSession()) return 'Администратор';
       if (state.googleUser && (state.googleUser.name || state.googleUser.email)) {
@@ -4138,61 +3738,6 @@
       }).join('');
     }
 
-    function getSiteReferralUrl() {
-      const code = getMyReferralCode();
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set('ref', code);
-        return u.toString();
-      } catch (_) {
-        return `https://donatshoptj.com/?ref=${encodeURIComponent(code)}`;
-      }
-    }
-
-    function copyTextToClipboard(text, feedbackMsg) {
-      const fb = document.getElementById('ref-copy-feedback');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      if (fb) fb.textContent = feedbackMsg || 'Скопировано в буфер обмена';
-    }
-
-    function copyReferralLink(kind) {
-      const url = kind === 'tg' ? TG_CHANNEL_URL : getSiteReferralUrl();
-      copyTextToClipboard(url, kind === 'tg' ? `Ссылка Telegram скопирована: ${url}` : `Ссылка сайта скопирована: ${url}`);
-    }
-
-    function shareReferralLink(kind) {
-      const url = kind === 'tg' ? TG_CHANNEL_URL : getSiteReferralUrl();
-      if (navigator.share) {
-        navigator.share({ title: 'DONAT SHOP TJ', text: 'Заходи в DONAT SHOP TJ и входи через Google:', url }).catch(() => {});
-      } else {
-        copyReferralLink(kind);
-      }
-    }
-
-    function sendBothReferralLinks() {
-      const siteUrl = getSiteReferralUrl();
-      const combined = `DONAT SHOP TJ — Сайт: ${siteUrl}\nTelegram канал: ${TG_CHANNEL_URL}`;
-      if (navigator.share) {
-        navigator.share({ title: 'DONAT SHOP TJ', text: combined }).catch(() => {});
-      }
-      copyTextToClipboard(combined, 'Обе ссылки (Сайт DONAT SHOP TJ и Telegram канал) скопированы!');
-    }
-
-    function toggleReferralTermsPanel() {
-      const p = document.getElementById('ref-terms-panel');
-      if (p) p.classList.toggle('open');
-    }
-
-    function setReferralPeriod(period) {
-      activeReferralPeriod = period || 'all';
-      document.querySelectorAll('#ref-period-bar .ref-period-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.period === activeReferralPeriod);
-      });
-      renderReferralsPage();
-    }
-
     function addReferralLink(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
@@ -4214,65 +3759,17 @@
     }
 
     function renderReferralsPage() {
-      const siteUrlEl = document.getElementById('ref-site-link-text');
-      const tgUrlEl = document.getElementById('ref-tg-link-text');
-      if (siteUrlEl) siteUrlEl.textContent = getSiteReferralUrl();
-      if (tgUrlEl) tgUrlEl.textContent = TG_CHANNEL_URL;
-
-      const myCode = getMyReferralCode().toLowerCase();
-      const myEmail = getUserIdentityKey().toLowerCase();
-      const allRecs = asArray(state.referralRecords);
-      const now = Date.now();
-      const cutoffMap = {
-        day: 24 * 60 * 60 * 1000,
-        week: 7 * 24 * 60 * 60 * 1000,
-        month: 30 * 24 * 60 * 60 * 1000
-      };
-      const span = cutoffMap[activeReferralPeriod] || 0;
-      const filteredRecs = span
-        ? allRecs.filter(r => r && (now - (Number(r.createdAt) || 0) <= span))
-        : allRecs;
-
-      const myInvited = filteredRecs.filter(r => {
-        const rc = String(r.referrerCode || '').trim().toLowerCase();
-        return rc === myCode || (myEmail !== 'guest_user' && rc === myEmail);
-      });
-      const googleJoined = myInvited.filter(r => r.joinedViaGoogle);
-      const firstDeposited = googleJoined.filter(r => r.firstDepositDone);
-
-      const totEl = document.getElementById('ref-stat-total');
-      const lvl1El = document.getElementById('ref-stat-lvl1');
-      const bonusEl = document.getElementById('ref-stat-bonus');
       const statusEl = document.getElementById('referral-user-discount-status');
-      const periodBox = document.getElementById('ref-period-summary-box');
-
-      if (totEl) totEl.textContent = String(myInvited.length);
-      if (lvl1El) lvl1El.textContent = String(googleJoined.length);
-
-      const available = hasAvailableOneTimeReferralDiscount();
-      if (bonusEl) {
-        bonusEl.textContent = available ? '5% АКТИВНА' : '5% (1 раз)';
-      }
-      if (statusEl) {
-        statusEl.textContent = available
-          ? 'Друг совершил первое пополнение — у вас активна разовая скидка 5% на все товары!'
-          : 'Разовая скидка 5% открывается после 1-го пополнения друга через Google (срабатывает 1 раз).';
-      }
-      if (periodBox) {
-        const periodNames = { day: 'День', week: 'Неделя', month: 'Месяц', all: 'Всего' };
-        periodBox.innerHTML = `
-          <div style="font-size:0.84rem; font-weight:800; color:#ecfdf5;">Период: ${escapeHtml(periodNames[activeReferralPeriod] || 'Всего')}</div>
-          <div style="font-size:0.78rem; color:#d1fae5; margin-top:4px;">
-            Приглашено по ссылке: <strong>${myInvited.length}</strong> · Вошли через Google: <strong>${googleJoined.length}</strong> · Сделали первое пополнение: <strong>${firstDeposited.length}</strong>
-          </div>
-        `;
-      }
-
       const box = document.getElementById('referrals-list');
+      if (statusEl) {
+        statusEl.textContent = hasUserUsedReferralDiscount()
+          ? 'Скидка 5% на первый заказ уже была применена на этом устройстве/аккаунте.'
+          : 'Доступна скидка 5% на ваш первый заказ — она учитывается автоматически при оформлении.';
+      }
       if (!box) return;
       const list = asArray(state.referrals);
       if (!list.length) {
-        box.innerHTML = '';
+        box.innerHTML = '<div class="empty-msg">Реферальных ссылок пока нет.</div>';
         return;
       }
       box.innerHTML = list.map(r => `
@@ -4311,13 +3808,11 @@
         name: u.displayName || u.name || u.email.split('@')[0],
         photoURL: u.photoURL || ''
       };
-      bindPendingReferralToGoogleUser();
       saveLocalState();
       updateGoogleHeaderChip();
       refreshGoogleAuthStatusText();
       syncAdminUiVisibility();
       renderGlobalChat();
-      renderReferralsPage();
     }
 
     window.__ON_FIREBASE_GOOGLE_USER__ = applyGoogleUser;
@@ -4338,7 +3833,6 @@
       refreshGoogleAuthStatusText();
       syncAdminUiVisibility();
       renderGlobalChat();
-      renderReferralsPage();
       closeGoogleModal();
     }
 
@@ -4502,11 +3996,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      captureReferralFromUrl();
       initKeyboardAccessibility();
       initSnowEffect();
       loadFromFirebase();
-      bindPendingReferralToGoogleUser();
       renderAll();
       initCookieBanner();
       setTimeout(hideSplashScreen, 450);
