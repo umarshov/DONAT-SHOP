@@ -4023,6 +4023,165 @@
       initCookieBanner();
       setTimeout(hideSplashScreen, 450);
     });
+
+    (function initAdminGameCoverManager() {
+      const COVER_KEYS = ['cover', 'image', 'img', 'icon', 'iconUrl', 'thumb', 'thumbnail', 'poster'];
+
+      function isAdminUser() {
+        if (typeof window.isAdmin === 'function') {
+          try { return Boolean(window.isAdmin()); } catch (_) {}
+        }
+        const fbUser = window.__FIREBASE_AUTH__ && window.__FIREBASE_AUTH__.currentUser;
+        const email = (fbUser && fbUser.email) || (window.state && window.state.googleUser && window.state.googleUser.email) || '';
+        const adminEmail = typeof ADMIN_GOOGLE_EMAIL === 'string' ? ADMIN_GOOGLE_EMAIL : 'akhmedhalimov649@gmail.com';
+        return String(email).trim().toLowerCase() === String(adminEmail).trim().toLowerCase();
+      }
+
+      function getGamesList() {
+        if (!window.state) return [];
+        if (Array.isArray(window.state.games)) return window.state.games;
+        if (window.state.games && typeof window.state.games === 'object') {
+          return Object.values(window.state.games);
+        }
+        return [];
+      }
+
+      function getGameTitle(game, idx) {
+        return game && (game.name || game.title || game.label || game.id)
+          ? String(game.name || game.title || game.label || game.id)
+          : `Igra #${idx + 1}`;
+      }
+
+      function setGameCoverValue(game, urlOrDataUrl) {
+        if (!game || typeof game !== 'object') return;
+        let updatedExistingKey = false;
+        for (const key of COVER_KEYS) {
+          if (Object.prototype.hasOwnProperty.call(game, key) && typeof game[key] === 'string') {
+            game[key] = urlOrDataUrl;
+            updatedExistingKey = true;
+          }
+        }
+        if (!updatedExistingKey) {
+          game.image = urlOrDataUrl;
+          game.icon = urlOrDataUrl;
+        }
+      }
+
+      function refreshCatalogAndSave() {
+        if (typeof window.renderCatalog === 'function') {
+          try { window.renderCatalog(); } catch (_) {}
+        }
+        if (typeof window.renderAll === 'function') {
+          try { window.renderAll(); } catch (_) {}
+        }
+        if (typeof window.saveState === 'function') {
+          try { window.saveState(); } catch (_) {}
+        }
+        if (typeof window.writeSubpathToRtdb === 'function' && window.state && window.state.games) {
+          try { window.writeSubpathToRtdb('games', window.state.games); } catch (_) {}
+        }
+      }
+
+      function compressImageFileToDataUrl(file, maxSize = 640, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Ne udalos prochitat fayl'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Ne udalos zagruzit izobrajenie'));
+            img.onload = () => {
+              let w = img.width || maxSize;
+              let h = img.height || maxSize;
+              if (w > h && w > maxSize) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else if (h >= w && h > maxSize) {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return reject(new Error('Canvas nedostupen'));
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function populateGameSelect() {
+        const box = document.getElementById('admin-game-cover-box');
+        const select = document.getElementById('admin-cover-game-select');
+        if (!box || !select) return;
+
+        box.style.display = isAdminUser() ? 'block' : 'none';
+        const games = getGamesList();
+        const prevVal = select.value;
+        select.innerHTML = games.map((g, i) => `<option value="${i}">${getGameTitle(g, i)}</option>`).join('');
+        if (prevVal && Number(prevVal) < games.length) {
+          select.value = prevVal;
+        }
+      }
+
+      function bindEvents() {
+        const select = document.getElementById('admin-cover-game-select');
+        const urlInput = document.getElementById('admin-cover-url-input');
+        const fileInput = document.getElementById('admin-cover-file-input');
+        const applyBtn = document.getElementById('admin-cover-apply-btn');
+        const statusEl = document.getElementById('admin-cover-status');
+        if (!select || !urlInput || !fileInput || !applyBtn) return;
+
+        let pendingFileDataUrl = '';
+
+        fileInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            if (statusEl) statusEl.textContent = 'Sjimaem foto...';
+            pendingFileDataUrl = await compressImageFileToDataUrl(file);
+            urlInput.value = pendingFileDataUrl;
+            if (statusEl) statusEl.textContent = `Foto vibano: ${file.name}`;
+          } catch (err) {
+            if (statusEl) statusEl.textContent = err.message || 'Oshibka fayla';
+          }
+        });
+
+        applyBtn.addEventListener('click', () => {
+          if (!isAdminUser()) {
+            if (statusEl) statusEl.textContent = 'Dostupno tolko dlya admina';
+            return;
+          }
+          const games = getGamesList();
+          const idx = Number(select.value);
+          const game = games[idx];
+          const chosenUrl = (urlInput.value || pendingFileDataUrl || '').trim();
+          if (!game) {
+            if (statusEl) statusEl.textContent = 'Igra ne naydena';
+            return;
+          }
+          if (!chosenUrl) {
+            if (statusEl) statusEl.textContent = 'Vstav ssilku ili viberi foto s PK';
+            return;
+          }
+          setGameCoverValue(game, chosenUrl);
+          pendingFileDataUrl = '';
+          fileInput.value = '';
+          refreshCatalogAndSave();
+          populateGameSelect();
+          if (statusEl) statusEl.textContent = 'Oblojka obnovlena!';
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        populateGameSelect();
+        setTimeout(populateGameSelect, 800);
+      });
+    })();
   </script>
 </body>
 </html>
