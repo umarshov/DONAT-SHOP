@@ -2022,6 +2022,32 @@
       const payload = buildSyncPayload();
 
       if (isAdminSession()) {
+        writeSubpathToRtdb('games', payload.games);
+        writeSubpathToRtdb('ads', payload.ads);
+        writeSubpathToRtdb('accounts', payload.accounts);
+        writeSubpathToRtdb('donators', payload.donators);
+        writeSubpathToRtdb('deletedDonorKeys', payload.deletedDonorKeys);
+        writeSubpathToRtdb('tournaments', payload.tournaments);
+        writeSubpathToRtdb('referrals', payload.referrals);
+        writeSubpathToRtdb('orders', payload.orders);
+        writeSubpathToRtdb('globalChat', payload.globalChat);
+        writeSubpathToRtdb('accountChat', payload.accountChat);
+        writeSubpathToRtdb('walletBalance', payload.walletBalance);
+        return;
+      }
+
+      writeSubpathToRtdb('orders', state.orders);
+      writeSubpathToRtdb('accountChat', state.accountChat);
+      writeSubpathToRtdb('reviews', state.reviews);
+      writeSubpathToRtdb('globalChat', state.globalChat);
+    }
+
+    function syncToFirebase() {
+      lastLocalWriteAt = Date.now();
+      if (!hasFirebaseAuthUser()) return;
+      const payload = buildSyncPayload();
+
+      if (isAdminSession()) {
         if (typeof window.__FIREBASE_SET_STATE__ === 'function') {
           try { window.__FIREBASE_SET_STATE__(payload); } catch (_) {}
         }
