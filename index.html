@@ -419,7 +419,6 @@
       word-break: break-word;
     }
 
-    /* Обновлённый размер и плавное движение рекламных карточек */
     .promo-strip-wrap {
       position: relative;
       background: linear-gradient(180deg, rgba(24, 12, 22, 0.96), rgba(14, 7, 13, 0.98));
@@ -1061,6 +1060,7 @@
       </div>
     </div>
   </header>
+
   <div class="main-shell">
     <aside class="side-panel" aria-label="Каталог игр">
       <div>
@@ -1289,6 +1289,7 @@
           </div>
         </section>
       </div>
+
       <div class="sub-view" id="view-ACCOUNTS">
         <section class="section-box">
           <div class="section-top">
@@ -1528,7 +1529,6 @@
     </aside>
   </div>
 
-  <!-- Блок «О сайте» размещён в самом низу страницы перед подвалом -->
   <section class="about-site-box" id="about-site-section" aria-label="О сайте DONAT SHOP TJ">
     <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте DONAT SHOP TJ</div>
     <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
@@ -1559,6 +1559,7 @@
       <button type="button" class="btn-ghost" onclick="setCookieConsent('essential')">Только необходимые</button>
     </div>
   </div>
+
   <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
     <div class="modal-card">
       <button type="button" class="modal-x" onclick="closeLegalModal()" aria-label="Закрыть окно">&times;</button>
@@ -1766,9 +1767,26 @@
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
 
+    window.__FIREBASE_AUTH__ = auth;
     window.__FIREBASE_DB_REF__ = ref(db, 'siteState');
     window.__FIREBASE_SET_STATE__ = (payload) => set(ref(db, 'siteState'), payload);
+    window.__FIREBASE_SET_SUBPATH__ = (subPath, payload) => set(ref(db, `siteState/${subPath}`), payload);
     window.__FIREBASE_ON_VALUE__ = (cb) => onValue(ref(db, 'siteState'), cb);
+
+    function formatAuthError(err) {
+      const code = err && err.code ? String(err.code) : '';
+      if (code === 'auth/api-key-not-valid') {
+        return 'auth/api-key-not-valid — проверьте Web API Key в Firebase Console и доступ к Identity Toolkit API в Google Cloud Console.';
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return 'auth/unauthorized-domain — добавьте домен вашего сайта в Firebase Console → Authentication → Settings → Authorized domains.';
+      }
+      if (code === 'auth/popup-blocked') {
+        return 'auth/popup-blocked — браузер заблокировал окно входа, разрешите всплывающие окна для сайта.';
+      }
+      return code ? `${code}: ${err.message || 'Ошибка входа'}` : String(err || 'Ошибка входа через Google');
+    }
+
     window.__FIREBASE_GOOGLE_SIGNIN__ = async () => {
       try {
         const res = await signInWithPopup(auth, provider);
@@ -1780,12 +1798,13 @@
           });
         }
       } catch (err) {
-        const msg = (err && err.code) ? `${err.code}: ${err.message}` : String(err || 'Ошибка входа через Google');
+        const msg = formatAuthError(err);
         const st = document.getElementById('google-auth-status');
         if (st) st.textContent = `Ошибка входа: ${msg}`;
         console.error('Google Sign-In error:', err);
       }
     };
+
     window.__FIREBASE_GOOGLE_SIGNOUT__ = () => signOut(auth).catch(() => {});
 
     onAuthStateChanged(auth, (user) => {
@@ -1805,6 +1824,7 @@
     const STORAGE_KEY = 'DONAT_SHOP_TJ_STATE_V3';
     const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
     const FIREBASE_DB_URL = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState.json';
+    const FIREBASE_DB_ROOT = 'https://donat-shop-tj-default-rtdb.firebaseio.com/siteState';
     const MAX_ADS = 12;
     const SUPPORT_LINKS = ['https://t.me/donat_shop_tj', 'https://t.me/donat_shop_tj_support'];
     const REFERRAL_FIRST_DONATE_DISCOUNT_RATE = 0.05;
@@ -1821,7 +1841,7 @@
       { id: 'megafon', name: 'МегаФон Таджикистан', badge: 'МФ', cls: 'eskhata' },
       { id: 'tcell', name: 'Tcell / Тезон', badge: 'TC', cls: 'dc' },
       { id: 'babilon', name: 'Babilon-Mobile', badge: 'BM', cls: 'card' },
-      { id: 'oriён', name: 'Ориёнбонк', badge: 'ОБ', cls: 'amonat' },
+      { id: 'oriyon', name: 'Ориёнбонк', badge: 'ОБ', cls: 'amonat' },
       { id: 'ibt', name: 'IBT (Международный банк)', badge: 'IBT', cls: 'eskhata' }
     ];
 
@@ -1834,7 +1854,7 @@
       { id: 'steam', name: 'Steam', badge: 'WALLET', sign: '💨', sub: 'Пополнение кошелька и коды', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80', items: [] },
       { id: 'tgstars', name: 'Telegram Stars', badge: 'STARS', sign: '⭐', sub: 'Звёзды Telegram · по @username', img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=600&q=80', items: [] },
       { id: 'mlbb', name: 'Mobile Legends', badge: 'DIAMONDS', sign: '⚔️', sub: 'Алмазы · ID и Zone ID', img: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?w=600&q=80', items: [] },
-      { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: ' brawl'.trim().charAt(0).toUpperCase(), sub: 'Гемы и Brawl Pass', img: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80', items: [] },
+      { id: 'bs', name: 'Brawl Stars', badge: 'GEMS', sign: '⚡', sub: 'Гемы и Brawl Pass', img: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80', items: [] },
       { id: 'cr', name: 'Clash Royale', badge: 'PASS', sign: '👑', sub: 'Гемы и Pass Royale', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80', items: [] },
       { id: 'arena', name: 'Arena Breakout', badge: 'BONDS', sign: '🎖', sub: 'Облигации · по ID игрока', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80', items: [] },
       { id: 'blood', name: 'Blood Strike', badge: 'GOLD', sign: '🔥', sub: 'Золото · по ID игрока', img: 'https://images.unsplash.com/photo-1511882150382-421056c89033?w=600&q=80', items: [] },
@@ -1922,6 +1942,11 @@
       return Boolean(email && email === ADMIN_GOOGLE_EMAIL);
     }
 
+    function hasFirebaseAuthUser() {
+      const fbUser = window.__FIREBASE_AUTH__ && window.__FIREBASE_AUTH__.currentUser;
+      return Boolean(fbUser && fbUser.email);
+    }
+
     function buildSyncPayload() {
       return {
         games: state.games,
@@ -1948,19 +1973,43 @@
       } catch (_) {}
     }
 
-    function syncToFirebase() {
-      lastLocalWriteAt = Date.now();
-      const payload = buildSyncPayload();
-      if (typeof window.__FIREBASE_SET_STATE__ === 'function') {
-        try { window.__FIREBASE_SET_STATE__(payload); } catch (_) {}
+    function writeSubpathToRtdb(subPath, value) {
+      if (!hasFirebaseAuthUser()) return;
+      if (typeof window.__FIREBASE_SET_SUBPATH__ === 'function') {
+        try { window.__FIREBASE_SET_SUBPATH__(subPath, value); } catch (_) {}
       }
-      if (typeof FIREBASE_DB_URL === 'string' && FIREBASE_DB_URL) {
-        fetch(FIREBASE_DB_URL, {
+      if (typeof FIREBASE_DB_ROOT === 'string' && FIREBASE_DB_ROOT) {
+        fetch(`${FIREBASE_DB_ROOT}/${subPath}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(value)
         }).catch(() => {});
       }
+    }
+
+    function syncToFirebase() {
+      lastLocalWriteAt = Date.now();
+      if (!hasFirebaseAuthUser()) return;
+      const payload = buildSyncPayload();
+
+      if (isAdminSession()) {
+        if (typeof window.__FIREBASE_SET_STATE__ === 'function') {
+          try { window.__FIREBASE_SET_STATE__(payload); } catch (_) {}
+        }
+        if (typeof FIREBASE_DB_URL === 'string' && FIREBASE_DB_URL) {
+          fetch(FIREBASE_DB_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+        return;
+      }
+
+      writeSubpathToRtdb('orders', state.orders);
+      writeSubpathToRtdb('accountChat', state.accountChat);
+      writeSubpathToRtdb('reviews', state.reviews);
+      writeSubpathToRtdb('globalChat', state.globalChat);
     }
 
     function saveState() {
@@ -2044,6 +2093,7 @@
           .catch(() => {});
       }
     }
+
     const STATIC_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm0-11 4.5 5L12 5l4.5 7L21 7l-1.5 9h-15L3 7z"/></svg>',
       home: '<svg viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10l-9-7z"/></svg>',
@@ -2456,6 +2506,7 @@
         </div>
       `).join('');
     }
+
     function getGameFieldConfig(gameId) {
       const id = String(gameId || '').toLowerCase();
       if (id === 'mlbb') {
@@ -2879,7 +2930,6 @@
       if (imgEl) { imgEl.src = game.img; imgEl.alt = `Обложка ${game.name}`; }
       if (titleEl) titleEl.textContent = game.name;
       if (subEl) subEl.textContent = `${game.badge} · ${game.sub}`;
-
       const fCfg = getGameFieldConfig(game.id);
       const pLbl = document.getElementById('game-primary-label');
       const pInp = document.getElementById('game-player-id-input');
@@ -3731,15 +3781,18 @@
       `).join('');
     }
 
+    function refreshGoogleAuthStatusText() {
+      const st = document.getElementById('google-auth-status');
+      if (!st) return;
+      st.textContent = state.googleUser
+        ? `Вы вошли как: ${state.googleUser.name || state.googleUser.email} (${state.googleUser.email})`
+        : 'Вы не вошли в аккаунт Google.';
+    }
+
     function openGoogleModal() {
       const modal = document.getElementById('google-modal');
-      const st = document.getElementById('google-auth-status');
       renderNewsletterStatus();
-      if (st) {
-        st.textContent = state.googleUser
-          ? `Вы вошли как: ${state.googleUser.name || state.googleUser.email} (${state.googleUser.email})`
-          : 'Вы не вошли в аккаунт Google.';
-      }
+      refreshGoogleAuthStatusText();
       if (modal) modal.classList.add('open');
     }
 
@@ -3757,6 +3810,7 @@
       };
       saveLocalState();
       updateGoogleHeaderChip();
+      refreshGoogleAuthStatusText();
       syncAdminUiVisibility();
       renderGlobalChat();
     }
@@ -3776,6 +3830,7 @@
         window.__FIREBASE_GOOGLE_SIGNOUT__();
       }
       updateGoogleHeaderChip();
+      refreshGoogleAuthStatusText();
       syncAdminUiVisibility();
       renderGlobalChat();
       closeGoogleModal();
