@@ -799,17 +799,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .bank-choice-btn.active, .bank-choice-btn:hover { border-color: #f87171; background: rgba(220, 38, 38, 0.28); }
 
-    .pay-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.62rem; font-weight: 900; flex-shrink: 0; }
-    .pay-badge-dc { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #ffffff; }
-    .pay-badge-alif { background: linear-gradient(135deg, #16a34a, #84cc16); color: #ffffff; }
-    .pay-badge-eskhata { background: linear-gradient(135deg, #ea580c, #facc15); color: #111827; }
-    .pay-badge-amonat { background: linear-gradient(135deg, #9333ea, #ec4899); color: #ffffff; }
-    .pay-badge-card { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff; }
+    .pay-photo-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
 
     .cards-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
 
@@ -823,8 +826,140 @@
       gap: 6px;
     }
 
-    .market-card img { width: 100%; height: 125px; object-fit: cover; border-radius: 9px; background: #14070c; }
+    .market-card img.acc-main-thumb { width: 100%; height: 125px; object-fit: cover; border-radius: 9px; background: #14070c; }
 
+    /* Фильтры аккаунтов по фото 1 */
+    .acc-filter-panel {
+      background: #14121d;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .acc-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .acc-bind-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .acc-bind-chip {
+      background: #1b1828;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .acc-bind-chip.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .acc-bind-badge {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    /* Топ донатеры по фото 2 */
+    .don-podium-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+
+    .don-podium-card {
+      background: #14121d;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .don-podium-card.rank-1 {
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
+      transform: translateY(-6px);
+      background: linear-gradient(180deg, rgba(24, 22, 34, 0.98), rgba(16, 14, 24, 0.98));
+    }
+
+    .don-podium-card.rank-3 {
+      border-color: rgba(217, 119, 6, 0.55);
+    }
+
+    .don-avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #111827;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .don-crown-top {
+      position: absolute;
+      top: -13px;
+      font-size: 0.95rem;
+      color: #facc15;
+    }
+
+    .don-rank-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .don-list-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .don-row-item {
+      background: #14121d;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
     .acc-rules-bottom-box {
       margin-top: 1.25rem;
       background: rgba(24, 10, 16, 0.96);
@@ -1162,25 +1297,10 @@
     .wallet-presets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
     .wallet-preset-btn { background: #1b1828; border: 1px solid rgba(148, 163, 184, 0.26); border-radius: 11px; color: #ffffff; font-size: 0.95rem; font-weight: 800; padding: 0.55rem 0.4rem; cursor: pointer; }
     .wallet-preset-btn.active, .wallet-preset-btn:hover { background: #6d28d9; border-color: #c4b5fd; }
-    .wallet-pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-    .wallet-pay-tile { background: #181524; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 13px; padding: 0.7rem 0.8rem; color: #ffffff; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
-    .wallet-pay-logo { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; flex-shrink: 0; }
-    .wallet-pay-logo.dc { background: #1d4ed8; color: #e0f2fe; }
-    .wallet-pay-logo.alif { background: #ffffff; color: #15803d; }
-    .wallet-pay-logo.eskhata { background: #1e3a8a; color: #fde047; }
-    .wallet-pay-logo.amonat { background: #14532d; color: #86efac; }
-    .wallet-pay-logo.card { background: #262238; color: #f8fafc; }
-    .wallet-pay-wide { width: 100%; margin-top: 0.6rem; background: #181524; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 13px; padding: 0.72rem 0.85rem; color: #ffffff; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .wallet-banks-stack { display: inline-flex; align-items: center; width: 44px; justify-content: center; }
-    .stack-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #181524; margin-left: -5px; }
-    .stack-dot:first-child { margin-left: 0; }
-    .stack-dot.d1 { background: #2dd4bf; }
-    .stack-dot.d2 { background: #4ade80; }
-    .stack-dot.d3 { background: #818cf8; }
-    .card-brand-chip { font-size: 0.64rem; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: #ffffff; }
-    .card-brand-chip.visa { color: #1e3a8a; font-style: italic; }
-    .card-brand-chip.mc { color: #b91c1c; }
-    .card-brand-chip.korti { color: #92400e; }
+    .wallet-pay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    .wallet-pay-tile { background: #181524; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 13px; padding: 0.72rem 0.85rem; color: #ffffff; font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 11px; cursor: pointer; text-align: left; }
+    .wallet-pay-tile:hover { border-color: #c4b5fd; background: #221d33; }
+    .wallet-pay-img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
     .wallet-subhint-center { text-align: center; font-size: 0.78rem; color: #cbd5e1; margin-top: 0.75rem; line-height: 1.45; }
     .wallet-promo-toggle { background: transparent; border: none; color: #c4b5fd; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
     .wallet-legal-note { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid rgba(148, 163, 184, 0.18); text-align: center; font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; }
@@ -1267,6 +1387,9 @@
       .promo-cards-row { grid-template-columns: 1fr; }
       .wallet-presets-grid { grid-template-columns: repeat(2, 1fr); }
       .wallet-pay-grid { grid-template-columns: 1fr; }
+      .acc-filter-grid { grid-template-columns: 1fr; }
+      .don-podium-wrap { grid-template-columns: 1fr; }
+      .don-podium-card.rank-1 { transform: none; }
       .ref-stats-grid { grid-template-columns: 1fr; }
       .ref-period-bar { grid-template-columns: 1fr 1fr; }
     }
@@ -1444,15 +1567,8 @@
               <div id="order-dock-price" style="font-size:1.25rem; font-weight:900; color:#86efac;">0 TJS</div>
               <div id="order-dock-ref-badge" style="font-size:0.74rem; color:#4ade80; display:none;"></div>
 
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Способ оплаты:</div>
-              <div class="bank-grid-2">
-                <button type="button" class="bank-choice-btn active" data-bank="Dushanbe Siti" onclick="chooseBankMethod('Dushanbe Siti')"><span class="pay-badge pay-badge-dc">DC</span> Dushanbe Siti</button>
-                <button type="button" class="bank-choice-btn" data-bank="Alif Mobi" onclick="chooseBankMethod('Alif Mobi')"><span class="pay-badge pay-badge-alif">A</span> Alif Mobi</button>
-                <button type="button" class="bank-choice-btn" data-bank="Eskhata" onclick="chooseBankMethod('Eskhata')"><span class="pay-badge pay-badge-eskhata">E</span> Eskhata</button>
-                <button type="button" class="bank-choice-btn" data-bank="Amonatbonk" onclick="chooseBankMethod('Amonatbonk')"><span class="pay-badge pay-badge-amonat">A</span> Amonatbonk</button>
-                <button type="button" class="bank-choice-btn" data-bank="Карта Visa/MC/Корти Милли" onclick="chooseBankMethod('Карта Visa/MC/Корти Милли')"><span class="pay-badge pay-badge-card">💳</span> Карта</button>
-                <button type="button" class="bank-choice-btn" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')">💰 Кошелёк (<span id="dock-wallet-bal">0 TJS</span>)</button>
-              </div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Способ оплаты (6 вариантов):</div>
+              <div class="bank-grid-2" id="game-dock-banks-grid"></div>
 
               <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Оплатить заказ</button>
               <button type="button" class="btn-ghost" style="width:100%;" onclick="switchTopSection('WALLET')">Пополнить баланс</button>
@@ -1460,6 +1576,7 @@
           </div>
         </section>
       </div>
+
       <div class="sub-view" id="view-WALLET">
         <section class="wallet-ref-card">
           <div class="wallet-ref-top">
@@ -1475,63 +1592,17 @@
             <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="1" max="10000" step="1" value="50" oninput="syncWalletAmountButtons()">
             <span class="wallet-amount-unit">TJS</span>
           </div>
-          <div class="wallet-hint-line">Минимум 2 TJS · Максимум 5000 TJS · Без скрытых комиссий сервиса</div>
+          <div class="wallet-hint-line">Минимум 1 TJS · Максимум 10000 TJS · Без скрытых комиссий сервиса</div>
 
           <div class="wallet-presets-grid" id="wallet-presets-grid">
             <button type="button" class="wallet-preset-btn" data-amt="10" onclick="selectWalletPreset(10)">10 TJS</button>
-            <button type="button" class="wallet-preset-btn" data-amt="25" onclick="selectWalletPreset(25)">25 TJS</button>
             <button type="button" class="wallet-preset-btn active" data-amt="50" onclick="selectWalletPreset(50)">50 TJS</button>
-            <button type="button" class="wallet-preset-btn" data-amt="100" onclick="selectWalletPreset(100)">100 TJS</button>
+            <button type="button" class="wallet-preset-btn" data-amt="200" onclick="selectWalletPreset(200)">200 TJS</button>
+            <button type="button" class="wallet-preset-btn" data-amt="500" onclick="selectWalletPreset(500)">500 TJS</button>
           </div>
 
-          <div class="wallet-ref-label" style="margin-top:1rem;">Выберите способ оплаты</div>
-          <div class="wallet-pay-grid">
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Dushanbe Siti')">
-              <span class="wallet-pay-logo dc">DC</span>
-              <span>Dushanbe Siti</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Alif Mobi')">
-              <span class="wallet-pay-logo alif">alif</span>
-              <span>Alif Mobi</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Eskhata')">
-              <span class="wallet-pay-logo eskhata">E</span>
-              <span>Eskhata</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Amonatbonk')">
-              <span class="wallet-pay-logo amonat">AB</span>
-              <span>Amonatbonk</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Корти Милли')">
-              <span class="wallet-pay-logo card"><span class="card-brand-chip korti">KM</span></span>
-              <span>Корти Милли</span>
-            </button>
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('Карта Visa / Mastercard')">
-              <span class="wallet-pay-logo card" style="width:auto; padding:0 6px; gap:3px;">
-                <span class="card-brand-chip visa">VISA</span>
-                <span class="card-brand-chip mc">MC</span>
-              </span>
-              <span>Visa / Mastercard</span>
-            </button>
-          </div>
-
-          <button type="button" class="wallet-pay-wide" onclick="toggleExtraBanksPanel()">
-            <span class="wallet-banks-stack" aria-hidden="true">
-              <span class="stack-dot d1"></span>
-              <span class="stack-dot d2"></span>
-              <span class="stack-dot d3"></span>
-            </span>
-            <span style="text-align:left;">
-              <div style="font-size:0.9rem; font-weight:800;">Другие банки и кошельки РТ</div>
-              <div style="font-size:0.74rem; color:#cbd5e1;">Spitamen, Khumo, Vasl, MegaFon, Tcell и другие</div>
-            </span>
-          </button>
-
-          <div id="wallet-extra-banks-box" style="display:none; margin-top:0.65rem; background:#0d0c14; border:1px solid rgba(148,163,184,0.26); border-radius:12px; padding:0.75rem;">
-            <input type="text" id="wallet-bank-search" class="input-dark" style="margin-bottom:0.6rem;" placeholder="Поиск банка или кошелька (например: Khumo, Tcell, Spitamen)..." oninput="filterExtraBanks()">
-            <div class="wallet-pay-grid" id="wallet-extra-banks-list"></div>
-          </div>
-
+          <div class="wallet-ref-label" style="margin-top:1rem;">Выберите один из 6 способов оплаты</div>
+          <div class="wallet-pay-grid" id="wallet-six-methods-grid"></div>
           <div class="wallet-subhint-center">
             После оплаты баланс обновится на сайте.<br>
             <button type="button" class="wallet-promo-toggle" onclick="togglePromoInputBox()">Есть промокод?</button>
@@ -1570,17 +1641,66 @@
               <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
             </div>
           </div>
-          <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
+
+          <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.75rem;"></div>
+
+          <!-- Фильтры аккаунтов как на 1-м фото + динамически под каждую игру -->
+          <div class="acc-filter-panel" id="acc-filter-panel">
+            <div class="acc-filter-grid">
+              <input type="number" id="acc-flt-price-min" class="input-dark" min="0" placeholder="Цена от (TJS)" oninput="renderAccountsList()">
+              <input type="number" id="acc-flt-price-max" class="input-dark" min="0" placeholder="до (TJS)" oninput="renderAccountsList()">
+              <input type="number" id="acc-flt-lvl-min" class="input-dark" min="0" placeholder="Уровень от" oninput="renderAccountsList()">
+              <select id="acc-flt-game-sel-1" class="input-dark" onchange="renderAccountsList()"></select>
+              <select id="acc-flt-game-sel-2" class="input-dark" onchange="renderAccountsList()"></select>
+            </div>
+            <div class="acc-bind-bar" id="acc-bind-filter-bar">
+              <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Привязка:</span>
+              <button type="button" class="acc-bind-chip" data-bind="Google" onclick="toggleAccBindFilter('Google')">
+                <span class="acc-bind-badge" style="background:#2563eb;">G</span> Google
+              </button>
+              <button type="button" class="acc-bind-chip" data-bind="Facebook" onclick="toggleAccBindFilter('Facebook')">
+                <span class="acc-bind-badge" style="background:#1d4ed8;">f</span> Facebook
+              </button>
+              <button type="button" class="acc-bind-chip" data-bind="VK" onclick="toggleAccBindFilter('VK')">
+                <span class="acc-bind-badge" style="background:#0284c7;">VK</span> VK
+              </button>
+              <button type="button" class="acc-bind-chip" data-bind="X (Twitter)" onclick="toggleAccBindFilter('X (Twitter)')">
+                <span class="acc-bind-badge" style="background:#111827; border:1px solid #475569;">𝕏</span> X (Twitter)
+              </button>
+              <button type="button" class="acc-bind-chip" data-bind="Apple ID" onclick="toggleAccBindFilter('Apple ID')">
+                <span class="acc-bind-badge" style="background:#374151;"></span> Apple ID
+              </button>
+              <button type="button" class="acc-bind-chip" data-bind="Резервная почта" onclick="toggleAccBindFilter('Резервная почта')">
+                <span class="acc-bind-badge" style="background:#059669;">✉</span> Резервная почта
+              </button>
+              <button type="button" class="btn-ghost" style="padding:0.3rem 0.6rem; font-size:0.72rem; margin-left:auto;" onclick="resetAccFilters()">Сбросить фильтры</button>
+            </div>
+          </div>
 
           <form onsubmit="addAccountListing(event)" class="admin-panel-box" id="acc-publish-form" style="display:none;">
             <div style="font-weight:800; margin-bottom:8px;">+ Выложить аккаунт на продажу</div>
             <div class="form-row-2">
-              <div><label class="label-dark" for="acc-game">Игра</label><select id="acc-game" class="input-dark"></select></div>
-              <div><label class="label-dark" for="acc-level">Уровень / звание</label><input type="text" id="acc-level" class="input-dark" placeholder="Например: 65 ур., Ас" required></div>
+              <div><label class="label-dark" for="acc-game">Игра</label><select id="acc-game" class="input-dark" onchange="syncAccFormByGame()"></select></div>
+              <div><label class="label-dark" for="acc-level">Уровень / звание</label><input type="number" id="acc-level" class="input-dark" min="0" placeholder="Например: 65" required></div>
             </div>
             <div class="form-row-2">
               <div><label class="label-dark" for="acc-price">Цена (TJS)</label><input type="text" id="acc-price" class="input-dark" placeholder="Например: 180 TJS" required></div>
               <div><label class="label-dark" for="acc-img">Главное фото (URL)</label><input type="url" id="acc-img" class="input-dark" placeholder="https://..." required></div>
+            </div>
+            <div class="form-row-2">
+              <div><label class="label-dark" id="acc-pub-extra1-label" for="acc-pub-extra1">Параметр игры #1</label><input type="text" id="acc-pub-extra1" class="input-dark" placeholder=""></div>
+              <div><label class="label-dark" id="acc-pub-extra2-label" for="acc-pub-extra2">Параметр игры #2</label><input type="text" id="acc-pub-extra2" class="input-dark" placeholder=""></div>
+            </div>
+            <div style="margin-bottom:9px;">
+              <label class="label-dark">Привязки аккаунта</label>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Google"> Google</label>
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Facebook"> Facebook</label>
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="VK"> VK</label>
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="X (Twitter)"> X (Twitter)</label>
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Apple ID"> Apple ID</label>
+                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Резервная почта"> Резервная почта</label>
+              </div>
             </div>
             <div style="margin-bottom:9px;">
               <label class="label-dark">Дополнительные фото (до 14 ссылок)</label>
@@ -1660,10 +1780,11 @@
         </section>
       </div>
 
+      <!-- Топ донатеры в стиле 2-го скриншота + только админ может удалять для всех -->
       <div class="sub-view" id="view-DONATORS">
         <section class="section-box">
           <div class="section-top">
-            <div class="section-heading">Топ донатеры</div>
+            <div class="section-heading">🏆 Топ донатеры</div>
             <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
           </div>
           <div class="tabs-bar" id="don-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
@@ -1675,11 +1796,16 @@
                 <div><label class="label-dark" for="don-name">Имя или ник игрока</label><input type="text" id="don-name" class="input-dark" placeholder="Например: Тимур" required></div>
                 <div><label class="label-dark" for="don-amount">Сумма (TJS)</label><input type="text" id="don-amount" class="input-dark" placeholder="Например: 500 TJS" required></div>
               </div>
+              <div class="form-row-2">
+                <div><label class="label-dark" for="don-rank-title">Статус / ранг</label><input type="text" id="don-rank-title" class="input-dark" placeholder="Например: Легенда / Алмаз / Золото"></div>
+                <div><label class="label-dark" for="don-game-pick">Игра</label><select id="don-game-pick" class="input-dark"></select></div>
+              </div>
               <button type="submit" class="btn-red">Добавить в топ</button>
             </form>
           </div>
 
-          <div class="cards-grid-2" id="donators-list"></div>
+          <div class="don-podium-wrap" id="donators-podium"></div>
+          <div class="don-list-rows" id="donators-list"></div>
         </section>
       </div>
 
@@ -1776,9 +1902,9 @@
             </button>
           </div>
           <div class="ref-terms-box" id="ref-terms-box">
-            1. Каждому пользователю выдаётся персональная ссылка на сайт, которая срабатывает только <strong>1 раз</strong>.<br>
-            2. 2-й человек должен перейти по этой ссылке и зарегистрироваться (войти через Google) на сайте.<br>
-            3. Как только 2-й человек сделает своё <strong>первое пополнение</strong> в разделе «Пополнение», 1-му человеку автоматически начисляется <strong>5% скидка</strong> на следующий донат, а ссылка закрывается как использованная.
+1. Каждому пользователю выдаётся персональная ссылка на сайт, которая срабатывает только <strong>1 раз</strong>.<br>
+2. 2-й человек должен перейти по этой ссылке и зарегистрироваться (войти через Google) на сайте.<br>
+3. Как только 2-й человек сделает своё <strong>первое пополнение</strong> в разделе «Пополнение», 1-му человеку автоматически начисляется <strong>5% скидка</strong> на следующий донат, а ссылка закрывается как использованная.
           </div>
 
           <div class="ref-section-title">📈 Общий доход и статистика</div>
@@ -1894,7 +2020,6 @@
       </div>
     </aside>
   </div>
-
   <section class="about-site-box" id="about-site-section" aria-label="О сайте DONAT SHOP TJ">
     <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте DONAT SHOP TJ</div>
     <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
@@ -1951,13 +2076,14 @@
         <div class="form-row-2">
           <div><label class="label-dark" for="pay-player-id">ID игрока / аккаунт / контакт</label><input type="text" id="pay-player-id" class="input-dark" required></div>
           <div>
-            <label class="label-dark" for="pay-method">Способ оплаты</label>
+            <label class="label-dark" for="pay-method">Способ оплаты (6 вариантов)</label>
             <select id="pay-method" class="input-dark">
-              <option value="Dushanbe Siti">Dushanbe Siti</option>
+              <option value="Dushanbe City">Dushanbe City</option>
               <option value="Alif Mobi">Alif Mobi</option>
+              <option value="Corti Milli">Corti Milli</option>
               <option value="Eskhata">Eskhata</option>
-              <option value="Amonatbonk">Amonatbonk</option>
-              <option value="Карта Visa/MC/Корти Милли">Карта Visa/MC/Корти Милли</option>
+              <option value="Amonat Bonk">Amonat Bonk</option>
+              <option value="Visa/Master Card">Visa/Master Card</option>
               <option value="Баланс кошелька">Баланс кошелька</option>
             </select>
           </div>
@@ -1996,6 +2122,8 @@
             <div class="acc-spec-row"><span style="color:var(--text-muted);">Игра</span><strong id="acc-modal-game">—</strong></div>
             <div class="acc-spec-row"><span style="color:var(--text-muted);">Уровень</span><strong id="acc-modal-level">—</strong></div>
             <div class="acc-spec-row"><span style="color:var(--text-muted);">Цена</span><strong id="acc-modal-price" style="color:#86efac;">—</strong></div>
+            <div class="acc-spec-row"><span style="color:var(--text-muted);">Привязки</span><strong id="acc-modal-binds">—</strong></div>
+            <div class="acc-spec-row"><span style="color:var(--text-muted);">Параметры</span><strong id="acc-modal-extras">—</strong></div>
             <div style="padding:0.65rem 0.7rem;">
               <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Описание</div>
               <div id="acc-modal-desc" style="font-size:0.84rem; white-space:pre-line;">—</div>
@@ -2071,6 +2199,15 @@
     <div class="modal-card">
       <button type="button" class="modal-x" onclick="closeAdminSiteModal()" aria-label="Закрыть панель администратора">&times;</button>
       <h2 id="admin-modal-title" style="margin-bottom:0.85rem;">Панель администратора</h2>
+
+      <div class="admin-panel-box">
+        <div style="font-weight:800; margin-bottom:8px;">🧹 Сброс и очистка без фейков</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">
+          Полный сброс отзывов, пополнений, покупок и фейковых записей у всех (с синхронизацией в Firebase).
+        </div>
+        <button type="button" class="btn-red" onclick="resetReviewsWalletOrdersAll()">Сбросить отзывы, пополнения и покупки у всех</button>
+        <span id="admin-reset-status" style="font-size:0.78rem; color:#86efac; margin-left:8px;"></span>
+      </div>
 
       <form onsubmit="addAdminItemFromPanel(event)" class="admin-panel-box">
         <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар в игру</div>
@@ -2187,7 +2324,8 @@
     });
   </script>
   <script>
-    const STORAGE_KEY = 'DONAT_SHOP_TJ_STATE_V3';
+    const STORAGE_KEY = 'DONAT_SHOP_TJ_STATE_V4';
+    const LEGACY_KEYS = ['DONAT_SHOP_TJ_STATE_V3', 'DONAT_SHOP_TJ_STATE_V2', 'DONAT_SHOP_TJ_STATE_V1'];
     const ADMIN_GOOGLE_EMAIL = 'akhmedhalimov649@gmail.com';
     const TG_CHANNEL_URL = 'https://t.me/donatshoptj1';
     const MAX_ADS = 12;
@@ -2199,16 +2337,108 @@
       'BONUS5': { type: 'bonus', value: 5, label: 'Бонус +5 TJS на баланс' }
     };
 
-    const EXTRA_BANKS_LIST = [
-      { id: 'spitamen', name: 'Spitamen Bank', badge: 'СБ', cls: 'dc' },
-      { id: 'humo', name: 'Bank Khumo', badge: 'Х', cls: 'alif' },
-      { id: 'vasl', name: 'Vasl / Кошелёк', badge: 'V', cls: 'amonat' },
-      { id: 'megafon', name: 'MegaFon Tajikistan', badge: 'МФ', cls: 'eskhata' },
-      { id: 'tcell', name: 'Tcell / Tezon', badge: 'TC', cls: 'dc' },
-      { id: 'babilon', name: 'Babilon-Mobile', badge: 'BM', cls: 'card' },
-      { id: 'oriyon', name: 'Oriyonbonk', badge: 'ОБ', cls: 'amonat' },
-      { id: 'ibt', name: 'IBT (Международный банк)', badge: 'IBT', cls: 'eskhata' }
+    /* Ровно 6 способов оплаты с фото-иконками */
+    const SIX_PAYMENT_METHODS = [
+      {
+        id: 'dushanbe_city',
+        name: 'Dushanbe City',
+        img: 'https://play-lh.googleusercontent.com/3f_d7y2_8w2R-1K5yU_8x8mY9vN2cX4zL6pQ0rS1tV3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='40' font-size='22' font-weight='900' text-anchor='middle' fill='%23ffffff'%3EDC%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: 'alif_mobi',
+        name: 'Alif Mobi',
+        img: 'https://play-lh.googleusercontent.com/9w2R-1K5yU_8x8mY9vN2cX4zL6pQ0rS1tV3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ctext x='32' y='39' font-size='18' font-weight='900' text-anchor='middle' fill='%23ffffff'%3Ealif%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: 'corti_milli',
+        name: 'Corti Milli',
+        img: 'https://play-lh.googleusercontent.com/8x8mY9vN2cX4zL6pQ0rS1tV3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='39' font-size='18' font-weight='900' text-anchor='middle' fill='%23fde047'%3EKM%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: 'eskhata',
+        name: 'Eskhata',
+        img: 'https://play-lh.googleusercontent.com/1K5yU_8x8mY9vN2cX4zL6pQ0rS1tV3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='32' y='40' font-size='22' font-weight='900' text-anchor='middle' fill='%23ffffff'%3EE%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: 'amonat_bonk',
+        name: 'Amonat Bonk',
+        img: 'https://play-lh.googleusercontent.com/2cX4zL6pQ0rS1tV3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237e22ce'/%3E%3Ctext x='32' y='39' font-size='18' font-weight='900' text-anchor='middle' fill='%23f5d0fe'%3EAB%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: 'visa_master_card',
+        name: 'Visa/Master Card',
+        img: 'https://play-lh.googleusercontent.com/3wY5bN7mK9jH2gF4dS6a=w240-h480-rw',
+        fallbackSvg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Ccircle cx='25' cy='32' r='11' fill='%23ef4444'/%3E%3Ccircle cx='39' cy='32' r='11' fill='%23f59e0b' fill-opacity='0.88'/%3E%3C/svg%3E"
+      }
     ];
+
+    function getPaymentMethodIcon(methodName) {
+      const m = SIX_PAYMENT_METHODS.find(x => x.name.toLowerCase() === String(methodName || '').toLowerCase());
+      if (m) {
+        return `<img class="pay-photo-icon" src="${escapeHtml(m.img)}" onerror="this.onerror=null;this.src='${m.fallbackSvg}';" alt="${escapeHtml(m.name)}">`;
+      }
+      return `<img class="pay-photo-icon" src="${SIX_PAYMENT_METHODS[5].fallbackSvg}" alt="Оплата">`;
+    }
+
+    /* Настройки параметров и фильтров аккаунтов для каждой игры */
+    const GAME_ACCOUNT_SPECS = {
+      pubg: {
+        extra1Label: 'Prime / RP статус',
+        extra1Placeholder: 'Например: Prime Plus / RP 100',
+        extra2Label: 'Evo / Мифики / Скины',
+        extra2Placeholder: 'Например: M416 Ледник 4 ур.',
+        sel1Options: ['Все статусы', 'Prime', 'Prime Plus', 'RP Max'],
+        sel2Options: ['Все прокачки', 'Evo пушки', 'Мифики', 'Скины авто']
+      },
+      ff: {
+        extra1Label: 'Уровень / Эволюция оружия',
+        extra1Placeholder: 'Например: 72 ур., AK Синее пламя',
+        extra2Label: 'Ранг / Пропуск (Booyah Pass)',
+        extra2Placeholder: 'Например: Мастер / Booyah Pass',
+        sel1Options: ['Все ранги', 'Героик', 'Мастер', 'Алмаз'],
+        sel2Options: ['Все пропуски', 'Booyah Pass', 'Evo оружие', 'Коллекция']
+      },
+      mlbb: {
+        extra1Label: 'Герои / Облики (Skins)',
+        extra1Placeholder: 'Например: 120 героев, 180 скинов',
+        extra2Label: 'Ранг / Эмблемы / Сервер',
+        extra2Placeholder: 'Например: Мифическая слава',
+        sel1Options: ['Все ранги', 'Эпик / Легенда', 'Мифический', 'Мифическая слава'],
+        sel2Options: ['Все наборы', 'Коллектор / Лимит', 'Много скинов', 'Фулл эмблемы']
+      },
+      standoff2: {
+        extra1Label: 'Инвентарь / Ножи / Перчатки',
+        extra1Placeholder: 'Например: M9 Bayonet, перчатки',
+        extra2Label: 'Медали / Звание / Голда',
+        extra2Placeholder: 'Например: Легенда / 500G',
+        sel1Options: ['Все звания', 'Феникс / Мастер', 'Рейнджер / Элита', 'Легенда'],
+        sel2Options: ['Все инвентари', 'Ножи / Перчатки', 'Статтрек / Арканы', 'С голдой']
+      },
+      genshin: {
+        extra1Label: 'Ранг приключений (AR)',
+        extra1Placeholder: 'Например: AR 58',
+        extra2Label: '5★ персонажи и оружие / Сервер',
+        extra2Placeholder: 'Например: 10×5★, Европа',
+        sel1Options: ['Все AR', 'AR 45+', 'AR 55+', 'AR 60'],
+        sel2Options: ['Все серверы', 'Europe', 'Asia', 'America']
+      }
+    };
+
+    function getAccountSpecForGame(gameId) {
+      return GAME_ACCOUNT_SPECS[String(gameId || '').toLowerCase()] || {
+        extra1Label: 'Доп. параметр #1',
+        extra1Placeholder: 'Например: редкие предметы / статус',
+        extra2Label: 'Доп. параметр #2',
+        extra2Placeholder: 'Например: сервер / ранг / валюта',
+        sel1Options: ['Все варианты', 'Прокачанный', 'Базовый'],
+        sel2Options: ['Все категории', 'С предметами', 'Без привязок']
+      };
+    }
 
     const DEFAULT_GAMES = [
       { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [] },
@@ -2240,7 +2470,9 @@
         accounts: [],
         reviews: [],
         donators: [],
-        deletedDonorKeys: [],
+        deletedAccountIds: [],
+        deletedReviewIds: [],
+        deletedDonatorKeys: [],
         tournaments: [],
         referrals: [],
         referralRecords: [],
@@ -2289,6 +2521,7 @@
     let selectedGameId = 'ALL';
     let activeMainGameCat = 'Все игры';
     let selectedAccGameFilter = 'ALL';
+    let selectedAccBindFilter = '';
     let selectedDonGameFilter = 'ALL';
     let activeReferralPeriod = 'all';
     let categoriesOpen = true;
@@ -2299,7 +2532,7 @@
     let currentGamePageId = null;
     let currentGameCat = 'Все';
     let selectedGameItemIdx = null;
-    let selectedBankMethod = 'Dushanbe Siti';
+    let selectedBankMethod = 'Dushanbe City';
     let pendingCheckout = null;
     let activeChatAccountId = null;
     let activeChatThreadBuyerKey = '';
@@ -2307,7 +2540,6 @@
     let accChatUploadedPhoto = '';
     let lastAppliedPromo = null;
     let lastLocalWriteAt = 0;
-    const recentlyDeletedAccountIds = new Set();
 
     function escapeHtml(v) {
       return String(v == null ? '' : v)
@@ -2364,6 +2596,12 @@
       }
     }
 
+    function getDonatorTombstoneKey(d) {
+      if (!d) return '';
+      if (d.id) return String(d.id);
+      return `${String(d.name || '').trim().toLowerCase()}__${String(d.gameId || 'ALL')}__${String(d.amount || '')}`;
+    }
+
     function buildSyncPayload() {
       return {
         games: state.games,
@@ -2371,7 +2609,9 @@
         accounts: state.accounts,
         reviews: state.reviews,
         donators: state.donators,
-        deletedDonorKeys: state.deletedDonorKeys,
+        deletedAccountIds: state.deletedAccountIds,
+        deletedReviewIds: state.deletedReviewIds,
+        deletedDonatorKeys: state.deletedDonatorKeys,
         tournaments: state.tournaments,
         referrals: state.referrals,
         referralRecords: state.referralRecords,
@@ -2409,8 +2649,11 @@
         writeSubpathToRtdb('games', payload.games);
         writeSubpathToRtdb('ads', payload.ads);
         writeSubpathToRtdb('accounts', payload.accounts);
+        writeSubpathToRtdb('reviews', payload.reviews);
         writeSubpathToRtdb('donators', payload.donators);
-        writeSubpathToRtdb('deletedDonorKeys', payload.deletedDonorKeys);
+        writeSubpathToRtdb('deletedAccountIds', payload.deletedAccountIds);
+        writeSubpathToRtdb('deletedReviewIds', payload.deletedReviewIds);
+        writeSubpathToRtdb('deletedDonatorKeys', payload.deletedDonatorKeys);
         writeSubpathToRtdb('tournaments', payload.tournaments);
         writeSubpathToRtdb('referrals', payload.referrals);
         writeSubpathToRtdb('referralRecords', payload.referralRecords);
@@ -2427,6 +2670,9 @@
       writeSubpathToRtdb('accountChat', state.accountChat);
       writeSubpathToRtdb('reviews', state.reviews);
       writeSubpathToRtdb('globalChat', state.globalChat);
+      writeSubpathToRtdb('deletedAccountIds', state.deletedAccountIds);
+      writeSubpathToRtdb('deletedReviewIds', state.deletedReviewIds);
+      writeSubpathToRtdb('deletedDonatorKeys', state.deletedDonatorKeys);
       writeSubpathToRtdb('referralRecords', state.referralRecords);
       writeSubpathToRtdb('referralDiscountCredits', state.referralDiscountCredits);
       writeSubpathToRtdb('referralDiscountUsedBy', state.referralDiscountUsedBy);
@@ -2437,9 +2683,39 @@
       syncToFirebase();
     }
 
+    /* Сброс отзывов, пополнений и покупок без фейков */
+    function resetReviewsWalletOrdersAll() {
+      if (!isAdminSession()) return;
+      state.reviews = [];
+      state.deletedReviewIds = [];
+      state.orders = [];
+      state.wallet = { balance: 0, tx: [] };
+      state.donators = [];
+      state.deletedDonatorKeys = [];
+      saveState();
+      updateWalletDisplays();
+      renderAll();
+      const st = document.getElementById('admin-reset-status');
+      if (st) st.textContent = 'Отзывы, пополнения, покупки и фейковые записи обнулены у всех.';
+    }
+
     function mergeRemoteState(remote) {
       if (!remote || typeof remote !== 'object') return;
       if (Date.now() - lastLocalWriteAt < 1200) return;
+
+      if (Array.isArray(remote.deletedAccountIds)) {
+        state.deletedAccountIds = Array.from(new Set([...asArray(state.deletedAccountIds), ...remote.deletedAccountIds.map(String)]));
+      }
+      if (Array.isArray(remote.deletedReviewIds)) {
+        state.deletedReviewIds = Array.from(new Set([...asArray(state.deletedReviewIds), ...remote.deletedReviewIds.map(String)]));
+      }
+      if (Array.isArray(remote.deletedDonatorKeys)) {
+        state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), ...remote.deletedDonatorKeys.map(String)]));
+      }
+
+      const delAccSet = new Set(asArray(state.deletedAccountIds).map(String));
+      const delRevSet = new Set(asArray(state.deletedReviewIds).map(String));
+      const delDonSet = new Set(asArray(state.deletedDonatorKeys).map(String));
 
       if (remote.games) {
         state.games = mergeGamesWithDefaults(remote.games);
@@ -2448,12 +2724,18 @@
       const remoteAds = asArray(remote.ads).filter(Boolean);
       if (remoteAds.length) state.ads = remoteAds.slice(0, MAX_ADS);
 
-      const remoteAccs = asArray(remote.accounts).filter(a => a && !recentlyDeletedAccountIds.has(String(a.id)));
-      if (remoteAccs.length || Array.isArray(remote.accounts)) state.accounts = remoteAccs;
+      if (Array.isArray(remote.accounts)) {
+        state.accounts = remote.accounts.filter(a => a && !delAccSet.has(String(a.id)));
+      }
 
-      if (Array.isArray(remote.reviews)) state.reviews = remote.reviews.filter(Boolean);
-      if (Array.isArray(remote.donators)) state.donators = remote.donators.filter(Boolean);
-      if (Array.isArray(remote.deletedDonorKeys)) state.deletedDonorKeys = remote.deletedDonorKeys.filter(Boolean);
+      if (Array.isArray(remote.reviews)) {
+        state.reviews = remote.reviews.filter(r => r && !delRevSet.has(String(r.id)));
+      }
+
+      if (Array.isArray(remote.donators)) {
+        state.donators = remote.donators.filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d)));
+      }
+
       if (Array.isArray(remote.tournaments)) state.tournaments = remote.tournaments.filter(Boolean);
       if (Array.isArray(remote.referrals)) state.referrals = remote.referrals.filter(Boolean);
       if (Array.isArray(remote.referralRecords)) state.referralRecords = remote.referralRecords.filter(Boolean);
@@ -2478,13 +2760,24 @@
 
     function loadLocalState() {
       try {
+        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return;
+        const delAccSet = new Set(asArray(parsed.deletedAccountIds).map(String));
+        const delRevSet = new Set(asArray(parsed.deletedReviewIds).map(String));
+        const delDonSet = new Set(asArray(parsed.deletedDonatorKeys).map(String));
+
         state = {
           ...createInitialState(),
           ...parsed,
+          accounts: asArray(parsed.accounts).filter(a => a && !delAccSet.has(String(a.id))),
+          reviews: asArray(parsed.reviews).filter(r => r && !delRevSet.has(String(r.id))),
+          donators: asArray(parsed.donators).filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d))),
+          deletedAccountIds: Array.from(delAccSet),
+          deletedReviewIds: Array.from(delRevSet),
+          deletedDonatorKeys: Array.from(delDonSet),
           referralRecords: asArray(parsed.referralRecords),
           referralDiscountCredits: asObject(parsed.referralDiscountCredits),
           referralDiscountUsedBy: asObject(parsed.referralDiscountUsedBy),
@@ -2566,17 +2859,7 @@
       const rec = state.referralRecords.find(r => r && r.token === token);
       state.pendingIncomingRefToken = '';
 
-      if (!rec) {
-        saveLocalState();
-        return;
-      }
-
-      if (rec.ownerKey === inviteeKey) {
-        saveLocalState();
-        return;
-      }
-
-      if (rec.used || (rec.registeredUserKey && rec.registeredUserKey !== inviteeKey)) {
+      if (!rec || rec.ownerKey === inviteeKey || rec.used || (rec.registeredUserKey && rec.registeredUserKey !== inviteeKey)) {
         saveLocalState();
         return;
       }
@@ -2604,15 +2887,13 @@
       rec.rewardedAt = Date.now();
 
       const inviterKey = rec.ownerKey;
-      const curCredits = Number(state.referralDiscountCredits[inviterKey] || 0);
-      state.referralDiscountCredits[inviterKey] = curCredits + 1;
+      state.referralDiscountCredits[inviterKey] = Number(state.referralDiscountCredits[inviterKey] || 0) + 1;
       saveState();
     }
 
     function hasAvailableFivePercentReferralDiscount() {
       const myKey = getUserIdentityKey();
-      const credits = Number((asObject(state.referralDiscountCredits))[myKey] || 0);
-      return credits > 0;
+      return Number((asObject(state.referralDiscountCredits))[myKey] || 0) > 0;
     }
 
     function consumeOneFivePercentReferralDiscount() {
@@ -2674,8 +2955,7 @@
       if (rec && rec.used) {
         setReferralFeedback('Ваша одноразовая ссылка уже была использована (работает 1 раз).', true);
       }
-      const siteUrl = buildSingleUseSiteReferralUrl();
-      copyTextToClipboard(siteUrl);
+      copyTextToClipboard(buildSingleUseSiteReferralUrl());
       setReferralFeedback('Одноразовая ссылка сайта скопирована.');
     }
 
@@ -2723,7 +3003,6 @@
       return true;
     }
 
-    /* ================= ИКОНКИ И ДОСТУПНОСТЬ ================= */
     const STATIC_ICONS = {
       crown: '<svg viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm0-11 4.5 5L12 5l4.5 7L21 7l-1.5 9h-15L3 7z"/></svg>',
       home: '<svg viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10l-9-7z"/></svg>',
@@ -2893,7 +3172,7 @@
       if (wBtn) wBtn.classList.toggle('active', sec === 'WALLET');
       if (sec === 'GAME') renderGamePage();
       if (sec === 'WALLET') renderWalletPage();
-      if (sec === 'ACCOUNTS') renderAccountsList();
+      if (sec === 'ACCOUNTS') { syncAccFormByGame(); syncAccFilterSelectsByGame(); renderAccountsList(); }
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
       if (sec === 'TOURNAMENTS') renderTournamentsList();
@@ -3025,28 +3304,32 @@
       if (legalSum) legalSum.textContent = (Math.max(0, val)).toFixed(2).replace('.', ',');
     }
 
-    function toggleExtraBanksPanel() {
-      const box = document.getElementById('wallet-extra-banks-box');
-      if (!box) return;
-      const open = box.style.display === 'none';
-      box.style.display = open ? 'block' : 'none';
-      if (open) filterExtraBanks();
-    }
+    function renderSixPaymentMethodsUi() {
+      const walletGrid = document.getElementById('wallet-six-methods-grid');
+      if (walletGrid) {
+        walletGrid.innerHTML = SIX_PAYMENT_METHODS.map(m => `
+          <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('${escapeHtml(m.name)}')">
+            <img class="wallet-pay-img" src="${escapeHtml(m.img)}" onerror="this.onerror=null;this.src='${m.fallbackSvg}';" alt="${escapeHtml(m.name)}">
+            <span>${escapeHtml(m.name)}</span>
+          </button>
+        `).join('');
+      }
 
-    function filterExtraBanks() {
-      const listEl = document.getElementById('wallet-extra-banks-list');
-      const qEl = document.getElementById('wallet-bank-search');
-      if (!listEl) return;
-      const q = (qEl ? qEl.value : '').trim().toLowerCase();
-      const matches = EXTRA_BANKS_LIST.filter(b => !q || b.name.toLowerCase().includes(q));
-      listEl.innerHTML = matches.length
-        ? matches.map(b => `
-            <button type="button" class="wallet-pay-tile" onclick="payWalletWithMethod('${escapeHtml(b.name)}')">
-              <span class="wallet-pay-logo ${escapeHtml(b.cls)}">${escapeHtml(b.badge)}</span>
-              <span>${escapeHtml(b.name)}</span>
-            </button>
-          `).join('')
-        : '<div class="empty-msg">Банк или кошелёк не найден.</div>';
+      const dockGrid = document.getElementById('game-dock-banks-grid');
+      if (dockGrid) {
+        const btns = SIX_PAYMENT_METHODS.map(m => `
+          <button type="button" class="bank-choice-btn ${selectedBankMethod === m.name ? 'active' : ''}" data-bank="${escapeHtml(m.name)}" onclick="chooseBankMethod('${escapeHtml(m.name)}')">
+            ${getPaymentMethodIcon(m.name)}
+            <span>${escapeHtml(m.name)}</span>
+          </button>
+        `).join('');
+        const walletBtn = `
+          <button type="button" class="bank-choice-btn ${selectedBankMethod === 'Баланс кошелька' ? 'active' : ''}" data-bank="Баланс кошелька" onclick="chooseBankMethod('Баланс кошелька')" style="grid-column: 1 / -1;">
+            💰 Баланс кошелька (<span id="dock-wallet-bal">${escapeHtml(formatTjs((state.wallet && state.wallet.balance) || 0))}</span>)
+          </button>
+        `;
+        dockGrid.innerHTML = btns + walletBtn;
+      }
     }
 
     function togglePromoInputBox() {
@@ -3081,8 +3364,8 @@
       }
       const inp = document.getElementById('wallet-amount-input');
       const baseAmt = inp ? parseFloat(inp.value) : 0;
-      if (!Number.isFinite(baseAmt) || baseAmt < 2 || baseAmt > 5000) {
-        if (st) { st.style.color = '#f87171'; st.textContent = 'Введите сумму от 2 до 5000 TJS.'; }
+      if (!Number.isFinite(baseAmt) || baseAmt < 1 || baseAmt > 10000) {
+        if (st) { st.style.color = '#f87171'; st.textContent = 'Введите сумму от 1 до 10000 TJS.'; }
         return;
       }
       let creditAmt = baseAmt;
@@ -3117,6 +3400,7 @@
     function renderWalletPage() {
       updateWalletDisplays();
       syncWalletAmountButtons();
+      renderSixPaymentMethodsUi();
       const txBox = document.getElementById('wallet-tx-list');
       if (!txBox) return;
       const txs = asArray(state.wallet && state.wallet.tx);
@@ -3354,7 +3638,7 @@
       if ((offerChk && !offerChk.checked) || (ageChk && !ageChk.checked)) return;
 
       const playerId = (document.getElementById('pay-player-id')?.value || '').trim();
-      const method = (document.getElementById('pay-method')?.value || 'Dushanbe Siti').trim();
+      const method = (document.getElementById('pay-method')?.value || 'Dushanbe City').trim();
       const payerName = (document.getElementById('pay-payer-name')?.value || '').trim();
       const pricing = computeOrderPriceWithReferral(pendingCheckout.priceNum);
 
@@ -3395,7 +3679,8 @@
 
       if (pricing.finalAmt > 0) {
         state.donators = asArray(state.donators);
-        const existing = state.donators.find(d => d && String(d.name).toLowerCase() === String(donorName).toLowerCase() && (!pendingCheckout.gameId || d.gameId === pendingCheckout.gameId));
+        const gId = pendingCheckout.gameId || 'pubg';
+        const existing = state.donators.find(d => d && String(d.name).toLowerCase() === String(donorName).toLowerCase() && d.gameId === gId);
         if (existing) {
           existing.amountNum = (Number(existing.amountNum) || parsePriceNumber(existing.amount)) + pricing.finalAmt;
           existing.amount = formatTjs(existing.amountNum);
@@ -3403,9 +3688,10 @@
           state.donators.push({
             id: 'don_' + Date.now(),
             name: donorName,
+            rankTitle: 'Донатер',
             amount: formatTjs(pricing.finalAmt),
             amountNum: pricing.finalAmt,
-            gameId: pendingCheckout.gameId || 'pubg',
+            gameId: gId,
             gameName: pendingCheckout.gameName
           });
         }
@@ -3413,13 +3699,14 @@
 
       if (pendingCheckout.kind === 'ACCOUNT_SALE' && pendingCheckout.accId) {
         const accIdStr = String(pendingCheckout.accId);
-        recentlyDeletedAccountIds.add(accIdStr);
+        state.deletedAccountIds = Array.from(new Set([...asArray(state.deletedAccountIds), accIdStr]));
         state.accounts = asArray(state.accounts).filter(a => a && String(a.id) !== accIdStr);
       }
 
       saveState();
       updateWalletDisplays();
       renderStats();
+      renderDonatorsList();
       renderReferralsPage();
       closePayModal();
       switchTopSection('ORDERS');
@@ -3548,6 +3835,8 @@
       if (imgEl) { imgEl.src = game.img; imgEl.alt = `Обложка ${game.name}`; }
       if (titleEl) titleEl.textContent = game.name;
       if (subEl) subEl.textContent = `${game.badge} · ${game.sub}`;
+
+      renderSixPaymentMethodsUi();
 
       const fCfg = getGameFieldConfig(game.id);
       const pLbl = document.getElementById('game-primary-label');
@@ -3859,9 +4148,67 @@
       const accSel = document.getElementById('acc-game');
       const trnSel = document.getElementById('trn-game');
       const pnlSel = document.getElementById('panel-item-game');
+      const donPick = document.getElementById('don-game-pick');
       if (accSel) accSel.innerHTML = opts;
       if (trnSel) trnSel.innerHTML = opts;
       if (pnlSel) pnlSel.innerHTML = opts;
+      if (donPick) donPick.innerHTML = opts;
+      syncAccFormByGame();
+      syncAccFilterSelectsByGame();
+    }
+
+    function syncAccFormByGame() {
+      const gid = document.getElementById('acc-game')?.value || (selectedAccGameFilter !== 'ALL' ? selectedAccGameFilter : 'pubg');
+      const spec = getAccountSpecForGame(gid);
+      const l1 = document.getElementById('acc-pub-extra1-label');
+      const i1 = document.getElementById('acc-pub-extra1');
+      const l2 = document.getElementById('acc-pub-extra2-label');
+      const i2 = document.getElementById('acc-pub-extra2');
+      if (l1) l1.textContent = spec.extra1Label;
+      if (i1) i1.placeholder = spec.extra1Placeholder;
+      if (l2) l2.textContent = spec.extra2Label;
+      if (i2) i2.placeholder = spec.extra2Placeholder;
+    }
+
+    function syncAccFilterSelectsByGame() {
+      const gid = selectedAccGameFilter === 'ALL' ? 'pubg' : selectedAccGameFilter;
+      const spec = getAccountSpecForGame(gid);
+      const s1 = document.getElementById('acc-flt-game-sel-1');
+      const s2 = document.getElementById('acc-flt-game-sel-2');
+      if (s1) {
+        const cur1 = s1.value;
+        s1.innerHTML = spec.sel1Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+        if (spec.sel1Options.includes(cur1)) s1.value = cur1;
+      }
+      if (s2) {
+        const cur2 = s2.value;
+        s2.innerHTML = spec.sel2Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+        if (spec.sel2Options.includes(cur2)) s2.value = cur2;
+      }
+    }
+
+    function toggleAccBindFilter(bindName) {
+      selectedAccBindFilter = selectedAccBindFilter === bindName ? '' : bindName;
+      document.querySelectorAll('#acc-bind-filter-bar .acc-bind-chip').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.bind === selectedAccBindFilter);
+      });
+      renderAccountsList();
+    }
+
+    function resetAccFilters() {
+      selectedAccBindFilter = '';
+      document.querySelectorAll('#acc-bind-filter-bar .acc-bind-chip').forEach(ch => ch.classList.remove('active'));
+      const pMin = document.getElementById('acc-flt-price-min');
+      const pMax = document.getElementById('acc-flt-price-max');
+      const lMin = document.getElementById('acc-flt-lvl-min');
+      const s1 = document.getElementById('acc-flt-game-sel-1');
+      const s2 = document.getElementById('acc-flt-game-sel-2');
+      if (pMin) pMin.value = '';
+      if (pMax) pMax.value = '';
+      if (lMin) lMin.value = '';
+      if (s1) s1.selectedIndex = 0;
+      if (s2) s2.selectedIndex = 0;
+      renderAccountsList();
     }
 
     function renderAccGameFilterTabs() {
@@ -3876,6 +4223,12 @@
     function setAccGameFilter(id) {
       selectedAccGameFilter = id;
       renderAccGameFilterTabs();
+      syncAccFilterSelectsByGame();
+      if (isAdminSession()) {
+        const accGameSel = document.getElementById('acc-game');
+        if (accGameSel && id !== 'ALL') accGameSel.value = id;
+        syncAccFormByGame();
+      }
       renderAccountsList();
     }
 
@@ -3889,6 +4242,9 @@
       const level = (document.getElementById('acc-level')?.value || '').trim();
       const price = (document.getElementById('acc-price')?.value || '').trim();
       const mainImg = (document.getElementById('acc-img')?.value || '').trim();
+      const extra1 = (document.getElementById('acc-pub-extra1')?.value || '').trim();
+      const extra2 = (document.getElementById('acc-pub-extra2')?.value || '').trim();
+      const binds = Array.from(document.querySelectorAll('#acc-publish-form .acc-pub-bind:checked')).map(c => c.value);
       const desc = (document.getElementById('acc-desc')?.value || '').trim();
       const extraImgs = Array.from(document.querySelectorAll('#acc-extra-photos-grid .acc-extra-img'))
         .map(el => el.value.trim())
@@ -3896,28 +4252,36 @@
       const photos = [mainImg, ...extraImgs].filter(Boolean);
       if (!level || !price || !photos.length || !desc) return;
 
+      const id = 'acc_' + Date.now();
+      state.deletedAccountIds = asArray(state.deletedAccountIds).filter(x => String(x) !== id);
       state.accounts = asArray(state.accounts);
       state.accounts.unshift({
-        id: 'acc_' + Date.now(),
+        id,
         gameId,
         gameName: gameObj ? gameObj.name : gameId,
         level,
         price,
+        priceNum: parsePriceNumber(price),
+        extra1,
+        extra2,
+        binds,
         img: photos[0],
         photos,
         desc,
         sellerEmail: (state.googleUser && state.googleUser.email) || ADMIN_GOOGLE_EMAIL
       });
       e.target.reset();
+      syncAccFormByGame();
       saveState();
       renderStats();
       renderAccountsList();
     }
 
+    /* Удаление объявления администратором — сразу и навсегда у всех */
     function deleteAccountListing(accId) {
       if (!isAdminSession()) return;
       const idStr = String(accId);
-      recentlyDeletedAccountIds.add(idStr);
+      state.deletedAccountIds = Array.from(new Set([...asArray(state.deletedAccountIds), idStr]));
       state.accounts = asArray(state.accounts).filter(a => a && String(a.id) !== idStr);
       saveState();
       renderStats();
@@ -3944,9 +4308,13 @@
         `).join('');
       }
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const bindsList = Array.isArray(acc.binds) && acc.binds.length ? acc.binds.join(', ') : 'Уточняется в чате';
+      const extrasList = [acc.extra1, acc.extra2].filter(Boolean).join(' · ') || 'По описанию';
       setTxt('acc-modal-game', acc.gameName);
       setTxt('acc-modal-level', acc.level);
       setTxt('acc-modal-price', acc.price);
+      setTxt('acc-modal-binds', bindsList);
+      setTxt('acc-modal-extras', extrasList);
       setTxt('acc-modal-desc', acc.desc);
       const buyBtn = document.getElementById('acc-modal-buy-btn');
       if (buyBtn) buyBtn.onclick = () => { closeAccDetailModal(); openAccountCheckout(acc.id); };
@@ -4122,23 +4490,61 @@
       updateAdminAccChatsBadge();
       const box = document.getElementById('accounts-list');
       if (!box) return;
-      const list = asArray(state.accounts).filter(a => a && (selectedAccGameFilter === 'ALL' || a.gameId === selectedAccGameFilter));
+
+      const delAccSet = new Set(asArray(state.deletedAccountIds).map(String));
+      const pMinVal = parseFloat(document.getElementById('acc-flt-price-min')?.value || '');
+      const pMaxVal = parseFloat(document.getElementById('acc-flt-price-max')?.value || '');
+      const lMinVal = parseFloat(document.getElementById('acc-flt-lvl-min')?.value || '');
+      const sel1Idx = document.getElementById('acc-flt-game-sel-1')?.selectedIndex || 0;
+      const sel2Idx = document.getElementById('acc-flt-game-sel-2')?.selectedIndex || 0;
+
+      const list = asArray(state.accounts).filter(a => {
+        if (!a || delAccSet.has(String(a.id))) return false;
+        if (selectedAccGameFilter !== 'ALL' && a.gameId !== selectedAccGameFilter) return false;
+        const priceNum = Number(a.priceNum) || parsePriceNumber(a.price);
+        if (Number.isFinite(pMinVal) && priceNum < pMinVal) return false;
+        if (Number.isFinite(pMaxVal) && priceNum > pMaxVal) return false;
+        const lvlNum = parseFloat(String(a.level || '').replace(/[^0-9.]/g, ''));
+        if (Number.isFinite(lMinVal) && (!Number.isFinite(lvlNum) || lvlNum < lMinVal)) return false;
+        if (selectedAccBindFilter) {
+          const binds = Array.isArray(a.binds) ? a.binds : [];
+          const inDesc = String(a.desc || '').toLowerCase().includes(selectedAccBindFilter.toLowerCase());
+          if (!binds.includes(selectedAccBindFilter) && !inDesc) return false;
+        }
+        if (sel1Idx > 0) {
+          const blob1 = `${a.extra1 || ''} ${a.desc || ''}`.toLowerCase();
+          const opt1 = (document.getElementById('acc-flt-game-sel-1')?.value || '').toLowerCase();
+          if (opt1 && !blob1.includes(opt1.split(' ')[0])) return false;
+        }
+        if (sel2Idx > 0) {
+          const blob2 = `${a.extra2 || ''} ${a.desc || ''}`.toLowerCase();
+          const opt2 = (document.getElementById('acc-flt-game-sel-2')?.value || '').toLowerCase();
+          if (opt2 && !blob2.includes(opt2.split(' ')[0])) return false;
+        }
+        return true;
+      });
+
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Аккаунтов в продаже пока нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Аккаунтов по заданным параметрам нет.</div>';
         return;
       }
+
       box.innerHTML = list.map(a => {
         const photos = getAccountPhotos(a);
         const chatCnt = getAccountChatCount(a.id);
+        const bindsTxt = Array.isArray(a.binds) && a.binds.length ? a.binds.join(', ') : '';
+        const extrasTxt = [a.extra1, a.extra2].filter(Boolean).join(' · ');
         return `
           <div class="market-card">
-            <img src="${escapeHtml(a.img)}" alt="Аккаунт ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
+            <img class="acc-main-thumb" src="${escapeHtml(a.img)}" alt="Аккаунт ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
             ${photos.length > 1 ? `<div class="acc-thumbs-strip">${photos.slice(0, 5).map((p, idx) => `<img src="${escapeHtml(p)}" alt="Фото ${idx + 1}" onclick="openAccDetailModal('${escapeHtml(a.id)}', ${idx})" style="cursor:pointer;">`).join('')}</div>` : ''}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <strong>${escapeHtml(a.gameName)}</strong>
               <span class="item-price">${escapeHtml(a.price)}</span>
             </div>
             <div style="font-size:0.78rem; color:#fde047;">Уровень: ${escapeHtml(a.level)}</div>
+            ${extrasTxt ? `<div style="font-size:0.75rem; color:#93c5fd;">${escapeHtml(extrasTxt)}</div>` : ''}
+            ${bindsTxt ? `<div style="font-size:0.74rem; color:#86efac;">Привязки: ${escapeHtml(bindsTxt)}</div>` : ''}
             <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(a.desc)}</div>
             <div class="acc-card-actions">
               <button type="button" class="btn-green" style="padding:0.36rem 0.65rem; font-size:0.75rem;" onclick="openAccountCheckout('${escapeHtml(a.id)}')">Купить</button>
@@ -4166,10 +4572,12 @@
       const rating = Number(document.getElementById('rev-rating')?.value || 5);
       const text = (document.getElementById('rev-text')?.value || '').trim();
       if (!text) return;
+      const id = 'rev_' + Date.now();
+      state.deletedReviewIds = asArray(state.deletedReviewIds).filter(x => String(x) !== id);
       const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель';
       state.reviews = asArray(state.reviews);
       state.reviews.unshift({
-        id: 'rev_' + Date.now(),
+        id,
         author,
         authorEmail: (state.googleUser && state.googleUser.email) || '',
         rating,
@@ -4182,9 +4590,12 @@
       renderReviewsList();
     }
 
+    /* Удаление любого отзыва администратором — сразу и у всех */
     function deleteReview(revId) {
       if (!isAdminSession()) return;
-      state.reviews = asArray(state.reviews).filter(r => r && String(r.id) !== String(revId));
+      const idStr = String(revId);
+      state.deletedReviewIds = Array.from(new Set([...asArray(state.deletedReviewIds), idStr]));
+      state.reviews = asArray(state.reviews).filter(r => r && String(r.id) !== idStr);
       saveState();
       renderReviewsList();
     }
@@ -4192,7 +4603,8 @@
     function renderReviewsList() {
       const box = document.getElementById('reviews-list');
       if (!box) return;
-      const list = asArray(state.reviews);
+      const delRevSet = new Set(asArray(state.deletedReviewIds).map(String));
+      const list = asArray(state.reviews).filter(r => r && !delRevSet.has(String(r.id)));
       if (!list.length) {
         box.innerHTML = '<div class="empty-msg">Отзывов пока нет. Оставьте первый реальный отзыв выше.</div>';
         return;
@@ -4232,49 +4644,95 @@
       if (!isAdminSession()) return;
       const name = (document.getElementById('don-name')?.value || '').trim();
       const amount = (document.getElementById('don-amount')?.value || '').trim();
+      const rankTitle = (document.getElementById('don-rank-title')?.value || 'Донатер').trim();
+      const gameId = document.getElementById('don-game-pick')?.value || (selectedDonGameFilter === 'ALL' ? 'pubg' : selectedDonGameFilter);
       if (!name || !amount) return;
+      const id = 'don_' + Date.now();
+      state.deletedDonatorKeys = asArray(state.deletedDonatorKeys).filter(k => k !== id);
       state.donators = asArray(state.donators);
       state.donators.push({
-        id: 'don_' + Date.now(),
+        id,
         name,
+        rankTitle,
         amount,
         amountNum: parsePriceNumber(amount),
-        gameId: selectedDonGameFilter === 'ALL' ? 'pubg' : selectedDonGameFilter
+        gameId
       });
       e.target.reset();
       saveState();
       renderDonatorsList();
     }
 
-    function deleteDonatorEntry(idx) {
+    /* Удалять топ донатеров может только админ, сразу и у всех */
+    function deleteDonatorEntry(donKey) {
       if (!isAdminSession()) return;
-      state.donators = asArray(state.donators).filter((_, i) => i !== idx);
+      const keyStr = String(donKey);
+      state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), keyStr]));
+      state.donators = asArray(state.donators).filter(d => d && getDonatorTombstoneKey(d) !== keyStr);
       saveState();
       renderDonatorsList();
     }
 
     function renderDonatorsList() {
+      const podiumBox = document.getElementById('donators-podium');
       const box = document.getElementById('donators-list');
-      if (!box) return;
-      const list = asArray(state.donators)
-        .map((d, idx) => ({ ...d, _idx: idx, _amt: Number(d.amountNum) || parsePriceNumber(d.amount) }))
+      if (!podiumBox || !box) return;
+
+      const delDonSet = new Set(asArray(state.deletedDonatorKeys).map(String));
+      const sorted = asArray(state.donators)
+        .filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d)))
+        .map(d => ({ ...d, _key: getDonatorTombstoneKey(d), _amt: Number(d.amountNum) || parsePriceNumber(d.amount) }))
         .filter(d => selectedDonGameFilter === 'ALL' || d.gameId === selectedDonGameFilter)
         .sort((a, b) => b._amt - a._amt);
 
-      if (!list.length) {
+      if (!sorted.length) {
+        podiumBox.innerHTML = '';
         box.innerHTML = '<div class="empty-msg">Записей в топе донатеров пока нет.</div>';
         return;
       }
 
-      box.innerHTML = list.map((d, rank) => `
-        <div class="market-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong>#${rank + 1} · ${escapeHtml(d.name)}</strong>
-            <span class="item-price">${escapeHtml(d.amount)}</span>
+      const top3 = sorted.slice(0, 3);
+      const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
+      const rankByKey = new Map(top3.map((item, idx) => [item._key, idx + 1]));
+
+      podiumBox.innerHTML = podiumOrder.map(d => {
+        const rank = rankByKey.get(d._key) || 1;
+        const initial = String(d.name || '?').trim().charAt(0).toUpperCase() || '?';
+        const rankColor = rank === 1 ? '#34d399' : rank === 2 ? '#e2e8f0' : '#f59e0b';
+        return `
+          <div class="don-podium-card rank-${rank}">
+            <div class="don-avatar-circle">
+              ${rank === 1 ? '<span class="don-crown-top">👑</span>' : ''}
+              <span>${escapeHtml(initial)}</span>
+            </div>
+            <div style="font-weight:900; font-size:0.95rem;">${escapeHtml(d.name)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(d.rankTitle || 'Донатер')}</div>
+            <div style="font-weight:900; font-size:0.92rem; color:#38bdf8;">💎 ${escapeHtml(d.amount)}</div>
+            <div class="don-rank-num" style="color:${rankColor};">${rank}</div>
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.7rem;" onclick="deleteDonatorEntry('${escapeHtml(d._key)}')">Удалить</button>` : ''}
           </div>
-          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteDonatorEntry(${d._idx})">Удалить</button>` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      const rest = sorted.slice(3);
+      box.innerHTML = rest.map((d, idx) => {
+        const place = idx + 4;
+        return `
+          <div class="don-row-item">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-weight:800; color:var(--text-muted); min-width:20px;">${place}</span>
+              <div>
+                <div style="font-weight:800; font-size:0.88rem;">${escapeHtml(d.name)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(d.rankTitle || 'Донатер')}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-weight:900; font-size:0.88rem; color:#38bdf8;">💎 ${escapeHtml(d.amount)}</span>
+              ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.72rem;" onclick="deleteDonatorEntry('${escapeHtml(d._key)}')">Удалить</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function addTournamentEntry(e) {
@@ -4639,6 +5097,7 @@
     function renderAll() {
       mountStaticIcons();
       populateGameSelects();
+      renderSixPaymentMethodsUi();
       renderMainGameCategoryTabs();
       renderAccGameFilterTabs();
       renderDonGameFilterTabs();
