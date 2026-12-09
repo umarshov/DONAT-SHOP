@@ -1993,6 +1993,111 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
+    let activeRefPeriod = "all";
+
+    function getReferralCodeValue() {
+      const baseName = getUserDisplayName().replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "DONAT";
+      return `${baseName.slice(0, 8)}-TJ5`;
+    }
+
+    function getSiteReferralUrl() {
+      const code = encodeURIComponent(getReferralCodeValue());
+      const base = window.location.href.split("?")[0] || "https://umarshov.github.io/";
+      return `${base}?ref=${code}`;
+    }
+
+    function getTgReferralUrl() {
+      const code = encodeURIComponent(getReferralCodeValue());
+      return `https://t.me/donatshoptj1?start=${code}`;
+    }
+
+    function setRefPeriod(period) {
+      activeRefPeriod = period;
+      document.querySelectorAll(".ref-period-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.period === period);
+      });
+      renderReferralsUI();
+    }
+
+    function renderReferralsUI() {
+      const code = getReferralCodeValue();
+      const siteUrl = getSiteReferralUrl();
+      const tgUrl = getTgReferralUrl();
+
+      const codeEl = document.getElementById("my-referral-code-display");
+      const siteEl = document.getElementById("ref-site-link-text");
+      const tgEl = document.getElementById("ref-tg-link-text");
+      const incEl = document.getElementById("ref-period-income");
+
+      if (codeEl) codeEl.textContent = code;
+      if (siteEl) siteEl.textContent = siteUrl;
+      if (tgEl) tgEl.textContent = tgUrl;
+
+      const ordersTotal = asArray(state.orders).reduce((acc, o) => acc + Number(o.price || 0), 0);
+      const mult = activeRefPeriod === "day" ? 0.1 : activeRefPeriod === "week" ? 0.35 : activeRefPeriod === "month" ? 0.75 : 1;
+      const bonus = ordersTotal * 0.05 * mult;
+      if (incEl) incEl.textContent = formatTjs(bonus);
+    }
+
+    function copyRefLink(kind) {
+      const url = kind === "tg" ? getTgReferralUrl() : getSiteReferralUrl();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      showToast(kind === "tg" ? "Ссылка на Telegram скопирована" : "Ссылка на сайт скопирована");
+    }
+
+    function shareBothRefLinks() {
+      const text = `DONAT SHOP TJ — Сайт: ${getSiteReferralUrl()} | Telegram: ${getTgReferralUrl()}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      if (navigator.share) {
+        navigator.share({ title: "DONAT SHOP TJ", text }).catch(() => {});
+      }
+      showToast("Обе реферальные ссылки готовы к отправке");
+    }
+
+    function renderTournamentAdminPanel() {
+      const panel = document.getElementById("tournament-admin-panel");
+      if (!panel) return;
+      if (!isAdminUser()) {
+        panel.style.display = "none";
+        panel.innerHTML = "";
+        return;
+      }
+      panel.style.display = "block";
+      panel.innerHTML = `
+        <form onsubmit="createTournamentAdmin(event)" class="admin-panel-box">
+          <div style="font-weight:800; margin-bottom:8px;">Управление турниром (Администратор)</div>
+          <div class="form-row-2">
+            <div><label class="label-dark">Название турнира</label><input type="text" id="t-admin-title" class="input-dark" value="${escapeHtml(state.tournamentMeta?.title || "Турнир DONAT SHOP TJ")}" required></div>
+            <div><label class="label-dark">Призовой фонд / описание</label><input type="text" id="t-admin-prize" class="input-dark" value="${escapeHtml(state.tournamentMeta?.prize || "Приз от DONAT SHOP TJ")}" required></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn-green">Сохранить турнир</button>
+            <button type="button" class="btn-red" onclick="clearTournamentSlotsAdmin()">Очистить слоты (48)</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function createTournamentAdmin(e) {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+      const title = (document.getElementById("t-admin-title")?.value || "").trim();
+      const prize = (document.getElementById("t-admin-prize")?.value || "").trim();
+      state.tournamentMeta = { title, prize };
+      saveStateLocal();
+      syncFirebaseWrite("tournamentMeta", state.tournamentMeta);
+      renderTournamentUI();
+      showToast("Настройки турнира сохранены");
+    }
+
+    function clearTournamentSlotsAdmin() {
+      if (!isAdminUser()) return;
+      state.tournamentPlayers = [];
+      saveStateLocal();
+      syncFirebaseWrite("tournamentPlayers", state.tournamentPlayers);
+      renderTournamentUI();
+      showToast("Слоты турнира очищены");
+    }
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCIe5K3FrFi2AkyVCyGwRja0ZrehhmmWr0",
       authDomain: "donat-shop-tj.firebaseapp.com",
