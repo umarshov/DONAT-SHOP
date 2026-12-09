@@ -1784,7 +1784,7 @@
         </div>
       </section>
 
-      <section class="sub-view" id="view-ACCOUNTS">
+   <section class="sub-view" id="view-ACCOUNTS">
         <div class="section-box">
           <div class="section-top">
             <h2 class="section-heading">Маркетплейс аккаунтов</h2>
@@ -1812,22 +1812,11 @@
           <div class="acc-rules-bottom-box" style="margin-top:0.9rem;">
             <div style="font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Правила сделок с аккаунтами</div>
             <div style="font-size:0.76rem; color:var(--text-muted); line-height:1.45;">
-              Проверяйте привязки и скриншоты перед оплатой. Для безопасного сопровождения сделки используйте чат с администратором или прямую поддержку в Telegram:
+              Проверяйте привязки и скриншоты перед оплатой. Для безопасного сопровождения сделки используйте поддержку в Telegram:
               <a href="https://t.me/protocol_x7" target="_blank" rel="noopener noreferrer">@protocol_x7</a>,
               <a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener noreferrer">@Chel_ovek_01</a>.
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="sub-view" id="view-DONATORS">
-        <div class="section-box">
-          <div class="section-top">
-            <h2 class="section-heading">Топ донатеры</h2>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('STORE')">← На главную</button>
-          </div>
-          <div class="podium-grid" id="donators-podium-wrap"></div>
-          <div class="history-list" id="donators-list-wrap"></div>
         </div>
       </section>
 
@@ -1837,11 +1826,14 @@
             <h2 class="section-heading">Турниры (до 48 участников)</h2>
             <button type="button" class="btn-ghost" onclick="switchTopSection('STORE')">← На главную</button>
           </div>
+
+          <div id="tournament-admin-panel" style="display:none; margin-bottom:0.85rem;"></div>
+
           <div class="admin-panel-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <div>
-                <div style="font-weight:800; font-size:0.92rem;">Регистрация в турнире DONAT SHOP TJ</div>
-                <div style="font-size:0.76rem; color:var(--text-muted);">Свободных слотов: <strong id="tournament-slots-left">48</strong> из 48.</div>
+                <div style="font-weight:800; font-size:0.92rem;" id="tournament-current-title">Регистрация в турнире DONAT SHOP TJ</div>
+                <div style="font-size:0.76rem; color:var(--text-muted);" id="tournament-current-sub">Призовой фонд уточняется · Свободных слотов: <strong id="tournament-slots-left">48</strong> из 48.</div>
               </div>
               <form style="display:flex; gap:6px; flex-wrap:wrap;" onsubmit="joinTournament(event)">
                 <input type="text" id="tournament-nick-input" class="input-dark" placeholder="Ваш игровой ник / ID" style="max-width:210px;" required>
@@ -1856,18 +1848,70 @@
       <section class="sub-view" id="view-REFERRALS">
         <div class="section-box">
           <div class="section-top">
-            <h2 class="section-heading">Реферальная программа (-5%)</h2>
+            <h2 class="section-heading">Рефералы</h2>
             <button type="button" class="btn-ghost" onclick="switchTopSection('STORE')">← На главную</button>
           </div>
-          <div class="wallet-ref-card">
-            <div style="font-weight:800; font-size:0.9rem;">Ваш реферальный код</div>
-            <div style="font-size:0.78rem; color:var(--text-muted); margin:0.35rem 0;">Делитесь кодом с друзьями и получайте скидку 5% на заказы.</div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:0.5rem;">
-              <input type="text" id="my-referral-code-display" class="input-dark" style="max-width:240px;" readonly>
-              <button type="button" class="btn-green" onclick="copyMyReferralCode()">Копировать код</button>
+
+          <div class="ref-hero-box">
+            <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; color:#4ade80; letter-spacing:0.03em;">РЕФЕРАЛЫ</div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Приглашай друзей и получай до 5% с заказов и пополнений</div>
+          </div>
+
+          <div class="ref-links-card">
+            <div style="font-weight:800; font-size:0.9rem;">🎁 Твои реферальные ссылки</div>
+
+            <div class="ref-link-row">
+              <div>
+                <div style="font-weight:800; font-size:0.84rem;">🌐 Сайт</div>
+                <div class="ref-link-url" id="ref-site-link-text">https://umarshov.github.io/?ref=TJ5</div>
+              </div>
+              <button type="button" class="btn-ghost" onclick="copyRefLink('site')">Копировать</button>
             </div>
-            <div style="margin-top:0.8rem; font-size:0.78rem; color:var(--text-muted);">
-              Канал новостей и розыгрышей: <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">https://t.me/donatshoptj1</a>
+
+            <div class="ref-link-row">
+              <div>
+                <div style="font-weight:800; font-size:0.84rem;">✈️ Telegram</div>
+                <div class="ref-link-url" id="ref-tg-link-text">https://t.me/donatshoptj1?start=TJ5</div>
+              </div>
+              <button type="button" class="btn-ghost" onclick="copyRefLink('tg')">Копировать</button>
+            </div>
+
+            <button type="button" class="btn-green" onclick="shareBothRefLinks()">🔗 Отправить обе ссылки</button>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div style="font-weight:800; font-size:0.92rem;">📈 Общий доход</div>
+            <div class="tabs-bar" style="margin-bottom:0;">
+              <button type="button" class="tab-btn ref-period-btn" data-period="day" onclick="setRefPeriod('day')">День</button>
+              <button type="button" class="tab-btn ref-period-btn" data-period="week" onclick="setRefPeriod('week')">Неделя</button>
+              <button type="button" class="tab-btn ref-period-btn" data-period="month" onclick="setRefPeriod('month')">Месяц</button>
+              <button type="button" class="tab-btn ref-period-btn active" data-period="all" onclick="setRefPeriod('all')">Всего</button>
+            </div>
+          </div>
+
+          <div class="ref-stats-grid">
+            <div class="ref-stat-card">
+              <div style="font-size:0.75rem; color:var(--text-muted);">Всего рефералов</div>
+              <div class="ref-stat-num" id="ref-total-count">0</div>
+            </div>
+            <div class="ref-stat-card">
+              <div style="font-size:0.75rem; color:var(--text-muted);">1 уровень</div>
+              <div class="ref-stat-num" id="ref-l1-count">0</div>
+            </div>
+            <div class="ref-stat-card">
+              <div style="font-size:0.75rem; color:var(--text-muted);">2 уровень</div>
+              <div class="ref-stat-num" id="ref-l2-count">0</div>
+            </div>
+          </div>
+
+          <div class="wallet-ref-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>📈 Доходы за период</strong>
+              <strong style="color:#4ade80;" id="ref-period-income">0,00 TJS</strong>
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">
+              Ваш промокод: <strong id="my-referral-code-display">DONATSHOP1</strong> ·
+              <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">Канал @donatshoptj1</a>
             </div>
           </div>
         </div>
