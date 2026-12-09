@@ -2945,6 +2945,10 @@
       if (!gName || !itemName || !itemPrice) return;
       let game = asArray(state.games).find(x => x.name.toLowerCase() === gName.toLowerCase());
       if (!game) {
+        if (!gImg) {
+          alert('Для новой игры укажите ссылку на обложку.');
+          return;
+        }
         game = {
           id: 'g_' + Date.now(),
           name: gName,
@@ -2962,13 +2966,14 @@
         if (gCurr) game.currency = gCurr;
       }
       game.items = asArray(game.items);
-      game.items.push({ id: 'it_' + Date.now(), name: itemName, category: gCurr, price: itemPrice });
+      game.items.push({ id: 'it_' + Date.now(), name: itemName, category: gCurr, price: itemPrice, image: gImg || game.image });
       saveStateLocal();
       syncFirebaseWrite('games', state.games);
       renderLeftCategories();
       renderMainGameCategoryTabs();
       renderGamesGrid();
       renderAdminLists();
+      e.target.reset();
     }
 
     function deleteGameAdmin(id) {
