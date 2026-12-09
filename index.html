@@ -1820,22 +1820,69 @@
       renderGameItems(g);
     }
 
-    function renderGameItems(game) {
-      const wrap = document.getElementById('game-page-items-wrap');
+    function renderGameAdminPanel(game) {
+      const wrap = document.getElementById('game-page-admin-wrap');
       if (!wrap) return;
-      const items = asArray(game.items).filter(i => activeGameCat === 'ALL' || i.category === activeGameCat);
-      if (!items.length) {
-        wrap.innerHTML = '<div class="empty-msg">Нет доступных пакетов в этой категории.</div>';
+      if (!isAdminUser() || !game) {
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
         return;
       }
-      wrap.innerHTML = `<div class="items-grid">${items.map(it => {
-        const sel = selectedGameItem && selectedGameItem.id === it.id ? 'selected-item' : '';
-        return `<div class="item-box ${sel}" onclick="pickGameItem('${escapeHtml(it.id)}')">
-          <img src="${escapeHtml(game.image)}" alt="${escapeHtml(it.name)}">
-          <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(it.name)}</div>
-          <div class="item-price">${formatTjs(it.price)}</div>
-        </div>`;
-      }).join('')}</div>`;
+      wrap.style.display = 'block';
+      wrap.innerHTML = `
+        <form onsubmit="addItemInsideGameAdmin(event, '${escapeHtml(game.id)}')" class="admin-panel-box">
+          <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар и обложку в «${escapeHtml(game.name)}» (Администратор)</div>
+          <div class="form-row-2">
+            <div><label class="label-dark" for="gpage-item-name">Название товара / пакета</label><input type="text" id="gpage-item-name" class="input-dark" placeholder="Например: 660 UC / 500 Алмазов" required></div>
+            <div><label class="label-dark" for="gpage-item-price">Цена (TJS)</label><input type="number" step="0.01" min="0.01" id="gpage-item-price" class="input-dark" placeholder="120.00" required></div>
+          </div>
+          <div class="form-row-2">
+            <div><label class="label-dark" for="gpage-item-cat">Категория пакета</label><input type="text" id="gpage-item-cat" class="input-dark" value="${escapeHtml(game.currency || 'Валюта')}"></div>
+            <div><label class="label-dark" for="gpage-item-img">Обложка товара (URL, необязательно)</label><input type="url" id="gpage-item-img" class="input-dark" placeholder="Если пусто — возьмётся обложка игры"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" class="btn-red">Добавить товар в игру</button>
+            <input type="url" id="gpage-game-cover-url" class="input-dark" placeholder="Новая обложка игры (URL)" style="max-width:280px;">
+            <button type="button" class="btn-ghost" onclick="updateGameCoverAdmin('${escapeHtml(game.id)}')">Сменить обложку игры</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function addItemInsideGameAdmin(e, gameId) {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+      const g = asArray(state.games).find(x => x.id === gameId);
+      if (!g) return;
+      const name = (document.getElementById('gpage-item-name')?.value || '').trim();
+      const price = Number(document.getElementById('gpage-item-price')?.value || 0);
+      const cat = (document.getElementById('gpage-item-cat')?.value || g.currency || 'Валюта').trim();
+      const img = (document.getElementById('gpage-item-img')?.value || '').trim() || g.image;
+      if (!name || !price) return;
+      g.items = asArray(g.items);
+      const newItem = { id: 'it_' + Date.now(), name, category: cat, price, image: img };
+      g.items.push(newItem);
+      selectedGameItem = newItem;
+      saveStateLocal();
+      syncFirebaseWrite('games', state.games);
+      renderGameItemCats(g);
+      renderGameItems(g);
+      updateOrderDock();
+      e.target.reset();
+    }
+
+    function updateGameCoverAdmin(gameId) {
+      if (!isAdminUser()) return;
+      const g = asArray(state.games).find(x => x.id === gameId);
+      const newImg = (document.getElementById('gpage-game-cover-url')?.value || '').trim();
+      if (!g || !newImg) return;
+      g.image = newImg;
+      const heroImg = document.getElementById('game-page-img');
+      if (heroImg) heroImg.src = newImg;
+      saveStateLocal();
+      syncFirebaseWrite('games', state.games);
+      renderGamesGrid();
+      renderGameItems(g);
     }
 
     function pickGameItem(itemId) {
