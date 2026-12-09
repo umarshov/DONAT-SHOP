@@ -1724,7 +1724,8 @@
       const grid = document.getElementById('games-grid');
       if (!grid) return;
       const q = (document.getElementById('game-search')?.value || '').trim().toLowerCase();
-      const list = asArray(state.games).filter(g => {
+      const games = asArray(state.games);
+      const list = games.filter(g => {
         const okCat = activeMainGameCat === 'ALL' || g.category === activeMainGameCat;
         const okQ = !q || String(g.name || '').toLowerCase().includes(q) || String(g.category || '').toLowerCase().includes(q);
         return okCat && okQ;
@@ -1733,37 +1734,86 @@
         grid.innerHTML = '<div class="empty-msg">Игры по заданному фильтру не найдены.</div>';
         return;
       }
-      grid.innerHTML = list.map(g => `
-        <div class="game-tile" onclick="openGameStore('${escapeHtml(g.id)}')">
-          <img class="game-cover" src="${escapeHtml(g.image)}" alt="${escapeHtml(g.name)}" loading="lazy">
-          <span class="game-emblem-pill">🔥</span>
-          <span class="game-currency-tag">${escapeHtml(g.currency || 'TJS')}</span>
-          <div class="game-tile-body">
-            <div class="game-tile-name">${escapeHtml(g.name)}</div>
-            <div class="game-tile-sub">${escapeHtml(g.category || '')}</div>
+      grid.innerHTML = list.map((g, idx) => {
+        const safeId = escapeHtml(g.id || ('game_idx_' + idx));
+        const safeName = escapeHtml(g.name || 'Игра');
+        const safeCat = escapeHtml(g.category || '');
+        const safeCurr = escapeHtml(g.currency || 'TJS');
+        const safeImg = escapeHtml(g.image || '');
+        return `
+          <div class="game-tile" role="button" tabindex="0" onclick="openGameStore('${safeId}', '${encodeURIComponent(g.name || '')}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameStore('${safeId}', '${encodeURIComponent(g.name || '')}');}">
+            <img class="game-cover" src="${safeImg}" alt="${safeName}" loading="lazy" onerror="this.style.opacity='0.35'">
+            <span class="game-emblem-pill">🔥</span>
+            <span class="game-currency-tag">${safeCurr}</span>
+            <div class="game-tile-body">
+              <div class="game-tile-name">${safeName}</div>
+              <div class="game-tile-sub">${safeCat}</div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       const stG = document.getElementById('stat-games-count');
-      if (stG) stG.textContent = String(asArray(state.games).length);
+      if (stG) stG.textContent = String(games.length);
     }
 
-    function openGameStore(gameId) {
-      const g = asArray(state.games).find(x => x.id === gameId);
+    function renderGameAdminPanel(game) {
+      const wrap = document.getElementById('game-page-admin-wrap');
+      if (!wrap) return;
+      if (!isAdminUser() || !game) {
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.style.display = 'block';
+      wrap.innerHTML = `
+        <form onsubmit="addItemInsideGameAdmin(event, '${escapeHtml(game.id)}')" class="admin-panel-box">
+          <div style="font-weight:800; margin-bottom:8px;">+ Добавить товар и обложку в «${escapeHtml(game.name)}» (Администратор)</div>
+          <div class="form-row-2">
+            <div><label class="label-dark" for="gpage-item-name">Название товара / пакета</label><input type="text" id="gpage-item-name" class="input-dark" placeholder="Например: 660 UC" required></div>
+            <div><label class="label-dark" for="gpage-item-price">Цена (TJS)</label><input type="number" step="0.01" min="0.01" id="gpage-item-price" class="input-dark" placeholder="120.00" required></div>
+          </div>
+          <div class="form-row-2">
+            <div><label class="label-dark" for="gpage-item-cat">Категория пакета</label><input type="text" id="gpage-item-cat" class="input-dark" value="${escapeHtml(game.currency || 'Валюта')}"></div>
+            <div><label class="label-dark" for="gpage-item-img">Обложка товара (URL, необязательно)</label><input type="url" id="gpage-item-img" class="input-dark" placeholder="По умолчанию обложка игры"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" class="btn-red">Добавить товар в игру</button>
+            <input type="url" id="gpage-game-cover-url" class="input-dark" placeholder="Новая обложка игры (URL)" style="max-width:280px;">
+            <button type="button" class="btn-ghost" onclick="updateGameCoverAdmin('${escapeHtml(game.id)}')">Сменить обложку игры</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function openGameStore(gameId, encodedName) {
+      const games = asArray(state.games);
+      let g = games.find(x => x && String(x.id) === String(gameId));
+      if (!g && encodedName) {
+        const decodedName = decodeURIComponent(encodedName).toLowerCase();
+        g = games.find(x => x && String(x.name || '').toLowerCase() === decodedName);
+      }
+      if (!g && String(gameId || '').startsWith('game_idx_')) {
+        const idx = Number(String(gameId).replace('game_idx_', ''));
+        if (!Number.isNaN(idx) && games[idx]) g = games[idx];
+      }
       if (!g) return;
+
+      if (!g.id) g.id = 'g_' + Date.now();
       activeGameId = g.id;
       activeGameCat = 'ALL';
       selectedGameItem = asArray(g.items)[0] || null;
+
       const img = document.getElementById('game-page-img');
-      if (img) { img.src = g.image; img.alt = g.name; }
+      if (img) { img.src = g.image || ''; img.alt = g.name || 'Игра'; }
       const title = document.getElementById('game-page-title');
-      if (title) title.textContent = g.name;
+      if (title) title.textContent = g.name || 'Игра';
       const sub = document.getElementById('game-page-sub');
       if (sub) sub.textContent = g.category || '';
       const pLbl = document.getElementById('game-primary-label');
       if (pLbl) pLbl.textContent = g.idLabel || 'ID игрока';
       const pInp = document.getElementById('game-player-id-input');
       if (pInp) { pInp.placeholder = g.idPlaceholder || 'Введите ID'; pInp.value = ''; }
+
       const sWrap = document.getElementById('game-secondary-wrap');
       if (sWrap) {
         sWrap.style.display = g.secondaryLabel ? 'block' : 'none';
@@ -1772,15 +1822,19 @@
         if (sLbl) sLbl.textContent = g.secondaryLabel || '';
         if (sInp) { sInp.placeholder = g.secondaryPlaceholder || ''; sInp.value = ''; }
       }
+
       const hint = document.getElementById('game-id-hint-box');
       if (hint) { hint.textContent = g.hint || 'Укажите точный ID или тег аккаунта.'; hint.style.display = 'none'; }
       const st = document.getElementById('player-id-status');
       if (st) st.textContent = '';
+
+      renderGameAdminPanel(g);
       renderGameItemCats(g);
       renderGameItems(g);
       renderDockBanks();
       updateOrderDock();
       switchTopSection('GAME');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleGameIdHint() {
