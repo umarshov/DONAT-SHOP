@@ -3514,18 +3514,26 @@
       }
     }
 
+    function isTopupTransaction(tx) {
+      if (!tx || typeof tx !== 'object') return false;
+      const title = String(tx.title || '').trim().toLowerCase();
+      const amountStr = String(tx.amountStr || '').trim();
+      if (title.startsWith('оплата заказа')) return false;
+      return amountStr.startsWith('+') || title.startsWith('пополнение');
+    }
+
     function renderWalletPage() {
       updateWalletDisplays();
       syncWalletAmountButtons();
       renderSixPaymentMethodsUi();
       const txBox = document.getElementById('wallet-tx-list');
       if (!txBox) return;
-      const txs = asArray(state.wallet && state.wallet.tx);
-      if (!txs.length) {
-        txBox.innerHTML = '<div class="empty-msg">Операций по кошельку пока нет.</div>';
+      const topups = asArray(state.wallet && state.wallet.tx).filter(isTopupTransaction);
+      if (!topups.length) {
+        txBox.innerHTML = '<div class="empty-msg">Пополнений баланса пока нет.</div>';
         return;
       }
-      txBox.innerHTML = txs.map(t => `
+      txBox.innerHTML = topups.map(t => `
         <div class="market-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong>${escapeHtml(t.title)}</strong>
