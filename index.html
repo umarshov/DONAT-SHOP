@@ -1805,11 +1805,36 @@
 
     function syncPlayerIdToOrder() { updateOrderDock(); }
 
-    function renderGameItemCats(game) {
-      const bar = document.getElementById('game-page-cats');
-      if (!bar) return;
-      const cats = ['ALL', ...Array.from(new Set(asArray(game.items).map(i => i.category).filter(Boolean)))];
-      bar.innerHTML = cats.map(c => `<button type="button" class="tab-btn ${activeGameCat === c ? 'active' : ''}" onclick="selectGameCat('${escapeHtml(c)}')">${c === 'ALL' ? 'Все пакеты' : escapeHtml(c)}</button>`).join('');
+    function renderGameItems(game) {
+      const wrap = document.getElementById('game-page-items-wrap');
+      if (!wrap) return;
+      const items = asArray(game.items).filter(i => activeGameCat === 'ALL' || i.category === activeGameCat);
+      if (!items.length) {
+        wrap.innerHTML = '<div class="empty-msg">Нет доступных пакетов в этой категории.</div>';
+        return;
+      }
+      wrap.innerHTML = `<div class="items-grid">${items.map(it => {
+        const sel = selectedGameItem && selectedGameItem.id === it.id ? 'selected-item' : '';
+        const itemImg = it.image || game.image;
+        return `<div class="item-box ${sel}" onclick="pickGameItem('${escapeHtml(it.id)}')">
+          <img src="${escapeHtml(itemImg)}" alt="${escapeHtml(it.name)}">
+          <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(it.name)}</div>
+          <div class="item-price">${formatTjs(it.price)}</div>
+          ${isAdminUser() ? `<button type="button" class="btn-red" style="padding:0.2rem 0.5rem; font-size:0.72rem;" onclick="event.stopPropagation(); deleteGameItemAdmin('${escapeHtml(game.id)}', '${escapeHtml(it.id)}')">Удалить</button>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    function deleteGameItemAdmin(gameId, itemId) {
+      if (!isAdminUser()) return;
+      const g = asArray(state.games).find(x => x.id === gameId);
+      if (!g) return;
+      g.items = asArray(g.items).filter(i => i.id !== itemId);
+      if (selectedGameItem && selectedGameItem.id === itemId) selectedGameItem = g.items[0] || null;
+      saveStateLocal();
+      syncFirebaseWrite('games', state.games);
+      renderGameItems(g);
+      updateOrderDock();
     }
 
     function selectGameCat(c) {
