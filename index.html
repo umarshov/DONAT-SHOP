@@ -42,6 +42,26 @@
         radial-gradient(circle at 88% 35%, rgba(185, 28, 28, 0.22), transparent 40%),
         linear-gradient(180deg, #0b0508 0%, #14070c 50%, #090407 100%);
       overflow-x: hidden;
+      position: relative;
+    }
+
+    #bg-ambient-layer {
+      position: fixed;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(239, 68, 68, 0.16), transparent 36%),
+        radial-gradient(circle at 78% 28%, rgba(245, 158, 11, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 78%, rgba(185, 28, 28, 0.15), transparent 44%);
+      animation: bgGlowDrift 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes bgGlowDrift {
+      0% { transform: translate3d(-2%, -1.5%, 0) scale(1); opacity: 0.78; }
+      50% { transform: translate3d(2%, 1%, 0) scale(1.05); opacity: 1; }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.02); opacity: 0.85; }
     }
 
     #splash-screen {
@@ -417,6 +437,10 @@
       border-radius: 6px;
       background: rgba(28, 12, 18, 0.9);
       word-break: break-word;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .promo-strip-wrap {
@@ -465,7 +489,6 @@
       transition: transform 0.35s ease, box-shadow 0.25s ease, filter 0.35s ease;
       animation: promoCardFloat 4.8s ease-in-out infinite;
     }
-
     .promo-banner-card::after {
       content: '';
       position: absolute;
@@ -828,7 +851,6 @@
 
     .market-card img.acc-main-thumb { width: 100%; height: 125px; object-fit: cover; border-radius: 9px; background: #14070c; }
 
-    /* Фильтры аккаунтов по фото 1 */
     .acc-filter-panel {
       background: #14121d;
       border: 1px solid rgba(148, 163, 184, 0.24);
@@ -839,7 +861,6 @@
       flex-direction: column;
       gap: 0.65rem;
     }
-
     .acc-filter-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -885,43 +906,50 @@
       color: #fff;
     }
 
-    /* Топ донатеры по фото 2 */
+    /* Топ донатеры в стиле фото */
     .don-podium-wrap {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.85rem;
       align-items: end;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      padding-top: 0.5rem;
     }
 
     .don-podium-card {
-      background: #14121d;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 1rem 0.85rem;
+      background: linear-gradient(180deg, rgba(24, 22, 34, 0.96), rgba(14, 12, 20, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      padding: 1.1rem 0.9rem 0.95rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .don-podium-card.rank-1 {
-      border-color: rgba(52, 211, 153, 0.75);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
-      transform: translateY(-6px);
-      background: linear-gradient(180deg, rgba(24, 22, 34, 0.98), rgba(16, 14, 24, 0.98));
+      border-color: rgba(52, 211, 153, 0.82);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.24), inset 0 0 18px rgba(250, 204, 21, 0.08);
+      transform: translateY(-8px);
+      background: linear-gradient(180deg, rgba(30, 26, 20, 0.98), rgba(15, 13, 22, 0.98));
+    }
+
+    .don-podium-card.rank-2 {
+      border-color: rgba(148, 163, 184, 0.36);
     }
 
     .don-podium-card.rank-3 {
-      border-color: rgba(217, 119, 6, 0.55);
+      border-color: rgba(217, 119, 6, 0.52);
     }
 
     .don-avatar-circle {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #b45309);
+      background: linear-gradient(135deg, #facc15, #ca8a04);
       color: #111827;
       font-size: 1.25rem;
       font-weight: 900;
@@ -929,37 +957,75 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .don-podium-card.rank-2 .don-avatar-circle {
+      background: linear-gradient(135deg, #64748b, #334155);
+      color: #f8fafc;
+    }
+
+    .don-podium-card.rank-3 .don-avatar-circle {
+      background: linear-gradient(135deg, #b45309, #78350f);
+      color: #fef3c7;
     }
 
     .don-crown-top {
       position: absolute;
-      top: -13px;
-      font-size: 0.95rem;
+      top: -15px;
+      font-size: 1.05rem;
       color: #facc15;
+      filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.6));
+    }
+
+    .don-status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .don-gem-amount {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .don-gem-ico {
+      color: #38bdf8;
+      font-size: 0.85rem;
     }
 
     .don-rank-num {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 900;
-      margin-top: 2px;
+      margin-top: 4px;
+      line-height: 1;
     }
 
     .don-list-rows {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.35rem;
     }
 
     .don-row-item {
-      background: #14121d;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
+      background: rgba(18, 16, 26, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
       padding: 0.65rem 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
+
     .acc-rules-bottom-box {
       margin-top: 1.25rem;
       background: rgba(24, 10, 16, 0.96);
@@ -1215,7 +1281,6 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 0.55rem;
     }
-
     .ref-period-btn {
       background: rgba(18, 14, 20, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -1396,6 +1461,8 @@
   </style>
 </head>
 <body>
+  <div id="bg-ambient-layer" aria-hidden="true"></div>
+
   <div id="splash-screen" aria-hidden="true">
     <div class="splash-title">DONAT <span>SHOP TJ</span></div>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
@@ -1517,7 +1584,6 @@
             </div>
           </div>
         </section>
-
         <div class="main-bottom-note" id="main-page-bottom-note">
           <strong>DONAT SHOP TJ — Главная:</strong> выбирайте игру в каталоге, проверяйте реквизиты получателя перед оплатой и изучайте правила возврата, оферту и политику защиты данных перед оформлением заказа.
         </div>
@@ -1644,7 +1710,6 @@
 
           <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.75rem;"></div>
 
-          <!-- Фильтры аккаунтов как на 1-м фото + динамически под каждую игру -->
           <div class="acc-filter-panel" id="acc-filter-panel">
             <div class="acc-filter-grid">
               <input type="number" id="acc-flt-price-min" class="input-dark" min="0" placeholder="Цена от (TJS)" oninput="renderAccountsList()">
@@ -1780,12 +1845,14 @@
         </section>
       </div>
 
-      <!-- Топ донатеры в стиле 2-го скриншота + только админ может удалять для всех -->
       <div class="sub-view" id="view-DONATORS">
         <section class="section-box">
           <div class="section-top">
             <div class="section-heading">🏆 Топ донатеры</div>
-            <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-red" id="admin-clear-all-donators-btn" style="display:none; padding:0.38rem 0.68rem; font-size:0.75rem;" onclick="clearAllDonatorsAdmin()">🗑 Очистить весь топ (у всех)</button>
+              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
+            </div>
           </div>
           <div class="tabs-bar" id="don-game-category-tabs" style="margin-top:0; margin-bottom:0.85rem;"></div>
 
@@ -1793,11 +1860,11 @@
             <form onsubmit="addDonatorEntry(event)" class="admin-panel-box">
               <div style="font-weight:800; margin-bottom:8px;">+ Добавить запись в топ донатеров</div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="don-name">Имя или ник игрока</label><input type="text" id="don-name" class="input-dark" placeholder="Например: Тимур" required></div>
-                <div><label class="label-dark" for="don-amount">Сумма (TJS)</label><input type="text" id="don-amount" class="input-dark" placeholder="Например: 500 TJS" required></div>
+                <div><label class="label-dark" for="don-name">Имя или ник игрока</label><input type="text" id="don-name" class="input-dark" placeholder="Например: Yosinjane" required></div>
+                <div><label class="label-dark" for="don-amount">Сумма / очки</label><input type="text" id="don-amount" class="input-dark" placeholder="Например: 153 969" required></div>
               </div>
               <div class="form-row-2">
-                <div><label class="label-dark" for="don-rank-title">Статус / ранг</label><input type="text" id="don-rank-title" class="input-dark" placeholder="Например: Легенда / Алмаз / Золото"></div>
+                <div><label class="label-dark" for="don-rank-title">Статус / ранг</label><input type="text" id="don-rank-title" class="input-dark" placeholder="Легенда / Алмаз / Золото"></div>
                 <div><label class="label-dark" for="don-game-pick">Игра</label><select id="don-game-pick" class="input-dark"></select></div>
               </div>
               <button type="submit" class="btn-red">Добавить в топ</button>
@@ -1985,7 +2052,6 @@
           </button>
         </div>
       </div>
-
       <div class="global-chat-box">
         <div class="panel-heading" style="margin-bottom:0.2rem;"><span class="panel-heading-left">💬 Общий чат</span></div>
         <div id="global-chat-auth-hint" style="font-size:0.72rem; color:var(--text-muted);"></div>
@@ -2201,11 +2267,11 @@
       <h2 id="admin-modal-title" style="margin-bottom:0.85rem;">Панель администратора</h2>
 
       <div class="admin-panel-box">
-        <div style="font-weight:800; margin-bottom:8px;">🧹 Сброс и очистка без фейков</div>
+        <div style="font-weight:800; margin-bottom:8px;">🧹 Сброс истории чата, пополнений, покупок и баланса у всех</div>
         <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">
-          Полный сброс отзывов, пополнений, покупок и фейковых записей у всех (с синхронизацией в Firebase).
+          Сбрасывает историю онлайн-чатов, историю пополнений и покупок, топ донатеров, отзывы и обнуляет баланс у всех пользователей в реальном времени.
         </div>
-        <button type="button" class="btn-red" onclick="resetReviewsWalletOrdersAll()">Сбросить отзывы, пополнения и покупки у всех</button>
+        <button type="button" class="btn-red" onclick="resetReviewsWalletOrdersAll()">Сбросить чат, пополнения, покупки и баланс у всех</button>
         <span id="admin-reset-status" style="font-size:0.78rem; color:#86efac; margin-left:8px;"></span>
       </div>
 
@@ -2337,7 +2403,6 @@
       'BONUS5': { type: 'bonus', value: 5, label: 'Бонус +5 TJS на баланс' }
     };
 
-    /* Ровно 6 способов оплаты с твоими фото-иконками */
     const SIX_PAYMENT_METHODS = [
       {
         id: 'dushanbe_city',
@@ -2385,7 +2450,6 @@
       return `<img class="pay-photo-icon" src="${SIX_PAYMENT_METHODS[5].fallbackSvg}" alt="Оплата">`;
     }
 
-    /* Настройки параметров и фильтров аккаунтов для каждой игры */
     const GAME_ACCOUNT_SPECS = {
       pubg: {
         extra1Label: 'Prime / RP статус',
@@ -2473,6 +2537,9 @@
         deletedAccountIds: [],
         deletedReviewIds: [],
         deletedDonatorKeys: [],
+        deletedGlobalChatIds: [],
+        deletedAccountChatIds: [],
+        resetEpoch: 0,
         tournaments: [],
         referrals: [],
         referralRecords: [],
@@ -2612,6 +2679,9 @@
         deletedAccountIds: state.deletedAccountIds,
         deletedReviewIds: state.deletedReviewIds,
         deletedDonatorKeys: state.deletedDonatorKeys,
+        deletedGlobalChatIds: state.deletedGlobalChatIds,
+        deletedAccountChatIds: state.deletedAccountChatIds,
+        resetEpoch: Number(state.resetEpoch || 0),
         tournaments: state.tournaments,
         referrals: state.referrals,
         referralRecords: state.referralRecords,
@@ -2654,6 +2724,9 @@
         writeSubpathToRtdb('deletedAccountIds', payload.deletedAccountIds);
         writeSubpathToRtdb('deletedReviewIds', payload.deletedReviewIds);
         writeSubpathToRtdb('deletedDonatorKeys', payload.deletedDonatorKeys);
+        writeSubpathToRtdb('deletedGlobalChatIds', payload.deletedGlobalChatIds);
+        writeSubpathToRtdb('deletedAccountChatIds', payload.deletedAccountChatIds);
+        writeSubpathToRtdb('resetEpoch', payload.resetEpoch);
         writeSubpathToRtdb('tournaments', payload.tournaments);
         writeSubpathToRtdb('referrals', payload.referrals);
         writeSubpathToRtdb('referralRecords', payload.referralRecords);
@@ -2673,6 +2746,8 @@
       writeSubpathToRtdb('deletedAccountIds', state.deletedAccountIds);
       writeSubpathToRtdb('deletedReviewIds', state.deletedReviewIds);
       writeSubpathToRtdb('deletedDonatorKeys', state.deletedDonatorKeys);
+      writeSubpathToRtdb('deletedGlobalChatIds', state.deletedGlobalChatIds);
+      writeSubpathToRtdb('deletedAccountChatIds', state.deletedAccountChatIds);
       writeSubpathToRtdb('referralRecords', state.referralRecords);
       writeSubpathToRtdb('referralDiscountCredits', state.referralDiscountCredits);
       writeSubpathToRtdb('referralDiscountUsedBy', state.referralDiscountUsedBy);
@@ -2683,12 +2758,17 @@
       syncToFirebase();
     }
 
-    /* Сброс отзывов, пополнений и покупок без фейков */
+    /* Полный сброс истории чата, пополнений, покупок, донатеров, отзывов и баланса у всех */
     function resetReviewsWalletOrdersAll() {
       if (!isAdminSession()) return;
+      state.resetEpoch = Date.now();
       state.reviews = [];
       state.deletedReviewIds = [];
       state.orders = [];
+      state.globalChat = [];
+      state.accountChat = [];
+      state.deletedGlobalChatIds = [];
+      state.deletedAccountChatIds = [];
       state.wallet = { balance: 0, tx: [] };
       state.donators = [];
       state.deletedDonatorKeys = [];
@@ -2696,12 +2776,24 @@
       updateWalletDisplays();
       renderAll();
       const st = document.getElementById('admin-reset-status');
-      if (st) st.textContent = 'Отзывы, пополнения, покупки и фейковые записи обнулены у всех.';
+      if (st) st.textContent = 'История чата, пополнений, покупок, отзывов, топа и баланс обнулены у всех.';
     }
 
     function mergeRemoteState(remote) {
       if (!remote || typeof remote !== 'object') return;
       if (Date.now() - lastLocalWriteAt < 1200) return;
+
+      const remoteEpoch = Number(remote.resetEpoch || 0);
+      const localEpoch = Number(state.resetEpoch || 0);
+      if (remoteEpoch > localEpoch && !isAdminSession()) {
+        state.resetEpoch = remoteEpoch;
+        state.reviews = [];
+        state.orders = [];
+        state.globalChat = [];
+        state.accountChat = [];
+        state.donators = [];
+        state.wallet = { balance: 0, tx: [] };
+      }
 
       if (Array.isArray(remote.deletedAccountIds)) {
         state.deletedAccountIds = Array.from(new Set([...asArray(state.deletedAccountIds), ...remote.deletedAccountIds.map(String)]));
@@ -2712,10 +2804,18 @@
       if (Array.isArray(remote.deletedDonatorKeys)) {
         state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), ...remote.deletedDonatorKeys.map(String)]));
       }
+      if (Array.isArray(remote.deletedGlobalChatIds)) {
+        state.deletedGlobalChatIds = Array.from(new Set([...asArray(state.deletedGlobalChatIds), ...remote.deletedGlobalChatIds.map(String)]));
+      }
+      if (Array.isArray(remote.deletedAccountChatIds)) {
+        state.deletedAccountChatIds = Array.from(new Set([...asArray(state.deletedAccountChatIds), ...remote.deletedAccountChatIds.map(String)]));
+      }
 
       const delAccSet = new Set(asArray(state.deletedAccountIds).map(String));
       const delRevSet = new Set(asArray(state.deletedReviewIds).map(String));
       const delDonSet = new Set(asArray(state.deletedDonatorKeys).map(String));
+      const delGChatSet = new Set(asArray(state.deletedGlobalChatIds).map(String));
+      const delAChatSet = new Set(asArray(state.deletedAccountChatIds).map(String));
 
       if (remote.games) {
         state.games = mergeGamesWithDefaults(remote.games);
@@ -2736,6 +2836,14 @@
         state.donators = remote.donators.filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d)));
       }
 
+      if (Array.isArray(remote.globalChat)) {
+        state.globalChat = remote.globalChat.filter(m => m && !delGChatSet.has(String(m.id)));
+      }
+
+      if (Array.isArray(remote.accountChat)) {
+        state.accountChat = remote.accountChat.filter(m => m && !delAChatSet.has(String(m.id)));
+      }
+
       if (Array.isArray(remote.tournaments)) state.tournaments = remote.tournaments.filter(Boolean);
       if (Array.isArray(remote.referrals)) state.referrals = remote.referrals.filter(Boolean);
       if (Array.isArray(remote.referralRecords)) state.referralRecords = remote.referralRecords.filter(Boolean);
@@ -2746,15 +2854,17 @@
         state.referralDiscountUsedBy = { ...asObject(remote.referralDiscountUsedBy) };
       }
       if (Array.isArray(remote.orders)) state.orders = remote.orders.filter(Boolean);
-      if (Array.isArray(remote.globalChat)) state.globalChat = remote.globalChat.filter(Boolean);
-      if (Array.isArray(remote.accountChat)) state.accountChat = remote.accountChat.filter(Boolean);
 
       if (typeof remote.walletBalance === 'number' && Number.isFinite(remote.walletBalance)) {
         state.wallet = state.wallet || { balance: 0, tx: [] };
         state.wallet.balance = Math.max(0, Number(remote.walletBalance));
+        if (remote.walletBalance === 0) {
+          state.wallet.tx = [];
+        }
       }
 
       saveLocalState();
+      updateWalletDisplays();
       renderAll();
     }
 
@@ -2768,6 +2878,8 @@
         const delAccSet = new Set(asArray(parsed.deletedAccountIds).map(String));
         const delRevSet = new Set(asArray(parsed.deletedReviewIds).map(String));
         const delDonSet = new Set(asArray(parsed.deletedDonatorKeys).map(String));
+        const delGChatSet = new Set(asArray(parsed.deletedGlobalChatIds).map(String));
+        const delAChatSet = new Set(asArray(parsed.deletedAccountChatIds).map(String));
 
         state = {
           ...createInitialState(),
@@ -2775,9 +2887,13 @@
           accounts: asArray(parsed.accounts).filter(a => a && !delAccSet.has(String(a.id))),
           reviews: asArray(parsed.reviews).filter(r => r && !delRevSet.has(String(r.id))),
           donators: asArray(parsed.donators).filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d))),
+          globalChat: asArray(parsed.globalChat).filter(m => m && !delGChatSet.has(String(m.id))),
+          accountChat: asArray(parsed.accountChat).filter(m => m && !delAChatSet.has(String(m.id))),
           deletedAccountIds: Array.from(delAccSet),
           deletedReviewIds: Array.from(delRevSet),
           deletedDonatorKeys: Array.from(delDonSet),
+          deletedGlobalChatIds: Array.from(delGChatSet),
+          deletedAccountChatIds: Array.from(delAChatSet),
           referralRecords: asArray(parsed.referralRecords),
           referralDiscountCredits: asObject(parsed.referralDiscountCredits),
           referralDiscountUsedBy: asObject(parsed.referralDiscountUsedBy),
@@ -2801,7 +2917,6 @@
         } catch (_) {}
       }
     }
-
     /* ================= ОДНОРАЗОВАЯ 5% РЕФЕРАЛЬНАЯ ССЫЛКА ================= */
     function captureReferralTokenFromUrl() {
       try {
@@ -3191,12 +3306,14 @@
       const admBtn = document.getElementById('adm-header-btn');
       const banBtn = document.getElementById('banner-admin-btn');
       const donWrap = document.getElementById('admin-donator-form-wrap');
+      const donClearAllBtn = document.getElementById('admin-clear-all-donators-btn');
       const trnWrap = document.getElementById('admin-tournament-form-wrap');
       const refWrap = document.getElementById('admin-referral-form-wrap');
       const accChatsBtn = document.getElementById('admin-all-acc-chats-btn');
       if (admBtn) admBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (banBtn) banBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (donWrap) donWrap.style.display = adminOk ? 'block' : 'none';
+      if (donClearAllBtn) donClearAllBtn.style.display = adminOk ? 'inline-flex' : 'none';
       if (trnWrap) trnWrap.style.display = adminOk ? 'block' : 'none';
       if (refWrap) refWrap.style.display = adminOk ? 'block' : 'none';
       if (accChatsBtn) accChatsBtn.style.display = adminOk ? 'inline-flex' : 'none';
@@ -3208,6 +3325,7 @@
       renderDonatorsList();
       renderTournamentsList();
       renderReferralsPage();
+      renderGlobalChat();
     }
 
     function isTypingInGameAdminForm() {
@@ -3331,7 +3449,6 @@
         dockGrid.innerHTML = btns + walletBtn;
       }
     }
-
     function togglePromoInputBox() {
       const box = document.getElementById('wallet-promo-box');
       if (!box) return;
@@ -3743,6 +3860,15 @@
       return 'Гость';
     }
 
+    function deleteGlobalChatMessage(msgId) {
+      if (!isAdminSession()) return;
+      const idStr = String(msgId);
+      state.deletedGlobalChatIds = Array.from(new Set([...asArray(state.deletedGlobalChatIds), idStr]));
+      state.globalChat = asArray(state.globalChat).filter(m => m && String(m.id) !== idStr);
+      saveState();
+      renderGlobalChat();
+    }
+
     function renderGlobalChat() {
       const feed = document.getElementById('global-chat-feed');
       const hint = document.getElementById('global-chat-auth-hint');
@@ -3752,15 +3878,19 @@
           : 'Можно написать как Гость или войти через Google';
       }
       if (!feed) return;
-      const msgs = asArray(state.globalChat).slice(-40);
+      const delSet = new Set(asArray(state.deletedGlobalChatIds).map(String));
+      const msgs = asArray(state.globalChat).filter(m => m && !delSet.has(String(m.id))).slice(-40);
       if (!msgs.length) {
         feed.innerHTML = '<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:0.4rem;">Сообщений пока нет. Напишите первым.</div>';
         return;
       }
       feed.innerHTML = msgs.map(m => `
         <div class="global-chat-line">
-          <strong style="color:#fde047;">${escapeHtml(m.sender || 'Участник')}:</strong>
-          <span>${escapeHtml(m.text || '')}</span>
+          <div style="min-width:0; flex:1;">
+            <strong style="color:#fde047;">${escapeHtml(m.sender || 'Участник')}:</strong>
+            <span>${escapeHtml(m.text || '')}</span>
+          </div>
+          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.12rem 0.38rem; font-size:0.66rem; flex-shrink:0;" onclick="deleteGlobalChatMessage('${escapeHtml(m.id)}')" title="Удалить сообщение у всех">✕</button>` : ''}
         </div>
       `).join('');
       feed.scrollTop = feed.scrollHeight;
@@ -3772,9 +3902,11 @@
       if (!inp) return;
       const txt = inp.value.trim();
       if (!txt) return;
+      const id = 'gmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      state.deletedGlobalChatIds = asArray(state.deletedGlobalChatIds).filter(x => String(x) !== id);
       state.globalChat = asArray(state.globalChat);
       state.globalChat.push({
-        id: 'gmsg_' + Date.now(),
+        id,
         sender: getGlobalChatSenderLabel(),
         text: txt,
         time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
@@ -3939,7 +4071,6 @@
         </div>
       `).join('');
     }
-
     function addGameItemInline(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
@@ -4277,7 +4408,6 @@
       renderAccountsList();
     }
 
-    /* Удаление объявления администратором — сразу и навсегда у всех */
     function deleteAccountListing(accId) {
       if (!isAdminSession()) return;
       const idStr = String(accId);
@@ -4368,7 +4498,8 @@
       const acc = asArray(state.accounts).find(a => String(a.id) === String(activeChatAccountId));
       const win = window.open('', '_blank');
       if (!win) return;
-      const msgs = asArray(state.accountChat).filter(m => m && String(m.accId) === String(activeChatAccountId) && (isAdminSession() || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey));
+      const delSet = new Set(asArray(state.deletedAccountChatIds).map(String));
+      const msgs = asArray(state.accountChat).filter(m => m && !delSet.has(String(m.id)) && String(m.accId) === String(activeChatAccountId) && (isAdminSession() || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey));
       win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Чат по аккаунту</title><style>body{font-family:sans-serif;background:#11080c;color:#fff;padding:20px;} .msg{background:#1f0f16;padding:10px;border-radius:8px;margin-bottom:8px;}</style></head><body><h2>Чат по аккаунту: ${escapeHtml(acc ? acc.gameName : '')}</h2>${msgs.map(m => `<div class="msg"><strong>${escapeHtml(m.sender || '')}:</strong> ${escapeHtml(m.text || '')}</div>`).join('')}</body></html>`);
       win.document.close();
     }
@@ -4385,11 +4516,22 @@
       reader.readAsDataURL(file);
     }
 
+    function deleteAccountChatMessage(msgId) {
+      if (!isAdminSession()) return;
+      const idStr = String(msgId);
+      state.deletedAccountChatIds = Array.from(new Set([...asArray(state.deletedAccountChatIds), idStr]));
+      state.accountChat = asArray(state.accountChat).filter(m => m && String(m.id) !== idStr);
+      saveState();
+      updateAdminAccChatsBadge();
+      renderAccountChatMessages();
+    }
+
     function renderAccountChatMessages() {
       const feed = document.getElementById('acc-chat-messages-feed');
       if (!feed || !activeChatAccountId) return;
+      const delSet = new Set(asArray(state.deletedAccountChatIds).map(String));
       const msgs = asArray(state.accountChat).filter(m => {
-        if (!m || String(m.accId) !== String(activeChatAccountId)) return false;
+        if (!m || delSet.has(String(m.id)) || String(m.accId) !== String(activeChatAccountId)) return false;
         if (isAdminSession()) return !activeChatThreadBuyerKey || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey;
         return (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey;
       });
@@ -4399,7 +4541,10 @@
       }
       feed.innerHTML = msgs.map(m => `
         <div class="chat-msg-bubble ${m.isAdmin ? 'mine' : ''}">
-          <div style="font-size:0.72rem; color:#fde047; font-weight:700;">${escapeHtml(m.sender || 'Участник')} · ${escapeHtml(m.time || '')}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.72rem; color:#fde047; font-weight:700;">${escapeHtml(m.sender || 'Участник')} · ${escapeHtml(m.time || '')}</span>
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.12rem 0.42rem; font-size:0.68rem;" onclick="deleteAccountChatMessage('${escapeHtml(m.id)}')">Удалить</button>` : ''}
+          </div>
           ${m.text ? `<div style="margin-top:3px;">${escapeHtml(m.text)}</div>` : ''}
           ${m.photo ? `<img class="chat-msg-img" src="${escapeHtml(m.photo)}" alt="Вложение чата">` : ''}
         </div>
@@ -4420,9 +4565,11 @@
         ? 'Администратор'
         : ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель');
 
+      const id = 'acmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      state.deletedAccountChatIds = asArray(state.deletedAccountChatIds).filter(x => String(x) !== id);
       state.accountChat = asArray(state.accountChat);
       state.accountChat.push({
-        id: 'acmsg_' + Date.now(),
+        id,
         accId: activeChatAccountId,
         buyerKey: activeChatThreadBuyerKey || getCurrentBuyerKey(),
         buyerEmail: (state.googleUser && state.googleUser.email) || '',
@@ -4446,7 +4593,8 @@
       if (!isAdminSession()) return;
       const modal = document.getElementById('admin-acc-chats-modal');
       const body = document.getElementById('admin-acc-chats-hub-body');
-      const msgs = asArray(state.accountChat).filter(m => m && m.accId);
+      const delSet = new Set(asArray(state.deletedAccountChatIds).map(String));
+      const msgs = asArray(state.accountChat).filter(m => m && !delSet.has(String(m.id)) && m.accId);
       const map = new Map();
       msgs.forEach(m => {
         const bKey = m.buyerKey || 'guest_buyer';
@@ -4490,91 +4638,82 @@
       updateAdminAccChatsBadge();
       const box = document.getElementById('accounts-list');
       if (!box) return;
-
-      const delAccSet = new Set(asArray(state.deletedAccountIds).map(String));
-      const pMinVal = parseFloat(document.getElementById('acc-flt-price-min')?.value || '');
-      const pMaxVal = parseFloat(document.getElementById('acc-flt-price-max')?.value || '');
-      const lMinVal = parseFloat(document.getElementById('acc-flt-lvl-min')?.value || '');
-      const sel1Idx = document.getElementById('acc-flt-game-sel-1')?.selectedIndex || 0;
-      const sel2Idx = document.getElementById('acc-flt-game-sel-2')?.selectedIndex || 0;
+      const delSet = new Set(asArray(state.deletedAccountIds).map(String));
+      const pMin = parseFloat(document.getElementById('acc-flt-price-min')?.value || '');
+      const pMax = parseFloat(document.getElementById('acc-flt-price-max')?.value || '');
+      const lMin = parseFloat(document.getElementById('acc-flt-lvl-min')?.value || '');
+      const s1Val = document.getElementById('acc-flt-game-sel-1')?.value || '';
+      const s2Val = document.getElementById('acc-flt-game-sel-2')?.value || '';
 
       const list = asArray(state.accounts).filter(a => {
-        if (!a || delAccSet.has(String(a.id))) return false;
+        if (!a || delSet.has(String(a.id))) return false;
         if (selectedAccGameFilter !== 'ALL' && a.gameId !== selectedAccGameFilter) return false;
-        const priceNum = Number(a.priceNum) || parsePriceNumber(a.price);
-        if (Number.isFinite(pMinVal) && priceNum < pMinVal) return false;
-        if (Number.isFinite(pMaxVal) && priceNum > pMaxVal) return false;
-        const lvlNum = parseFloat(String(a.level || '').replace(/[^0-9.]/g, ''));
-        if (Number.isFinite(lMinVal) && (!Number.isFinite(lvlNum) || lvlNum < lMinVal)) return false;
+        const priceN = parsePriceNumber(a.price);
+        if (Number.isFinite(pMin) && priceN < pMin) return false;
+        if (Number.isFinite(pMax) && priceN > pMax) return false;
+        const lvlN = parseFloat(String(a.level || '').replace(/[^0-9.]/g, ''));
+        if (Number.isFinite(lMin) && (!Number.isFinite(lvlN) || lvlN < lMin)) return false;
         if (selectedAccBindFilter) {
           const binds = Array.isArray(a.binds) ? a.binds : [];
-          const inDesc = String(a.desc || '').toLowerCase().includes(selectedAccBindFilter.toLowerCase());
-          if (!binds.includes(selectedAccBindFilter) && !inDesc) return false;
+          if (!binds.includes(selectedAccBindFilter)) return false;
         }
-        if (sel1Idx > 0) {
-          const blob1 = `${a.extra1 || ''} ${a.desc || ''}`.toLowerCase();
-          const opt1 = (document.getElementById('acc-flt-game-sel-1')?.value || '').toLowerCase();
-          if (opt1 && !blob1.includes(opt1.split(' ')[0])) return false;
-        }
-        if (sel2Idx > 0) {
-          const blob2 = `${a.extra2 || ''} ${a.desc || ''}`.toLowerCase();
-          const opt2 = (document.getElementById('acc-flt-game-sel-2')?.value || '').toLowerCase();
-          if (opt2 && !blob2.includes(opt2.split(' ')[0])) return false;
-        }
+        const combinedMeta = `${a.extra1 || ''} ${a.extra2 || ''} ${a.desc || ''}`.toLowerCase();
+        if (s1Val && !s1Val.startsWith('Все') && !combinedMeta.includes(s1Val.toLowerCase())) return false;
+        if (s2Val && !s2Val.startsWith('Все') && !combinedMeta.includes(s2Val.toLowerCase())) return false;
         return true;
       });
 
       if (!list.length) {
-        box.innerHTML = '<div class="empty-msg">Аккаунтов по заданным параметрам нет.</div>';
+        box.innerHTML = '<div class="empty-msg">Подходящих аккаунтов не найдено.</div>';
         return;
       }
 
       box.innerHTML = list.map(a => {
         const photos = getAccountPhotos(a);
         const chatCnt = getAccountChatCount(a.id);
-        const bindsTxt = Array.isArray(a.binds) && a.binds.length ? a.binds.join(', ') : '';
-        const extrasTxt = [a.extra1, a.extra2].filter(Boolean).join(' · ');
+        const binds = Array.isArray(a.binds) && a.binds.length ? a.binds.join(', ') : '';
+        const extras = [a.extra1, a.extra2].filter(Boolean).join(' · ');
         return `
           <div class="market-card">
-            <img class="acc-main-thumb" src="${escapeHtml(a.img)}" alt="Аккаунт ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
-            ${photos.length > 1 ? `<div class="acc-thumbs-strip">${photos.slice(0, 5).map((p, idx) => `<img src="${escapeHtml(p)}" alt="Фото ${idx + 1}" onclick="openAccDetailModal('${escapeHtml(a.id)}', ${idx})" style="cursor:pointer;">`).join('')}</div>` : ''}
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong>${escapeHtml(a.gameName)}</strong>
-              <span class="item-price">${escapeHtml(a.price)}</span>
-            </div>
-            <div style="font-size:0.78rem; color:#fde047;">Уровень: ${escapeHtml(a.level)}</div>
-            ${extrasTxt ? `<div style="font-size:0.75rem; color:#93c5fd;">${escapeHtml(extrasTxt)}</div>` : ''}
-            ${bindsTxt ? `<div style="font-size:0.74rem; color:#86efac;">Привязки: ${escapeHtml(bindsTxt)}</div>` : ''}
-            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(a.desc)}</div>
+            <img src="${escapeHtml(photos[0] || a.img)}" alt="Фото аккаунта ${escapeHtml(a.gameName)}" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)" style="cursor:pointer;">
+            ${photos.length > 1 ? `<div class="acc-thumbs-strip">${photos.slice(0, 6).map((src, i) => `<img src="${escapeHtml(src)}" alt="Фото ${i + 1}" onclick="openAccDetailModal('${escapeHtml(a.id)}', ${i})" style="cursor:pointer;">`).join('')}</div>` : ''}
+            <div style="font-size:0.74rem; color:#fde047; font-weight:700;">${escapeHtml(a.gameName)} · Уровень: ${escapeHtml(a.level)}</div>
+            <div class="item-price">${escapeHtml(a.price)}</div>
+            ${binds ? `<div style="font-size:0.74rem; color:#93c5fd;">Привязки: ${escapeHtml(binds)}</div>` : ''}
+            ${extras ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(extras)}</div>` : ''}
+            <div style="font-size:0.8rem; color:var(--text-muted); white-space:pre-line;">${escapeHtml(a.desc)}</div>
             <div class="acc-card-actions">
-              <button type="button" class="btn-green" style="padding:0.36rem 0.65rem; font-size:0.75rem;" onclick="openAccountCheckout('${escapeHtml(a.id)}')">Купить</button>
-              <button type="button" class="btn-ghost" style="padding:0.36rem 0.6rem; font-size:0.74rem;" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)">Подробнее</button>
+              <button type="button" class="btn-green" onclick="openAccountCheckout('${escapeHtml(a.id)}')">Купить</button>
+              <button type="button" class="btn-ghost" onclick="openAccDetailModal('${escapeHtml(a.id)}', 0)">Подробнее (${photos.length})</button>
               <button type="button" class="acc-chat-btn" onclick="openAccountChatModal('${escapeHtml(a.id)}')">💬 Чат (${chatCnt})</button>
-              ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.36rem 0.55rem; font-size:0.74rem;" onclick="deleteAccountListing('${escapeHtml(a.id)}')">Удалить</button>` : ''}
+              ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteAccountListing('${escapeHtml(a.id)}')">Удалить</button>` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function selectReviewStars(stars) {
-      const n = Math.max(1, Math.min(5, Number(stars) || 5));
+    function selectReviewStars(n) {
+      const val = Math.max(1, Math.min(5, Number(n) || 5));
       const hid = document.getElementById('rev-rating');
       const lbl = document.getElementById('rev-stars-label');
-      if (hid) hid.value = String(n);
-      if (lbl) lbl.textContent = `${n} из 5 звёзд`;
+      if (hid) hid.value = String(val);
+      if (lbl) lbl.textContent = `${val} из 5 звёзд`;
+      document.querySelectorAll('#rev-stars-picker [data-star]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.star) === val);
+      });
     }
 
     function addReview(e) {
       e.preventDefault();
       const consent = document.getElementById('rev-consent-chk');
       if (consent && !consent.checked) return;
-      const rating = Number(document.getElementById('rev-rating')?.value || 5);
+      const rating = parseInt(document.getElementById('rev-rating')?.value || '5', 10) || 5;
       const text = (document.getElementById('rev-text')?.value || '').trim();
       if (!text) return;
+      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель';
       const id = 'rev_' + Date.now();
       state.deletedReviewIds = asArray(state.deletedReviewIds).filter(x => String(x) !== id);
-      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель';
       state.reviews = asArray(state.reviews);
       state.reviews.unshift({
         id,
@@ -4590,7 +4729,6 @@
       renderReviewsList();
     }
 
-    /* Удаление любого отзыва администратором — сразу и у всех */
     function deleteReview(revId) {
       if (!isAdminSession()) return;
       const idStr = String(revId);
@@ -4603,8 +4741,8 @@
     function renderReviewsList() {
       const box = document.getElementById('reviews-list');
       if (!box) return;
-      const delRevSet = new Set(asArray(state.deletedReviewIds).map(String));
-      const list = asArray(state.reviews).filter(r => r && !delRevSet.has(String(r.id)));
+      const delSet = new Set(asArray(state.deletedReviewIds).map(String));
+      const list = asArray(state.reviews).filter(r => r && !delSet.has(String(r.id)));
       if (!list.length) {
         box.innerHTML = '<div class="empty-msg">Отзывов пока нет. Оставьте первый реальный отзыв выше.</div>';
         return;
@@ -4615,10 +4753,10 @@
             <strong>${escapeHtml(r.author || 'Покупатель')}</strong>
             <span style="color:#fde047;">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-main);">${escapeHtml(r.text || '')}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:var(--text-muted);">
-            <span>${escapeHtml(r.date || '')}</span>
-            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteReview('${escapeHtml(r.id)}')">Удалить</button>` : ''}
+          <div style="font-size:0.84rem;">${escapeHtml(r.text)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(r.date || '')}</span>
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem; font-size:0.72rem;" onclick="deleteReview('${escapeHtml(r.id)}')">Удалить</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -4644,11 +4782,12 @@
       if (!isAdminSession()) return;
       const name = (document.getElementById('don-name')?.value || '').trim();
       const amount = (document.getElementById('don-amount')?.value || '').trim();
-      const rankTitle = (document.getElementById('don-rank-title')?.value || 'Донатер').trim();
-      const gameId = document.getElementById('don-game-pick')?.value || (selectedDonGameFilter === 'ALL' ? 'pubg' : selectedDonGameFilter);
+      const rankTitle = (document.getElementById('don-rank-title')?.value || 'Легенда').trim();
+      const gameId = document.getElementById('don-game-pick')?.value || 'pubg';
+      const gameObj = state.games.find(g => g.id === gameId) || state.games[0];
       if (!name || !amount) return;
       const id = 'don_' + Date.now();
-      state.deletedDonatorKeys = asArray(state.deletedDonatorKeys).filter(k => k !== id);
+      state.deletedDonatorKeys = asArray(state.deletedDonatorKeys).filter(x => x !== id);
       state.donators = asArray(state.donators);
       state.donators.push({
         id,
@@ -4656,98 +4795,100 @@
         rankTitle,
         amount,
         amountNum: parsePriceNumber(amount),
-        gameId
+        gameId,
+        gameName: gameObj ? gameObj.name : gameId
       });
       e.target.reset();
       saveState();
       renderDonatorsList();
     }
 
-    /* Удалять топ донатеров может только админ, сразу и у всех */
-    function deleteDonatorEntry(donKey) {
+    function deleteDonatorEntry(idx) {
       if (!isAdminSession()) return;
-      const keyStr = String(donKey);
-      state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), keyStr]));
-      state.donators = asArray(state.donators).filter(d => d && getDonatorTombstoneKey(d) !== keyStr);
+      const list = asArray(state.donators);
+      const target = list[idx];
+      if (target) {
+        const key = getDonatorTombstoneKey(target);
+        if (key) {
+          state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), key]));
+        }
+      }
+      state.donators = list.filter((_, i) => i !== idx);
+      saveState();
+      renderDonatorsList();
+    }
+
+    function clearAllDonatorsAdmin() {
+      if (!isAdminSession()) return;
+      const keys = asArray(state.donators).map(getDonatorTombstoneKey).filter(Boolean);
+      state.deletedDonatorKeys = Array.from(new Set([...asArray(state.deletedDonatorKeys), ...keys]));
+      state.donators = [];
       saveState();
       renderDonatorsList();
     }
 
     function renderDonatorsList() {
-      const podiumBox = document.getElementById('donators-podium');
+      renderDonGameFilterTabs();
+      const pod = document.getElementById('donators-podium');
       const box = document.getElementById('donators-list');
-      if (!podiumBox || !box) return;
+      if (!pod || !box) return;
+      const delSet = new Set(asArray(state.deletedDonatorKeys).map(String));
+      const allWithIdx = asArray(state.donators)
+        .map((d, i) => ({ ...d, _idx: i }))
+        .filter(d => d && !delSet.has(getDonatorTombstoneKey(d)) && (selectedDonGameFilter === 'ALL' || d.gameId === selectedDonGameFilter))
+        .sort((a, b) => (Number(b.amountNum) || parsePriceNumber(b.amount)) - (Number(a.amountNum) || parsePriceNumber(a.amount)));
 
-      const delDonSet = new Set(asArray(state.deletedDonatorKeys).map(String));
-      const sorted = asArray(state.donators)
-        .filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d)))
-        .map(d => ({ ...d, _key: getDonatorTombstoneKey(d), _amt: Number(d.amountNum) || parsePriceNumber(d.amount) }))
-        .filter(d => selectedDonGameFilter === 'ALL' || d.gameId === selectedDonGameFilter)
-        .sort((a, b) => b._amt - a._amt);
-
-      if (!sorted.length) {
-        podiumBox.innerHTML = '';
+      if (!allWithIdx.length) {
+        pod.innerHTML = '';
         box.innerHTML = '<div class="empty-msg">Записей в топе донатеров пока нет.</div>';
         return;
       }
 
-      const top3 = sorted.slice(0, 3);
+      const top3 = allWithIdx.slice(0, 3);
       const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
-      const rankByKey = new Map(top3.map((item, idx) => [item._key, idx + 1]));
-
-      podiumBox.innerHTML = podiumOrder.map(d => {
-        const rank = rankByKey.get(d._key) || 1;
-        const initial = String(d.name || '?').trim().charAt(0).toUpperCase() || '?';
-        const rankColor = rank === 1 ? '#34d399' : rank === 2 ? '#e2e8f0' : '#f59e0b';
+      pod.innerHTML = podiumOrder.map(d => {
+        const rankPos = allWithIdx.findIndex(x => x._idx === d._idx) + 1;
+        const crown = rankPos === 1 ? '👑 ' : rankPos === 2 ? '🥈 ' : '🥉 ';
         return `
-          <div class="don-podium-card rank-${rank}">
-            <div class="don-avatar-circle">
-              ${rank === 1 ? '<span class="don-crown-top">👑</span>' : ''}
-              <span>${escapeHtml(initial)}</span>
-            </div>
-            <div style="font-weight:900; font-size:0.95rem;">${escapeHtml(d.name)}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(d.rankTitle || 'Донатер')}</div>
-            <div style="font-weight:900; font-size:0.92rem; color:#38bdf8;">💎 ${escapeHtml(d.amount)}</div>
-            <div class="don-rank-num" style="color:${rankColor};">${rank}</div>
-            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.7rem;" onclick="deleteDonatorEntry('${escapeHtml(d._key)}')">Удалить</button>` : ''}
+          <div class="don-podium-card rank-${rankPos}">
+            <div class="don-podium-rank">${crown}#${rankPos} · ${escapeHtml(d.rankTitle || 'Топ')}</div>
+            <div class="don-podium-name">${escapeHtml(d.name)}</div>
+            <div class="don-podium-val">${escapeHtml(d.amount)}</div>
+            <div class="don-podium-game">${escapeHtml(d.gameName || '')}</div>
           </div>
         `;
       }).join('');
 
-      const rest = sorted.slice(3);
-      box.innerHTML = rest.map((d, idx) => {
-        const place = idx + 4;
-        return `
-          <div class="don-row-item">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-weight:800; color:var(--text-muted); min-width:20px;">${place}</span>
-              <div>
-                <div style="font-weight:800; font-size:0.88rem;">${escapeHtml(d.name)}</div>
-                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(d.rankTitle || 'Донатер')}</div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-weight:900; font-size:0.88rem; color:#38bdf8;">💎 ${escapeHtml(d.amount)}</span>
-              ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.72rem;" onclick="deleteDonatorEntry('${escapeHtml(d._key)}')">Удалить</button>` : ''}
+      box.innerHTML = allWithIdx.map((d, pos) => `
+        <div class="don-row-item">
+          <div class="don-row-left">
+            <span class="don-row-pos">#${pos + 1}</span>
+            <div>
+              <div class="don-row-name">${escapeHtml(d.name)}</div>
+              <div class="don-row-meta">${escapeHtml(d.rankTitle || 'Участник')} · ${escapeHtml(d.gameName || '')}</div>
             </div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="don-row-amount">${escapeHtml(d.amount)}</span>
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.2rem 0.5rem; font-size:0.72rem;" onclick="deleteDonatorEntry(${d._idx})">Удалить</button>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
     function addTournamentEntry(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
       const gameId = document.getElementById('trn-game')?.value || 'pubg';
-      const gameObj = state.games.find(g => g.id === gameId);
+      const gameObj = state.games.find(g => g.id === gameId) || state.games[0];
       const title = (document.getElementById('trn-title')?.value || '').trim();
       const img = (document.getElementById('trn-img')?.value || '').trim();
-      const maxSlots = Math.max(2, Math.min(48, Number(document.getElementById('trn-max')?.value || 48)));
-      const linkCat = (document.getElementById('trn-link-cat')?.value || '').trim();
+      const maxRaw = parseInt(document.getElementById('trn-max')?.value || '48', 10);
+      const maxPlayers = Math.max(2, Math.min(48, Number.isFinite(maxRaw) ? maxRaw : 48));
+      const linkCat = (document.getElementById('trn-link-cat')?.value || 'Ссылка турнира').trim();
       const linkUrl = (document.getElementById('trn-link-url')?.value || '').trim();
       const prizes = (document.getElementById('trn-prizes')?.value || '').trim();
       if (!title || !img || !prizes) return;
-
       state.tournaments = asArray(state.tournaments);
       state.tournaments.unshift({
         id: 'trn_' + Date.now(),
@@ -4755,34 +4896,38 @@
         gameName: gameObj ? gameObj.name : gameId,
         title,
         img,
-        maxSlots,
+        maxPlayers,
         linkCat,
         linkUrl,
         prizes,
-        players: []
+        participants: []
       });
       e.target.reset();
       saveState();
       renderTournamentsList();
     }
 
-    function joinTournamentSlot(trnId) {
+    function joinTournament(trnId) {
       const trn = asArray(state.tournaments).find(t => String(t.id) === String(trnId));
       if (!trn) return;
-      trn.players = asArray(trn.players);
-      const maxSlots = Math.max(2, Math.min(48, Number(trn.maxSlots) || 48));
-      if (trn.players.length >= maxSlots) {
-        alert('Все места в турнире уже заняты.');
-        return;
-      }
-      const nick = prompt('Введите ваш игровой ник или ID для участия в турнире:');
-      if (!nick || !nick.trim()) return;
-      trn.players.push({ nick: nick.trim(), joinedAt: new Date().toLocaleDateString('ru-RU') });
+      const maxPlayers = Math.max(2, Math.min(48, Number(trn.maxPlayers) || 48));
+      trn.participants = asArray(trn.participants);
+      if (trn.participants.length >= maxPlayers) return;
+      const nickInp = document.getElementById('trn-nick-' + trnId);
+      const idInp = document.getElementById('trn-pid-' + trnId);
+      const nick = (nickInp?.value || '').trim();
+      const pid = (idInp?.value || '').trim();
+      if (!nick || !pid) return;
+      trn.participants.push({
+        nick,
+        pid,
+        userEmail: (state.googleUser && state.googleUser.email) || ''
+      });
       saveState();
       renderTournamentsList();
     }
 
-    function deleteTournamentEntry(trnId) {
+    function deleteTournament(trnId) {
       if (!isAdminSession()) return;
       state.tournaments = asArray(state.tournaments).filter(t => t && String(t.id) !== String(trnId));
       saveState();
@@ -4798,28 +4943,29 @@
         return;
       }
       box.innerHTML = list.map(t => {
-        const players = asArray(t.players);
-        const maxSlots = Math.max(2, Math.min(48, Number(t.maxSlots) || 48));
+        const maxPlayers = Math.max(2, Math.min(48, Number(t.maxPlayers) || 48));
+        const parts = asArray(t.participants);
+        const isFull = parts.length >= maxPlayers;
+        const safeUrl = t.linkUrl && /^https?:\/\//i.test(t.linkUrl) ? t.linkUrl : '';
         return `
-          <div class="tourney-card">
-            <img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="Баннер турнира ${escapeHtml(t.title)}">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <strong style="font-size:0.95rem;">${escapeHtml(t.title)}</strong>
-              <span style="font-size:0.74rem; color:#93c5fd;">${escapeHtml(t.gameName)}</span>
-            </div>
-            <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
-            <div class="tourney-slots-bar">
-              <span>Участников: ${players.length} / ${maxSlots}</span>
-              <span>Свободно: ${Math.max(0, maxSlots - players.length)}</span>
-            </div>
-            <div class="tourney-players-box">
-              ${players.length ? players.map((p, i) => `${i + 1}. ${escapeHtml(p.nick)}`).join('<br>') : 'Пока никто не записался'}
-            </div>
-            ${t.linkUrl ? `<a href="${escapeHtml(t.linkUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">${escapeHtml(t.linkCat || 'Открыть материалы турнира')} →</a>` : ''}
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-green" onclick="joinTournamentSlot('${escapeHtml(t.id)}')">Записаться</button>
-              ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournamentEntry('${escapeHtml(t.id)}')">Удалить</button>` : ''}
-            </div>
+          <div class="market-card">
+            <img src="${escapeHtml(t.img)}" alt="Баннер турнира ${escapeHtml(t.title)}">
+            <div style="font-size:0.74rem; color:#fde047; font-weight:700;">${escapeHtml(t.gameName || '')} · Участников: ${parts.length} / ${maxPlayers}</div>
+            <div style="font-size:1rem; font-weight:900;">${escapeHtml(t.title)}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); white-space:pre-line;">${escapeHtml(t.prizes)}</div>
+            ${safeUrl ? `<div style="font-size:0.78rem;"><span style="color:#fde047; font-weight:700;">${escapeHtml(t.linkCat || 'Ссылка')}:</span> <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeUrl)}</a></div>` : ''}
+            <div style="font-size:0.76rem; color:#86efac;">Список участников (${parts.length}/${maxPlayers}): ${parts.length ? parts.map((p, i) => `#${i + 1} ${escapeHtml(p.nick)} (${escapeHtml(p.pid)})`).join(', ') : 'пока нет'}</div>
+            ${isFull
+              ? `<div style="font-size:0.78rem; color:#f87171; font-weight:700;">Набор закрыт: достигнут лимит ${maxPlayers} участников.</div>`
+              : `<div class="form-row-2" style="margin-top:4px; margin-bottom:4px;">
+                  <input type="text" id="trn-nick-${escapeHtml(t.id)}" class="input-dark" placeholder="Ваш ник">
+                  <input type="text" id="trn-pid-${escapeHtml(t.id)}" class="input-dark" placeholder="Ваш ID в игре">
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-green" onclick="joinTournament('${escapeHtml(t.id)}')">Записаться в турнир</button>
+                  ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournament('${escapeHtml(t.id)}')">Удалить</button>` : ''}
+                </div>`
+            }
           </div>
         `;
       }).join('');
@@ -4832,7 +4978,7 @@
       const url = (document.getElementById('ref-url-input')?.value || '').trim();
       if (!title || !url) return;
       state.referrals = asArray(state.referrals);
-      state.referrals.unshift({ id: 'ref_' + Date.now(), title, url });
+      state.referrals.unshift({ id: 'ref_' + Date.now(), title, url, createdAt: Date.now() });
       e.target.reset();
       saveState();
       renderReferralsPage();
@@ -4847,135 +4993,72 @@
 
     function renderReferralsPage() {
       const myKey = getUserIdentityKey();
-      const myRec = getMyReferralLinkEntry(true);
-      const siteLinkEl = document.getElementById('ref-site-link-text');
-      const tgLinkEl = document.getElementById('ref-tg-link-text');
+      const myLink = getMyReferralLinkEntry(true);
+      const siteUrlEl = document.getElementById('ref-site-link-text');
+      if (siteUrlEl) {
+        siteUrlEl.textContent = buildSingleUseSiteReferralUrl();
+      }
+
       const statusEl = document.getElementById('referral-user-discount-status');
-      const totalEl = document.getElementById('ref-stat-total');
-      const lvl1El = document.getElementById('ref-stat-lvl1');
-      const lvl2El = document.getElementById('ref-stat-lvl2');
-      const box = document.getElementById('referrals-list');
-
-      if (siteLinkEl) {
-        siteLinkEl.textContent = myRec && myRec.used
-          ? 'Одноразовая ссылка использована (1/1)'
-          : buildSingleUseSiteReferralUrl();
-      }
-      if (tgLinkEl) {
-        tgLinkEl.textContent = TG_CHANNEL_URL;
-      }
-
       const credits = Number((asObject(state.referralDiscountCredits))[myKey] || 0);
       if (statusEl) {
         if (credits > 0) {
-          statusEl.innerHTML = `<span style="color:#4ade80; font-weight:800;">Активна скидка 5% (${credits} шт.) на следующий донат!</span>`;
-        } else if (myRec && myRec.used && !myRec.firstTopupDone) {
-          statusEl.textContent = 'Друг зарегистрировался по вашей одноразовой ссылке — скидка 5% начислится после его первого пополнения.';
-        } else if (myRec && myRec.used) {
-          statusEl.textContent = 'Ваша одноразовая ссылка использована (работает 1 раз).';
+          statusEl.style.color = '#4ade80';
+          statusEl.textContent = `Активна скидка 5% на следующий заказ (доступно применений: ${credits})`;
+        } else if (myLink && myLink.used && !myLink.firstTopupDone) {
+          statusEl.style.color = '#fde047';
+          statusEl.textContent = 'Одноразовая ссылка использована при регистрации друга — ждём его первое пополнение для начисления 5%.';
+        } else if (myLink && myLink.used) {
+          statusEl.style.color = 'var(--text-muted)';
+          statusEl.textContent = 'Ваша одноразовая ссылка уже использована (1/1).';
         } else {
-          statusEl.textContent = 'Одноразовая ссылка готова: после регистрации друга и его первого пополнения вам придёт 5% скидка.';
+          statusEl.style.color = 'var(--text-muted)';
+          statusEl.textContent = 'Ваша одноразовая ссылка готова (работает 1 раз после регистрации и первого пополнения друга).';
         }
       }
 
-      const myRefs = asArray(state.referralRecords).filter(
+      const recs = asArray(state.referralRecords).filter(
         r => r && r.ownerKey === myKey && r.used && isWithinReferralPeriod(r.registeredAt || r.createdAt)
       );
-      const activatedRefs = myRefs.filter(r => r.firstTopupDone);
+      const activatedCount = recs.filter(r => r.firstTopupDone).length;
 
-      if (totalEl) totalEl.textContent = String(myRefs.length);
-      if (lvl1El) lvl1El.textContent = String(activatedRefs.length);
+      const totalEl = document.getElementById('ref-stat-total');
+      const lvl1El = document.getElementById('ref-stat-lvl1');
+      const lvl2El = document.getElementById('ref-stat-lvl2');
+      if (totalEl) totalEl.textContent = String(recs.length);
+      if (lvl1El) lvl1El.textContent = String(activatedCount);
       if (lvl2El) lvl2El.textContent = String(credits);
 
+      const box = document.getElementById('referrals-list');
       if (!box) return;
-      const list = asArray(state.referrals);
-      if (!list.length) {
-        box.innerHTML = '';
-        return;
-      }
-      box.innerHTML = list.map(r => `
+      const extraLinks = asArray(state.referrals).filter(r => r && isWithinReferralPeriod(r.createdAt));
+
+      const myStatusCard = `
+        <div class="market-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>Ваша одноразовая ссылка (5%)</strong>
+            <span style="font-size:0.74rem; color:${myLink && myLink.used ? '#fde047' : '#4ade80'}; font-weight:800;">
+              ${myLink && myLink.used ? 'Использована (1/1)' : 'Активна (1 раз)'}
+            </span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); word-break:break-all;">${escapeHtml(buildSingleUseSiteReferralUrl())}</div>
+          <div style="font-size:0.76rem; color:#e5e7eb;">
+            ${myLink && myLink.registeredUserLabel
+              ? `Приглашённый пользователь: ${escapeHtml(myLink.registeredUserLabel)} · Первое пополнение: ${myLink.firstTopupDone ? 'выполнено (+5% начислено)' : 'ожидается'}`
+              : 'Ожидает перехода, регистрации через Google и первого пополнения приглашённого друга.'}
+          </div>
+        </div>
+      `;
+
+      const adminCards = extraLinks.map(r => `
         <div class="market-card">
           <strong>${escapeHtml(r.title)}</strong>
-          <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; word-break:break-all;">${escapeHtml(r.url)}</a>
-          ${isAdminSession() ? `<button type="button" class="btn-ghost" style="align-self:flex-start; padding:0.25rem 0.55rem; font-size:0.72rem;" onclick="deleteReferralLink('${escapeHtml(r.id)}')">Удалить</button>` : ''}
+          <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; word-break:break-all;">${escapeHtml(r.url)}</a>
+          ${isAdminSession() ? `<div><button type="button" class="btn-ghost" onclick="deleteReferralLink('${escapeHtml(r.id)}')">Удалить</button></div>` : ''}
         </div>
       `).join('');
-    }
 
-    function refreshGoogleAuthStatusText() {
-      const st = document.getElementById('google-auth-status');
-      if (!st) return;
-      st.textContent = state.googleUser
-        ? `Вы вошли как: ${state.googleUser.name || state.googleUser.email} (${state.googleUser.email})`
-        : 'Вы не вошли в аккаунт Google.';
-    }
-
-    function openGoogleModal() {
-      const modal = document.getElementById('google-modal');
-      renderNewsletterStatus();
-      refreshGoogleAuthStatusText();
-      if (modal) modal.classList.add('open');
-    }
-
-    function closeGoogleModal() {
-      const m = document.getElementById('google-modal');
-      if (m) m.classList.remove('open');
-    }
-
-    function applyGoogleUser(u) {
-      if (!u || !u.email) return;
-      state.googleUser = {
-        email: u.email,
-        name: u.displayName || u.name || u.email.split('@')[0],
-        photoURL: u.photoURL || ''
-      };
-      bindIncomingReferralOnRegistration();
-      saveLocalState();
-      updateGoogleHeaderChip();
-      refreshGoogleAuthStatusText();
-      syncAdminUiVisibility();
-      renderGlobalChat();
-      renderReferralsPage();
-    }
-
-    window.__ON_FIREBASE_GOOGLE_USER__ = applyGoogleUser;
-
-    function signInWithGoogleAccount() {
-      if (typeof window.__FIREBASE_GOOGLE_SIGNIN__ === 'function') {
-        window.__FIREBASE_GOOGLE_SIGNIN__();
-      }
-    }
-
-    function logoutGoogleProfile() {
-      state.googleUser = null;
-      saveLocalState();
-      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
-        window.__FIREBASE_GOOGLE_SIGNOUT__();
-      }
-      updateGoogleHeaderChip();
-      refreshGoogleAuthStatusText();
-      syncAdminUiVisibility();
-      renderGlobalChat();
-      closeGoogleModal();
-    }
-
-    function updateGoogleHeaderChip() {
-      const lbl = document.getElementById('google-user-label');
-      const av = document.getElementById('google-avatar-img');
-      if (!lbl) return;
-      if (state.googleUser && state.googleUser.email) {
-        lbl.textContent = state.googleUser.name || state.googleUser.email;
-        if (av && state.googleUser.photoURL) {
-          av.src = state.googleUser.photoURL;
-          av.style.display = 'inline-block';
-        }
-      } else {
-        lbl.textContent = 'Войти через Google';
-        if (av) {
-          av.src = '';
-          av.style.display = 'none';
-        }
-      }
+      box.innerHTML = myStatusCard + adminCards;
     }
 
     function openAdminSiteModal() {
@@ -5009,13 +5092,15 @@
       if (currentGamePageId === game.id) renderGamePage();
     }
 
+    let uploadedAdDataUrl = '';
     function handleAdFileUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
+        uploadedAdDataUrl = String(reader.result || '');
         const urlInp = document.getElementById('ad-url-input');
-        if (urlInp) urlInp.value = String(reader.result || '');
+        if (urlInp && !urlInp.value.trim()) urlInp.value = uploadedAdDataUrl;
       };
       reader.readAsDataURL(file);
     }
@@ -5023,14 +5108,16 @@
     function addPromoAd(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
-      state.ads = asArray(state.ads);
-      if (state.ads.length >= MAX_ADS) return;
       const type = document.getElementById('ad-type-input')?.value || 'image';
       const title = (document.getElementById('ad-title-input')?.value || '').trim();
-      const url = (document.getElementById('ad-url-input')?.value || '').trim();
+      const url = (document.getElementById('ad-url-input')?.value || '').trim() || uploadedAdDataUrl;
       if (!title || !url) return;
-      state.ads.push({ id: 'ad_' + Date.now(), type, title, url });
+      state.ads = asArray(state.ads);
+      state.ads.unshift({ id: 'ad_' + Date.now(), type, title, url });
+      if (state.ads.length > MAX_ADS) state.ads = state.ads.slice(0, MAX_ADS);
+      uploadedAdDataUrl = '';
       e.target.reset();
+      activeAdIndex = 0;
       saveState();
       renderAdCarousel();
       renderAdminAdsList();
@@ -5039,6 +5126,7 @@
     function deletePromoAd(idx) {
       if (!isAdminSession()) return;
       state.ads = asArray(state.ads).filter((_, i) => i !== idx);
+      if (activeAdIndex >= state.ads.length) activeAdIndex = 0;
       saveState();
       renderAdCarousel();
       renderAdminAdsList();
@@ -5048,64 +5136,109 @@
       const box = document.getElementById('admin-ads-list');
       if (!box) return;
       const ads = asArray(state.ads);
-      if (!ads.length) {
-        box.innerHTML = '<div class="empty-msg">Рекламных слайдов пока нет.</div>';
-        return;
-      }
-      box.innerHTML = ads.map((ad, idx) => `
+      box.innerHTML = ads.map((a, i) => `
         <div class="ad-list-item">
-          <span><strong>${idx + 1}.</strong> ${escapeHtml(ad.title)} (${escapeHtml(ad.type)})</span>
-          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.74rem;" onclick="deletePromoAd(${idx})">Удалить</button>
+          <span><strong>#${i + 1}</strong> ${escapeHtml(a.title)} (${escapeHtml(a.type)})</span>
+          <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.74rem;" onclick="deletePromoAd(${i})">Удалить</button>
         </div>
       `).join('');
+    }
+
+    function openGoogleModal() {
+      renderGoogleAuthUi();
+      const m = document.getElementById('google-modal');
+      if (m) m.classList.add('open');
+    }
+
+    function closeGoogleModal() {
+      const m = document.getElementById('google-modal');
+      if (m) m.classList.remove('open');
+    }
+
+    function signInWithGoogleAccount() {
+      if (typeof window.__FIREBASE_GOOGLE_SIGNIN__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNIN__();
+        return;
+      }
+      const st = document.getElementById('google-auth-status');
+      if (st) st.textContent = 'Модуль входа через Google ещё загружается. Повторите через секунду.';
+    }
+
+    function applyGoogleUser(userObj) {
+      if (!userObj || !userObj.email) return;
+      const chk = document.getElementById('google-newsletter-chk');
+      state.googleUser = {
+        email: String(userObj.email).trim(),
+        name: String(userObj.displayName || userObj.name || userObj.email).trim(),
+        photoURL: String(userObj.photoURL || '').trim()
+      };
+      if (chk) state.newsletterOptIn = Boolean(chk.checked);
+      bindIncomingReferralOnRegistration();
+      saveState();
+      renderGoogleAuthUi();
+      syncAdminUiVisibility();
+      renderAll();
+    }
+
+    window.__ON_FIREBASE_GOOGLE_USER__ = applyGoogleUser;
+
+    function logoutGoogleProfile() {
+      state.googleUser = null;
+      saveLocalState();
+      if (typeof window.__FIREBASE_GOOGLE_SIGNOUT__ === 'function') {
+        window.__FIREBASE_GOOGLE_SIGNOUT__();
+      }
+      renderGoogleAuthUi();
+      syncAdminUiVisibility();
+      renderAll();
+    }
+
+    function renderGoogleAuthUi() {
+      const lbl = document.getElementById('google-user-label');
+      const st = document.getElementById('google-auth-status');
+      const avatar = document.getElementById('google-avatar-img');
+      const u = state.googleUser;
+      if (lbl) {
+        lbl.textContent = u ? (u.name || u.email) : 'Войти через Google';
+      }
+      if (avatar) {
+        if (u && u.photoURL) {
+          avatar.src = u.photoURL;
+          avatar.style.display = 'inline-block';
+        } else {
+          avatar.src = '';
+          avatar.style.display = 'none';
+        }
+      }
+      if (st) {
+        st.textContent = u
+          ? `Вы вошли как ${u.name || u.email} (${u.email})${isAdminSession() ? ' · Права администратора активны' : ''}`
+          : 'Вы не вошли в аккаунт Google.';
+      }
+      renderNewsletterStatus();
     }
 
     function renderStats() {
       const gEl = document.getElementById('stat-games-count');
       const aEl = document.getElementById('stat-accs-count');
       const oEl = document.getElementById('stat-orders-count');
-      const sideOrd = document.getElementById('side-orders-badge');
-      const accsLen = asArray(state.accounts).length;
-      const ordsLen = asArray(state.orders).length;
+      const sBadge = document.getElementById('side-orders-badge');
       if (gEl) gEl.textContent = String(state.games.length);
-      if (aEl) aEl.textContent = String(accsLen);
-      if (oEl) oEl.textContent = String(ordsLen);
-      if (sideOrd) sideOrd.textContent = String(ordsLen);
-    }
-
-    function initSnowEffect() {
-      const layer = document.getElementById('snow-layer');
-      if (!layer) return;
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'snowflake';
-        flake.textContent = '❄';
-        flake.style.left = `${(i * 4.2) % 100}%`;
-        flake.style.fontSize = `${10 + (i % 4) * 4}px`;
-        flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
-        flake.style.animationDelay = `${(i % 5) * 0.9}s`;
-        layer.appendChild(flake);
-      }
-    }
-
-    function hideSplashScreen() {
-      const sp = document.getElementById('splash-screen');
-      if (sp) sp.classList.add('hide');
+      if (aEl) aEl.textContent = String(asArray(state.accounts).length);
+      if (oEl) oEl.textContent = String(asArray(state.orders).length);
+      if (sBadge) sBadge.textContent = String(asArray(state.orders).length);
     }
 
     function renderAll() {
       mountStaticIcons();
-      populateGameSelects();
+      renderGoogleAuthUi();
+      updateWalletDisplays();
       renderSixPaymentMethodsUi();
       renderMainGameCategoryTabs();
-      renderAccGameFilterTabs();
-      renderDonGameFilterTabs();
       renderLeftCategories();
       renderGamesGrid();
       renderAdCarousel();
-      updateWalletDisplays();
-      renderWalletPage();
+      populateGameSelects();
       renderAccountsList();
       renderReviewsList();
       renderDonatorsList();
@@ -5114,19 +5247,43 @@
       renderOrdersList();
       renderGlobalChat();
       renderStats();
-      updateGoogleHeaderChip();
       renderNewsletterStatus();
-      syncAdminUiVisibility();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function hideSplashScreen() {
+      const sp = document.getElementById('splash-screen');
+      if (!sp) return;
+      sp.classList.add('hide');
+      setTimeout(() => { if (sp && sp.parentNode) sp.remove(); }, 450);
+    }
+
+    function initSnowEffect() {
+      const layer = document.getElementById('snow-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const count = window.innerWidth < 768 ? 16 : 32;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = 4 + (i % 5) * 1.5;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${(i * 100) / count}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
+        flake.style.animationDelay = `${-((i % 8) * 1.1)}s`;
+        layer.appendChild(flake);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
       initKeyboardAccessibility();
-      initSnowEffect();
       loadFromFirebase();
       captureReferralTokenFromUrl();
       bindIncomingReferralOnRegistration();
-      renderAll();
+      initSnowEffect();
       initCookieBanner();
+      renderAll();
+      syncAdminUiVisibility();
       setTimeout(hideSplashScreen, 450);
     });
   </script>
