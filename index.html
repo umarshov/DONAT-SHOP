@@ -8,6 +8,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
+    .ref-hero-box {
+      text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .ref-links-card {
+      background: rgba(20, 83, 45, 0.24);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 16px;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ref-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(10, 4, 7, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .ref-link-url {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .ref-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.65rem 0 0.9rem;
+    }
+
+    .ref-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 0.75rem;
+    }
+
+    .ref-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 860px) {
+      .ref-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     :root {
       --bg-base: #070306;
       --bg-panel: #12060b;
