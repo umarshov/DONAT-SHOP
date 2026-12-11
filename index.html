@@ -1678,10 +1678,130 @@
       }
     }
 
+
+    /* SHOPDROX — visible animated crystal artwork in the page background */
+    #bg-ambient-layer {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 76% 45%, rgba(126, 34, 206, .17), transparent 46%),
+        radial-gradient(ellipse at 18% 76%, rgba(88, 28, 135, .13), transparent 42%);
+    }
+    #bg-ambient-layer .shopdrox-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .68;
+      pointer-events: none;
+    }
+    .scene-crystal-main {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sdxCrystalFloat 10s ease-in-out infinite;
+    }
+    .scene-crystal-small {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sdxSmallCrystalFloat 13s ease-in-out infinite;
+    }
+    .scene-orbit-one {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sdxOrbitSpin 46s linear infinite;
+    }
+    .scene-particles {
+      animation: sdxParticleDrift 16s ease-in-out infinite alternate;
+    }
+    .scene-sparkles {
+      animation: sdxSparkle 4.8s ease-in-out infinite alternate;
+    }
+    @keyframes sdxCrystalFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      50% { transform: translate3d(-28px, -34px, 0) rotate(3deg); }
+    }
+    @keyframes sdxSmallCrystalFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+      50% { transform: translate3d(22px, -30px, 0) rotate(9deg); }
+    }
+    @keyframes sdxOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sdxParticleDrift {
+      from { transform: translate3d(-14px, 12px, 0); opacity: .55; }
+      to { transform: translate3d(22px, -26px, 0); opacity: 1; }
+    }
+    @keyframes sdxSparkle {
+      from { opacity: .25; }
+      to { opacity: .95; }
+    }
+    @media (max-width: 700px) {
+      #bg-ambient-layer .shopdrox-scene { opacity: .42; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scene-crystal-main, .scene-crystal-small, .scene-orbit-one,
+      .scene-particles, .scene-sparkles { animation: none !important; }
+    }
+
+    /* Gentle synthesized UI chime, played only after a user click */
+
   </style>
 </head>
 <body>
-  <div id="bg-ambient-layer" aria-hidden="true"></div>
+  <div id="bg-ambient-layer" aria-hidden="true">
+    <svg class="shopdrox-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sdxCrystal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3e8ff" stop-opacity=".9"/>
+          <stop offset=".42" stop-color="#c084fc" stop-opacity=".72"/>
+          <stop offset="1" stop-color="#6d28d9" stop-opacity=".18"/>
+        </linearGradient>
+        <radialGradient id="sdxOrb">
+          <stop offset="0" stop-color="#e9d5ff" stop-opacity=".9"/>
+          <stop offset=".32" stop-color="#a855f7" stop-opacity=".38"/>
+          <stop offset="1" stop-color="#7e22ce" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="sdxGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="scene-orbit scene-orbit-one" fill="none" stroke="#c084fc" stroke-opacity=".25" stroke-width="1.5">
+        <ellipse cx="1180" cy="470" rx="300" ry="116" transform="rotate(-24 1180 470)"/>
+        <ellipse cx="1180" cy="470" rx="360" ry="158" transform="rotate(28 1180 470)"/>
+      </g>
+      <g class="scene-crystal scene-crystal-main" filter="url(#sdxGlow)">
+        <path d="M1180 210 L1320 360 L1245 610 L1110 650 L1035 390 Z" fill="url(#sdxCrystal)" fill-opacity=".18" stroke="#c084fc" stroke-opacity=".58" stroke-width="2"/>
+        <path d="M1180 210 L1188 435 L1035 390 Z" fill="#d8b4fe" fill-opacity=".20"/>
+        <path d="M1180 210 L1320 360 L1188 435 Z" fill="#a855f7" fill-opacity=".24"/>
+        <path d="M1188 435 L1320 360 L1245 610 Z" fill="#7e22ce" fill-opacity=".22"/>
+        <path d="M1188 435 L1245 610 L1110 650 Z" fill="#c084fc" fill-opacity=".16"/>
+        <path d="M1188 435 L1110 650 L1035 390 Z" fill="#9333ea" fill-opacity=".20"/>
+        <path d="M1035 390 L1180 210 L1320 360 L1245 610 L1110 650 Z" fill="none" stroke="#e9d5ff" stroke-opacity=".48" stroke-width="2"/>
+      </g>
+      <g class="scene-crystal scene-crystal-small" fill="none" stroke="#d8b4fe" stroke-opacity=".5" stroke-width="2">
+        <path d="M390 260 L455 325 L420 430 L350 405 L330 315 Z"/>
+        <path d="M390 260 L390 355 L330 315 M390 355 L455 325 M390 355 L420 430 M390 355 L350 405"/>
+      </g>
+      <g class="scene-particles" filter="url(#sdxGlow)">
+        <circle cx="850" cy="180" r="42" fill="url(#sdxOrb)"/>
+        <circle cx="1450" cy="760" r="58" fill="url(#sdxOrb)"/>
+        <circle cx="250" cy="720" r="46" fill="url(#sdxOrb)"/>
+        <circle cx="760" cy="800" r="24" fill="url(#sdxOrb)"/>
+        <circle cx="1390" cy="210" r="4" fill="#e9d5ff"/>
+        <circle cx="930" cy="580" r="3" fill="#c084fc"/>
+        <circle cx="520" cy="160" r="3" fill="#e9d5ff"/>
+        <circle cx="720" cy="420" r="4" fill="#a855f7"/>
+        <circle cx="280" cy="490" r="3" fill="#d8b4fe"/>
+      </g>
+      <g class="scene-sparkles" stroke="#e9d5ff" stroke-linecap="round" stroke-width="2" opacity=".7">
+        <path d="M710 280 v22 M699 291 h22"/>
+        <path d="M1450 520 v28 M1436 534 h28"/>
+        <path d="M570 650 v18 M561 659 h18"/>
+        <path d="M1010 120 v18 M1001 129 h18"/>
+      </g>
+    </svg>
+  </div>
 
   <div id="splash-screen" aria-hidden="true">
     <div class="splash-ring"></div>
@@ -3496,6 +3616,42 @@
       const url = SUPPORT_LINKS[idx] || SUPPORT_LINKS[0];
       if (url) window.open(url, '_blank', 'noopener,noreferrer');
     }
+
+
+    // Soft two-note navigation sound. No audio file or external service is used.
+    let shopdroxAudioContext = null;
+    function shopdroxSoftClick() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!shopdroxAudioContext) shopdroxAudioContext = new AudioCtx();
+        if (shopdroxAudioContext.state === 'suspended') shopdroxAudioContext.resume();
+        const ctx = shopdroxAudioContext;
+        const now = ctx.currentTime;
+        [620, 830].forEach((frequency, index) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, now + index * 0.055);
+          gain.gain.setValueAtTime(0.0001, now + index * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.026, now + index * 0.055 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.055 + 0.19);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + index * 0.055);
+          osc.stop(now + index * 0.055 + 0.20);
+        });
+      } catch (error) {
+        // Audio is optional; navigation must continue even if the browser blocks it.
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const soundTarget = event.target.closest(
+        '#left-category-list .cat-item, #top-nav .nav-pill, .tab-btn, .brand-logo, #cat-burger-btn'
+      );
+      if (soundTarget) shopdroxSoftClick();
+    }, true);
 
     function switchTopSection(sec) {
       document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
