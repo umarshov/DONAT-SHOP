@@ -1988,9 +1988,9 @@
       <div>
         <div class="panel-heading">
           <span class="panel-heading-left"><span class="ico" id="left-cat-ico"></span> Игры</span>
-          <button type="button" class="burger-cat-btn open" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="true" aria-label="Показать или скрыть список игр">☰</button>
+          <button type="button" class="burger-cat-btn" id="cat-burger-btn" onclick="toggleCategoriesDrawer()" aria-expanded="false" aria-label="Показать или скрыть список игр">☰</button>
         </div>
-        <div class="cat-list open" id="left-category-list"></div>
+        <div class="cat-list" id="left-category-list"></div>
       </div>
     </aside>
 
@@ -3225,7 +3225,7 @@
     let selectedAccBindFilter = '';
     let selectedDonGameFilter = 'ALL';
     let activeReferralPeriod = 'all';
-    let categoriesOpen = true;
+    let categoriesOpen = false;
     let activeAdIndex = 0;
     let adTimerId = null;
     let adHovered = false;
