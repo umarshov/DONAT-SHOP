@@ -1079,7 +1079,7 @@
 
           <div class="wallet-ref-label">Сумма пополнения</div>
           <div class="wallet-amount-box">
-            <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="1" max="10000" step="1" value="50" oninput="syncWalletAmountButtons()">
+            <input type="number" id="wallet-amount-input" class="wallet-amount-input" min="1" max="10000" step="1" value="50" oninput="syncWalletAmountButtons(); renderWalletRequisites();">
             <span class="wallet-amount-unit">TJS</span>
           </div>
           <div class="wallet-hint-line">Минимум 1 TJS · Максимум 10000 TJS · Без скрытых комиссий сервиса</div>
@@ -1093,6 +1093,15 @@
 
           <div class="wallet-ref-label" style="margin-top:1rem;">Выберите один из 6 способов оплаты</div>
           <div class="wallet-pay-grid" id="wallet-six-methods-grid"></div>
+
+          <div id="wallet-requisites-box" style="margin:0.75rem 0; padding:0.75rem 0.85rem; border-radius:12px; background:rgba(6,9,16,0.94); border:1px solid rgba(59,130,246,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <strong style="font-size:0.84rem; color:#93c5fd;">Реквизиты: <span id="wallet-req-method-title">Dushanbe City</span></strong>
+              <button type="button" class="btn-ghost" style="padding:0.25rem 0.6rem; font-size:0.74rem;" onclick="copyWalletRequisites()">📋 Копировать реквизиты</button>
+            </div>
+            <div id="wallet-req-details" style="font-size:0.8rem; color:#e5e7eb; line-height:1.5;"></div>
+            <div id="wallet-req-comment" style="font-size:0.75rem; color:#86efac; margin-top:0.25rem;"></div>
+          </div>
 
           <div style="margin-top:0.85rem; text-align:center;">
             <button type="button" class="btn-green" onclick="confirmWalletTopUp()">
@@ -1123,120 +1132,6 @@
           <div style="margin-top:1.1rem;">
             <div class="section-heading" style="font-size:0.95rem;">История пополнений</div>
             <div class="cards-grid-2" id="wallet-tx-list"></div>
-          </div>
-        </section>
-      </div>
-      <div class="sub-view" id="view-ACCOUNTS">
-        <section class="section-box">
-          <div class="section-top">
-            <div class="section-heading">Продажа аккаунтов</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn-ghost" id="admin-all-acc-chats-btn" style="display:none;" onclick="openAdminAccountsChatHub()">
-                💬 Чаты по аккаунтам (<span id="admin-acc-chats-count-badge">0</span>)
-              </button>
-              <button type="button" class="btn-ghost" onclick="switchTopSection('MAIN')">← На главную</button>
-            </div>
-          </div>
-
-          <div class="tabs-bar" id="acc-game-category-tabs" style="margin-top:0; margin-bottom:0.75rem;"></div>
-
-          <div class="acc-filter-panel" id="acc-filter-panel">
-            <div class="acc-filter-grid">
-              <input type="number" id="acc-flt-price-min" class="input-dark" min="0" placeholder="Цена от (TJS)" oninput="renderAccountsList()">
-              <input type="number" id="acc-flt-price-max" class="input-dark" min="0" placeholder="до (TJS)" oninput="renderAccountsList()">
-              <input type="number" id="acc-flt-lvl-min" class="input-dark" min="0" placeholder="Уровень от" oninput="renderAccountsList()">
-              <select id="acc-flt-game-sel-1" class="input-dark" onchange="renderAccountsList()"></select>
-              <select id="acc-flt-game-sel-2" class="input-dark" onchange="renderAccountsList()"></select>
-            </div>
-            <div class="acc-bind-bar" id="acc-bind-filter-bar">
-              <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Привязка:</span>
-              <button type="button" class="acc-bind-chip" data-bind="Google" onclick="toggleAccBindFilter('Google')">
-                <span class="acc-bind-badge" style="background:#2563eb;">G</span> Google
-              </button>
-              <button type="button" class="acc-bind-chip" data-bind="Facebook" onclick="toggleAccBindFilter('Facebook')">
-                <span class="acc-bind-badge" style="background:#1d4ed8;">f</span> Facebook
-              </button>
-              <button type="button" class="acc-bind-chip" data-bind="VK" onclick="toggleAccBindFilter('VK')">
-                <span class="acc-bind-badge" style="background:#0284c7;">VK</span> VK
-              </button>
-              <button type="button" class="acc-bind-chip" data-bind="X (Twitter)" onclick="toggleAccBindFilter('X (Twitter)')">
-                <span class="acc-bind-badge" style="background:#111827; border:1px solid #475569;">𝕏</span> X (Twitter)
-              </button>
-              <button type="button" class="acc-bind-chip" data-bind="Apple ID" onclick="toggleAccBindFilter('Apple ID')">
-                <span class="acc-bind-badge" style="background:#374151;"></span> Apple ID
-              </button>
-              <button type="button" class="acc-bind-chip" data-bind="Резервная почта" onclick="toggleAccBindFilter('Резервная почта')">
-                <span class="acc-bind-badge" style="background:#059669;">✉</span> Резервная почта
-              </button>
-              <button type="button" class="btn-ghost" style="padding:0.3rem 0.6rem; font-size:0.72rem; margin-left:auto;" onclick="resetAccFilters()">Сбросить фильтры</button>
-            </div>
-          </div>
-
-          <form onsubmit="addAccountListing(event)" class="admin-panel-box" id="acc-publish-form" style="display:none;">
-            <div style="font-weight:800; margin-bottom:8px;">+ Выложить аккаунт на продажу</div>
-            <div class="form-row-2">
-              <div><label class="label-dark" for="acc-game">Игра</label><select id="acc-game" class="input-dark" onchange="syncAccFormByGame()"></select></div>
-              <div><label class="label-dark" for="acc-level">Уровень / звание</label><input type="number" id="acc-level" class="input-dark" min="0" placeholder="Например: 65" required></div>
-            </div>
-            <div class="form-row-2">
-              <div><label class="label-dark" for="acc-price">Цена (TJS)</label><input type="text" id="acc-price" class="input-dark" placeholder="Например: 180 TJS" required></div>
-              <div><label class="label-dark" for="acc-img">Главное фото (URL)</label><input type="url" id="acc-img" class="input-dark" placeholder="https://..." required></div>
-            </div>
-            <div class="form-row-2">
-              <div><label class="label-dark" id="acc-pub-extra1-label" for="acc-pub-extra1">Параметр игры #1</label><input type="text" id="acc-pub-extra1" class="input-dark" placeholder=""></div>
-              <div><label class="label-dark" id="acc-pub-extra2-label" for="acc-pub-extra2">Параметр игры #2</label><input type="text" id="acc-pub-extra2" class="input-dark" placeholder=""></div>
-            </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark">Привязки аккаунта</label>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Google"> Google</label>
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Facebook"> Facebook</label>
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="VK"> VK</label>
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="X (Twitter)"> X (Twitter)</label>
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Apple ID"> Apple ID</label>
-                <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" class="acc-pub-bind" value="Резервная почта"> Резервная почта</label>
-              </div>
-            </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark">Дополнительные фото (до 14 ссылок)</label>
-              <div class="form-row-2" id="acc-extra-photos-grid" style="margin-bottom:0;">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 2 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 3 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 4 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 5 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 6 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 7 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 8 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 9 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 10 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 11 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 12 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 13 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 14 (URL)">
-                <input type="url" class="input-dark acc-extra-img" placeholder="Фото 15 (URL)">
-              </div>
-            </div>
-            <div style="margin-bottom:9px;">
-              <label class="label-dark" for="acc-desc">Описание аккаунта</label>
-              <textarea id="acc-desc" rows="2" class="input-dark" placeholder="Скины, привязки, условия передачи..." required></textarea>
-            </div>
-            <label class="consent-check-row">
-              <input type="checkbox" id="acc-consent-chk" required>
-              <span>Подтверждаю согласие на обработку данных согласно <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">политике защиты данных</a> и <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">оферте</a>.</span>
-            </label>
-            <button type="submit" class="btn-red">Опубликовать аккаунт</button>
-          </form>
-
-          <div class="cards-grid-2" id="accounts-list"></div>
-
-          <div class="acc-rules-bottom-box" id="accounts-safe-deal-rules">
-            <div class="acc-rules-title">Как проходит безопасная покупка аккаунта через DONAT SHOP TJ</div>
-            <ol class="acc-rules-list">
-              <li>Сначала пополните баланс. Деньги спишутся и будут лежать на DONAT SHOP TJ — продавец их пока не получает.</li>
-              <li>Когда хотите купить аккаунты, обязательно обращайтесь в техподдержку.</li>
-              <li>И админ добавит вас с владельцем аккаунта в отдельную Telegram группу, где вы можете договориться с продавцом о покупке, и админ тоже там будет.</li>
-              <li>И после вашего согласия с двух сторон админ получит все данные об аккаунте и скинет покупателю — после того как покупатель получит данные и изменит все данные, админ после согласия покупателя скинет все деньги продавцу.</li>
-            </ol>
           </div>
         </section>
       </div>
