@@ -4634,7 +4634,7 @@
                 <div class="item-price">${parsePriceNumber(it.price) > 0 ? formatDualPrice(it) : '<span style="color:#fbbf24;">Цена не установлена</span>'}</div>
                 <div style="display:flex; gap:6px; justify-content:center; margin-top:auto;">
                   <button type="button" class="btn-red" style="padding:0.35rem 0.65rem; font-size:0.76rem;" ${parsePriceNumber(it.price) > 0 ? `onclick="event.stopPropagation(); selectGameItemCard(${it._idx}); paySelectedGameOrder();">Выбрать` : `disabled title="Администратор должен установить цену">Цена скоро`}</button>
-                  ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); editGameItem('${escapeHtml(game.id)}', ${it._idx});">Изменить</button><button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); deleteGameItem('${escapeHtml(game.id)}', ${it._idx});">✕</button>` : ''}
+                  ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.4rem 0.6rem; font-size:0.74rem; border-color:#a78bfa; color:#ddd6fe;" onclick="event.stopPropagation(); editGameItem('${escapeHtml(game.id)}', ${it._idx});">⚙ Редактировать товар</button><button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); deleteGameItem('${escapeHtml(game.id)}', ${it._idx});">✕</button>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -4669,27 +4669,35 @@
       if (cat === null) return;
       const name = prompt('Название товара:', item.name || '');
       if (name === null) return;
+      const amount = prompt('Количество / объём (например: 600 UC, 100 алмазов):', item.amount || '');
+      if (amount === null) return;
       const price = prompt('Цена в TJS (именно эта цена используется при оплате):', item.price || '');
       if (price === null) return;
       const priceRub = prompt('Цена в RUB (оставьте пустым для автоматического пересчёта):', item.priceRub || '');
       if (priceRub === null) return;
-      const img = prompt('Ссылка на обложку товара (UC, алмазы, Royal Pass и т. д.). Оставьте пустым для автоматической тематической обложки:', item.img || '');
+      const img = prompt('Ссылка на новую обложку товара (https://...). Оставьте пустым для автоматической обложки:', item.img || '');
       if (img === null) return;
-      if (!String(name).trim() || !parsePriceNumber(price)) {
-        alert('Укажите название и корректную цену в TJS.');
+      if (!String(name).trim() || !parsePriceNumber(price) || Number(price) <= 0) {
+        alert('Укажите название и корректную цену в TJS больше нуля.');
+        return;
+      }
+      if (String(img).trim() && !/^https?:\\/\\//i.test(String(img).trim())) {
+        alert('Ссылка на обложку должна начинаться с https:// или http://.');
         return;
       }
       Object.assign(item, {
         cat: String(cat).trim() || 'Основное',
         name: String(name).trim(),
+        amount: String(amount).trim(),
         price: String(price).trim(),
         priceRub: String(priceRub).trim(),
         img: String(img).trim()
       });
+      delete item.needsPriceSetup;
       saveState();
       renderGamePage();
+      alert('Товар обновлён: название, количество, цены и обложка сохранены.');
     }
-
     function deleteGameItem(gameId, idx) {
       if (!isAdminSession()) return;
       const game = state.games.find(g => g.id === gameId);
