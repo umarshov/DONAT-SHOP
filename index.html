@@ -4443,6 +4443,20 @@
         el.classList.toggle('selected-item', Number(el.dataset.itemIdx) === Number(idx));
       });
     }
+    function getDefaultItemArtwork(game, item) {
+      const text = `${item && item.name || ''} ${item && item.cat || ''}`.toLowerCase();
+      let label = 'ITEM', symbol = '✦', c1 = '#7c3aed', c2 = '#2563eb';
+      if (/royale|pass|пропуск/.test(text)) { label = 'ROYAL PASS'; symbol = '♛'; c1 = '#f59e0b'; c2 = '#b45309'; }
+      else if (/uc/.test(text) || game.id === 'pubg') { label = 'UC'; symbol = '◆'; c1 = '#fbbf24'; c2 = '#b45309'; }
+      else if (/алмаз|diamond/.test(text) || game.id === 'ff' || game.id === 'mlbb') { label = 'DIAMONDS'; symbol = '♦'; c1 = '#22d3ee'; c2 = '#2563eb'; }
+      else if (/gold|золот|голд/.test(text) || game.id === 'standoff2') { label = 'GOLD'; symbol = '◈'; c1 = '#facc15'; c2 = '#a16207'; }
+      else if (/star/.test(text) || game.id === 'tgstars') { label = 'STARS'; symbol = '★'; c1 = '#facc15'; c2 = '#ea580c'; }
+      else if (/robux|roblox/.test(text) || game.id === 'roblox') { label = 'ROBUX'; symbol = 'R'; c1 = '#94a3b8'; c2 = '#334155'; }
+      else if (/gem|гем/.test(text) || game.id === 'coc' || game.id === 'bs' || game.id === 'cr') { label = 'GEMS'; symbol = '✧'; c1 = '#f472b6'; c2 = '#7c3aed'; }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" rx="18" fill="#090d18"/><rect x="5" y="5" width="310" height="170" rx="14" fill="url(#g)" opacity=".23"/><circle cx="160" cy="75" r="62" fill="url(#gl)"/><path d="M160 22 211 75 160 128 109 75Z" fill="url(#g)" stroke="#fff" stroke-opacity=".65" stroke-width="3"/><text x="160" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="45" font-weight="900" fill="#fff">${symbol}</text><text x="160" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="2" fill="#fff">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
     function renderGamePage() {
       const game = state.games.find(g => g.id === currentGamePageId) || state.games[0];
       if (!game) return;
@@ -4546,7 +4560,7 @@
           <div class="items-grid">
             ${arr.map(it => `
               <div class="item-box ${selectedGameItemIdx === it._idx ? 'selected-item' : ''}" data-item-idx="${it._idx}" onclick="selectGameItemCard(${it._idx})">
-                <img src="${escapeHtml(it.img || game.img)}" alt="${escapeHtml(it.name)}">
+                <img src="${escapeHtml(it.img || getDefaultItemArtwork(game, it))}" alt="${escapeHtml(it.name)}" onerror="this.onerror=null;this.src='${escapeHtml(game.img)}';">
                 <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(it.name)}</div>
                 <div class="item-price">${formatDualPrice(it)}</div>
                 <div style="display:flex; gap:6px; justify-content:center; margin-top:auto;">
@@ -4568,7 +4582,7 @@
       const name = (document.getElementById('inline-item-name')?.value || '').trim();
       const price = (document.getElementById('inline-item-price')?.value || '').trim();
       const priceRub = (document.getElementById('inline-item-price-rub')?.value || '').trim();
-      const img = (document.getElementById('inline-item-img')?.value || '').trim() || game.img;
+      const img = (document.getElementById('inline-item-img')?.value || '').trim();
       if (!name || !price) return;
       game.items = asArray(game.items);
       game.catalogManuallyCleared = false;
@@ -4590,7 +4604,7 @@
       if (price === null) return;
       const priceRub = prompt('Цена в RUB (оставьте пустым для автоматического пересчёта):', item.priceRub || '');
       if (priceRub === null) return;
-      const img = prompt('Ссылка на картинку товара:', item.img || game.img);
+      const img = prompt('Ссылка на обложку товара (UC, алмазы, Royal Pass и т. д.). Оставьте пустым для автоматической тематической обложки:', item.img || '');
       if (img === null) return;
       if (!String(name).trim() || !parsePriceNumber(price)) {
         alert('Укажите название и корректную цену в TJS.');
@@ -4601,7 +4615,7 @@
         name: String(name).trim(),
         price: String(price).trim(),
         priceRub: String(priceRub).trim(),
-        img: String(img).trim() || game.img
+        img: String(img).trim()
       });
       saveState();
       renderGamePage();
@@ -5610,7 +5624,7 @@
       const name = (document.getElementById('panel-item-name')?.value || '').trim();
       const price = (document.getElementById('panel-item-price')?.value || '').trim();
       const priceRub = (document.getElementById('panel-item-price-rub')?.value || '').trim();
-      const img = (document.getElementById('panel-item-img')?.value || '').trim() || game.img;
+      const img = (document.getElementById('panel-item-img')?.value || '').trim();
       if (!name || !price) return;
       game.items = asArray(game.items);
       game.catalogManuallyCleared = false;
