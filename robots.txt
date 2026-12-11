@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://umarshov.github.io/DONAT-SHOP/sitemap.xml
