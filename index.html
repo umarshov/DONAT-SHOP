@@ -1604,6 +1604,80 @@
     .btn-red:hover { box-shadow: 0 7px 22px rgba(168, 85, 247, 0.34); }
     :focus-visible { outline-color: #c084fc; }
 
+    /* SHOPDROX animated background — background only */
+    body {
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(124, 58, 237, 0.16), transparent 42%),
+        radial-gradient(ellipse at 88% 22%, rgba(168, 85, 247, 0.13), transparent 40%),
+        radial-gradient(ellipse at 52% 92%, rgba(91, 33, 182, 0.15), transparent 48%),
+        linear-gradient(180deg, #05030b 0%, #090515 48%, #030208 100%);
+      background-attachment: fixed;
+    }
+
+    #bg-ambient-layer {
+      inset: -18%;
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(147, 51, 234, 0.22), transparent 38%),
+        radial-gradient(ellipse at 78% 24%, rgba(192, 132, 252, 0.16), transparent 40%),
+        radial-gradient(ellipse at 52% 78%, rgba(109, 40, 217, 0.18), transparent 44%),
+        radial-gradient(ellipse at 88% 82%, rgba(76, 29, 149, 0.15), transparent 40%);
+      animation: shopdroxAuroraDrift 24s ease-in-out infinite alternate;
+      isolation: isolate;
+    }
+
+    #bg-ambient-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 32%, rgba(216, 180, 254, 0.20) 0, transparent 18%),
+        radial-gradient(circle at 78% 38%, rgba(168, 85, 247, 0.17) 0, transparent 20%),
+        radial-gradient(circle at 54% 82%, rgba(126, 34, 206, 0.16) 0, transparent 22%);
+      filter: blur(34px);
+      animation: shopdroxGlowPulse 11s ease-in-out infinite alternate;
+    }
+
+    #bg-ambient-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.20;
+      background-image:
+        linear-gradient(rgba(192, 132, 252, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 132, 252, 0.10) 1px, transparent 1px),
+        radial-gradient(circle, rgba(233, 213, 255, 0.55) 0.7px, transparent 1px);
+      background-size: 58px 58px, 58px 58px, 96px 96px;
+      background-position: center center, center center, 12px 18px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
+      animation: shopdroxGridFloat 38s linear infinite;
+    }
+
+    @keyframes shopdroxAuroraDrift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.78; }
+      50% { transform: translate3d(1.5%, 1%, 0) scale(1.045); opacity: 1; }
+      100% { transform: translate3d(-0.5%, 1.8%, 0) scale(1.02); opacity: 0.86; }
+    }
+
+    @keyframes shopdroxGlowPulse {
+      from { transform: translate3d(-1%, 0, 0) scale(0.96); opacity: 0.62; }
+      to { transform: translate3d(1.5%, 1%, 0) scale(1.08); opacity: 1; }
+    }
+
+    @keyframes shopdroxGridFloat {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(58px, 58px, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bg-ambient-layer,
+      #bg-ambient-layer::before,
+      #bg-ambient-layer::after {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
