@@ -3031,6 +3031,8 @@
       ] }
     ];
 
+    const CATALOG_RESET_VERSION = 2;
+
     const DEFAULT_ADS = [
       { id: 'ad_1', type: 'image', title: 'Пополнение по ID и аккаунту', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80' },
       { id: 'ad_2', type: 'image', title: 'Актуальные категории и турниры', url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=80' },
@@ -3192,6 +3194,7 @@
     function buildSyncPayload() {
       return {
         games: state.games,
+        catalogVersion: CATALOG_RESET_VERSION,
         ads: state.ads,
         accounts: state.accounts,
         reviews: state.reviews,
@@ -3237,6 +3240,7 @@
 
       if (isAdminSession()) {
         writeSubpathToRtdb('games', payload.games);
+        writeSubpathToRtdb('catalogVersion', payload.catalogVersion);
         writeSubpathToRtdb('ads', payload.ads);
         writeSubpathToRtdb('accounts', payload.accounts);
         writeSubpathToRtdb('reviews', payload.reviews);
@@ -3337,7 +3341,16 @@
       const delGChatSet = new Set(asArray(state.deletedGlobalChatIds).map(String));
       const delAChatSet = new Set(asArray(state.deletedAccountChatIds).map(String));
 
-      if (remote.games) {
+      const shouldResetCatalog = isAdminSession() && Number(remote.catalogVersion || 0) < CATALOG_RESET_VERSION;
+      if (shouldResetCatalog) {
+        // One-time catalog refresh: replace only game products; preserve users, wallets, orders, chats and reviews.
+        state.games = DEFAULT_GAMES.map(game => ({
+          ...game,
+          items: asArray(game.items).map(item => ({ ...item }))
+        }));
+        writeSubpathToRtdb('games', state.games);
+        writeSubpathToRtdb('catalogVersion', CATALOG_RESET_VERSION);
+      } else if (remote.games) {
         state.games = mergeGamesWithDefaults(remote.games);
       }
 
