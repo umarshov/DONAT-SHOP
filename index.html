@@ -3231,32 +3231,35 @@
         : savedGames && typeof savedGames === 'object'
           ? Object.values(savedGames)
           : [];
+      const savedById = new Map(savedList.filter(g => g && g.id).map(g => [String(g.id), g]));
 
-      return DEFAULT_GAMES.map((def) => {
-        const found = savedList.find((g) => g && g.id === def.id) || {};
-        const candidateImg = typeof found.img === 'string' ? found.img.trim() : '';
-        const hasValidCustomImg =
-          candidateImg &&
-          (candidateImg.startsWith('http://') || candidateImg.startsWith('https://') || candidateImg.startsWith('data:image/')) &&
-          !candidateImg.includes('placeholder');
-
-        // Keep a valid image chosen by the admin even if an older saved record
-        // does not yet contain the customCover flag.
-        const isAdminOverride = Boolean(found.customCover) ||
-          Boolean(hasValidCustomImg && candidateImg !== String(def.img || '').trim());
-        const resolvedImg = isAdminOverride && hasValidCustomImg ? candidateImg : def.img;
-
+      // Firebase is the shared source of truth: preserve admin edits, images,
+      // empty catalogs (intentional deletion), and any newly-added games.
+      const merged = DEFAULT_GAMES.map((def) => {
+        const found = savedById.get(String(def.id));
+        if (!found) return { ...def, items: asArray(def.items).map(item => ({ ...item })) };
         return {
           ...def,
           ...found,
-          items: Array.isArray(found.items) && (found.items.length > 0 || found.catalogManuallyCleared)
-            ? found.items.map(item => ({ ...item }))
-            : def.items.map(item => ({ ...item })),
+          id: String(found.id || def.id),
+          items: Array.isArray(found.items)
+            ? found.items.filter(Boolean).map(item => ({ ...item }))
+            : asArray(def.items).map(item => ({ ...item })),
           catalogManuallyCleared: Boolean(found.catalogManuallyCleared),
-          img: resolvedImg,
-          customCover: isAdminOverride && hasValidCustomImg ? candidateImg : ''
+          img: typeof found.img === 'string' && found.img.trim() ? found.img.trim() : def.img,
+          customCover: String(found.customCover || '')
         };
       });
+      const knownIds = new Set(DEFAULT_GAMES.map(g => String(g.id)));
+      savedList.forEach(game => {
+        if (game && game.id && !knownIds.has(String(game.id))) {
+          merged.push({
+            ...game,
+            items: asArray(game.items).filter(Boolean).map(item => ({ ...item }))
+          });
+        }
+      });
+      return merged;
     }
 
     let state = createInitialState();
@@ -3534,8 +3537,9 @@
         state.games = mergeGamesWithDefaults(remote.games);
       }
 
-      const remoteAds = asArray(remote.ads).filter(Boolean);
-      if (remoteAds.length) state.ads = remoteAds.slice(0, MAX_ADS);
+      // An empty array is an intentional admin deletion, not a signal to
+      // restore stale locally-bundled default advertisements.
+      if (Array.isArray(remote.ads)) state.ads = remote.ads.filter(Boolean).slice(0, MAX_ADS);
 
       if (Array.isArray(remote.accounts)) {
         state.accounts = remote.accounts.filter(a => a && !delAccSet.has(String(a.id)));
