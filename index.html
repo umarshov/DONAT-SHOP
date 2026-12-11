@@ -3559,44 +3559,30 @@
       const consent = document.getElementById('wallet-consent-chk');
       const st = document.getElementById('wallet-promo-status');
       if (consent && !consent.checked) {
-        if (st) { st.style.color = '#f87171'; st.textContent = 'Подтвердите согласие с офертой и политикой защиты данных.'; }
+        if (st) {
+          st.style.color = '#f87171';
+          st.textContent = 'Подтвердите согласие с офертой и политикой защиты данных.';
+        }
         return;
       }
+
       const inp = document.getElementById('wallet-amount-input');
       const baseAmt = inp ? parseFloat(inp.value) : 0;
       if (!Number.isFinite(baseAmt) || baseAmt < 1 || baseAmt > 10000) {
-        if (st) { st.style.color = '#f87171'; st.textContent = 'Введите сумму от 1 до 10000 TJS.'; }
+        if (st) {
+          st.style.color = '#f87171';
+          st.textContent = 'Введите сумму от 1 до 10000 TJS.';
+        }
         return;
       }
-      let creditAmt = baseAmt;
-      if (lastAppliedPromo) {
-        if (lastAppliedPromo.type === 'percent') creditAmt = baseAmt * (1 + lastAppliedPromo.value / 100);
-        if (lastAppliedPromo.type === 'bonus') creditAmt = baseAmt + lastAppliedPromo.value;
-      }
-      creditAmt = Math.round(creditAmt * 100) / 100;
-      state.wallet = state.wallet || { balance: 0, tx: [] };
-      state.wallet.balance = Math.round(((Number(state.wallet.balance) || 0) + creditAmt) * 100) / 100;
-      state.wallet.tx = asArray(state.wallet.tx);
-      state.wallet.tx.unshift({
-        id: 'tx_' + Date.now(),
-        title: `Пополнение (${methodName})`,
-        amountStr: `+${formatTjs(creditAmt)}`,
-        date: new Date().toLocaleString('ru-RU')
-      });
 
-      grantFivePercentDiscountAfterFirstTopup(getUserIdentityKey(), creditAmt);
-
-      lastAppliedPromo = null;
-      saveState();
-      updateWalletDisplays();
-      renderWalletPage();
-      renderReferralsPage();
+      // Не начисляем деньги до реального подтверждения платежа.
       if (st) {
-        st.style.color = '#86efac';
-        st.textContent = `Баланс пополнен на ${formatTjs(creditAmt)} через ${methodName}.`;
+        st.style.color = '#facc15';
+        st.textContent = `Вы выбрали ${methodName}. Пополнение ожидает подтверждения оплаты. Баланс не изменён.`;
       }
+      console.log('Ожидается подтверждение оплаты:', { method: methodName, amount: baseAmt });
     }
-
     function isTopupTransaction(tx) {
       if (!tx || typeof tx !== 'object') return false;
       const title = String(tx.title || '').trim().toLowerCase();
