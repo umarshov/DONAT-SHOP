@@ -4338,24 +4338,29 @@
         return;
       }
 
-      const isWalletPayment = method === 'Баланс кошелька';
-      if (isWalletPayment) {
-        const curBal = Number(state.wallet && state.wallet.balance);
-        const safeBalance = Number.isFinite(curBal) && curBal > 0 ? curBal : 0;
-        if (safeBalance + 0.000001 < pricing.finalAmt) {
-          showError(`Недостаточно средств на балансе. Нужно ${formatTjs(pricing.finalAmt)}, доступно ${formatTjs(safeBalance)}. Пополните баланс и попробуйте снова.`);
-          return;
-        }
-        state.wallet = state.wallet || { balance: 0, tx: [] };
-        state.wallet.balance = Math.round((safeBalance - pricing.finalAmt) * 100) / 100;
-        state.wallet.tx = asArray(state.wallet.tx);
-        state.wallet.tx.unshift({
-          id: 'tx_' + Date.now(),
-          title: `Оплата заказа: ${pendingCheckout.gameName} — ${pendingCheckout.itemName}`,
-          amountStr: `−${formatTjs(pricing.finalAmt)}`,
-          date: new Date().toLocaleString('ru-RU')
-        });
+      // Until real bank-payment confirmation is integrated, orders can only be completed from the wallet.
+      const curBal = Number(state.wallet && state.wallet.balance);
+      const safeBalance = Number.isFinite(curBal) && curBal > 0 ? curBal : 0;
+      if (safeBalance + 0.000001 < pricing.finalAmt) {
+        showError(`Недостаточно средств для оплаты. Нужно ${formatTjs(pricing.finalAmt)}, доступно ${formatTjs(safeBalance)}. Пополните баланс кошелька и попробуйте снова.`);
+        return;
       }
+
+      const isWalletPayment = method === 'Баланс кошелька';
+      if (!isWalletPayment) {
+        showError(`Оплата через «${method}» пока не подключена к автоматическому подтверждению. Чтобы заказ не считался оплаченным без фактической оплаты, выберите «Баланс кошелька».`);
+        return;
+      }
+
+      state.wallet = state.wallet || { balance: 0, tx: [] };
+      state.wallet.balance = Math.round((safeBalance - pricing.finalAmt) * 100) / 100;
+      state.wallet.tx = asArray(state.wallet.tx);
+      state.wallet.tx.unshift({
+        id: 'tx_' + Date.now(),
+        title: `Оплата заказа: ${pendingCheckout.gameName} — ${pendingCheckout.itemName}`,
+        amountStr: `−${formatTjs(pricing.finalAmt)}`,
+        date: new Date().toLocaleString('ru-RU')
+      });
 
       const usedRefDiscount = pricing.eligible && pricing.discountAmt > 0 && consumeOneFivePercentReferralDiscount();
       const donorName = payerName || ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || playerId || 'Покупатель');
