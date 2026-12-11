@@ -183,12 +183,40 @@
     .snowflake {
       position: absolute;
       top: -42px;
-      color: rgba(245, 248, 255, 0.88);
+      color: rgba(245, 248, 255, 0.9);
       user-select: none;
       animation: snowFall linear infinite;
-      text-shadow: 0 0 10px rgba(196, 181, 253, 0.72), 0 0 20px rgba(239, 68, 68, 0.18);
+      text-shadow: 0 0 8px rgba(219, 234, 254, 0.8), 0 0 18px rgba(167, 139, 250, 0.42);
       line-height: 1;
       will-change: transform;
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: -12vh;
+      left: 0;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      background: #fff;
+      box-shadow: 0 0 7px 2px rgba(255,255,255,.95), 0 0 18px 5px rgba(147,197,253,.78);
+      animation: starFall linear infinite;
+      will-change: transform, opacity;
+    }
+
+    .shooting-star::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 1px;
+      width: 95px;
+      height: 2px;
+      transform: translateY(-50%);
+      transform-origin: right center;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(191,219,254,.18) 45%, rgba(255,255,255,.95));
+      filter: drop-shadow(0 0 5px rgba(147,197,253,.9));
     }
 
     @keyframes snowFall {
@@ -196,6 +224,17 @@
       25% { transform: translate3d(22px, 22vh, 0) rotate(90deg); }
       55% { transform: translate3d(-18px, 58vh, 0) rotate(210deg); }
       100% { transform: translate3d(14px, 112vh, 0) rotate(390deg); }
+    }
+
+    @keyframes starFall {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(38deg); }
+      8% { opacity: .95; }
+      72% { opacity: .85; }
+      100% { opacity: 0; transform: translate3d(-42vw, 118vh, 0) rotate(38deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake, .shooting-star { animation-duration: 30s !important; }
     }
 
     /* Cool violet winter night with a subtle Japanese red glow */
@@ -5984,18 +6023,31 @@
       const layer = document.getElementById('snow-layer');
       if (!layer) return;
       layer.innerHTML = '';
-      const count = window.innerWidth < 768 ? 58 : 112;
+
+      const isMobile = window.innerWidth < 768;
+      const count = isMobile ? 48 : 92;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
-        flake.textContent = i % 7 === 0 ? '✧' : '❄';
-        const sizePx = i % 9 === 0 ? 25 + (i % 4) * 2 : 10 + (i % 8) * 2;
+        flake.textContent = i % 11 === 0 ? '✦' : '❄';
+        const sizePx = i % 9 === 0 ? 21 + (i % 4) * 2 : 9 + (i % 8) * 1.7;
         flake.style.fontSize = `${sizePx}px`;
         flake.style.left = `${((i * 37) % 100)}%`;
-        flake.style.opacity = String(0.38 + ((i * 13) % 58) / 100);
-        flake.style.animationDuration = `${8 + (i % 9) * 1.45}s`;
-        flake.style.animationDelay = `${-((i % 13) * 1.05)}s`;
+        flake.style.opacity = String(0.34 + ((i * 13) % 54) / 100);
+        flake.style.animationDuration = `${9 + (i % 9) * 1.55}s`;
+        flake.style.animationDelay = `${-((i % 15) * 1.12)}s`;
         layer.appendChild(flake);
+      }
+
+      const starCount = isMobile ? 3 : 6;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        star.className = 'shooting-star';
+        star.style.left = `${18 + ((i * 23) % 78)}%`;
+        star.style.animationDuration = `${5.8 + (i % 3) * 1.7}s`;
+        star.style.animationDelay = `${-((i * 2.35) % 11)}s`;
+        star.style.transform = 'rotate(38deg)';
+        layer.appendChild(star);
       }
     }
 
