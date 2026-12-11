@@ -4,7 +4,9 @@
  <meta name="google-site-verification" content="nwtM3Y33_krMj0Du4Fo878CM8XQUEDTT1uXe6MzZ27g" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DONAT SHOP</title>
+  <title>SHOPDROX</title>
+  <meta name="description" content="SHOPDROX — магазин игровой валюты, цифровых товаров и игровых услуг.">
+  <meta property="og:site_name" content="SHOPDROX">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='13' fill='none' stroke='%23a855f7' stroke-width='3'/%3E%3Ctext x='32' y='39' font-size='13' font-weight='bold' font-family='Arial' text-anchor='middle' fill='%23ffffff'%3EDS%3C/text%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
@@ -1542,6 +1544,66 @@
       .ref-stats-grid { grid-template-columns: 1fr; }
       .ref-period-bar { grid-template-columns: 1fr 1fr; }
     }
+
+    /* SHOPDROX — Cyber Purple theme */
+    :root {
+      --red-main: #a855f7;
+      --red-glow: rgba(168, 85, 247, 0.42);
+      --red-border: rgba(168, 85, 247, 0.38);
+    }
+    body {
+      background:
+        radial-gradient(circle at 16% 14%, rgba(168, 85, 247, 0.18), transparent 42%),
+        radial-gradient(circle at 84% 16%, rgba(126, 34, 206, 0.20), transparent 44%),
+        radial-gradient(circle at 50% 8%, rgba(192, 132, 252, 0.12), transparent 46%),
+        linear-gradient(180deg, #05030a 0%, #0b0714 48%, #040308 100%);
+    }
+    #bg-ambient-layer {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(168, 85, 247, 0.17), transparent 38%),
+        radial-gradient(circle at 78% 26%, rgba(126, 34, 206, 0.19), transparent 40%),
+        radial-gradient(circle at 52% 76%, rgba(192, 132, 252, 0.13), transparent 44%),
+        radial-gradient(circle at 80% 80%, rgba(109, 40, 217, 0.12), transparent 42%);
+    }
+    #splash-screen {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(168, 85, 247, 0.25), transparent 46%),
+        radial-gradient(circle at 75% 32%, rgba(126, 34, 206, 0.27), transparent 46%),
+        radial-gradient(circle at 50% 65%, rgba(192, 132, 252, 0.20), #040308 74%);
+    }
+    .splash-ring {
+      border-top-color: #c084fc;
+      border-right-color: #9333ea;
+      border-bottom-color: #6b21a8;
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.42), 0 0 18px rgba(126, 34, 206, 0.30);
+    }
+    .splash-title {
+      color: #fff;
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.62), 0 0 18px rgba(126, 34, 206, 0.42);
+    }
+    .splash-title span, .brand-name span { color: #c084fc; }
+    .splash-sub { color: #d8b4fe; }
+    .splash-bar-fill { background: linear-gradient(90deg, #6b21a8, #9333ea, #c084fc); }
+    header { border-bottom-color: rgba(168, 85, 247, 0.38); }
+    .brand-crown {
+      background: linear-gradient(135deg, #6b21a8, #9333ea 65%, #c084fc);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.48);
+    }
+    .nav-pill { border-color: rgba(168, 85, 247, 0.38); }
+    .nav-pill:hover, .nav-pill.active {
+      background: linear-gradient(135deg, #6b21a8, #9333ea 65%, #a855f7);
+      border-color: #d8b4fe;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #6b21a8, #9333ea 70%, #a855f7);
+      border-color: rgba(216, 180, 254, 0.55);
+      box-shadow: 0 5px 18px rgba(126, 34, 206, 0.22);
+    }
+    .btn-red:hover { box-shadow: 0 7px 22px rgba(168, 85, 247, 0.34); }
+    :focus-visible { outline-color: #c084fc; }
+
   </style>
 </head>
 <body>
@@ -1549,7 +1611,7 @@
 
   <div id="splash-screen" aria-hidden="true">
     <div class="splash-ring"></div>
-    <div class="splash-title">DONAT <span>SHOP TJ</span></div>
+    <div class="splash-title">SHOPDROX</div>
     <div class="splash-sub">Загрузка магазина</div>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
   </div>
@@ -1561,7 +1623,7 @@
       <button type="button" class="brand-logo" onclick="switchTopSection('MAIN')">
         <span class="brand-crown" id="hdr-crown"></span>
         <span>
-          <span class="brand-name">DONAT <span>SHOP TJ</span></span><br>
+          <span class="brand-name">SHOPDROX</span><br>
           <span class="brand-sub">ПОПОЛНЕНИЕ · ЧЕСТНЫЕ УСЛОВИЯ · БЕЗОПАСНО</span>
         </span>
       </button>
@@ -1675,7 +1737,7 @@
         </section>
 
         <div class="main-bottom-note" id="main-page-bottom-note">
-          <strong>DONAT SHOP TJ — Главная:</strong> выбирайте игру в каталоге, проверяйте реквизиты получателя перед оплатой и изучайте правила возврата, оферту и политику защиты данных перед оформлением заказа.
+          <strong>SHOPDROX — Главная:</strong> выбирайте игру в каталоге, проверяйте реквизиты получателя перед оплатой и изучайте правила возврата, оферту и политику защиты данных перед оформлением заказа.
         </div>
       </div>
       <div class="sub-view" id="view-GAME">
@@ -1889,9 +1951,9 @@
           <div class="cards-grid-2" id="accounts-list"></div>
 
           <div class="acc-rules-bottom-box" id="accounts-safe-deal-rules">
-            <div class="acc-rules-title">Как проходит безопасная покупка аккаунта через DONAT SHOP TJ</div>
+            <div class="acc-rules-title">Как проходит безопасная покупка аккаунта через SHOPDROX</div>
             <ol class="acc-rules-list">
-              <li>Сначала пополните баланс. Деньги спишутся и будут лежать на DONAT SHOP TJ — продавец их пока не получает.</li>
+              <li>Сначала пополните баланс. Деньги спишутся и будут лежать на SHOPDROX — продавец их пока не получает.</li>
               <li>Когда хотите купить аккаунты, обязательно обращайтесь в техподдержку.</li>
               <li>И админ добавит вас с владельцем аккаунта в отдельную Telegram группу, где вы можете договориться с продавцом о покупке, и админ тоже там будет.</li>
               <li>И после вашего согласия с двух сторон админ получит все данные об аккаунте и скинет покупателю — после того как покупатель получит данные и изменит все данные, админ после согласия покупателя скинет все деньги продавцу.</li>
@@ -2174,10 +2236,10 @@
       </div>
     </aside>
   </div>
-  <section class="about-site-box" id="about-site-section" aria-label="О сайте DONAT SHOP TJ">
-    <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте DONAT SHOP TJ</div>
+  <section class="about-site-box" id="about-site-section" aria-label="О сайте SHOPDROX">
+    <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте SHOPDROX</div>
     <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
-      DONAT SHOP TJ — веб-платформа для заказа игровой валюты, аккаунтов и участия в турнирах. Каталог, акции, турниры и модерация управляются администратором без скрытых списаний и искусственных отзывов.
+      SHOPDROX — веб-платформа для заказа игровой валюты, аккаунтов и участия в турнирах. Каталог, акции, турниры и модерация управляются администратором без скрытых списаний и искусственных отзывов.
     </p>
     <div class="legal-links-strip">
       <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">Политика защиты данных и удаление</a>
@@ -2190,7 +2252,7 @@
   </section>
 
   <footer>
-    <div>DONAT SHOP TJ · Поддержка: akhmedhalimov649@gmail.com</div>
+    <div>SHOPDROX · Поддержка: akhmedhalimov649@gmail.com</div>
     <div id="newsletter-unsubscribe-status">Рассылки отключены по умолчанию · <a href="#unsubscribe" onclick="event.preventDefault(); toggleNewsletterPreference()">Управление подпиской</a></div>
   </footer>
 
@@ -3161,7 +3223,7 @@
 
     function shareReferralLink(kind) {
       const url = kind === 'tg' ? TG_CHANNEL_URL : buildSingleUseSiteReferralUrl();
-      const title = kind === 'tg' ? 'DONAT SHOP TJ Telegram' : 'DONAT SHOP TJ — приглашение (-5% на донат)';
+      const title = kind === 'tg' ? 'SHOPDROX Telegram' : 'SHOPDROX — приглашение (-5% на донат)';
       if (navigator.share) {
         navigator.share({ title, url }).catch(() => {});
       } else {
@@ -3171,9 +3233,9 @@
 
     function shareBothReferralLinks() {
       const siteUrl = buildSingleUseSiteReferralUrl();
-      const combined = `Сайт DONAT SHOP TJ (одноразовая ссылка): ${siteUrl}\nTelegram канал: ${TG_CHANNEL_URL}`;
+      const combined = `Сайт SHOPDROX (одноразовая ссылка): ${siteUrl}\nTelegram канал: ${TG_CHANNEL_URL}`;
       if (navigator.share) {
-        navigator.share({ title: 'DONAT SHOP TJ', text: combined, url: siteUrl }).catch(() => {});
+        navigator.share({ title: 'SHOPDROX', text: combined, url: siteUrl }).catch(() => {});
       } else {
         copyTextToClipboard(combined);
         setReferralFeedback('Обе ссылки (Сайт и Telegram) скопированы.');
@@ -3278,7 +3340,7 @@
       },
       requisites: {
         title: 'Реквизиты, контакты и аудит сторонних SDK',
-        html: `<p><strong>Проект:</strong> DONAT SHOP TJ · <strong>Контакт:</strong> <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a> · <strong>Telegram:</strong> <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">@donatshoptj1</a>.</p>`
+        html: `<p><strong>Проект:</strong> SHOPDROX · <strong>Контакт:</strong> <a href="mailto:akhmedhalimov649@gmail.com">akhmedhalimov649@gmail.com</a> · <strong>Telegram:</strong> <a href="https://t.me/donatshoptj1" target="_blank" rel="noopener noreferrer">@donatshoptj1</a>.</p>`
       },
       licenses: {
         title: 'Лицензии на шрифты, графику и медиа',
@@ -4258,7 +4320,7 @@
           <div class="promo-banner-card theme-${slot}" onclick="switchTopSection('MAIN')" role="button" tabindex="0">
             ${bgMedia}
             <div class="promo-banner-content">
-              <div class="promo-badge-pill">DONAT SHOP TJ · АКЦИЯ</div>
+              <div class="promo-badge-pill">SHOPDROX · АКЦИЯ</div>
               <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
               <div class="promo-sub-title">Выберите игру в каталоге ниже</div>
             </div>
