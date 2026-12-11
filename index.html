@@ -4681,7 +4681,7 @@
         alert('Укажите название и корректную цену в TJS больше нуля.');
         return;
       }
-      if (String(img).trim() && !/^https?:\\/\\//i.test(String(img).trim())) {
+      if (String(img).trim() && !(String(img).trim().startsWith('https://') || String(img).trim().startsWith('http://'))) {
         alert('Ссылка на обложку должна начинаться с https:// или http://.');
         return;
       }
