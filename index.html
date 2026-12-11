@@ -3095,7 +3095,7 @@
       if (!tjs) return escapeHtml(item && item.price || '');
       const rubOverride = parsePriceNumber(item && item.priceRub);
       const rub = rubOverride || Math.round(tjs * RUB_PER_TJS);
-      return `${formatTjs(tjs)} <span style="color:#c4b5fd;">/ ≈ ₽${rub} RUB</span>`;
+      return `${formatTjs(tjs)} <span style="color:#c4b5fd;">/ ≈ ₽${rub}</span>`;
     }
 
     function isAdminSession() {
@@ -4429,7 +4429,7 @@
       if (item && selEl && priceEl) {
         const pricing = computeOrderPriceWithReferral(parsePriceNumber(item.price));
         selEl.textContent = `${game.name} — ${item.name}`;
-        priceEl.textContent = `${formatTjs(pricing.finalAmt)} / ≈ ₽${Math.round(pricing.finalAmt * RUB_PER_TJS)} RUB`;
+        priceEl.textContent = `${formatTjs(pricing.finalAmt)} / ≈ ₽${Math.round(pricing.finalAmt * RUB_PER_TJS)}`;
         if (refBadge) {
           if (pricing.eligible && pricing.discountAmt > 0) {
             refBadge.style.display = 'block';
