@@ -2648,7 +2648,8 @@
         </div>
         <div class="form-row-2">
           <div><label class="label-dark" for="panel-item-name">Название товара</label><input type="text" id="panel-item-name" class="input-dark" placeholder="Например: 60 UC" required></div>
-          <div><label class="label-dark" for="panel-item-price">Цена</label><input type="text" id="panel-item-price" class="input-dark" placeholder="Например: 12 TJS" required></div>
+          <div><label class="label-dark" for="panel-item-price">Цена (TJS)</label><input type="text" id="panel-item-price" class="input-dark" placeholder="Например: 12 TJS" required></div>
+          <div><label class="label-dark" for="panel-item-price-rub">Цена (RUB, необязательно)</label><input type="number" min="0" step="1" id="panel-item-price-rub" class="input-dark" placeholder="Автоматически по курсу"></div>
         </div>
         <div style="margin-bottom:9px;">
           <label class="label-dark" for="panel-item-img">Ссылка на картинку товара (необязательно)</label>
@@ -2761,6 +2762,9 @@
     const MAX_ADS = 12;
     const SUPPORT_LINKS = ['https://t.me/protocol_x7', 'https://t.me/Chel_ovek_01'];
     const REFERRAL_FIRST_DONATE_DISCOUNT_RATE = 0.05;
+    // Official NBT reference rate: 1 TJS ≈ 8.90 RUB (10.12.2026).
+    // RUB is shown as an approximate display value; checkout remains in TJS.
+    const RUB_PER_TJS = 8.90;
     const PROMO_CODES = {
       'TJ5': { type: 'percent', value: 5, label: 'Скидка 5% по промокоду TJ5' },
       'START10': { type: 'percent', value: 10, label: 'Скидка 10% по промокоду START10' },
@@ -2869,8 +2873,44 @@
     }
 
     const DEFAULT_GAMES = [
-      { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [] },
-      { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://play-lh.googleusercontent.com/hnnIRd5AAf7T2gWzwki00aA9aWMX9JUbr8N42WjGqSVEq36Ey5_T0GCvyekeBkn_rSknR3vXvF4zTkZh4j-KRw=s48-rw', items: [] },
+      { id: 'pubg', name: 'PUBG Mobile', badge: 'UC', sign: '🎯', sub: 'UC · пополнение по ID', img: 'https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s48-rw', items: [
+        { id:'pubg_uc_60', cat:'UC', name:'60 UC', price:'11.00' },
+        { id:'pubg_uc_325', cat:'UC', name:'325 UC', price:'53.20' },
+        { id:'pubg_uc_660', cat:'UC', name:'660 UC', price:'106.20' },
+        { id:'pubg_uc_1800', cat:'UC', name:'1800 UC', price:'265.70' },
+        { id:'pubg_uc_3850', cat:'UC', name:'3850 UC', price:'530.10' },
+        { id:'pubg_uc_8100', cat:'UC', name:'8100 UC', price:'1061.40' },
+        { id:'pubg_uc_16200', cat:'UC', name:'16200 UC', price:'2177.10' },
+        { id:'pubg_uc_24300', cat:'UC', name:'24300 UC', price:'3265.70' },
+        { id:'pubg_uc_32400', cat:'UC', name:'32400 UC', price:'4354.20' },
+        { id:'pubg_uc_40500', cat:'UC', name:'40500 UC', price:'5442.90' },
+        { id:'pubg_prime_1m', cat:'Подписки Prime', name:'Prime на 1 месяц', price:'10.90' },
+        { id:'pubg_prime_6m', cat:'Подписки Prime', name:'Prime на 6 месяцев', price:'64.10' },
+        { id:'pubg_primeplus_1m', cat:'Подписки Prime', name:'Prime Plus на 1 месяц', price:'106.80' },
+        { id:'pubg_prime_12m', cat:'Подписки Prime', name:'Prime на 12 месяцев', price:'128.10' },
+        { id:'pubg_primeplus_6m', cat:'Подписки Prime', name:'Prime Plus на 6 месяцев', price:'630.80' },
+        { id:'pubg_primeplus_12m', cat:'Подписки Prime', name:'Prime Plus на 12 месяцев', price:'1273.70' },
+        { id:'pubg_rp_50', cat:'Royale Pass', name:'Royale Pass Elite · уровни 1–50', price:'64.30' },
+        { id:'pubg_rp_100', cat:'Royale Pass', name:'Royale Pass Elite · уровни 1–100', price:'129.80' },
+        { id:'pubg_rpp_100', cat:'Royale Pass', name:'Royale Pass Elite Plus · уровни 1–100', price:'311.50' }
+      ] },
+      { id: 'ff', name: 'Free Fire', badge: 'DIAMONDS', sign: '💎', sub: 'Алмазы · пополнение по ID', img: 'https://play-lh.googleusercontent.com/hnnIRd5AAf7T2gWzwki00aA9aWMX9JUbr8N42WjGqSVEq36Ey5_T0GCvyekeBkn_rSknR3vXvF4zTkZh4j-KRw=s48-rw', items: [
+        { id:'ff_dia_110', cat:'Алмазы', name:'110 алмазов', price:'9.40' },
+        { id:'ff_dia_341', cat:'Алмазы', name:'341 алмаз', price:'28.70' },
+        { id:'ff_dia_572', cat:'Алмазы', name:'572 алмаза', price:'46.60' },
+        { id:'ff_dia_1166', cat:'Алмазы', name:'1166 алмазов', price:'93.40' },
+        { id:'ff_dia_2398', cat:'Алмазы', name:'2398 алмазов', price:'186.80' },
+        { id:'ff_dia_6160', cat:'Алмазы', name:'6160 алмазов', price:'473.10' },
+        { id:'ff_voucher_lite', cat:'Ваучеры', name:'Недельный ваучер Lite · 90 алмазов', price:'4.50' },
+        { id:'ff_voucher_week', cat:'Ваучеры', name:'Недельный ваучер · 430 алмазов', price:'18.70' },
+        { id:'ff_voucher_month', cat:'Ваучеры', name:'Месячный ваучер · 1900 алмазов', price:'67.30' },
+        { id:'ff_level_6', cat:'Пакеты прокачки', name:'Пакет уровня 6 · 120 алмазов', price:'3.50' },
+        { id:'ff_level_10', cat:'Пакеты прокачки', name:'Пакет уровня 10 · 200 алмазов', price:'6.30' },
+        { id:'ff_level_15', cat:'Пакеты прокачки', name:'Пакет уровня 15 · 200 алмазов', price:'6.30' },
+        { id:'ff_level_20', cat:'Пакеты прокачки', name:'Пакет уровня 20 · 200 алмазов', price:'6.30' },
+        { id:'ff_level_25', cat:'Пакеты прокачки', name:'Пакет уровня 25 · 200 алмазов', price:'6.30' },
+        { id:'ff_level_30', cat:'Пакеты прокачки', name:'Пакет уровня 30 · 350 алмазов', price:'9.00' }
+      ] },
       { id: 'coc', name: 'Clash of Clans', badge: 'GEMS', sign: '🏰', sub: 'Гемы и Gold Pass · по тегу', img: 'https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s48-rw', items: [] },
       { id: 'roblox', name: 'Roblox', badge: 'ROBUX', sign: '🟩', sub: 'Robux · по аккаунту / Email', img: 'https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s48-rw', items: [] },
       { id: 'standoff2', name: 'Standoff 2', badge: 'GOLD', sign: '🔫', sub: 'Голда · по ID игрока', img: 'https://play-lh.googleusercontent.com/ZkqAnO0IfcLGSln-tZfFXSrnUPs9aOrjBokhHB6BIEv6_UCfdQISbGnQztK80ceCZ915U3Pkj-ZeLH9xTVUzFw=w240-h480-rw', items: [] },
@@ -2941,7 +2981,10 @@
         return {
           ...def,
           ...found,
-          items: Array.isArray(found.items) ? found.items : [],
+          items: Array.isArray(found.items) && (found.items.length > 0 || found.catalogManuallyCleared)
+            ? found.items
+            : def.items,
+          catalogManuallyCleared: Boolean(found.catalogManuallyCleared),
           img: resolvedImg,
           customCover: isAdminOverride && hasValidCustomImg ? candidateImg : ''
         };
@@ -2998,7 +3041,15 @@
     function formatTjs(num) {
       const val = Number(num) || 0;
       const clean = Math.round(val * 100) / 100;
-      return `${clean} TJS`;
+      return `${clean.toFixed(2)} TJS`;
+    }
+
+    function formatDualPrice(item) {
+      const tjs = parsePriceNumber(item && item.price);
+      if (!tjs) return escapeHtml(item && item.price || '');
+      const rubOverride = parsePriceNumber(item && item.priceRub);
+      const rub = rubOverride || Math.round(tjs * RUB_PER_TJS);
+      return `${formatTjs(tjs)} <span style="color:#c4b5fd;">/ ≈ ₽${rub} RUB</span>`;
     }
 
     function isAdminSession() {
@@ -4332,7 +4383,7 @@
       if (item && selEl && priceEl) {
         const pricing = computeOrderPriceWithReferral(parsePriceNumber(item.price));
         selEl.textContent = `${game.name} — ${item.name}`;
-        priceEl.textContent = formatTjs(pricing.finalAmt);
+        priceEl.textContent = `${formatTjs(pricing.finalAmt)} / ≈ ₽${Math.round(pricing.finalAmt * RUB_PER_TJS)} RUB`;
         if (refBadge) {
           if (pricing.eligible && pricing.discountAmt > 0) {
             refBadge.style.display = 'block';
@@ -4404,8 +4455,9 @@
                 </div>
                 <div class="form-row-2">
                   <div><label class="label-dark" for="inline-item-price">Цена (TJS)</label><input type="text" id="inline-item-price" class="input-dark" placeholder="Например: 15 TJS" required></div>
-                  <div><label class="label-dark" for="inline-item-img">Ссылка на картинку (необязательно)</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
+                  <div><label class="label-dark" for="inline-item-price-rub">Цена (RUB, необязательно)</label><input type="number" min="0" step="1" id="inline-item-price-rub" class="input-dark" placeholder="Автоматически по курсу"></div>
                 </div>
+                <div style="margin-bottom:8px;"><label class="label-dark" for="inline-item-img">Ссылка на картинку (необязательно)</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
                 <button type="submit" class="btn-red">Сохранить товар</button>
               </form>
             `;
@@ -4450,10 +4502,10 @@
               <div class="item-box ${selectedGameItemIdx === it._idx ? 'selected-item' : ''}" data-item-idx="${it._idx}" onclick="selectGameItemCard(${it._idx})">
                 <img src="${escapeHtml(it.img || game.img)}" alt="${escapeHtml(it.name)}">
                 <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(it.name)}</div>
-                <div class="item-price">${escapeHtml(it.price)}</div>
+                <div class="item-price">${formatDualPrice(it)}</div>
                 <div style="display:flex; gap:6px; justify-content:center; margin-top:auto;">
                   <button type="button" class="btn-red" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="event.stopPropagation(); selectGameItemCard(${it._idx}); paySelectedGameOrder();">Выбрать</button>
-                  ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); deleteGameItem('${escapeHtml(game.id)}', ${it._idx});">✕</button>` : ''}
+                  ${isAdminSession() ? `<button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); editGameItem('${escapeHtml(game.id)}', ${it._idx});">Изменить</button><button type="button" class="btn-ghost" style="padding:0.35rem 0.55rem; font-size:0.74rem;" onclick="event.stopPropagation(); deleteGameItem('${escapeHtml(game.id)}', ${it._idx});">✕</button>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -4469,10 +4521,42 @@
       const cat = (document.getElementById('inline-item-cat')?.value || 'Основное').trim();
       const name = (document.getElementById('inline-item-name')?.value || '').trim();
       const price = (document.getElementById('inline-item-price')?.value || '').trim();
+      const priceRub = (document.getElementById('inline-item-price-rub')?.value || '').trim();
       const img = (document.getElementById('inline-item-img')?.value || '').trim() || game.img;
       if (!name || !price) return;
       game.items = asArray(game.items);
-      game.items.push({ id: 'itm_' + Date.now(), cat, name, price, img });
+      game.catalogManuallyCleared = false;
+      game.items.push({ id: 'itm_' + Date.now(), cat, name, price, priceRub, img });
+      saveState();
+      renderGamePage();
+    }
+
+    function editGameItem(gameId, idx) {
+      if (!isAdminSession()) return;
+      const game = state.games.find(g => g.id === gameId);
+      const item = game && asArray(game.items)[idx];
+      if (!item) return;
+      const cat = prompt('Категория товара:', item.cat || 'Основное');
+      if (cat === null) return;
+      const name = prompt('Название товара:', item.name || '');
+      if (name === null) return;
+      const price = prompt('Цена в TJS (именно эта цена используется при оплате):', item.price || '');
+      if (price === null) return;
+      const priceRub = prompt('Цена в RUB (оставьте пустым для автоматического пересчёта):', item.priceRub || '');
+      if (priceRub === null) return;
+      const img = prompt('Ссылка на картинку товара:', item.img || game.img);
+      if (img === null) return;
+      if (!String(name).trim() || !parsePriceNumber(price)) {
+        alert('Укажите название и корректную цену в TJS.');
+        return;
+      }
+      Object.assign(item, {
+        cat: String(cat).trim() || 'Основное',
+        name: String(name).trim(),
+        price: String(price).trim(),
+        priceRub: String(priceRub).trim(),
+        img: String(img).trim() || game.img
+      });
       saveState();
       renderGamePage();
     }
@@ -4482,6 +4566,7 @@
       const game = state.games.find(g => g.id === gameId);
       if (!game) return;
       game.items = asArray(game.items).filter((_, i) => i !== idx);
+      if (!game.items.length) game.catalogManuallyCleared = true;
       if (selectedGameItemIdx === idx) selectedGameItemIdx = null;
       saveState();
       renderGamePage();
@@ -5478,10 +5563,12 @@
       const cat = (document.getElementById('panel-item-cat')?.value || 'Основное').trim();
       const name = (document.getElementById('panel-item-name')?.value || '').trim();
       const price = (document.getElementById('panel-item-price')?.value || '').trim();
+      const priceRub = (document.getElementById('panel-item-price-rub')?.value || '').trim();
       const img = (document.getElementById('panel-item-img')?.value || '').trim() || game.img;
       if (!name || !price) return;
       game.items = asArray(game.items);
-      game.items.push({ id: 'itm_' + Date.now(), cat, name, price, img });
+      game.catalogManuallyCleared = false;
+      game.items.push({ id: 'itm_' + Date.now(), cat, name, price, priceRub, img });
       e.target.reset();
       saveState();
       if (currentGamePageId === game.id) renderGamePage();
