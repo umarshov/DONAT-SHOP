@@ -3557,19 +3557,15 @@
 
     let selectedWalletMethod = SIX_PAYMENT_METHODS[0].name;
 
-function chooseWalletMethod(methodName) {
-  selectedWalletMethod = methodName || SIX_PAYMENT_METHODS[0].name;
-  document.querySelectorAll('#wallet-six-methods-grid .wallet-pay-tile').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.method === selectedWalletMethod);
-  });
-  const selLabel = document.getElementById('wallet-selected-method-label');
-  if (selLabel) selLabel.textContent = selectedWalletMethod;
-  const st = document.getElementById('wallet-promo-status');
-  if (st) {
-    st.style.color = '#93c5fd';
-    st.textContent = `Выбран способ: ${selectedWalletMethod}. Нажмите «Подтвердить пополнение» для начисления.`;
-  }
-}
+walletGrid.innerHTML = SIX_PAYMENT_METHODS.map(m => `
+  <button type="button"
+    class="wallet-pay-tile ${selectedWalletMethod === m.name ? 'active' : ''}"
+    data-method="${escapeHtml(m.name)}"
+    onclick="chooseWalletMethod('${escapeHtml(m.name)}')">
+    <img class="wallet-pay-img" src="${escapeHtml(m.img)}" onerror="this.onerror=null;this.src='${m.fallbackSvg}';" alt="${escapeHtml(m.name)}">
+    <span>${escapeHtml(m.name)}</span>
+  </button>
+`).join('');
 
 function confirmWalletTopUp() {
   const methodName = selectedWalletMethod || SIX_PAYMENT_METHODS[0].name;
