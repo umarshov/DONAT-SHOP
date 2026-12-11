@@ -170,28 +170,49 @@
       display: block;
     }
 
+    /* Winter snowfall stays behind the shop interface */
     #snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 95;
+      z-index: 2;
       overflow: hidden;
+      contain: strict;
     }
 
     .snowflake {
       position: absolute;
-      top: -24px;
-      color: rgba(240, 249, 255, 0.88);
+      top: -42px;
+      color: rgba(245, 248, 255, 0.88);
       user-select: none;
       animation: snowFall linear infinite;
-      text-shadow: 0 0 8px rgba(125, 211, 252, 0.65);
+      text-shadow: 0 0 10px rgba(196, 181, 253, 0.72), 0 0 20px rgba(239, 68, 68, 0.18);
       line-height: 1;
+      will-change: transform;
     }
 
     @keyframes snowFall {
-      0% { transform: translate3d(0, -16px, 0) rotate(0deg); }
-      50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
-      100% { transform: translate3d(-14px, 106vh, 0) rotate(360deg); }
+      0% { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+      25% { transform: translate3d(22px, 22vh, 0) rotate(90deg); }
+      55% { transform: translate3d(-18px, 58vh, 0) rotate(210deg); }
+      100% { transform: translate3d(14px, 112vh, 0) rotate(390deg); }
+    }
+
+    /* Cool violet winter night with a subtle Japanese red glow */
+    body {
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(139, 92, 246, 0.20), transparent 42%),
+        radial-gradient(ellipse at 88% 18%, rgba(220, 38, 38, 0.13), transparent 38%),
+        radial-gradient(ellipse at 50% 90%, rgba(96, 165, 250, 0.12), transparent 48%),
+        linear-gradient(180deg, #070817 0%, #100b25 52%, #050711 100%);
+      background-attachment: fixed;
+    }
+
+    #bg-ambient-layer {
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(167, 139, 250, 0.20), transparent 38%),
+        radial-gradient(ellipse at 82% 25%, rgba(239, 68, 68, 0.14), transparent 40%),
+        radial-gradient(ellipse at 52% 82%, rgba(96, 165, 250, 0.15), transparent 44%);
     }
 
     a { color: #93c5fd; text-decoration: none; }
@@ -5635,16 +5656,17 @@
       const layer = document.getElementById('snow-layer');
       if (!layer) return;
       layer.innerHTML = '';
-      const count = window.innerWidth < 768 ? 20 : 38;
+      const count = window.innerWidth < 768 ? 58 : 112;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
-        flake.textContent = '❄';
-        const sizePx = 11 + (i % 5) * 3;
+        flake.textContent = i % 7 === 0 ? '✧' : '❄';
+        const sizePx = i % 9 === 0 ? 25 + (i % 4) * 2 : 10 + (i % 8) * 2;
         flake.style.fontSize = `${sizePx}px`;
-        flake.style.left = `${(i * 100) / count}%`;
-        flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
-        flake.style.animationDelay = `${-((i % 8) * 1.1)}s`;
+        flake.style.left = `${((i * 37) % 100)}%`;
+        flake.style.opacity = String(0.38 + ((i * 13) % 58) / 100);
+        flake.style.animationDuration = `${8 + (i % 9) * 1.45}s`;
+        flake.style.animationDelay = `${-((i % 13) * 1.05)}s`;
         layer.appendChild(flake);
       }
     }
