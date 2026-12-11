@@ -4444,16 +4444,21 @@
       });
     }
     function getDefaultItemArtwork(game, item) {
-      const text = `${item && item.name || ''} ${item && item.cat || ''}`.toLowerCase();
+      const text = String((item && item.name) || '') + ' ' + String((item && item.cat) || '');
+      const lower = text.toLowerCase();
       let label = 'ITEM', symbol = '✦', c1 = '#7c3aed', c2 = '#2563eb';
-      if (/royale|pass|пропуск/.test(text)) { label = 'ROYAL PASS'; symbol = '♛'; c1 = '#f59e0b'; c2 = '#b45309'; }
-      else if (/uc/.test(text) || game.id === 'pubg') { label = 'UC'; symbol = '◆'; c1 = '#fbbf24'; c2 = '#b45309'; }
-      else if (/алмаз|diamond/.test(text) || game.id === 'ff' || game.id === 'mlbb') { label = 'DIAMONDS'; symbol = '♦'; c1 = '#22d3ee'; c2 = '#2563eb'; }
-      else if (/gold|золот|голд/.test(text) || game.id === 'standoff2') { label = 'GOLD'; symbol = '◈'; c1 = '#facc15'; c2 = '#a16207'; }
-      else if (/star/.test(text) || game.id === 'tgstars') { label = 'STARS'; symbol = '★'; c1 = '#facc15'; c2 = '#ea580c'; }
-      else if (/robux|roblox/.test(text) || game.id === 'roblox') { label = 'ROBUX'; symbol = 'R'; c1 = '#94a3b8'; c2 = '#334155'; }
-      else if (/gem|гем/.test(text) || game.id === 'coc' || game.id === 'bs' || game.id === 'cr') { label = 'GEMS'; symbol = '✧'; c1 = '#f472b6'; c2 = '#7c3aed'; }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" rx="18" fill="#090d18"/><rect x="5" y="5" width="310" height="170" rx="14" fill="url(#g)" opacity=".23"/><circle cx="160" cy="75" r="62" fill="url(#gl)"/><path d="M160 22 211 75 160 128 109 75Z" fill="url(#g)" stroke="#fff" stroke-opacity=".65" stroke-width="3"/><text x="160" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="45" font-weight="900" fill="#fff">${symbol}</text><text x="160" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="2" fill="#fff">${label}</text></svg>`;
+      if (/royale|pass|пропуск/.test(lower)) { label = 'ROYAL PASS'; symbol = '♛'; c1 = '#f59e0b'; c2 = '#b45309'; }
+      else if (/uc/.test(lower) || game.id === 'pubg') { label = 'UC'; symbol = '◆'; c1 = '#fbbf24'; c2 = '#b45309'; }
+      else if (/алмаз|diamond/.test(lower) || game.id === 'ff' || game.id === 'mlbb') { label = 'DIAMONDS'; symbol = '♦'; c1 = '#22d3ee'; c2 = '#2563eb'; }
+      else if (/robux|roblox/.test(lower) || game.id === 'roblox') { label = 'ROBUX'; symbol = 'R'; c1 = '#94a3b8'; c2 = '#334155'; }
+      else if (/star|звезд/.test(lower) || game.id === 'tgstars') { label = 'STARS'; symbol = '★'; c1 = '#facc15'; c2 = '#ea580c'; }
+      else if (/crystal|кристалл|primogem|примогем/.test(lower) || game.id === 'genshin') { label = 'CRYSTALS'; symbol = '💎'; c1 = '#38bdf8'; c2 = '#6d28d9'; }
+      else if (/bond|облигац/.test(lower) || game.id === 'arena') { label = 'BONDS'; symbol = '◆'; c1 = '#fb923c'; c2 = '#9a3412'; }
+      else if (/gold|золот|голд/.test(lower) || game.id === 'standoff2' || game.id === 'blood') { label = 'GOLD'; symbol = '◈'; c1 = '#facc15'; c2 = '#a16207'; }
+      else if (/coin|монет/.test(lower) || game.id === 'supersus') { label = 'COINS'; symbol = '●'; c1 = '#4ade80'; c2 = '#15803d'; }
+      else if (/wallet|баланс|steam/.test(lower) || game.id === 'steam') { label = 'STEAM WALLET'; symbol = 'S'; c1 = '#60a5fa'; c2 = '#1e3a8a'; }
+      else if (/gem|гем/.test(lower) || game.id === 'coc' || game.id === 'bs' || game.id === 'cr') { label = 'GEMS'; symbol = '✧'; c1 = '#f472b6'; c2 = '#7c3aed'; }
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" rx="18" fill="#090d18"/><rect x="5" y="5" width="310" height="170" rx="14" fill="url(#g)" opacity=".23"/><circle cx="160" cy="75" r="62" fill="url(#gl)"/><path d="M160 22 211 75 160 128 109 75Z" fill="url(#g)" stroke="#fff" stroke-opacity=".65" stroke-width="3"/><text x="160" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="45" font-weight="900" fill="#fff">' + symbol + '</text><text x="160" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="2" fill="#fff">' + label + '</text></svg>';
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
