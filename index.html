@@ -1805,6 +1805,70 @@
 
     /* Gentle synthesized UI chime, played only after a user click */
 
+  
+    /* Global content-fit protection: long titles, URLs and admin text stay inside cards */
+    .main-shell, .main-shell > *, .center-col, .center-col > *,
+    .section-box, .section-box > *, .side-panel, .side-panel > *,
+    .tourney-card, .market-card, .account-card, .review-card,
+    .don-podium-card, .don-row-item, .acc-thread-item,
+    .global-chat-box, .global-chat-feed, .promo-strip-wrap,
+    .promo-banner-card, .ref-screen-wrap, .ref-stat-card,
+    .tg-card-box, .about-site-box, .admin-panel-box,
+    .wallet-ref-card, .wallet-amount-box, .pay-summary-box,
+    .id-hint-box, .order-dock-box, .acc-filter-panel,
+    .acc-rules-bottom-box, .ref-links-box, .ref-terms-box,
+    .items-grid, .item-box, .cards-grid-2, .ad-list-item {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .tourney-card, .market-card, .account-card, .review-card,
+    .don-podium-card, .don-row-item, .acc-thread-item,
+    .global-chat-line, .tourney-prizes-box, .tourney-players-box,
+    .ad-list-item, .ref-links-box, .ref-terms-box,
+    .section-box, .item-box, .promo-banner-card {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .tourney-card a, .market-card a, .section-box a,
+    .ref-screen-wrap a, .about-site-box a, .global-chat-box a,
+    .admin-panel-box a, .account-card a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .tourney-card img, .market-card img, .section-box img,
+    .account-card img, .promo-banner-media-bg, .tourney-banner-img {
+      max-width: 100%;
+    }
+
+    .tourney-slots-bar, .section-top, .section-heading,
+    .ad-list-item, .acc-card-actions, .global-chat-line {
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .tourney-card > *, .market-card > *, .section-box > *,
+    .admin-panel-box > *, .ref-screen-wrap > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .main-shell { grid-template-columns: minmax(0, 1fr); }
+      .center-col, .section-box, .tourney-card, .market-card {
+        width: 100%;
+        min-width: 0;
+      }
+      .tourney-card a, .market-card a, .section-box a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+    }
+
   </style>
 </head>
 <body>
