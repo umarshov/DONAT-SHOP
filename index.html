@@ -635,6 +635,22 @@
 
     .promo-big-title { font-size: 1.42rem; font-weight: 900; line-height: 1.12; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
     .promo-sub-title { font-size: 0.94rem; font-weight: 700; color: #e2e8f0; margin-top: 0.3rem; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+    .promo-action-label {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      margin-top: 0.65rem;
+      padding: 0.42rem 0.78rem;
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: 999px;
+      background: linear-gradient(110deg, rgba(22,163,74,.96), rgba(37,99,235,.96));
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 900;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      box-shadow: 0 5px 18px rgba(0,0,0,.42);
+    }
 
     .promo-cta-btn {
       position: relative;
@@ -2793,7 +2809,19 @@
         </div>
         <div class="form-row-2">
           <div><label class="label-dark" for="ad-url-input">Ссылка на фото или видео</label><input type="text" id="ad-url-input" class="input-dark" placeholder="https://..." required></div>
-          <div><label class="label-dark" for="ad-game-input">Куда вести покупателя при нажатии</label><select id="ad-game-input" class="input-dark" required><option value="">Выберите игру</option></select></div>
+          <div><label class="label-dark" for="ad-target-type-input">Куда вести покупателя при нажатии</label>
+            <select id="ad-target-type-input" class="input-dark">
+              <option value="game">Страница выбранной игры / алмазы</option>
+              <option value="tournaments">Турниры</option>
+              <option value="referrals">Скидки и рефералы</option>
+              <option value="wallet">Пополнение баланса</option>
+              <option value="catalog">Каталог всех игр</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div><label class="label-dark" for="ad-game-input">Игра (для перехода к игре)</label><select id="ad-game-input" class="input-dark"><option value="">Выберите игру</option></select></div>
+          <div><label class="label-dark" for="ad-cta-label-input">Надпись поверх рекламы</label><input type="text" id="ad-cta-label-input" class="input-dark" maxlength="48" placeholder="Например: Участвуй в турнире"></div>
         </div>
         <div class="form-row-2">
           <div><label class="label-dark" for="ad-file-input">Или загрузить файл изображения</label><input type="file" id="ad-file-input" class="input-dark" accept="image/*" onchange="handleAdFileUpload(event)"></div>
@@ -5025,6 +5053,24 @@
     function openPromoAdTarget(idx) {
       const ad = asArray(state.ads)[Number(idx)];
       if (!ad) return;
+      const targetType = ad.targetType || 'game';
+      if (targetType === 'tournaments') {
+        switchTopSection('TOURNAMENTS');
+        return;
+      }
+      if (targetType === 'referrals') {
+        switchTopSection('REFERRALS');
+        return;
+      }
+      if (targetType === 'wallet') {
+        switchTopSection('WALLET');
+        return;
+      }
+      if (targetType === 'catalog') {
+        switchTopSection('MAIN');
+        setTimeout(() => document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' }), 80);
+        return;
+      }
       const game = state.games.find(g => String(g.id) === String(ad.gameId || ''));
       if (game) {
         selectedGameId = game.id;
@@ -5033,7 +5079,8 @@
         openGameStorePage(game.id);
         return;
       }
-      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+      switchTopSection('MAIN');
+      setTimeout(() => document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' }), 80);
     }
 
     function renderAdCarousel() {
@@ -5064,7 +5111,10 @@
           ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
           : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}">`;
         const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
-        const targetLabel = targetGame ? targetGame.name : 'Каталог игр';
+        const targetType = ad.targetType || 'game';
+        const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
+        const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
+        const actionLabel = String(ad.ctaLabel || '').trim();
         return `
           <div class="promo-banner-card theme-${slot}" onclick="openPromoAdTarget(${adIndex})" role="button" tabindex="0" aria-label="Открыть ${escapeHtml(targetLabel)}">
             ${bgMedia}
@@ -5072,8 +5122,9 @@
               <div class="promo-badge-pill">SHOPDROX · АКЦИЯ</div>
               <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
               <div class="promo-sub-title">${escapeHtml(ad.subtitle || ('Переход: ' + targetLabel))}</div>
+              ${actionLabel ? `<div class="promo-action-label">${escapeHtml(actionLabel)}</div>` : ''}
             </div>
-            <button type="button" class="promo-cta-btn c${slot}" onclick="event.stopPropagation(); openPromoAdTarget(${adIndex});">${targetGame ? 'Открыть ' + escapeHtml(targetGame.name) : 'К играм'}</button>
+            <button type="button" class="promo-cta-btn c${slot}" onclick="event.stopPropagation(); openPromoAdTarget(${adIndex});">Перейти</button>
           </div>
         `;
       }).join('');
@@ -6052,10 +6103,16 @@
       const type = document.getElementById('ad-type-input')?.value || 'image';
       const title = (document.getElementById('ad-title-input')?.value || '').trim();
       const url = (document.getElementById('ad-url-input')?.value || '').trim() || uploadedAdDataUrl;
+      const targetType = document.getElementById('ad-target-type-input')?.value || 'game';
       const gameId = (document.getElementById('ad-game-input')?.value || '').trim();
-      if (!title || !url || !state.games.some(g => String(g.id) === gameId)) return;
+      const ctaLabel = (document.getElementById('ad-cta-label-input')?.value || '').trim();
+      if (!title || !url) return;
+      if (targetType === 'game' && !state.games.some(g => String(g.id) === gameId)) {
+        alert('Выберите игру, куда должна вести реклама.');
+        return;
+      }
       state.ads = asArray(state.ads);
-      state.ads.unshift({ id: 'ad_' + Date.now(), type, title, url, gameId });
+      state.ads.unshift({ id: 'ad_' + Date.now(), type, title, url, gameId, targetType, ctaLabel });
       if (state.ads.length > MAX_ADS) state.ads = state.ads.slice(0, MAX_ADS);
       uploadedAdDataUrl = '';
       e.target.reset();
@@ -6067,11 +6124,13 @@
       renderAdminAdsList();
     }
 
-    function savePromoAdGame(idx, gameId) {
+    function savePromoAdSettings(idx, field, value) {
       if (!isAdminSession()) return;
       const ad = asArray(state.ads)[Number(idx)];
-      if (!ad || !state.games.some(g => String(g.id) === String(gameId))) return;
-      ad.gameId = String(gameId);
+      if (!ad || !['gameId', 'targetType', 'ctaLabel'].includes(field)) return;
+      if (field === 'gameId' && value && !state.games.some(g => String(g.id) === String(value))) return;
+      if (field === 'targetType' && !['game', 'tournaments', 'referrals', 'wallet', 'catalog'].includes(value)) return;
+      ad[field] = String(value || '');
       saveState();
       renderAdCarousel();
       renderAdminAdsList();
@@ -6091,16 +6150,31 @@
       if (!box) return;
       const ads = asArray(state.ads);
       const gameOptions = state.games.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
+      const targetOptions = [
+        ['game', 'Игра / алмазы'],
+        ['tournaments', 'Турниры'],
+        ['referrals', 'Скидки и рефералы'],
+        ['wallet', 'Пополнение баланса'],
+        ['catalog', 'Каталог всех игр']
+      ].map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
       box.innerHTML = ads.map((a, i) => `
         <div class="ad-list-item" style="gap:8px; align-items:center; flex-wrap:wrap;">
           <span><strong>#${i + 1}</strong> ${escapeHtml(a.title)} (${escapeHtml(a.type)})</span>
-          <select class="input-dark" style="max-width:220px; padding:0.3rem;" aria-label="Игра для рекламы ${i + 1}" onchange="savePromoAdGame(${i}, this.value)">
+          <input class="input-dark" style="max-width:220px; padding:0.3rem;" maxlength="48" aria-label="Надпись на рекламе ${i + 1}" placeholder="Надпись на баннере" value="${escapeHtml(a.ctaLabel || '')}" onchange="savePromoAdSettings(${i}, 'ctaLabel', this.value)">
+          <select class="input-dark" style="max-width:220px; padding:0.3rem;" aria-label="Раздел для рекламы ${i + 1}" onchange="savePromoAdSettings(${i}, 'targetType', this.value)">
+            ${targetOptions}
+          </select>
+          <select class="input-dark" style="max-width:220px; padding:0.3rem;" aria-label="Игра для рекламы ${i + 1}" onchange="savePromoAdSettings(${i}, 'gameId', this.value)">
             <option value="">Выберите игру</option>${gameOptions}
           </select>
           <button type="button" class="btn-ghost" style="padding:0.22rem 0.55rem; font-size:0.74rem;" onclick="deletePromoAd(${i})">Удалить</button>
         </div>
       `).join('');
-      box.querySelectorAll('select').forEach((sel, i) => { sel.value = String(ads[i].gameId || ''); });
+      box.querySelectorAll('.ad-list-item').forEach((row, i) => {
+        const selects = row.querySelectorAll('select');
+        if (selects[0]) selects[0].value = ['game','tournaments','referrals','wallet','catalog'].includes(ads[i].targetType) ? ads[i].targetType : 'game';
+        if (selects[1]) selects[1].value = String(ads[i].gameId || '');
+      });
     }
 
     function openGoogleModal() {
