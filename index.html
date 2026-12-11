@@ -2500,6 +2500,16 @@
     </main>
 
     <aside class="side-panel" aria-label="Меню аккаунта, чат и статистика">
+      <div class="global-chat-box">
+        <div class="panel-heading" style="margin-bottom:0.2rem;"><span class="panel-heading-left">💬 Общий чат</span></div>
+        <div id="global-chat-auth-hint" style="font-size:0.72rem; color:var(--text-muted);"></div>
+        <div class="global-chat-feed" id="global-chat-feed"></div>
+        <form onsubmit="sendGlobalChatMessage(event)" style="display:flex; gap:5px;">
+          <input type="text" id="global-chat-input" class="input-dark" style="padding:0.36rem 0.5rem; font-size:0.76rem;" placeholder="Написать в общий чат..." aria-label="Сообщение в общий чат">
+          <button type="submit" class="btn-red" style="padding:0.36rem 0.6rem; font-size:0.76rem;">➤</button>
+        </form>
+      </div>
+
       <div>
         <div class="panel-heading"><span class="panel-heading-left">Меню</span></div>
         <div class="right-menu-list">
@@ -2520,16 +2530,6 @@
           </button>
         </div>
       </div>
-      <div class="global-chat-box">
-        <div class="panel-heading" style="margin-bottom:0.2rem;"><span class="panel-heading-left">💬 Общий чат</span></div>
-        <div id="global-chat-auth-hint" style="font-size:0.72rem; color:var(--text-muted);"></div>
-        <div class="global-chat-feed" id="global-chat-feed"></div>
-        <form onsubmit="sendGlobalChatMessage(event)" style="display:flex; gap:5px;">
-          <input type="text" id="global-chat-input" class="input-dark" style="padding:0.36rem 0.5rem; font-size:0.76rem;" placeholder="Написать в общий чат..." aria-label="Сообщение в общий чат">
-          <button type="submit" class="btn-red" style="padding:0.36rem 0.6rem; font-size:0.76rem;">➤</button>
-        </form>
-      </div>
-
       <div>
         <div class="panel-heading"><span class="panel-heading-left">Статистика</span></div>
         <div class="stat-row"><span>Игр в каталоге</span><span class="stat-num" id="stat-games-count">14</span></div>
