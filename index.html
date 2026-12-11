@@ -2531,6 +2531,7 @@
           <input type="checkbox" id="pay-age-chk" required>
           <span>Подтверждаю достижение возраста цифрового согласия или наличие разрешения родителя / законного представителя.</span>
         </label>
+        <div id="pay-submit-status" role="status" style="font-size:.82rem;margin-top:10px;color:#f87171;min-height:1.2em;"></div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;">
           <button type="button" class="btn-ghost" onclick="closePayModal()">Отмена</button>
           <button type="submit" class="btn-green">Подтвердить заказ</button>
@@ -4302,22 +4303,51 @@
     function submitOrderPayment(e) {
       e.preventDefault();
       if (!pendingCheckout) return;
+      const statusEl = document.getElementById('pay-submit-status');
+      const showError = message => {
+        if (statusEl) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = message;
+        }
+        alert(message);
+      };
+      if (statusEl) statusEl.textContent = '';
+
       const offerChk = document.getElementById('pay-offer-chk');
       const ageChk = document.getElementById('pay-age-chk');
-      if ((offerChk && !offerChk.checked) || (ageChk && !ageChk.checked)) return;
+      if ((offerChk && !offerChk.checked) || (ageChk && !ageChk.checked)) {
+        showError('Подтвердите оба пункта перед оформлением заказа.');
+        return;
+      }
 
       const playerId = (document.getElementById('pay-player-id')?.value || '').trim();
       const method = (document.getElementById('pay-method')?.value || 'Dushanbe City').trim();
       const payerName = (document.getElementById('pay-payer-name')?.value || '').trim();
-      const pricing = computeOrderPriceWithReferral(pendingCheckout.priceNum);
+      const basePrice = Number(pendingCheckout.priceNum);
+      if (!Number.isFinite(basePrice) || basePrice <= 0) {
+        showError('У этого товара некорректная цена. Обратитесь к администратору.');
+        return;
+      }
+      if (!playerId) {
+        showError('Укажите ID игрока или данные получателя.');
+        return;
+      }
+      const pricing = computeOrderPriceWithReferral(basePrice);
+      if (!Number.isFinite(pricing.finalAmt) || pricing.finalAmt <= 0) {
+        showError('Не удалось проверить сумму заказа. Попробуйте ещё раз.');
+        return;
+      }
 
-      if (method === 'Баланс кошелька') {
-        const curBal = Number((state.wallet && state.wallet.balance) || 0);
-        if (curBal < pricing.finalAmt) {
-          alert(`Недостаточно средств на балансе кошелька (${formatTjs(curBal)}).`);
+      const isWalletPayment = method === 'Баланс кошелька';
+      if (isWalletPayment) {
+        const curBal = Number(state.wallet && state.wallet.balance);
+        const safeBalance = Number.isFinite(curBal) && curBal > 0 ? curBal : 0;
+        if (safeBalance + 0.000001 < pricing.finalAmt) {
+          showError(`Недостаточно средств на балансе. Нужно ${formatTjs(pricing.finalAmt)}, доступно ${formatTjs(safeBalance)}. Пополните баланс и попробуйте снова.`);
           return;
         }
-        state.wallet.balance = Math.round((curBal - pricing.finalAmt) * 100) / 100;
+        state.wallet = state.wallet || { balance: 0, tx: [] };
+        state.wallet.balance = Math.round((safeBalance - pricing.finalAmt) * 100) / 100;
         state.wallet.tx = asArray(state.wallet.tx);
         state.wallet.tx.unshift({
           id: 'tx_' + Date.now(),
@@ -4328,8 +4358,8 @@
       }
 
       const usedRefDiscount = pricing.eligible && pricing.discountAmt > 0 && consumeOneFivePercentReferralDiscount();
-
       const donorName = payerName || ((state.googleUser && (state.googleUser.name || state.googleUser.email)) || playerId || 'Покупатель');
+      const orderPaidFromWallet = isWalletPayment;
       state.orders = asArray(state.orders);
       state.orders.unshift({
         id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
@@ -4342,11 +4372,11 @@
         playerId,
         method,
         buyerEmail: (state.googleUser && state.googleUser.email) || '',
-        status: 'Принят в обработку',
+        status: orderPaidFromWallet ? 'Оплачен с баланса' : 'Ожидает подтверждения оплаты',
         date: new Date().toLocaleString('ru-RU')
       });
 
-      if (pricing.finalAmt > 0) {
+      if (orderPaidFromWallet && pricing.finalAmt > 0) {
         state.donators = asArray(state.donators);
         const gId = pendingCheckout.gameId || 'pubg';
         const existing = state.donators.find(d => d && String(d.name).toLowerCase() === String(donorName).toLowerCase() && d.gameId === gId);
@@ -4366,7 +4396,7 @@
         }
       }
 
-      if (pendingCheckout.kind === 'ACCOUNT_SALE' && pendingCheckout.accId) {
+      if (orderPaidFromWallet && pendingCheckout.kind === 'ACCOUNT_SALE' && pendingCheckout.accId) {
         const accIdStr = String(pendingCheckout.accId);
         state.deletedAccountIds = Array.from(new Set([...asArray(state.deletedAccountIds), accIdStr]));
         state.accounts = asArray(state.accounts).filter(a => a && String(a.id) !== accIdStr);
