@@ -3360,7 +3360,11 @@
         return Promise.reject(new Error('Модуль Firebase ещё не готов. Обновите страницу и повторите.'));
       }
       try {
-        return Promise.resolve(window.__FIREBASE_SET_SUBPATH__(subPath, value));
+        const writePromise = Promise.resolve(window.__FIREBASE_SET_SUBPATH__(subPath, value));
+        // Prevent unhandled rejections for background syncs; callers can still await
+        // this original promise and receive the Firebase error.
+        writePromise.catch(error => console.error(`SHOPDROX Firebase write failed (${subPath}):`, error));
+        return writePromise;
       } catch (error) {
         return Promise.reject(error);
       }
