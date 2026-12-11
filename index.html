@@ -575,6 +575,7 @@
 
     .promo-banner-card {
       position: relative;
+      animation: promoBannerSlideIn 0.55s cubic-bezier(.2,.75,.25,1) both;
       border-radius: 16px;
       min-height: 232px;
       padding: 1.15rem 1.2rem;
@@ -595,6 +596,10 @@
       pointer-events: none;
     }
 
+    @keyframes promoBannerSlideIn {
+      from { opacity: 0.35; transform: translateX(22px) scale(.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
     .promo-banner-card:hover {
       transform: translateY(-5px) scale(1.022);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
@@ -5008,8 +5013,9 @@
       switchTopSection('GAME');
     }
 
-    function pauseAdAutoPlay() {
-      // Автоматическое переключение рекламы отключено.
+    function pauseAdAutoPlay(hovered) {
+      adHovered = Boolean(hovered);
+      syncAdTimer();
     }
 
     function toggleAdMotion() {
@@ -5027,6 +5033,15 @@
 
     function syncAdTimer() {
       if (adTimerId) { clearInterval(adTimerId); adTimerId = null; }
+      const ads = asArray(state.ads);
+      if (ads.length < 2 || adHovered || adMotionPaused) return;
+      adTimerId = setInterval(() => {
+        if (adHovered || adMotionPaused || asArray(state.ads).length < 2) {
+          syncAdTimer();
+          return;
+        }
+        nextAdSlide();
+      }, 5000);
     }
 
     function prevAdSlide() {
