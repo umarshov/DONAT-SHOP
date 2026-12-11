@@ -4583,11 +4583,14 @@
                   <div><label class="label-dark" for="inline-item-name">Название товара</label><input type="text" id="inline-item-name" class="input-dark" placeholder="Например: 60 UC / 100 алмазов" required></div>
                 </div>
                 <div class="form-row-2">
-                  <div><label class="label-dark" for="inline-item-price">Цена (TJS)</label><input type="text" id="inline-item-price" class="input-dark" placeholder="Например: 15 TJS" required></div>
-                  <div><label class="label-dark" for="inline-item-price-rub">Цена (RUB, необязательно)</label><input type="number" min="0" step="1" id="inline-item-price-rub" class="input-dark" placeholder="Автоматически по курсу"></div>
+                  <div><label class="label-dark" for="inline-item-amount">Количество / объём</label><input type="text" id="inline-item-amount" class="input-dark" placeholder="Например: 600 UC / 100 алмазов"></div>
+                  <div><label class="label-dark" for="inline-item-price">Цена (TJS)</label><input type="number" min="0.01" step="0.01" id="inline-item-price" class="input-dark" placeholder="Например: 15" required></div>
                 </div>
-                <div style="margin-bottom:8px;"><label class="label-dark" for="inline-item-img">Ссылка на картинку (необязательно)</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
-                <button type="submit" class="btn-red">Сохранить товар</button>
+                <div class="form-row-2">
+                  <div><label class="label-dark" for="inline-item-price-rub">Цена (RUB, необязательно)</label><input type="number" min="0" step="1" id="inline-item-price-rub" class="input-dark" placeholder="Автоматически по курсу"></div>
+                  <div><label class="label-dark" for="inline-item-img">Ссылка на обложку товара</label><input type="url" id="inline-item-img" class="input-dark" placeholder="https://..."></div>
+                </div>
+                <button type="submit" class="btn-red">Добавить товар</button>
               </form>
             `;
           }
@@ -4649,15 +4652,24 @@
       if (!game) return;
       const cat = (document.getElementById('inline-item-cat')?.value || 'Основное').trim();
       const name = (document.getElementById('inline-item-name')?.value || '').trim();
+      const amount = (document.getElementById('inline-item-amount')?.value || '').trim();
       const price = (document.getElementById('inline-item-price')?.value || '').trim();
       const priceRub = (document.getElementById('inline-item-price-rub')?.value || '').trim();
       const img = (document.getElementById('inline-item-img')?.value || '').trim();
-      if (!name || !price) return;
+      if (!name || !parsePriceNumber(price) || Number(price) <= 0) {
+        alert('Укажи название и цену в TJS больше нуля.');
+        return;
+      }
+      if (img && !/^https?:\\/\\//i.test(img)) {
+        alert('Ссылка на обложку должна начинаться с http:// или https://.');
+        return;
+      }
       game.items = asArray(game.items);
       game.catalogManuallyCleared = false;
-      game.items.push({ id: 'itm_' + Date.now(), cat, name, price, priceRub, img });
+      game.items.push({ id: 'itm_' + Date.now(), cat: cat || 'Основное', name, amount, price, priceRub, img });
       saveState();
       renderGamePage();
+      alert('Товар добавлен и сохранён.');
     }
 
     function editGameItem(gameId, idx) {
@@ -4665,38 +4677,82 @@
       const game = state.games.find(g => g.id === gameId);
       const item = game && asArray(game.items)[idx];
       if (!item) return;
-      const cat = prompt('Категория товара:', item.cat || 'Основное');
-      if (cat === null) return;
-      const name = prompt('Название товара:', item.name || '');
-      if (name === null) return;
-      const amount = prompt('Количество / объём (например: 600 UC, 100 алмазов):', item.amount || '');
-      if (amount === null) return;
-      const price = prompt('Цена в TJS (именно эта цена используется при оплате):', item.price || '');
-      if (price === null) return;
-      const priceRub = prompt('Цена в RUB (оставьте пустым для автоматического пересчёта):', item.priceRub || '');
-      if (priceRub === null) return;
-      const img = prompt('Ссылка на новую обложку товара (https://...). Оставьте пустым для автоматической обложки:', item.img || '');
-      if (img === null) return;
-      if (!String(name).trim() || !parsePriceNumber(price) || Number(price) <= 0) {
-        alert('Укажите название и корректную цену в TJS больше нуля.');
+      openGameItemEditor(gameId, idx);
+    }
+
+    function openGameItemEditor(gameId, idx) {
+      if (!isAdminSession()) return;
+      const game = state.games.find(g => g.id === gameId);
+      const item = game && asArray(game.items)[idx];
+      if (!item) return;
+      closeGameItemEditor();
+      const modal = document.createElement('div');
+      modal.id = 'game-item-editor-modal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;';
+      modal.innerHTML = `
+        <div style="width:min(620px,100%);max-height:92vh;overflow:auto;background:#101522;border:1px solid rgba(167,139,250,.55);border-radius:18px;padding:20px;box-shadow:0 20px 70px #000;color:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="font-size:1.08rem;font-weight:900;">⚙ Редактирование товара</div>
+            <button type="button" class="btn-ghost" onclick="closeGameItemEditor()">✕</button>
+          </div>
+          <div style="color:#aab3c5;font-size:.82rem;margin-bottom:12px;">${escapeHtml(game.name)} · изменения будут сохранены в Firebase.</div>
+          <form id="game-item-editor-form" onsubmit="saveGameItemEditor(event,'${escapeHtml(gameId)}',${idx})">
+            <label class="label-dark" for="edit-item-cat">Категория</label>
+            <input id="edit-item-cat" class="input-dark" value="${escapeHtml(item.cat || 'Основное')}" required>
+            <label class="label-dark" for="edit-item-name">Название товара</label>
+            <input id="edit-item-name" class="input-dark" value="${escapeHtml(item.name || '')}" required>
+            <label class="label-dark" for="edit-item-amount">Количество / объём</label>
+            <input id="edit-item-amount" class="input-dark" value="${escapeHtml(item.amount || '')}" placeholder="Например: 600 UC / 100 алмазов">
+            <div class="form-row-2">
+              <div><label class="label-dark" for="edit-item-price">Цена (TJS)</label><input id="edit-item-price" class="input-dark" type="number" min="0.01" step="0.01" value="${escapeHtml(item.price || '')}" required></div>
+              <div><label class="label-dark" for="edit-item-price-rub">Цена (RUB, необязательно)</label><input id="edit-item-price-rub" class="input-dark" type="number" min="0" step="1" value="${escapeHtml(item.priceRub || '')}" placeholder="Автопересчёт"></div>
+            </div>
+            <label class="label-dark" for="edit-item-img">Ссылка на обложку товара (URL)</label>
+            <input id="edit-item-img" class="input-dark" type="url" value="${escapeHtml(item.img || '')}" placeholder="https://..." oninput="const p=document.getElementById('edit-item-preview'); if(p && this.value.trim()) p.src=this.value.trim();">
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0;">
+              <img id="edit-item-preview" src="${escapeHtml(item.img || getDefaultItemArtwork(game,item))}" alt="Предпросмотр обложки" style="width:76px;height:76px;object-fit:contain;border-radius:12px;background:#080c14;border:1px solid #39445b;padding:4px;" onerror="this.style.opacity='.35';">
+              <span style="font-size:.78rem;color:#aab3c5;">Предпросмотр обложки</span>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;">
+              <button type="submit" class="btn-red">Сохранить изменения</button>
+              <button type="button" class="btn-ghost" onclick="closeGameItemEditor()">Отмена</button>
+            </div>
+          </form>
+        </div>`;
+      modal.addEventListener('click', ev => { if (ev.target === modal) closeGameItemEditor(); });
+      document.body.appendChild(modal);
+    }
+
+    function closeGameItemEditor() {
+      document.getElementById('game-item-editor-modal')?.remove();
+    }
+
+    function saveGameItemEditor(e, gameId, idx) {
+      e.preventDefault();
+      if (!isAdminSession()) return;
+      const game = state.games.find(g => g.id === gameId);
+      const item = game && asArray(game.items)[idx];
+      if (!item) return;
+      const cat = (document.getElementById('edit-item-cat')?.value || '').trim();
+      const name = (document.getElementById('edit-item-name')?.value || '').trim();
+      const amount = (document.getElementById('edit-item-amount')?.value || '').trim();
+      const price = (document.getElementById('edit-item-price')?.value || '').trim();
+      const priceRub = (document.getElementById('edit-item-price-rub')?.value || '').trim();
+      const img = (document.getElementById('edit-item-img')?.value || '').trim();
+      if (!cat || !name || !parsePriceNumber(price) || Number(price) <= 0) {
+        alert('Заполни категорию, название и корректную цену в TJS больше нуля.');
         return;
       }
-      if (String(img).trim() && !(String(img).trim().startsWith('https://') || String(img).trim().startsWith('http://'))) {
-        alert('Ссылка на обложку должна начинаться с https:// или http://.');
+      if (img && !/^https?:\\/\\//i.test(img)) {
+        alert('Ссылка на обложку должна начинаться с http:// или https://.');
         return;
       }
-      Object.assign(item, {
-        cat: String(cat).trim() || 'Основное',
-        name: String(name).trim(),
-        amount: String(amount).trim(),
-        price: String(price).trim(),
-        priceRub: String(priceRub).trim(),
-        img: String(img).trim()
-      });
+      Object.assign(item, { cat, name, amount, price, priceRub, img });
       delete item.needsPriceSetup;
       saveState();
+      closeGameItemEditor();
       renderGamePage();
-      alert('Товар обновлён: название, количество, цены и обложка сохранены.');
+      alert('Товар обновлён. Изменения отправлены в Firebase.');
     }
     function deleteGameItem(gameId, idx) {
       if (!isAdminSession()) return;
