@@ -2531,17 +2531,42 @@
       </div>
     </aside>
   </div>
-  <section class="about-site-box" id="about-site-section" aria-label="О сайте SHOPDROX">
-    <div style="font-size:1.05rem; font-weight:900; color:#ffffff; margin-bottom:0.35rem;">О сайте SHOPDROX</div>
-    <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
-      SHOPDROX — веб-платформа для заказа игровой валюты, аккаунтов и участия в турнирах. Каталог, акции, турниры и модерация управляются администратором без скрытых списаний и искусственных отзывов.
+  <section class="about-site-box" id="about-site-section" aria-label="О магазине и безопасности SHOPDROX">
+    <div style="font-size:1.18rem; font-weight:900; color:#ffffff; margin-bottom:0.4rem;">🎮 SHOPDROX — игровой магазин и цифровая платформа</div>
+    <p style="font-size:0.84rem; color:var(--text-muted); line-height:1.65; max-width:1050px;">
+      SHOPDROX — площадка для просмотра игровых предложений, оформления заказов на цифровые товары, покупки игровых аккаунтов и участия в турнирах. Здесь можно изучить каталог, посмотреть доступные цены и акции, войти через Google и следить за своими заказами в личном кабинете.
     </p>
-    <div class="legal-links-strip">
-      <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">Политика защиты данных и удаление</a>
-      <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">Публичная оферта</a>
-      <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">Условия возврата</a>
-      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Политика cookie</a>
-      <a href="#legal-requisites" onclick="event.preventDefault(); openLegalModal('requisites')">Реквизиты и SDK</a>
+
+    <div class="about-info-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:0.9rem;">
+      <div style="padding:0.85rem; border:1px solid rgba(168,85,247,.3); border-radius:11px; background:rgba(8,7,18,.62);">
+        <div style="font-weight:900; color:#c4b5fd; margin-bottom:0.3rem;">🛡️ Безопасность аккаунта</div>
+        <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">Для входа используется Google-авторизация. Не сообщайте никому пароль от Google, коды подтверждения и данные банковской карты. Сотрудники поддержки не должны запрашивать такие секретные данные.</p>
+      </div>
+      <div style="padding:0.85rem; border:1px solid rgba(168,85,247,.3); border-radius:11px; background:rgba(8,7,18,.62);">
+        <div style="font-weight:900; color:#c4b5fd; margin-bottom:0.3rem;">🔐 Заказы и управление</div>
+        <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">Каталог, объявления и основные настройки магазина управляются администрацией. Перед подтверждением заказа проверьте игру, товар, игровой ID и итоговую сумму.</p>
+      </div>
+      <div style="padding:0.85rem; border:1px solid rgba(168,85,247,.3); border-radius:11px; background:rgba(8,7,18,.62);">
+        <div style="font-weight:900; color:#c4b5fd; margin-bottom:0.3rem;">💳 Оплата и баланс</div>
+        <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">Доступные способы и условия оплаты отображаются на странице оформления. Автоматическое подтверждение банковских переводов может быть недоступно: ориентируйтесь на статус заказа на сайте и инструкции поддержки. Не отправляйте повторный платёж без проверки.</p>
+      </div>
+      <div style="padding:0.85rem; border:1px solid rgba(168,85,247,.3); border-radius:11px; background:rgba(8,7,18,.62);">
+        <div style="font-weight:900; color:#c4b5fd; margin-bottom:0.3rem;">💬 Поддержка пользователей</div>
+        <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">Если возник вопрос по заказу, возврату или работе сайта, обратитесь в поддержку через Telegram или по контактам, указанным ниже. Сохраните номер заказа и подтверждение оплаты.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:0.85rem; padding:0.75rem 0.85rem; border-radius:10px; background:rgba(124,58,237,.12); border:1px solid rgba(168,85,247,.25);">
+      <div style="font-weight:800; color:#e9d5ff; font-size:0.82rem; margin-bottom:0.25rem;">ℹ️ Важная информация</div>
+      <p style="font-size:0.77rem; color:var(--text-muted); line-height:1.55;">SHOPDROX — независимая цифровая площадка. Наличие товара, сроки выполнения, итоговая цена и возможность возврата определяются информацией в карточке товара, условиями заказа и правилами магазина. Названия игровых проектов и товарные знаки принадлежат их правообладателям; SHOPDROX не заявляет о партнёрстве с ними без отдельного подтверждения.</p>
+    </div>
+
+    <div class="legal-links-strip" aria-label="Документы и правила магазина">
+      <a href="#legal-privacy" onclick="event.preventDefault(); openLegalModal('privacy')">🛡 Политика защиты данных и удаление</a>
+      <a href="#legal-offer" onclick="event.preventDefault(); openLegalModal('offer')">📄 Публичная оферта</a>
+      <a href="#legal-refund" onclick="event.preventDefault(); openLegalModal('refund')">↩️ Условия возврата</a>
+      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">🍪 Политика cookie</a>
+      <a href="#legal-requisites" onclick="event.preventDefault(); openLegalModal('requisites')">Контакты и реквизиты</a>
       <a href="#legal-licenses" onclick="event.preventDefault(); openLegalModal('licenses')">Лицензии шрифтов и фото</a>
     </div>
   </section>
