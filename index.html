@@ -2666,6 +2666,22 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="tournament-join-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-join-title">
+    <div class="modal-card" style="max-width:440px;">
+      <button type="button" class="modal-x" onclick="closeTournamentJoinModal()" aria-label="Закрыть окно участия">&times;</button>
+      <h2 id="tournament-join-title" style="margin-bottom:0.35rem;">Участие в турнире</h2>
+      <p id="tournament-join-hint" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem;"></p>
+      <form onsubmit="confirmTournamentJoin(event)">
+        <label class="label-dark" for="tournament-join-nick">Ваш игровой ник</label>
+        <input type="text" id="tournament-join-nick" class="input-dark" placeholder="Введите свой ник" maxlength="40" required>
+        <label class="label-dark" for="tournament-join-pid" style="margin-top:10px;">Ваш ID игрока</label>
+        <input type="text" id="tournament-join-pid" class="input-dark" placeholder="Введите игровой ID" maxlength="50" required>
+        <div id="tournament-join-status" style="font-size:0.78rem; color:#fca5a5; margin-top:7px; min-height:18px;"></div>
+        <button type="submit" class="btn-green" style="width:100%; margin-top:8px;">Подтвердить участие</button>
+      </form>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="modal-card">
       <button type="button" class="modal-x" onclick="closeAdminSiteModal()" aria-label="Закрыть панель администратора">&times;</button>
@@ -5666,23 +5682,65 @@
       renderTournamentsList();
     }
 
+    let activeJoinTournamentId = '';
+
     function joinTournament(trnId) {
       const trn = asArray(state.tournaments).find(t => String(t.id) === String(trnId));
       if (!trn) return;
       const maxPlayers = Math.max(2, Math.min(48, Number(trn.maxPlayers) || 48));
       trn.participants = asArray(trn.participants);
       if (trn.participants.length >= maxPlayers) return;
-      const nickInp = document.getElementById('trn-nick-' + trnId);
-      const idInp = document.getElementById('trn-pid-' + trnId);
-      const nick = (nickInp?.value || '').trim();
-      const pid = (idInp?.value || '').trim();
-      if (!nick || !pid) return;
+
+      activeJoinTournamentId = String(trnId);
+      const title = document.getElementById('tournament-join-title');
+      const hint = document.getElementById('tournament-join-hint');
+      const nick = document.getElementById('tournament-join-nick');
+      const pid = document.getElementById('tournament-join-pid');
+      const modal = document.getElementById('tournament-join-modal');
+      if (title) title.textContent = 'Участие в турнире';
+      if (hint) hint.textContent = trn.title + ' · ' + (trn.gameName || 'Турнир');
+      if (nick) nick.value = '';
+      if (pid) pid.value = '';
+      if (modal) modal.classList.add('open');
+      setTimeout(() => nick?.focus(), 80);
+    }
+
+    function closeTournamentJoinModal() {
+      const modal = document.getElementById('tournament-join-modal');
+      if (modal) modal.classList.remove('open');
+      activeJoinTournamentId = '';
+    }
+
+    function confirmTournamentJoin(e) {
+      if (e) e.preventDefault();
+      const trn = asArray(state.tournaments).find(t => String(t.id) === String(activeJoinTournamentId));
+      if (!trn) {
+        closeTournamentJoinModal();
+        return;
+      }
+      const maxPlayers = Math.max(2, Math.min(48, Number(trn.maxPlayers) || 48));
+      trn.participants = asArray(trn.participants);
+      if (trn.participants.length >= maxPlayers) {
+        closeTournamentJoinModal();
+        renderTournamentsList();
+        return;
+      }
+
+      const nick = (document.getElementById('tournament-join-nick')?.value || '').trim();
+      const pid = (document.getElementById('tournament-join-pid')?.value || '').trim();
+      if (!nick || !pid) {
+        const status = document.getElementById('tournament-join-status');
+        if (status) status.textContent = 'Заполните ник и игровой ID.';
+        return;
+      }
+
       trn.participants.push({
         nick,
         pid,
         userEmail: (state.googleUser && state.googleUser.email) || ''
       });
       saveState();
+      closeTournamentJoinModal();
       renderTournamentsList();
     }
 
@@ -5717,12 +5775,8 @@
             <div class="tourney-players-box">${parts.length ? parts.map((p, i) => `#${i + 1} ${escapeHtml(p.nick)} (${escapeHtml(p.pid)})`).join('<br>') : 'Участников пока нет'}</div>
             ${isFull
               ? `<div style="font-size:0.78rem; color:#f87171; font-weight:700;">Набор закрыт: достигнут лимит ${maxPlayers} участников.</div>`
-              : `<div class="form-row-2" style="margin-top:4px; margin-bottom:4px;">
-                  <input type="text" id="trn-nick-${escapeHtml(t.id)}" class="input-dark" placeholder="Ваш ник">
-                  <input type="text" id="trn-pid-${escapeHtml(t.id)}" class="input-dark" placeholder="Ваш ID в игре">
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn-green" onclick="joinTournament('${escapeHtml(t.id)}')">Записаться в турнир</button>
+              : `<div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-green" onclick="joinTournament('${escapeHtml(t.id)}')">Участвовать</button>
                   ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournament('${escapeHtml(t.id)}')">Удалить</button>` : ''}
                 </div>`
             }
