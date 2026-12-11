@@ -3207,15 +3207,18 @@
           (candidateImg.startsWith('http://') || candidateImg.startsWith('https://') || candidateImg.startsWith('data:image/')) &&
           !candidateImg.includes('placeholder');
 
-        const isAdminOverride = Boolean(found.customCover);
+        // Keep a valid image chosen by the admin even if an older saved record
+        // does not yet contain the customCover flag.
+        const isAdminOverride = Boolean(found.customCover) ||
+          Boolean(hasValidCustomImg && candidateImg !== String(def.img || '').trim());
         const resolvedImg = isAdminOverride && hasValidCustomImg ? candidateImg : def.img;
 
         return {
           ...def,
           ...found,
           items: Array.isArray(found.items) && (found.items.length > 0 || found.catalogManuallyCleared)
-            ? found.items
-            : def.items,
+            ? found.items.map(item => ({ ...item }))
+            : def.items.map(item => ({ ...item })),
           catalogManuallyCleared: Boolean(found.catalogManuallyCleared),
           img: resolvedImg,
           customCover: isAdminOverride && hasValidCustomImg ? candidateImg : ''
@@ -3246,6 +3249,7 @@
     let accChatUploadedPhoto = '';
     let lastAppliedPromo = null;
     let lastLocalWriteAt = 0;
+    let lastCatalogWritePromise = Promise.resolve(false);
 
     function escapeHtml(v) {
       return String(v == null ? '' : v)
@@ -3351,19 +3355,32 @@
     }
 
     function writeSubpathToRtdb(subPath, value) {
-      if (!hasFirebaseAuthUser()) return;
-      if (typeof window.__FIREBASE_SET_SUBPATH__ === 'function') {
-        try { window.__FIREBASE_SET_SUBPATH__(subPath, value); } catch (_) {}
+      if (!hasFirebaseAuthUser()) return Promise.reject(new Error('Вы не авторизованы в Firebase. Войдите через Google.'));
+      if (typeof window.__FIREBASE_SET_SUBPATH__ !== 'function') {
+        return Promise.reject(new Error('Модуль Firebase ещё не готов. Обновите страницу и повторите.'));
+      }
+      try {
+        return Promise.resolve(window.__FIREBASE_SET_SUBPATH__(subPath, value));
+      } catch (error) {
+        return Promise.reject(error);
       }
     }
 
     function syncToFirebase() {
       lastLocalWriteAt = Date.now();
-      if (!hasFirebaseAuthUser()) return;
+      if (!hasFirebaseAuthUser()) {
+        lastCatalogWritePromise = Promise.resolve(false);
+        return lastCatalogWritePromise;
+      }
       const payload = buildSyncPayload();
 
       if (isAdminSession()) {
-        writeSubpathToRtdb('games', payload.games);
+        lastCatalogWritePromise = writeSubpathToRtdb('games', payload.games)
+          .then(() => true)
+          .catch(error => {
+            console.error('SHOPDROX catalog save failed:', error);
+            return false;
+          });
         writeSubpathToRtdb('catalogVersion', payload.catalogVersion);
         writeSubpathToRtdb('ads', payload.ads);
         writeSubpathToRtdb('accounts', payload.accounts);
@@ -3383,27 +3400,29 @@
         writeSubpathToRtdb('orders', payload.orders);
         writeSubpathToRtdb('globalChat', payload.globalChat);
         writeSubpathToRtdb('accountChat', payload.accountChat);
-        writeSubpathToRtdb('walletBalance', payload.walletBalance);
-        return;
+        writeSubpathToRtdb('walletBalance', payload.walletBalance).catch(error => {
+          console.error('SHOPDROX Firebase sync failed:', error);
+        });
+        return lastCatalogWritePromise;
       }
 
-      writeSubpathToRtdb('orders', state.orders);
-      writeSubpathToRtdb('accountChat', state.accountChat);
-      writeSubpathToRtdb('reviews', state.reviews);
-      writeSubpathToRtdb('globalChat', state.globalChat);
-      writeSubpathToRtdb('deletedAccountIds', state.deletedAccountIds);
-      writeSubpathToRtdb('deletedReviewIds', state.deletedReviewIds);
-      writeSubpathToRtdb('deletedDonatorKeys', state.deletedDonatorKeys);
-      writeSubpathToRtdb('deletedGlobalChatIds', state.deletedGlobalChatIds);
-      writeSubpathToRtdb('deletedAccountChatIds', state.deletedAccountChatIds);
-      writeSubpathToRtdb('referralRecords', state.referralRecords);
-      writeSubpathToRtdb('referralDiscountCredits', state.referralDiscountCredits);
-      writeSubpathToRtdb('referralDiscountUsedBy', state.referralDiscountUsedBy);
+      writeSubpathToRtdb('orders', state.orders).catch(error => console.error('SHOPDROX Firebase sync failed:', error));
+      [
+        ['accountChat', state.accountChat], ['reviews', state.reviews],
+        ['globalChat', state.globalChat], ['deletedAccountIds', state.deletedAccountIds],
+        ['deletedReviewIds', state.deletedReviewIds], ['deletedDonatorKeys', state.deletedDonatorKeys],
+        ['deletedGlobalChatIds', state.deletedGlobalChatIds], ['deletedAccountChatIds', state.deletedAccountChatIds],
+        ['referralRecords', state.referralRecords], ['referralDiscountCredits', state.referralDiscountCredits],
+        ['referralDiscountUsedBy', state.referralDiscountUsedBy]
+      ].forEach(([path, value]) => {
+        writeSubpathToRtdb(path, value).catch(error => console.error('SHOPDROX Firebase sync failed:', error));
+      });
+      return Promise.resolve(true);
     }
 
     function saveState() {
       saveLocalState();
-      syncToFirebase();
+      return syncToFirebase();
     }
 
     /* Полный сброс истории чата, пополнений, покупок, донатеров, отзывов и баланса у всех */
@@ -4027,27 +4046,34 @@
       return Boolean(wrap && wrap.contains(active));
     }
 
-    function updateGameCoverInline(gameId) {
+    async function updateGameCoverInline(gameId) {
       if (!isAdminSession()) return;
       const game = state.games.find(g => g.id === gameId);
       if (!game) return;
       const inp = document.getElementById('inline-game-cover-url');
       const st = document.getElementById('inline-cover-status');
       const nextUrl = (inp?.value || '').trim();
-      const valid = nextUrl && (nextUrl.startsWith('http://') || nextUrl.startsWith('https://') || nextUrl.startsWith('data:image/'));
+      const valid = /^https?:\/\//i.test(nextUrl) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(nextUrl);
       if (!valid) {
-        if (st) { st.style.color = '#f87171'; st.textContent = 'Введите корректную ссылку на изображение.'; }
+        if (st) { st.style.color = '#f87171'; st.textContent = 'Укажите прямую ссылку на картинку (https://) или изображение в формате PNG/JPG/WEBP/GIF.'; }
         return;
       }
       game.img = nextUrl;
       game.customCover = nextUrl;
-      saveState();
+      saveLocalState();
       renderGamesGrid();
       const heroImg = document.getElementById('game-page-img');
       const previewImg = document.getElementById('inline-cover-preview');
       if (heroImg) heroImg.src = nextUrl;
       if (previewImg) previewImg.src = nextUrl;
-      if (st) { st.style.color = '#86efac'; st.textContent = `Обложка для ${game.name} обновлена.`; }
+      if (st) { st.style.color = '#fde047'; st.textContent = 'Сохраняю обложку в Firebase…'; }
+      const saved = await syncToFirebase();
+      if (st) {
+        st.style.color = saved ? '#86efac' : '#f87171';
+        st.textContent = saved
+          ? `Обложка ${game.name} подтверждённо сохранена в Firebase.`
+          : 'Firebase не подтвердил сохранение. Проверьте вход администратора и правила Realtime Database; текущая обложка пока сохранена только в этом браузере.';
+      }
     }
 
     function resetGameCoverToDefault(gameId) {
@@ -4817,7 +4843,7 @@
         </div>
       `).join('');
     }
-    function addGameItemInline(e) {
+    async function addGameItemInline(e) {
       e.preventDefault();
       if (!isAdminSession()) return;
       const game = state.games.find(g => g.id === currentGamePageId);
@@ -4839,9 +4865,12 @@
       game.items = asArray(game.items);
       game.catalogManuallyCleared = false;
       game.items.push({ id: 'itm_' + Date.now(), cat: cat || 'Основное', name, amount, price, priceRub, img });
-      saveState();
+      saveLocalState();
       renderGamePage();
-      alert('Товар добавлен и сохранён.');
+      const saved = await syncToFirebase();
+      alert(saved
+        ? 'Товар добавлен. Firebase подтвердил сохранение каталога.'
+        : 'Товар добавлен только в этом браузере: Firebase не подтвердил запись. Проверьте вход администратора и правила Realtime Database.');
     }
 
     function editGameItem(gameId, idx) {
@@ -4899,7 +4928,7 @@
       document.getElementById('game-item-editor-modal')?.remove();
     }
 
-    function saveGameItemEditor(e, gameId, idx) {
+    async function saveGameItemEditor(e, gameId, idx) {
       e.preventDefault();
       if (!isAdminSession()) return;
       const game = state.games.find(g => g.id === gameId);
@@ -4921,10 +4950,13 @@
       }
       Object.assign(item, { cat, name, amount, price, priceRub, img });
       delete item.needsPriceSetup;
-      saveState();
+      saveLocalState();
       closeGameItemEditor();
       renderGamePage();
-      alert('Товар обновлён. Изменения отправлены в Firebase.');
+      const saved = await syncToFirebase();
+      alert(saved
+        ? 'Товар обновлён. Firebase подтвердил сохранение каталога.'
+        : 'Изменения пока сохранены только в этом браузере: Firebase не подтвердил запись. Проверьте вход администратора и правила Realtime Database.');
     }
     function deleteGameItem(gameId, idx) {
       if (!isAdminSession()) return;
