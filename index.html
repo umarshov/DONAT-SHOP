@@ -5016,6 +5016,9 @@
           </div>
         `;
       }).join('');
+      if (adMotionPaused) {
+        stage.querySelectorAll('video').forEach(video => video.pause());
+      }
 
       dots.innerHTML = ads.map((_, i) => `
         <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}"></button>
