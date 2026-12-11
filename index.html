@@ -4660,7 +4660,7 @@
         alert('Укажи название и цену в TJS больше нуля.');
         return;
       }
-      if (img && !/^https?:\\/\\//i.test(img)) {
+      if (img && !/^https?:/i.test(img)) {
         alert('Ссылка на обложку должна начинаться с http:// или https://.');
         return;
       }
@@ -4743,7 +4743,7 @@
         alert('Заполни категорию, название и корректную цену в TJS больше нуля.');
         return;
       }
-      if (img && !/^https?:\\/\\//i.test(img)) {
+      if (img && !/^https?:/i.test(img)) {
         alert('Ссылка на обложку должна начинаться с http:// или https://.');
         return;
       }
