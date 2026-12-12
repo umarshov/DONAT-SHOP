@@ -1995,6 +1995,7 @@
     <div class="splash-ring"></div>
     <div class="splash-title">SHOPDROX</div>
     <div class="splash-sub">Загрузка магазина</div>
+    <button type="button" id="splash-sound-btn" class="btn-ghost" style="margin-top:2px; border:1px solid rgba(134,239,172,.55); color:#bbf7d0; box-shadow:0 0 22px rgba(59,130,246,.18);" onclick="playShopdroxIntroSound()">♫ Включить приветственный звук</button>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
   </div>
 
@@ -6538,6 +6539,53 @@
       renderNewsletterStatus();
     }
 
+    let shopdroxIntroSoundPlayed = false;
+
+    function playShopdroxIntroSound() {
+      if (shopdroxIntroSoundPlayed) return;
+      shopdroxIntroSoundPlayed = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const startAt = ctx.currentTime + 0.04;
+        // A short, soft rising glass-like startup chime; sound begins only after a visitor click.
+        const notes = [
+          { f: 523.25, t: 0.00, d: 0.34 },
+          { f: 659.25, t: 0.13, d: 0.38 },
+          { f: 783.99, t: 0.27, d: 0.48 },
+          { f: 1046.5, t: 0.43, d: 0.72 }
+        ];
+        notes.forEach((note, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const shimmer = ctx.createOscillator();
+          const shimmerGain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(note.f, startAt + note.t);
+          shimmer.type = 'sine';
+          shimmer.frequency.setValueAtTime(note.f * 2.01, startAt + note.t);
+          gain.gain.setValueAtTime(0.0001, startAt + note.t);
+          gain.gain.exponentialRampToValueAtTime(i === 3 ? 0.055 : 0.035, startAt + note.t + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + note.t + note.d);
+          shimmerGain.gain.setValueAtTime(0.0001, startAt + note.t);
+          shimmerGain.gain.exponentialRampToValueAtTime(0.008, startAt + note.t + 0.04);
+          shimmerGain.gain.exponentialRampToValueAtTime(0.0001, startAt + note.t + note.d * 0.8);
+          osc.connect(gain); gain.connect(ctx.destination);
+          shimmer.connect(shimmerGain); shimmerGain.connect(ctx.destination);
+          osc.start(startAt + note.t); shimmer.start(startAt + note.t);
+          osc.stop(startAt + note.t + note.d + 0.02);
+          shimmer.stop(startAt + note.t + note.d + 0.02);
+        });
+        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1800);
+        const btn = document.getElementById('splash-sound-btn');
+        if (btn) btn.textContent = '✓ Звук включён';
+      } catch (_) {
+        const btn = document.getElementById('splash-sound-btn');
+        if (btn) btn.textContent = 'Звук недоступен в этом браузере';
+      }
+    }
+
     function hideSplashScreen() {
       const sp = document.getElementById('splash-screen');
       if (!sp) return;
@@ -6587,7 +6635,7 @@
       initCookieBanner();
       renderAll();
       syncAdminUiVisibility();
-      setTimeout(hideSplashScreen, 1200);
+      setTimeout(hideSplashScreen, 3200);
     });
   </script>
 </body>
