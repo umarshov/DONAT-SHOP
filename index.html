@@ -2123,6 +2123,15 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* Keep the requested decorative snowfall visible even when reduced motion is enabled. */
+    #snow-layer { opacity: 1 !important; }
+    #snow-layer .snowflake,
+    #snow-layer .shooting-star {
+      animation-duration: var(--snow-duration, 16s) !important;
+      animation-iteration-count: infinite !important;
+      animation-play-state: running !important;
+    }
 </style>
 </head>
 <body>
@@ -6870,7 +6879,7 @@
 
       const isMobile = window.innerWidth < 768;
       // Keep the decorative snowfall lightweight, especially on phones.
-      const count = isMobile ? 12 : 28;
+      const count = isMobile ? 20 : 38;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
@@ -6878,8 +6887,10 @@
         const sizePx = i % 9 === 0 ? 21 + (i % 4) * 2 : 9 + (i % 8) * 1.7;
         flake.style.fontSize = `${sizePx}px`;
         flake.style.left = `${((i * 37) % 100)}%`;
-        flake.style.opacity = String(0.34 + ((i * 13) % 54) / 100);
-        flake.style.animationDuration = `${9 + (i % 9) * 1.55}s`;
+        flake.style.opacity = String(0.48 + ((i * 13) % 46) / 100);
+        const fallDuration = 11 + (i % 8) * 1.7;
+        flake.style.setProperty('--snow-duration', `${fallDuration}s`);
+        flake.style.animationDuration = `${fallDuration}s`;
         flake.style.animationDelay = `${-((i % 15) * 1.12)}s`;
         layer.appendChild(flake);
       }
