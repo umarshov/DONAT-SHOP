@@ -3871,6 +3871,49 @@
       setIcon('tg-channel-ico', STATIC_ICONS.tg);
     }
 
+    let uiSoundContext = null;
+    let uiSoundReady = false;
+    function playUiClickSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!uiSoundContext) uiSoundContext = new AudioCtx();
+        if (uiSoundContext.state === 'suspended') uiSoundContext.resume();
+        const ctx = uiSoundContext;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+        filter.type = 'lowpass';
+        filter.frequency.value = 1500;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (_) {}
+    }
+
+    function initUiClickSounds() {
+      if (uiSoundReady) return;
+      uiSoundReady = true;
+      document.documentElement.classList.add('ui-sound-enabled');
+      document.addEventListener('click', (event) => {
+        const target = event.target && event.target.closest
+          ? event.target.closest('button, a, [role="button"], [onclick], input, select, textarea, label, summary, .game-tile, .cat-item, .nav-pill, .wallet-top-btn, .account-card, .market-card')
+          : null;
+        if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+        if (target.matches('input[type="range"]')) return;
+        playUiClickSound();
+      }, true);
+    }
+
     function initKeyboardAccessibility() {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -5045,7 +5088,7 @@
           return;
         }
         nextAdSlide();
-      }, 5000);
+      }, 7000);
     }
 
     function prevAdSlide() {
@@ -5117,44 +5160,35 @@
         stage.innerHTML = '<div class="empty-msg">Рекламные слайды не заданы.</div>';
         dots.innerHTML = '';
         if (titleEl) titleEl.textContent = '';
+        syncAdTimer();
         return;
       }
-      if (activeAdIndex >= ads.length) activeAdIndex = 0;
-      const visibleCards = [];
-      const count = Math.min(3, ads.length);
-      for (let i = 0; i < count; i++) visibleCards.push({ ad: ads[(activeAdIndex + i) % ads.length], slot: i });
-
-      stage.innerHTML = visibleCards.map(({ ad, slot }) => {
-        const adIndex = (activeAdIndex + slot) % ads.length;
-        const bgMedia = ad.type === 'video'
-          ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
-          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}">`;
-        const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
-        const targetType = ad.targetType || 'game';
-        const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
-        const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
-        const actionLabel = String(ad.ctaLabel || '').trim();
-        return `
-          <div class="promo-banner-card theme-${slot}" onclick="openPromoAdTarget(${adIndex})" role="button" tabindex="0" aria-label="Открыть ${escapeHtml(targetLabel)}">
-            ${bgMedia}
-            <div class="promo-banner-content">
-              <div class="promo-badge-pill">SHOPDROX · АКЦИЯ</div>
-              <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
-              <div class="promo-sub-title">${escapeHtml(ad.subtitle || ('Переход: ' + targetLabel))}</div>
-              ${actionLabel ? `<div class="promo-action-label">${escapeHtml(actionLabel)}</div>` : ''}
-            </div>
-            <button type="button" class="promo-cta-btn c${slot}" onclick="event.stopPropagation(); openPromoAdTarget(${adIndex});">Перейти</button>
+      activeAdIndex = ((activeAdIndex % ads.length) + ads.length) % ads.length;
+      const ad = ads[activeAdIndex];
+      const bgMedia = ad.type === 'video'
+        ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
+        : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}" loading="lazy">`;
+      const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
+      const targetType = ad.targetType || 'game';
+      const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
+      const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
+      const actionLabel = String(ad.ctaLabel || '').trim();
+      stage.innerHTML = `
+        <div class="promo-banner-card promo-banner-feature theme-0" onclick="openPromoAdTarget(${activeAdIndex})" role="button" tabindex="0" aria-label="Открыть ${escapeHtml(targetLabel)}">
+          ${bgMedia}
+          <div class="promo-banner-content">
+            <div class="promo-badge-pill"><span aria-hidden="true">✦</span> SHOPDROX · АКЦИЯ</div>
+            <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
+            <div class="promo-sub-title">${escapeHtml(ad.subtitle || ('Переход: ' + targetLabel))}</div>
+            ${actionLabel ? `<div class="promo-action-label">${escapeHtml(actionLabel)}</div>` : ''}
           </div>
-        `;
-      }).join('');
-      if (adMotionPaused) {
-        stage.querySelectorAll('video').forEach(video => video.pause());
-      }
-
+          <button type="button" class="promo-cta-btn c0" onclick="event.stopPropagation(); openPromoAdTarget(${activeAdIndex});">Перейти <span aria-hidden="true">→</span></button>
+        </div>`;
+      if (adMotionPaused) stage.querySelectorAll('video').forEach(video => video.pause());
       dots.innerHTML = ads.map((_, i) => `
-        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}"></button>
+        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}" aria-current="${i === activeAdIndex ? 'true' : 'false'}"></button>
       `).join('');
-      if (titleEl) titleEl.textContent = ads[activeAdIndex].title || '';
+      if (titleEl) titleEl.textContent = ad.title || '';
       syncAdTimer();
     }
 
@@ -5465,7 +5499,91 @@
       if (!win) return;
       const delSet = new Set(asArray(state.deletedAccountChatIds).map(String));
       const msgs = asArray(state.accountChat).filter(m => m && !delSet.has(String(m.id)) && String(m.accId) === String(activeChatAccountId) && (isAdminSession() || (m.buyerKey || 'guest_buyer') === activeChatThreadBuyerKey));
-      win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Чат по аккаунту</title><style>body{font-family:sans-serif;background:#05070e;color:#fff;padding:20px;} .msg{background:#0d1424;border:1px solid rgba(59,130,246,0.35);padding:10px;border-radius:8px;margin-bottom:8px;}</style></head><body><h2>Чат по аккаунту: ${escapeHtml(acc ? acc.gameName : '')}</h2>${msgs.map(m => `<div class="msg"><strong>${escapeHtml(m.sender || '')}:</strong> ${escapeHtml(m.text || '')}</div>`).join('')}</body></html>`);
+      win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Чат по аккаунту</title><style>body{font-family:sans-serif;background:#05070e;color:#fff;padding:20px;} .msg{background:#0d1424;border:1px solid rgba(59,130,246,0.35);padding:10px;border-radius:8px;margin-bottom:8px;}
+    /* SHOPDROX premium promo carousel: one clear hero slide, calm motion */
+    .promo-cards-row { grid-template-columns: minmax(0, 1fr) !important; }
+    #ad-media-stage { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+    .promo-banner-feature {
+      min-height: clamp(230px, 29vw, 340px);
+      padding: clamp(1.25rem, 3vw, 2.4rem);
+      border-radius: 20px;
+      isolation: isolate;
+      background: linear-gradient(115deg, #111827, #312e81 58%, #075985);
+      box-shadow: 0 18px 44px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.16), 0 0 30px rgba(99,102,241,.13);
+      animation: promoHeroEnter .62s cubic-bezier(.2,.72,.25,1) both;
+      transition: box-shadow .28s ease, border-color .28s ease;
+    }
+    .promo-banner-feature::after {
+      background: linear-gradient(90deg, rgba(3,6,16,.91) 0%, rgba(3,6,16,.68) 48%, rgba(3,6,16,.22) 100%);
+    }
+    .promo-banner-feature::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: -60% auto -60% -35%;
+      width: 24%;
+      transform: rotate(18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+      animation: promoSheen 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .promo-banner-feature:hover {
+      transform: none;
+      border-color: rgba(196,181,253,.75);
+      box-shadow: 0 22px 52px rgba(0,0,0,.55), 0 0 34px rgba(99,102,241,.2);
+    }
+    .promo-banner-feature .promo-banner-media-bg {
+      opacity: .48;
+      transform: scale(1.015);
+      animation: promoMediaDrift 14s ease-in-out infinite alternate;
+    }
+    .promo-banner-feature .promo-banner-content { max-width: min(78%, 720px); }
+    .promo-banner-feature .promo-big-title {
+      font-size: clamp(1.55rem, 3.3vw, 2.65rem);
+      line-height: 1.08;
+      letter-spacing: -.025em;
+      margin-top: .25rem;
+    }
+    .promo-banner-feature .promo-sub-title { font-size: clamp(.9rem, 1.45vw, 1.08rem); margin-top: .65rem; }
+    .promo-banner-feature .promo-cta-btn {
+      padding: .68rem 1.15rem;
+      font-size: .88rem;
+      background: linear-gradient(110deg,#7c3aed,#2563eb);
+      box-shadow: 0 7px 22px rgba(37,99,235,.34);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .promo-banner-feature .promo-cta-btn:hover { transform: translateY(-2px); filter: brightness(1.13); }
+    .promo-footer-strip { justify-content: center; }
+    .ad-dots { gap: 9px; }
+    .ad-dot { width: 8px; height: 8px; transition: width .25s ease, background .25s ease, transform .25s ease; }
+    .ad-dot.active { width: 25px; border-radius: 99px; background: linear-gradient(90deg,#a78bfa,#60a5fa); box-shadow: 0 0 12px rgba(129,140,248,.6); transform: none; }
+    @keyframes promoHeroEnter {
+      from { opacity: 0; transform: translateY(10px) scale(.992); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes promoSheen {
+      0%, 55% { left: -35%; opacity: 0; }
+      65% { opacity: .8; }
+      100% { left: 125%; opacity: 0; }
+    }
+    @keyframes promoMediaDrift { from { transform: scale(1.015); } to { transform: scale(1.075); } }
+
+    /* Gentle, short UI click sound for interactive controls across the site */
+    .ui-sound-enabled { -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 700px) {
+      .promo-banner-feature { min-height: 225px; padding: 1.1rem; }
+      .promo-banner-feature .promo-banner-content { max-width: 88%; }
+      .promo-banner-feature .promo-big-title { font-size: 1.55rem; }
+      .promo-banner-feature .promo-sub-title { font-size: .86rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .promo-banner-feature, .promo-banner-feature::before, .promo-banner-feature .promo-banner-media-bg {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+  </style></head><body><h2>Чат по аккаунту: ${escapeHtml(acc ? acc.gameName : '')}</h2>${msgs.map(m => `<div class="msg"><strong>${escapeHtml(m.sender || '')}:</strong> ${escapeHtml(m.text || '')}</div>`).join('')}</body></html>`);
       win.document.close();
     }
 
@@ -6343,6 +6461,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initKeyboardAccessibility();
+      initUiClickSounds();
       loadFromFirebase();
       captureReferralTokenFromUrl();
       bindIncomingReferralOnRegistration();
