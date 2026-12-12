@@ -1867,6 +1867,72 @@
       }
     }
 
+  
+    /* SHOPDROX: three visible promo slots with continuous automatic rotation */
+    #ad-carousel-box .promo-cards-viewport { overflow: visible; padding: 4px 2px 12px; }
+    #ad-media-stage {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.55fr) minmax(0, .78fr);
+      align-items: center;
+      gap: clamp(8px, 1.1vw, 16px);
+      width: 100%;
+      min-width: 0;
+    }
+    #ad-media-stage .promo-banner-feature {
+      width: 100%;
+      min-width: 0;
+      min-height: clamp(210px, 24vw, 315px);
+      padding: clamp(.85rem, 1.5vw, 1.5rem);
+    }
+    #ad-media-stage .promo-banner-center {
+      min-height: clamp(270px, 29vw, 365px);
+      z-index: 2;
+    }
+    #ad-media-stage .promo-banner-left,
+    #ad-media-stage .promo-banner-right {
+      min-height: clamp(190px, 20vw, 260px);
+      padding: .85rem;
+      opacity: .88;
+      transform: scale(.94);
+      filter: saturate(.82);
+    }
+    #ad-media-stage .promo-banner-left { animation: promoSideDriftLeft 4.8s ease-in-out infinite alternate; }
+    #ad-media-stage .promo-banner-right { animation: promoSideDriftRight 4.8s ease-in-out infinite alternate; }
+    #ad-media-stage .promo-banner-left .promo-big-title,
+    #ad-media-stage .promo-banner-right .promo-big-title { font-size: clamp(1rem, 1.45vw, 1.5rem); }
+    #ad-media-stage .promo-banner-left .promo-sub-title,
+    #ad-media-stage .promo-banner-right .promo-sub-title { font-size: .78rem; }
+    #ad-media-stage .promo-banner-left .promo-action-label,
+    #ad-media-stage .promo-banner-right .promo-action-label { font-size: .72rem; padding: .3rem .5rem; }
+    #ad-media-stage .promo-banner-left .promo-cta-btn,
+    #ad-media-stage .promo-banner-right .promo-cta-btn { font-size: .7rem; padding: .42rem .65rem; }
+    @keyframes promoSideDriftLeft {
+      from { transform: translate3d(0, 0, 0) scale(.93); }
+      to { transform: translate3d(-9px, -7px, 0) scale(.96); }
+    }
+    @keyframes promoSideDriftRight {
+      from { transform: translate3d(0, 0, 0) scale(.96); }
+      to { transform: translate3d(9px, 7px, 0) scale(.93); }
+    }
+    @media (max-width: 760px) {
+      #ad-media-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      #ad-media-stage .promo-banner-center { grid-column: 1 / -1; grid-row: 1; }
+      #ad-media-stage .promo-banner-left,
+      #ad-media-stage .promo-banner-right { min-height: 165px; transform: none; }
+      #ad-media-stage .promo-banner-feature { min-height: 185px; }
+      #ad-media-stage .promo-banner-center { min-height: 245px; }
+    }
+    @media (max-width: 420px) {
+      #ad-media-stage { grid-template-columns: minmax(0, 1fr); }
+      #ad-media-stage .promo-banner-center { grid-column: auto; grid-row: 1; }
+      #ad-media-stage .promo-banner-left { grid-row: 2; }
+      #ad-media-stage .promo-banner-right { grid-row: 3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ad-media-stage .promo-banner-left,
+      #ad-media-stage .promo-banner-right { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -5081,14 +5147,14 @@
     function syncAdTimer() {
       if (adTimerId) { clearInterval(adTimerId); adTimerId = null; }
       const ads = asArray(state.ads);
-      if (ads.length < 2 || adHovered || adMotionPaused) return;
+      if (ads.length < 2 || adMotionPaused) return;
       adTimerId = setInterval(() => {
-        if (adHovered || adMotionPaused || asArray(state.ads).length < 2) {
+        if (adMotionPaused || asArray(state.ads).length < 2) {
           syncAdTimer();
           return;
         }
         nextAdSlide();
-      }, 7000);
+      }, 5200);
     }
 
     function prevAdSlide() {
@@ -5150,12 +5216,14 @@
       const dots = document.getElementById('ad-dots');
       const titleEl = document.getElementById('ad-slide-title');
       const pauseBtn = document.getElementById('ad-motion-toggle-btn');
-      const ads = asArray(state.ads);
+      const ads = asArray(state.ads).filter(a => a && a.url);
       if (!stage || !dots) return;
+
       if (pauseBtn) {
-        pauseBtn.style.display = isAdminSession() && ads.some(a => a && a.type === 'video') ? 'inline-flex' : 'none';
+        pauseBtn.style.display = isAdminSession() && ads.some(a => a.type === 'video') ? 'inline-flex' : 'none';
         pauseBtn.textContent = adMotionPaused ? '▶ Продолжить видео' : '⏸ Пауза видео';
       }
+
       if (!ads.length) {
         stage.innerHTML = '<div class="empty-msg">Рекламные слайды не заданы.</div>';
         dots.innerHTML = '';
@@ -5163,32 +5231,54 @@
         syncAdTimer();
         return;
       }
+
       activeAdIndex = ((activeAdIndex % ads.length) + ads.length) % ads.length;
-      const ad = ads[activeAdIndex];
-      const bgMedia = ad.type === 'video'
-        ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
-        : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}" loading="lazy">`;
-      const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
-      const targetType = ad.targetType || 'game';
-      const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
-      const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
-      const actionLabel = String(ad.ctaLabel || '').trim();
-      stage.innerHTML = `
-        <div class="promo-banner-card promo-banner-feature theme-0" onclick="openPromoAdTarget(${activeAdIndex})" role="button" tabindex="0" aria-label="Открыть ${escapeHtml(targetLabel)}">
-          ${bgMedia}
-          <div class="promo-banner-content">
-            <div class="promo-badge-pill"><span aria-hidden="true">✦</span> SHOPDROX · АКЦИЯ</div>
-            <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
-            <div class="promo-sub-title">${escapeHtml(ad.subtitle || ('Переход: ' + targetLabel))}</div>
-            ${actionLabel ? `<div class="promo-action-label">${escapeHtml(actionLabel)}</div>` : ''}
-          </div>
-          <button type="button" class="promo-cta-btn c0" onclick="event.stopPropagation(); openPromoAdTarget(${activeAdIndex});">Перейти <span aria-hidden="true">→</span></button>
-        </div>`;
+
+      const renderCard = (idx, position) => {
+        const ad = ads[idx];
+        const bgMedia = ad.type === 'video'
+          ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
+          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}" loading="lazy">`;
+        const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
+        const targetType = ad.targetType || 'game';
+        const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
+        const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
+        const actionLabel = String(ad.ctaLabel || '').trim();
+        const isCenter = position === 'center';
+        return `
+          <div class="promo-banner-card promo-banner-feature promo-banner-${position} theme-0"
+               onclick="openPromoAdTarget(${idx})" role="button" tabindex="0"
+               aria-label="Открыть рекламу: ${escapeHtml(ad.title || targetLabel)}">
+            ${bgMedia}
+            <div class="promo-banner-content">
+              <div class="promo-badge-pill"><span aria-hidden="true">✦</span> SHOPDROX · АКЦИЯ</div>
+              <div class="promo-big-title">${escapeHtml(ad.title || 'Спецпредложение')}</div>
+              <div class="promo-sub-title">${escapeHtml(ad.subtitle || ('Переход: ' + targetLabel))}</div>
+              ${actionLabel ? `<div class="promo-action-label">${escapeHtml(actionLabel)}</div>` : ''}
+            </div>
+            <span class="promo-cta-btn c0">${isCenter ? 'Перейти' : 'Открыть'} <span aria-hidden="true">→</span></span>
+          </div>`;
+      };
+
+      const visible = [];
+      if (ads.length >= 3) {
+        visible.push({ idx: (activeAdIndex - 1 + ads.length) % ads.length, position: 'left' });
+      }
+      visible.push({ idx: activeAdIndex, position: 'center' });
+      if (ads.length >= 2) {
+        const nextIdx = (activeAdIndex + 1) % ads.length;
+        if (!visible.some(item => item.idx === nextIdx)) visible.push({ idx: nextIdx, position: 'right' });
+      }
+
+      stage.innerHTML = visible.map(item => renderCard(item.idx, item.position)).join('');
       if (adMotionPaused) stage.querySelectorAll('video').forEach(video => video.pause());
+
       dots.innerHTML = ads.map((_, i) => `
-        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}" onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}" aria-current="${i === activeAdIndex ? 'true' : 'false'}"></button>
+        <button type="button" class="ad-dot ${i === activeAdIndex ? 'active' : ''}"
+          onclick="goToAdSlide(${i})" aria-label="Слайд ${i + 1}"
+          aria-current="${i === activeAdIndex ? 'true' : 'false'}"></button>
       `).join('');
-      if (titleEl) titleEl.textContent = ad.title || '';
+      if (titleEl) titleEl.textContent = ads[activeAdIndex].title || '';
       syncAdTimer();
     }
 
