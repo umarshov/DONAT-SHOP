@@ -1,0 +1,64 @@
+name: Deploy SHOPDROX Firebase Functions
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "functions/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/deploy-firebase-functions.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopdrox-firebase-functions
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Firebase CLI and function dependencies
+        run: |
+          npm install --global firebase-tools
+          npm install --prefix functions
+
+      - name: Store Gemini key in Firebase and deploy functions
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_PROJECT: donat-shop-tj
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$FIREBASE_SERVICE_ACCOUNT" ]]; then
+            echo "Missing GitHub Actions secret: FIREBASE_SERVICE_ACCOUNT"
+            exit 1
+          fi
+
+          if [[ -z "$GEMINI_API_KEY" ]]; then
+            echo "Missing GitHub Actions secret: GEMINI_API_KEY"
+            exit 1
+          fi
+
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          chmod 600 "$GOOGLE_APPLICATION_CREDENTIALS"
+
+          printf '%s' "$GEMINI_API_KEY" | firebase functions:secrets:set GEMINI_API_KEY --data-file - --project "$FIREBASE_PROJECT"
+          firebase deploy --only functions --project "$FIREBASE_PROJECT"
+
+          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
