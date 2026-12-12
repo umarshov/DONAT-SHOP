@@ -3133,7 +3133,7 @@
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getDatabase, ref, set, onValue } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+    import { getDatabase, ref, set, onValue, remove } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 
@@ -3162,6 +3162,9 @@
     window.__FIREBASE_SET_STATE__ = (payload) => set(ref(db, 'siteState'), payload);
     window.__FIREBASE_SET_SUBPATH__ = (subPath, payload) => set(ref(db, `siteState/${subPath}`), payload);
     window.__FIREBASE_ON_VALUE__ = (cb) => onValue(ref(db, 'siteState'), cb);
+    window.__FIREBASE_PUBLIC_SET__ = (path, payload) => set(ref(db, `publicCommunity/${path}`), payload);
+    window.__FIREBASE_PUBLIC_REMOVE__ = (path) => remove(ref(db, `publicCommunity/${path}`));
+    window.__FIREBASE_PUBLIC_ON_VALUE__ = (cb) => onValue(ref(db, 'publicCommunity'), cb);
 
     function formatAuthError(err) {
       const code = err && err.code ? String(err.code) : '';
@@ -3561,6 +3564,9 @@
     }
 
     let state = createInitialState();
+    let legacyReviewsSnapshot = [];
+    let legacyGlobalChatSnapshot = [];
+    let publicCommunitySnapshot = { reviews: [], globalChat: [] };
     let selectedGameId = 'ALL';
     let activeMainGameCat = 'Все игры';
     let selectedAccGameFilter = 'ALL';
@@ -3722,7 +3728,7 @@
         writeSubpathToRtdb('catalogVersion', payload.catalogVersion);
         writeSubpathToRtdb('ads', payload.ads);
         writeSubpathToRtdb('accounts', payload.accounts);
-        writeSubpathToRtdb('reviews', payload.reviews);
+        // Reviews are stored in publicCommunity/reviews so guests can publish safely.
         writeSubpathToRtdb('donators', payload.donators);
         writeSubpathToRtdb('deletedAccountIds', payload.deletedAccountIds);
         writeSubpathToRtdb('deletedReviewIds', payload.deletedReviewIds);
@@ -3736,7 +3742,7 @@
         writeSubpathToRtdb('referralDiscountCredits', payload.referralDiscountCredits);
         writeSubpathToRtdb('referralDiscountUsedBy', payload.referralDiscountUsedBy);
         writeSubpathToRtdb('orders', payload.orders);
-        writeSubpathToRtdb('globalChat', payload.globalChat);
+        // Global chat is stored in publicCommunity/globalChat for realtime guest access.
         writeSubpathToRtdb('accountChat', payload.accountChat);
         writeSubpathToRtdb('walletBalance', payload.walletBalance).catch(error => {
           console.error('SHOPDROX Firebase sync failed:', error);
@@ -3774,6 +3780,20 @@
       renderAll();
       const st = document.getElementById('admin-reset-status');
       if (st) st.textContent = 'История чата, пополнений, покупок, отзывов, топа и баланс обнулены у всех.';
+    }
+
+    function applyPublicCommunitySnapshot() {
+      const mergeById = (legacy, published) => {
+        const map = new Map();
+        [...asArray(legacy), ...asArray(published)].forEach(item => {
+          if (item && item.id != null) map.set(String(item.id), item);
+        });
+        return Array.from(map.values()).sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+      };
+      const deletedReviews = new Set(asArray(state.deletedReviewIds).map(String));
+      const deletedChat = new Set(asArray(state.deletedGlobalChatIds).map(String));
+      state.reviews = mergeById(legacyReviewsSnapshot, publicCommunitySnapshot.reviews).filter(x => !deletedReviews.has(String(x.id)));
+      state.globalChat = mergeById(legacyGlobalChatSnapshot, publicCommunitySnapshot.globalChat).filter(x => !deletedChat.has(String(x.id))).slice(-100);
     }
 
     function mergeRemoteState(remote) {
@@ -3835,17 +3855,14 @@
         state.accounts = remote.accounts.filter(a => a && !delAccSet.has(String(a.id)));
       }
 
-      if (Array.isArray(remote.reviews)) {
-        state.reviews = remote.reviews.filter(r => r && !delRevSet.has(String(r.id)));
-      }
+      if (Array.isArray(remote.reviews)) legacyReviewsSnapshot = remote.reviews.filter(Boolean);
 
       if (Array.isArray(remote.donators)) {
         state.donators = remote.donators.filter(d => d && !delDonSet.has(getDonatorTombstoneKey(d)));
       }
 
-      if (Array.isArray(remote.globalChat)) {
-        state.globalChat = remote.globalChat.filter(m => m && !delGChatSet.has(String(m.id)));
-      }
+      if (Array.isArray(remote.globalChat)) legacyGlobalChatSnapshot = remote.globalChat.filter(Boolean);
+      applyPublicCommunitySnapshot();
 
       if (Array.isArray(remote.accountChat)) {
         state.accountChat = remote.accountChat.filter(m => m && !delAChatSet.has(String(m.id)));
@@ -3921,7 +3938,22 @@
             const val = snap && typeof snap.val === 'function' ? snap.val() : null;
             if (val) mergeRemoteState(val);
           });
-        } catch (_) {}
+        } catch (error) { console.error('SHOPDROX siteState listener failed:', error); }
+      }
+      if (typeof window.__FIREBASE_PUBLIC_ON_VALUE__ === 'function') {
+        try {
+          window.__FIREBASE_PUBLIC_ON_VALUE__((snap) => {
+            const val = snap && typeof snap.val === 'function' ? snap.val() : {};
+            publicCommunitySnapshot = {
+              reviews: Object.values((val && val.reviews) || {}).filter(Boolean),
+              globalChat: Object.values((val && val.globalChat) || {}).filter(Boolean)
+            };
+            applyPublicCommunitySnapshot();
+            saveLocalState();
+            renderReviewsList();
+            renderGlobalChat();
+          });
+        } catch (error) { console.error('SHOPDROX public community listener failed:', error); }
       }
     }
     /* ================= ОДНОРАЗОВАЯ 5% РЕФЕРАЛЬНАЯ ССЫЛКА ================= */
@@ -5004,13 +5036,16 @@
       return 'Гость';
     }
 
-    function deleteGlobalChatMessage(msgId) {
+    async function deleteGlobalChatMessage(msgId) {
       if (!isAdminSession()) return;
       const idStr = String(msgId);
-      state.deletedGlobalChatIds = Array.from(new Set([...asArray(state.deletedGlobalChatIds), idStr]));
-      state.globalChat = asArray(state.globalChat).filter(m => m && String(m.id) !== idStr);
-      saveState();
-      renderGlobalChat();
+      try {
+        await window.__FIREBASE_PUBLIC_REMOVE__('globalChat/' + idStr);
+        state.deletedGlobalChatIds = Array.from(new Set([...asArray(state.deletedGlobalChatIds), idStr]));
+        state.globalChat = asArray(state.globalChat).filter(m => m && String(m.id) !== idStr);
+        saveState();
+        renderGlobalChat();
+      } catch (error) { console.error('SHOPDROX chat delete failed:', error); alert('Не удалось удалить сообщение из Firebase.'); }
     }
 
     function renderGlobalChat() {
@@ -5040,25 +5075,24 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function sendGlobalChatMessage(e) {
+    async function sendGlobalChatMessage(e) {
       e.preventDefault();
       const inp = document.getElementById('global-chat-input');
       if (!inp) return;
       const txt = inp.value.trim();
-      if (!txt) return;
-      const id = 'gmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      state.deletedGlobalChatIds = asArray(state.deletedGlobalChatIds).filter(x => String(x) !== id);
-      state.globalChat = asArray(state.globalChat);
-      state.globalChat.push({
-        id,
-        sender: getGlobalChatSenderLabel(),
-        text: txt,
-        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-      });
-      if (state.globalChat.length > 100) state.globalChat = state.globalChat.slice(-100);
-      inp.value = '';
-      saveState();
-      renderGlobalChat();
+      if (!txt || txt.length > 500) { if (txt.length > 500) alert('Сообщение не должно превышать 500 символов.'); return; }
+      if (typeof window.__FIREBASE_PUBLIC_SET__ !== 'function') { alert('Связь с Firebase ещё не готова. Обновите страницу.'); return; }
+      const id = 'gmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      const entry = { id, sender: String(getGlobalChatSenderLabel()).slice(0, 60), text: txt, time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), createdAt: Date.now() };
+      const submit = inp.form && inp.form.querySelector('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      try {
+        await window.__FIREBASE_PUBLIC_SET__('globalChat/' + id, entry);
+        inp.value = '';
+      } catch (error) {
+        console.error('SHOPDROX chat publish failed:', error);
+        alert('Не удалось отправить сообщение. Проверьте правила Realtime Database и попробуйте ещё раз.');
+      } finally { if (submit) submit.disabled = false; }
     }
 
     function getGameCategoryNames(game) {
@@ -6121,38 +6155,39 @@
       });
     }
 
-    function addReview(e) {
+    async function addReview(e) {
       e.preventDefault();
       const consent = document.getElementById('rev-consent-chk');
       if (consent && !consent.checked) return;
-      const rating = parseInt(document.getElementById('rev-rating')?.value || '5', 10) || 5;
+      const rating = Math.max(1, Math.min(5, parseInt(document.getElementById('rev-rating')?.value || '5', 10) || 5));
       const text = (document.getElementById('rev-text')?.value || '').trim();
-      if (!text) return;
-      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Покупатель';
-      const id = 'rev_' + Date.now();
-      state.deletedReviewIds = asArray(state.deletedReviewIds).filter(x => String(x) !== id);
-      state.reviews = asArray(state.reviews);
-      state.reviews.unshift({
-        id,
-        author,
-        authorEmail: (state.googleUser && state.googleUser.email) || '',
-        rating,
-        text,
-        date: new Date().toLocaleDateString('ru-RU')
-      });
-      e.target.reset();
-      selectReviewStars(5);
-      saveState();
-      renderReviewsList();
+      if (!text || text.length > 1200) { alert('Отзыв должен содержать от 1 до 1200 символов.'); return; }
+      if (typeof window.__FIREBASE_PUBLIC_SET__ !== 'function') { alert('Связь с Firebase ещё не готова. Обновите страницу.'); return; }
+      const author = (state.googleUser && (state.googleUser.name || state.googleUser.email)) || 'Гость';
+      const id = 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      const entry = { id, author: String(author).slice(0, 60), rating, text, date: new Date().toLocaleDateString('ru-RU'), createdAt: Date.now() };
+      const submit = e.submitter;
+      if (submit) submit.disabled = true;
+      try {
+        await window.__FIREBASE_PUBLIC_SET__('reviews/' + id, entry);
+        e.target.reset();
+        selectReviewStars(5);
+      } catch (error) {
+        console.error('SHOPDROX review publish failed:', error);
+        alert('Не удалось опубликовать отзыв. Проверьте правила Realtime Database и попробуйте ещё раз.');
+      } finally { if (submit) submit.disabled = false; }
     }
 
-    function deleteReview(revId) {
+    async function deleteReview(revId) {
       if (!isAdminSession()) return;
       const idStr = String(revId);
-      state.deletedReviewIds = Array.from(new Set([...asArray(state.deletedReviewIds), idStr]));
-      state.reviews = asArray(state.reviews).filter(r => r && String(r.id) !== idStr);
-      saveState();
-      renderReviewsList();
+      try {
+        await window.__FIREBASE_PUBLIC_REMOVE__('reviews/' + idStr);
+        state.deletedReviewIds = Array.from(new Set([...asArray(state.deletedReviewIds), idStr]));
+        state.reviews = asArray(state.reviews).filter(r => r && String(r.id) !== idStr);
+        saveState();
+        renderReviewsList();
+      } catch (error) { console.error('SHOPDROX review delete failed:', error); alert('Не удалось удалить отзыв из Firebase.'); }
     }
 
     function renderReviewsList() {
