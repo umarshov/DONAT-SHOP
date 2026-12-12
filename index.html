@@ -6385,8 +6385,9 @@
       const prizes = (document.getElementById('trn-prizes')?.value || '').trim();
       if (!title || !img || !prizes) return;
       state.tournaments = asArray(state.tournaments);
+      const newTournamentId = 'trn_' + Date.now();
       state.tournaments.unshift({
-        id: 'trn_' + Date.now(),
+        id: newTournamentId,
         gameId,
         gameName: gameObj ? gameObj.name : gameId,
         title,
@@ -6400,6 +6401,7 @@
       e.target.reset();
       saveState();
       renderTournamentsList();
+      openTournamentDetails(newTournamentId);
     }
 
     let activeJoinTournamentId = '';
@@ -6517,7 +6519,7 @@
         </div>
         <div class="tourney-detail-stats">
           <div class="tourney-stat"><strong>${parts.length}/${maxPlayers}</strong><span>Игроков записано</span></div>
-          <div class="tourney-stat"><strong>${48 - parts.length}</strong><span>Свободных ячеек</span></div>
+          <div class="tourney-stat"><strong>${Math.max(0, maxPlayers - parts.length)}</strong><span>Свободных ячеек</span></div>
           <div class="tourney-stat"><strong>${isFull ? 'ЗАКРЫТ' : 'ОТКРЫТ'}</strong><span>Статус регистрации</span></div>
         </div>
         <div class="tourney-prizes-box" style="margin-bottom:12px;"><strong>🏆 Призы и места</strong><br>${escapeHtml(trn.prizes || 'Информация о призах будет объявлена администратором.')}</div>
