@@ -3000,6 +3000,7 @@
     const db = getDatabase(app);
     const supportFunctions = getFunctions(app, 'us-central1');
     const callShopdroxSupport = httpsCallable(supportFunctions, 'shopdroxSupportChat', { timeout: 45000 });
+    window.__CALL_SHOPDROX_SUPPORT__ = (payload) => callShopdroxSupport(payload);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
@@ -6757,7 +6758,11 @@
             unavailable: Boolean(item && item.needsPriceSetup)
           }))
         }));
-        const result = await callShopdroxSupport({
+        const supportCall = window.__CALL_SHOPDROX_SUPPORT__;
+        if (typeof supportCall !== 'function') {
+          throw new Error('SHOPDROX AI: Firebase callable не инициализирован. Проверь подключение Firebase.');
+        }
+        const result = await supportCall({
           message: clean,
           history: sdxChatHistory.slice(-8),
           catalog
