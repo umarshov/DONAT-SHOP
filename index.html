@@ -2941,7 +2941,7 @@
         </div>
         <div class="form-row-2">
           <div><label class="label-dark" for="pay-payer-name">Ваше имя (необязательно)</label><input type="text" id="pay-payer-name" class="input-dark" placeholder="Например: Акмал"></div>
-          <div><label class="label-dark" for="pay-promo-code">Промокод (необязательно)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="Если есть код"></div>
+          <div><label class="label-dark" for="pay-promo-code">Промокод (необязательно)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="DROX5 — скидка 2%" maxlength="24" autocomplete="off" oninput="updateCheckoutPromoPreview()"></div>
         </div>
         <label class="consent-check-row">
           <input type="checkbox" id="pay-offer-chk" required>
@@ -4907,18 +4907,36 @@
       const sel = document.getElementById('pay-method');
       if (idInp) idInp.value = cfg.defaultId || '';
       if (sel && cfg.defaultMethod) sel.value = cfg.defaultMethod;
-      if (box) {
-        const discountLine = pricing.eligible && pricing.discountAmt > 0
-          ? `<div style="font-size:0.8rem; color:#4ade80;">Реферальная скидка 5% за приглашённого друга: −${formatTjs(pricing.discountAmt)}</div>`
-          : `<div style="font-size:0.78rem; color:var(--text-muted);">Реферальная скидка 5% активируется после регистрации и первого пополнения приглашённого друга.</div>`;
-        box.innerHTML = `
-          <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(cfg.gameName)} — ${escapeHtml(cfg.itemName)}</div>
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Базовая цена: ${escapeHtml(cfg.priceStr)}</div>
-          ${discountLine}
-          <div style="font-size:1.15rem; font-weight:900; color:#86efac; margin-top:4px;">К оплате: ${formatTjs(pricing.finalAmt)}</div>
-        `;
-      }
+      const promoInput = document.getElementById('pay-promo-code');
+      if (promoInput) promoInput.value = '';
+      updateCheckoutPromoPreview();
       if (modal) modal.classList.add('open');
+    }
+
+    function updateCheckoutPromoPreview() {
+      if (!pendingCheckout) return;
+      const box = document.getElementById('pay-summary-box');
+      if (!box) return;
+      const basePrice = Number(pendingCheckout.priceNum) || 0;
+      const pricing = computeOrderPriceWithReferral(basePrice);
+      const promoInput = document.getElementById('pay-promo-code');
+      const code = String(promoInput && promoInput.value || '').trim().toUpperCase();
+      const promoValid = code === 'DROX5' && basePrice > 0;
+      const promoDiscount = promoValid ? Math.round(pricing.finalAmt * 0.02 * 100) / 100 : 0;
+      const finalAmt = Math.max(0, Math.round((pricing.finalAmt - promoDiscount) * 100) / 100);
+      const referralLine = pricing.eligible && pricing.discountAmt > 0
+        ? `<div style="font-size:0.8rem;color:#4ade80;">Реферальная скидка 5%: −${formatTjs(pricing.discountAmt)}</div>`
+        : '';
+      const promoLine = promoValid
+        ? `<div style="font-size:0.8rem;color:#86efac;">Промокод DROX5 — скидка 2%: −${formatTjs(promoDiscount)}</div>`
+        : (code ? '<div style="font-size:0.78rem;color:#f87171;">Промокод не найден.</div>' : '<div style="font-size:0.78rem;color:var(--text-muted);">Промокод DROX5 даёт скидку 2% на все товары.</div>');
+      box.innerHTML = `
+        <div style="font-weight:800;font-size:0.95rem;">${escapeHtml(pendingCheckout.gameName)} — ${escapeHtml(pendingCheckout.itemName)}</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Базовая цена: ${formatTjs(basePrice)}</div>
+        ${referralLine}
+        ${promoLine}
+        <div style="font-size:1.15rem;font-weight:900;color:#86efac;margin-top:4px;">К оплате: ${formatTjs(finalAmt)}</div>
+      `;
     }
 
     function closePayModal() {
@@ -4960,6 +4978,15 @@
         return;
       }
       const pricing = computeOrderPriceWithReferral(basePrice);
+      const promoCode = String(document.getElementById('pay-promo-code')?.value || '').trim().toUpperCase();
+      if (promoCode && promoCode !== 'DROX5') {
+        showError('Промокод не найден. Проверьте правильность ввода.');
+        return;
+      }
+      const promoDiscountAmt = promoCode === 'DROX5'
+        ? Math.round(pricing.finalAmt * 0.02 * 100) / 100
+        : 0;
+      pricing.finalAmt = Math.max(0, Math.round((pricing.finalAmt - promoDiscountAmt) * 100) / 100);
       if (!Number.isFinite(pricing.finalAmt) || pricing.finalAmt <= 0) {
         showError('Не удалось проверить сумму заказа. Попробуйте ещё раз.');
         return;
@@ -5001,6 +5028,8 @@
         priceStr: formatTjs(pricing.finalAmt),
         priceNum: pricing.finalAmt,
         referralDiscountApplied: usedRefDiscount,
+        promoCode: promoCode || '',
+        promoDiscountAmt,
         playerId,
         method,
         buyerEmail: (state.googleUser && state.googleUser.email) || '',
