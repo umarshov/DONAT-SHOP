@@ -2392,8 +2392,8 @@
 
               <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:0.7rem;margin-top:0.15rem;">
                 <label for="dock-promo-code" style="display:block;font-size:0.78rem;font-weight:800;color:#c4b5fd;margin-bottom:5px;">Промокод</label>
-                <input type="text" id="dock-promo-code" class="input-dark" placeholder="Введите DROX5" maxlength="24" autocomplete="off" oninput="updateDockPromoPreview()" style="width:100%;text-transform:uppercase;">
-                <div id="dock-promo-status" role="status" style="font-size:0.73rem;margin-top:5px;color:var(--text-muted);">DROX5 — скидка 2% на все товары.</div>
+                <input type="text" id="dock-promo-code" class="input-dark" placeholder="" maxlength="24" autocomplete="off" oninput="updateDockPromoPreview()" style="width:100%;text-transform:uppercase;">
+                <div id="dock-promo-status" role="status" style="font-size:0.73rem;margin-top:5px;color:var(--text-muted);"></div>
               </div>
 
               <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Оплатить заказ</button>
@@ -2947,7 +2947,7 @@
         </div>
         <div class="form-row-2">
           <div><label class="label-dark" for="pay-payer-name">Ваше имя (необязательно)</label><input type="text" id="pay-payer-name" class="input-dark" placeholder="Например: Акмал"></div>
-          <div><label class="label-dark" for="pay-promo-code">Промокод (необязательно)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="DROX5 — скидка 2%" maxlength="24" autocomplete="off" oninput="updateCheckoutPromoPreview()"></div>
+          <div><label class="label-dark" for="pay-promo-code">Промокод (необязательно)</label><input type="text" id="pay-promo-code" class="input-dark" placeholder="" maxlength="24" autocomplete="off" oninput="updateCheckoutPromoPreview()"></div>
         </div>
         <label class="consent-check-row">
           <input type="checkbox" id="pay-offer-chk" required>
