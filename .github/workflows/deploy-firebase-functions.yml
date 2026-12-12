@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: shopdrox-firebase-functions
@@ -30,35 +31,46 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Authenticate to Google Cloud with GitHub OIDC
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: "projects/384015757551/locations/global/workloadIdentityPools/shopdrox-github-pool/providers/shopdrox-github"
+          service_account: "shopdrox-github-actions@donat-shop-tj.iam.gserviceaccount.com"
+          project_id: "donat-shop-tj"
+          create_credentials_file: true
+
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: "donat-shop-tj"
+
       - name: Install Firebase CLI and function dependencies
         run: |
           npm install --global firebase-tools
           npm install --prefix functions
 
-      - name: Store Gemini key in Firebase and deploy functions
+      - name: Store Gemini key in Secret Manager and deploy functions
         env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FIREBASE_PROJECT: donat-shop-tj
         shell: bash
         run: |
           set -euo pipefail
 
-          if [[ -z "$FIREBASE_SERVICE_ACCOUNT" ]]; then
-            echo "Missing GitHub Actions secret: FIREBASE_SERVICE_ACCOUNT"
-            exit 1
-          fi
-
           if [[ -z "$GEMINI_API_KEY" ]]; then
             echo "Missing GitHub Actions secret: GEMINI_API_KEY"
             exit 1
           fi
 
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          chmod 600 "$GOOGLE_APPLICATION_CREDENTIALS"
+          if ! gcloud secrets describe GEMINI_API_KEY --project="$FIREBASE_PROJECT" >/dev/null 2>&1; then
+            gcloud secrets create GEMINI_API_KEY \
+              --replication-policy="automatic" \
+              --project="$FIREBASE_PROJECT"
+          fi
 
-          printf '%s' "$GEMINI_API_KEY" | firebase functions:secrets:set GEMINI_API_KEY --data-file - --project "$FIREBASE_PROJECT"
+          printf '%s' "$GEMINI_API_KEY" | gcloud secrets versions add GEMINI_API_KEY \
+            --data-file=- \
+            --project="$FIREBASE_PROJECT"
+
           firebase deploy --only functions --project "$FIREBASE_PROJECT"
-
-          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
