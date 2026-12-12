@@ -2663,14 +2663,21 @@
     <div id="newsletter-unsubscribe-status">Рассылки отключены по умолчанию · <a href="#unsubscribe" onclick="event.preventDefault(); toggleNewsletterPreference()">Управление подпиской</a></div>
   </footer>
 
-  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании cookie">
-    <div style="max-width:680px; font-size:0.8rem; color:var(--text-muted); line-height:1.45;">
-      <strong style="color:#ffffff;">Cookie и локальное хранилище:</strong> сайт использует технические cookie и локальное хранилище браузера для работы авторизации, кошелька и настроек интерфейса.
-      <a href="#legal-cookie" onclick="event.preventDefault(); openLegalModal('cookie')">Подробнее о cookie</a>.
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Условия использования и настройки приватности">
+    <div style="max-width:680px; font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+      <strong style="color:#ffffff;">Добро пожаловать в SHOPDROX</strong>
+      <p style="margin:5px 0;">Для работы сайта используются только необходимые технические cookie и локальное хранилище. Рекламные и push-уведомления браузера не запрашиваются; рассылка выключена по умолчанию.</p>
+      <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">Оферта</a> ·
+      <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">Политика конфиденциальности</a> ·
+      <a href="#legal" onclick="event.preventDefault(); openLegalModal('cookie')">Cookie</a>
+      <label class="consent-check-row" style="margin:9px 0 0; color:#e5e7eb;">
+        <input type="checkbox" id="site-entry-terms-check" onchange="document.getElementById('site-entry-accept-btn').disabled = !this.checked">
+        <span>Я прочитал(а) и принимаю <a href="#legal" onclick="event.preventDefault(); openLegalModal('offer')">условия использования</a> и <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')">политику конфиденциальности</a>.</span>
+      </label>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn-red" onclick="setCookieConsent('all')">Принять</button>
-      <button type="button" class="btn-ghost" onclick="setCookieConsent('essential')">Только необходимые</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn-red" id="site-entry-accept-btn" disabled onclick="acceptSiteEntry()">Принять и продолжить</button>
+      <button type="button" class="btn-ghost" onclick="setCookieConsent('essential')">Только необходимые cookie</button>
     </div>
   </div>
 
@@ -3287,7 +3294,8 @@
         wallet: { balance: 0, tx: [] },
         googleUser: null,
         newsletterOptIn: false,
-        cookieConsent: ''
+        cookieConsent: '',
+        siteTermsAcceptedAt: 0
       };
     }
 
@@ -4047,12 +4055,32 @@
     function initCookieBanner() {
       const banner = document.getElementById('cookie-banner');
       if (!banner) return;
-      if (!state.cookieConsent) banner.classList.add('open');
+      const accepted = Boolean(state.siteTermsAcceptedAt);
+      if (!accepted) banner.classList.add('open');
       else banner.classList.remove('open');
+      const acceptBtn = document.getElementById('site-entry-accept-btn');
+      const termsCheck = document.getElementById('site-entry-terms-check');
+      if (acceptBtn && termsCheck) acceptBtn.disabled = !termsCheck.checked;
+    }
+
+    function acceptSiteEntry() {
+      const termsCheck = document.getElementById('site-entry-terms-check');
+      if (!termsCheck || !termsCheck.checked) {
+        alert('Пожалуйста, подтвердите согласие с условиями и политикой конфиденциальности.');
+        return;
+      }
+      state.siteTermsAcceptedAt = Date.now();
+      state.cookieConsent = 'essential';
+      state.newsletterOptIn = false;
+      saveLocalState();
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.remove('open');
+      renderNewsletterStatus();
     }
 
     function setCookieConsent(mode) {
-      state.cookieConsent = mode === 'all' ? 'all' : 'essential';
+      // Essential-only cookie choice does not silently accept the site's legal terms.
+      state.cookieConsent = 'essential';
       saveLocalState();
       const banner = document.getElementById('cookie-banner');
       if (banner) banner.classList.remove('open');
