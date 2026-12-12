@@ -4868,7 +4868,7 @@
       if (status) {
         if (!code) {
           status.style.color = 'var(--text-muted)';
-          status.textContent = 'DROX5 — скидка 2% на все товары.';
+          status.textContent = '';
         } else if (code === 'DROX5') {
           status.style.color = '#86efac';
           status.textContent = 'Промокод DROX5 применён — скидка 2%.';
@@ -5009,7 +5009,8 @@
         return;
       }
       const pricing = computeOrderPriceWithReferral(basePrice);
-      const promoCode = String(document.getElementById('pay-promo-code')?.value || '').trim().toUpperCase();
+      const enteredPromoCode = String(document.getElementById('pay-promo-code')?.value || '').trim().toUpperCase();
+      const promoCode = enteredPromoCode || String(pendingCheckout.promoCode || '').trim().toUpperCase();
       if (promoCode && promoCode !== 'DROX5') {
         showError('Промокод не найден. Проверьте правильность ввода.');
         return;
@@ -5120,6 +5121,7 @@
           <div style="font-size:0.84rem; font-weight:700;">${escapeHtml(o.gameName)} — ${escapeHtml(o.itemName)}</div>
           <div style="font-size:0.76rem; color:var(--text-muted);">Получатель: ${escapeHtml(o.playerId || '—')} · Оплата: ${escapeHtml(o.method || '—')}</div>
           ${o.referralDiscountApplied ? '<div style="font-size:0.74rem; color:#4ade80;">Применена реферальная скидка 5%</div>' : ''}
+          ${o.promoCode === 'DROX5' && Number(o.promoDiscountAmt) > 0 ? '<div style="font-size:0.74rem;color:#86efac;">Промокод DROX5: скидка 2% (−' + formatTjs(o.promoDiscountAmt) + ')</div>' : ''}
           <div style="font-size:0.76rem; color:#4ade80;">Статус: ${escapeHtml(o.status || 'Принят')}</div>
           <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(o.date || '')}</div>
         </div>
