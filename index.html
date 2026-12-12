@@ -3520,18 +3520,10 @@
         return lastCatalogWritePromise;
       }
 
-      writeSubpathToRtdb('orders', state.orders).catch(error => console.error('SHOPDROX Firebase sync failed:', error));
-      [
-        ['accountChat', state.accountChat], ['reviews', state.reviews],
-        ['globalChat', state.globalChat], ['deletedAccountIds', state.deletedAccountIds],
-        ['deletedReviewIds', state.deletedReviewIds], ['deletedDonatorKeys', state.deletedDonatorKeys],
-        ['deletedGlobalChatIds', state.deletedGlobalChatIds], ['deletedAccountChatIds', state.deletedAccountChatIds],
-        ['referralRecords', state.referralRecords], ['referralDiscountCredits', state.referralDiscountCredits],
-        ['referralDiscountUsedBy', state.referralDiscountUsedBy]
-      ].forEach(([path, value]) => {
-        writeSubpathToRtdb(path, value).catch(error => console.error('SHOPDROX Firebase sync failed:', error));
-      });
-      return Promise.resolve(true);
+      // Current Firebase rules intentionally make siteState admin-only.
+      // Do not send customer writes to protected paths: keep this session local
+      // until customer-owned endpoints and server validation are implemented.
+      return Promise.resolve(false);
     }
 
     function saveState() {
@@ -4749,7 +4741,6 @@
       }
 
       saveState();
-      playShopdroxIntroSound();
       updateWalletDisplays();
       renderStats();
       renderDonatorsList();
