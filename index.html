@@ -2091,6 +2091,38 @@
       .cards-grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
 
+
+
+    /* Performance mode: keep the visual design, remove expensive continuous effects. */
+    @media (max-width: 700px) {
+      #bg-ambient-layer,
+      #bg-ambient-layer::before,
+      #bg-ambient-layer::after,
+      #bg-ambient-layer .shopdrox-scene,
+      .scene-crystal-main, .scene-crystal-small, .scene-orbit-one,
+      .scene-particles, .scene-sparkles,
+      #ad-media-stage .promo-banner-left,
+      #ad-media-stage .promo-banner-right,
+      .promo-banner-feature::before {
+        animation: none !important;
+      }
+      #bg-ambient-layer { will-change: auto; }
+      #snow-layer { opacity: .55; }
+      .snowflake, .shooting-star { text-shadow: none; filter: none; }
+      .promo-banner-media-bg { filter: none !important; }
+      .section-box, .market-card, .account-card, .tourney-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -5448,15 +5480,15 @@
 
       const renderCard = (idx, position) => {
         const ad = ads[idx];
+        const isCenter = position === 'center';
         const bgMedia = ad.type === 'video'
-          ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted autoplay loop playsinline></video>`
-          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}" loading="lazy">`;
+          ? `<video class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" muted ${isCenter ? 'autoplay' : ''} loop playsinline preload="${isCenter ? 'metadata' : 'none'}"></video>`
+          : `<img class="promo-banner-media-bg" src="${escapeHtml(ad.url)}" alt="${escapeHtml(ad.title || 'Промо-баннер')}" loading="lazy" decoding="async">`;
         const targetGame = state.games.find(g => String(g.id) === String(ad.gameId || ''));
         const targetType = ad.targetType || 'game';
         const targetLabels = { tournaments: 'Турниры', referrals: 'Скидки и рефералы', wallet: 'Пополнение баланса', catalog: 'Каталог игр' };
         const targetLabel = targetType === 'game' ? (targetGame ? targetGame.name : 'Каталог игр') : (targetLabels[targetType] || 'Каталог игр');
         const actionLabel = String(ad.ctaLabel || '').trim();
-        const isCenter = position === 'center';
         return `
           <div class="promo-banner-card promo-banner-feature promo-banner-${position} theme-0"
                onclick="openPromoAdTarget(${idx})" role="button" tabindex="0"
@@ -5559,7 +5591,7 @@
 
       grid.innerHTML = filtered.map(g => `
         <div class="game-tile" onclick="openGameStorePage('${escapeHtml(g.id)}')" role="button" tabindex="0">
-          <img class="game-cover" src="${escapeHtml(g.img)}" alt="Обложка ${escapeHtml(g.name)}">
+          <img class="game-cover" src="${escapeHtml(g.img)}" alt="Обложка ${escapeHtml(g.name)}" loading="lazy" decoding="async">
           <span class="game-emblem-pill">${escapeHtml(g.sign || '★')}</span>
           <span class="game-currency-tag">${escapeHtml(g.badge)}</span>
           <div class="game-tile-body">
@@ -6802,7 +6834,8 @@
       layer.innerHTML = '';
 
       const isMobile = window.innerWidth < 768;
-      const count = isMobile ? 48 : 92;
+      // Keep the decorative snowfall lightweight, especially on phones.
+      const count = isMobile ? 12 : 28;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
@@ -6816,7 +6849,7 @@
         layer.appendChild(flake);
       }
 
-      const starCount = isMobile ? 3 : 6;
+      const starCount = isMobile ? 1 : 2;
       for (let i = 0; i < starCount; i++) {
         const star = document.createElement('span');
         star.className = 'shooting-star';
