@@ -6602,8 +6602,8 @@
       }
     }
 
-    // Try automatically on every page load; if autoplay is blocked, retry on the first visitor gesture.
-    document.addEventListener('DOMContentLoaded', playShopdroxIntroSound, { once: true });
+    // Start the intro sound only after a real visitor gesture.
+    // This avoids Chrome's AudioContext autoplay warning on page load.
     document.addEventListener('pointerdown', playShopdroxIntroSound, { once: true, passive: true });
     document.addEventListener('keydown', playShopdroxIntroSound, { once: true });
     function hideSplashScreen() {
