@@ -1211,6 +1211,28 @@
     .tourney-prizes-box { background: rgba(6, 9, 16, 0.92); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 9px; padding: 0.55rem 0.65rem; font-size: 0.78rem; white-space: pre-line; color: #86efac; }
     .tourney-slots-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: #4ade80; }
     .tourney-players-box { background: rgba(6, 9, 16, 0.88); border: 1px solid rgba(59, 130, 246, 0.24); border-radius: 9px; padding: 0.5rem 0.6rem; max-height: 110px; overflow-y: auto; font-size: 0.73rem; color: var(--text-muted); }
+    .tourney-card { position:relative; overflow:hidden; border-color:rgba(139,92,246,.42); background:linear-gradient(145deg,rgba(20,18,42,.98),rgba(7,10,20,.98)); box-shadow:0 12px 30px rgba(0,0,0,.34); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .tourney-card:hover { transform:translateY(-3px); border-color:rgba(96,165,250,.78); box-shadow:0 16px 36px rgba(59,130,246,.16); }
+    .tourney-open-btn { width:100%; border:1px solid rgba(167,139,250,.48); border-radius:10px; padding:.68rem .85rem; color:#fff; font-weight:850; cursor:pointer; background:linear-gradient(110deg,#6d28d9,#2563eb 58%,#0891b2); }
+    .tourney-open-btn:hover { filter:brightness(1.12); }
+    .tourney-detail-card { width:min(980px,96vw); max-height:92vh; overflow-y:auto; background:linear-gradient(155deg,#11152a,#080b15 72%); border:1px solid rgba(139,92,246,.58); border-radius:20px; padding:clamp(12px,2.5vw,24px); box-shadow:0 24px 80px rgba(0,0,0,.78),0 0 42px rgba(99,102,241,.16); }
+    .tourney-detail-hero { position:relative; min-height:150px; border-radius:15px; overflow:hidden; display:flex; align-items:flex-end; padding:18px; background:#111827; margin-bottom:14px; }
+    .tourney-detail-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.48; }
+    .tourney-detail-hero:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(3,5,12,.96),rgba(3,5,12,.08)); }
+    .tourney-detail-title { position:relative; z-index:1; font-size:clamp(1.25rem,3vw,2rem); font-weight:900; text-shadow:0 2px 14px #000; }
+    .tourney-detail-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:12px 0; }
+    .tourney-stat { padding:11px; border:1px solid rgba(96,165,250,.25); border-radius:11px; background:rgba(15,23,42,.72); text-align:center; }
+    .tourney-stat strong { display:block; font-size:1.15rem; color:#c4b5fd; }
+    .tourney-stat span { font-size:.72rem; color:#cbd5e1; }
+    .tourney-slot-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:12px; }
+    .tourney-slot { min-width:0; min-height:76px; padding:8px 5px; border:1px solid rgba(96,165,250,.28); border-radius:10px; background:linear-gradient(145deg,rgba(30,41,59,.85),rgba(12,16,29,.95)); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:4px; }
+    .tourney-slot.filled { border-color:rgba(74,222,128,.48); background:linear-gradient(145deg,rgba(20,83,45,.36),rgba(12,16,29,.96)); }
+    .tourney-slot.locked { opacity:.34; border-style:dashed; }
+    .tourney-slot-num { color:#a5b4fc; font-size:.72rem; font-weight:900; }
+    .tourney-slot-name { width:100%; overflow-wrap:anywhere; color:#fff; font-size:.72rem; font-weight:750; }
+    .tourney-slot-state { color:#94a3b8; font-size:.62rem; }
+    @media(max-width:600px) { .tourney-detail-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tourney-stat{padding:8px 4px}.tourney-slot-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tourney-slot{min-height:68px;padding:6px 3px}.tourney-slot-name{font-size:.66rem}.tourney-detail-card{width:96vw;padding:10px;border-radius:15px}.tourney-detail-hero{min-height:125px;padding:12px} }
+
 
     .ref-screen-wrap {
       background: linear-gradient(180deg, rgba(11, 17, 30, 0.96), rgba(6, 9, 16, 0.98));
@@ -2617,14 +2639,14 @@
 
           <div id="admin-tournament-form-wrap" style="display:none;">
             <form onsubmit="addTournamentEntry(event)" class="admin-panel-box">
-              <div style="font-weight:800; margin-bottom:8px;">+ Создать турнир (до 48 участников)</div>
+              <div style="font-weight:800; margin-bottom:8px;">🏆 Создать турнир · сетка на 48 игроков</div>
               <div class="form-row-2">
                 <div><label class="label-dark" for="trn-game">Игра турнира</label><select id="trn-game" class="input-dark"></select></div>
                 <div><label class="label-dark" for="trn-title">Название турнира</label><input type="text" id="trn-title" class="input-dark" placeholder="Например: Winter Cup 48" required></div>
               </div>
               <div class="form-row-2">
                 <div><label class="label-dark" for="trn-img">Ссылка на баннер турнира</label><input type="url" id="trn-img" class="input-dark" placeholder="https://..." required></div>
-                <div><label class="label-dark" for="trn-max">Максимум участников (2–48)</label><input type="number" id="trn-max" class="input-dark" min="2" max="48" value="48" required></div>
+                <div><label class="label-dark" for="trn-max">Количество мест</label><input type="number" id="trn-max" class="input-dark" min="48" max="48" value="48" readonly aria-readonly="true"></div>
               </div>
               <div class="form-row-2">
                 <div><label class="label-dark" for="trn-link-cat">Категория ссылки</label><input type="text" id="trn-link-cat" class="input-dark" placeholder="Например: Сетка / Регламент / Чат"></div>
@@ -3038,6 +3060,13 @@
         <div id="tournament-join-status" style="font-size:0.78rem; color:#fca5a5; margin-top:7px; min-height:18px;"></div>
         <button type="submit" class="btn-green" style="width:100%; margin-top:8px;">Подтвердить участие</button>
       </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tournament-detail-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-detail-title" onclick="if(event.target===this)closeTournamentDetails()">
+    <div class="tourney-detail-card">
+      <button type="button" class="modal-x" onclick="closeTournamentDetails()" aria-label="Закрыть турнир">&times;</button>
+      <div id="tournament-detail-content"></div>
     </div>
   </div>
 
@@ -6350,7 +6379,7 @@
       const title = (document.getElementById('trn-title')?.value || '').trim();
       const img = (document.getElementById('trn-img')?.value || '').trim();
       const maxRaw = parseInt(document.getElementById('trn-max')?.value || '48', 10);
-      const maxPlayers = Math.max(2, Math.min(48, Number.isFinite(maxRaw) ? maxRaw : 48));
+      const maxPlayers = 48;
       const linkCat = (document.getElementById('trn-link-cat')?.value || 'Ссылка турнира').trim();
       const linkUrl = (document.getElementById('trn-link-url')?.value || '').trim();
       const prizes = (document.getElementById('trn-prizes')?.value || '').trim();
@@ -6433,13 +6462,75 @@
       saveState();
       closeTournamentJoinModal();
       renderTournamentsList();
+      if (activeTournamentDetailsId) renderTournamentDetails();
     }
 
     function deleteTournament(trnId) {
       if (!isAdminSession()) return;
       state.tournaments = asArray(state.tournaments).filter(t => t && String(t.id) !== String(trnId));
       saveState();
+      if (String(activeTournamentDetailsId) === String(trnId)) closeTournamentDetails();
       renderTournamentsList();
+    }
+
+    let activeTournamentDetailsId = '';
+
+    function openTournamentDetails(trnId) {
+      const trn = asArray(state.tournaments).find(t => String(t.id) === String(trnId));
+      if (!trn) return;
+      activeTournamentDetailsId = String(trnId);
+      renderTournamentDetails();
+      const modal = document.getElementById('tournament-detail-modal');
+      if (modal) modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTournamentDetails() {
+      const modal = document.getElementById('tournament-detail-modal');
+      if (modal) modal.classList.remove('open');
+      activeTournamentDetailsId = '';
+      document.body.style.overflow = '';
+    }
+
+    function renderTournamentDetails() {
+      const box = document.getElementById('tournament-detail-content');
+      if (!box) return;
+      const trn = asArray(state.tournaments).find(t => String(t.id) === String(activeTournamentDetailsId));
+      if (!trn) { closeTournamentDetails(); return; }
+      const maxPlayers = Math.max(2, Math.min(48, Number(trn.maxPlayers) || 48));
+      const parts = asArray(trn.participants).slice(0, 48);
+      const isFull = parts.length >= maxPlayers;
+      const safeUrl = trn.linkUrl && /^https?:\/\//i.test(trn.linkUrl) ? trn.linkUrl : '';
+      const slots = Array.from({length:48}, (_, i) => {
+        const player = parts[i];
+        const locked = i >= maxPlayers;
+        return `<div class="tourney-slot ${player ? 'filled' : ''} ${locked ? 'locked' : ''}">
+          <span class="tourney-slot-num">${i + 1}-е место</span>
+          <span class="tourney-slot-name">${player ? escapeHtml(player.nick) : (locked ? 'Закрыто' : 'Свободно')}</span>
+          <span class="tourney-slot-state">${player ? '✓ Игрок записан' : (locked ? 'Недоступно' : 'Ожидает игрока')}</span>
+        </div>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="tourney-detail-hero">
+          <img src="${escapeHtml(trn.img || '')}" alt="" onerror="this.style.display='none'">
+          <div class="tourney-detail-title"><div style="font-size:.75rem;color:#c4b5fd;letter-spacing:1px;text-transform:uppercase;">${escapeHtml(trn.gameName || 'Турнир')}</div>${escapeHtml(trn.title)}</div>
+        </div>
+        <div class="tourney-detail-stats">
+          <div class="tourney-stat"><strong>${parts.length}/${maxPlayers}</strong><span>Игроков записано</span></div>
+          <div class="tourney-stat"><strong>${48 - parts.length}</strong><span>Свободных ячеек</span></div>
+          <div class="tourney-stat"><strong>${isFull ? 'ЗАКРЫТ' : 'ОТКРЫТ'}</strong><span>Статус регистрации</span></div>
+        </div>
+        <div class="tourney-prizes-box" style="margin-bottom:12px;"><strong>🏆 Призы и места</strong><br>${escapeHtml(trn.prizes || 'Информация о призах будет объявлена администратором.')}</div>
+        ${safeUrl ? `<div style="margin:0 0 12px;font-size:.8rem;">🔗 ${escapeHtml(trn.linkCat || 'Ссылка турнира')}: <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeUrl)}</a></div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <strong style="font-size:1rem;">🎮 Сетка участников</strong>
+          <span style="font-size:.75rem;color:#a5b4fc;">48 игровых слотов</span>
+        </div>
+        <div class="tourney-slot-grid">${slots}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+          ${!isFull ? `<button type="button" class="btn-green" onclick="joinTournament('${escapeHtml(trn.id)}')">⚡ Участвовать</button>` : '<span style="color:#fca5a5;font-size:.82rem;font-weight:800;">Регистрация закрыта — все места заняты.</span>'}
+          ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournament('${escapeHtml(trn.id)}')">Удалить турнир</button>` : ''}
+        </div>`;
     }
 
     function renderTournamentsList() {
@@ -6454,24 +6545,16 @@
         const maxPlayers = Math.max(2, Math.min(48, Number(t.maxPlayers) || 48));
         const parts = asArray(t.participants);
         const isFull = parts.length >= maxPlayers;
-        const safeUrl = t.linkUrl && /^https?:\/\//i.test(t.linkUrl) ? t.linkUrl : '';
         return `
-          <div class="tourney-card">
-            <img class="tourney-banner-img" src="${escapeHtml(t.img)}" alt="Баннер турнира ${escapeHtml(t.title)}">
-            <div style="font-size:0.74rem; color:#86efac; font-weight:700;">${escapeHtml(t.gameName || '')} · Участников: ${parts.length} / ${maxPlayers}</div>
-            <div style="font-size:1rem; font-weight:900;">${escapeHtml(t.title)}</div>
-            <div class="tourney-prizes-box">${escapeHtml(t.prizes)}</div>
-            ${safeUrl ? `<div style="font-size:0.78rem;"><span style="color:#86efac; font-weight:700;">${escapeHtml(t.linkCat || 'Ссылка')}:</span> <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeUrl)}</a></div>` : ''}
-            <div class="tourney-slots-bar"><span>Слоты: ${parts.length}/${maxPlayers}</span><span>${isFull ? 'Мест нет' : 'Открыта запись'}</span></div>
-            <div class="tourney-players-box">${parts.length ? parts.map((p, i) => `#${i + 1} ${escapeHtml(p.nick)} (${escapeHtml(p.pid)})`).join('<br>') : 'Участников пока нет'}</div>
-            ${isFull
-              ? `<div style="font-size:0.78rem; color:#f87171; font-weight:700;">Набор закрыт: достигнут лимит ${maxPlayers} участников.</div>`
-              : `<div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn-green" onclick="joinTournament('${escapeHtml(t.id)}')">Участвовать</button>
-                  ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournament('${escapeHtml(t.id)}')">Удалить</button>` : ''}
-                </div>`
-            }
-          </div>
+          <article class="tourney-card">
+            <img class="tourney-banner-img" src="${escapeHtml(t.img || '')}" alt="Баннер турнира ${escapeHtml(t.title || '')}" loading="lazy">
+            <div style="font-size:.74rem;color:#c4b5fd;font-weight:800;">🏅 ${escapeHtml(t.gameName || '')}</div>
+            <div style="font-size:1.08rem;font-weight:900;">${escapeHtml(t.title || 'Турнир')}</div>
+            <div class="tourney-prizes-box">${escapeHtml(t.prizes || '')}</div>
+            <div class="tourney-slots-bar"><span>Игроки: ${parts.length}/${maxPlayers}</span><span>${isFull ? 'Набор закрыт' : 'Идёт регистрация'}</span></div>
+            <button type="button" class="tourney-open-btn" onclick="openTournamentDetails('${escapeHtml(t.id)}')">Открыть турнир и сетку →</button>
+            ${isAdminSession() ? `<button type="button" class="btn-ghost" onclick="deleteTournament('${escapeHtml(t.id)}')">Удалить</button>` : ''}
+          </article>
         `;
       }).join('');
     }
