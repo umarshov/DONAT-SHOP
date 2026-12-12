@@ -2475,8 +2475,9 @@
               <input type="number" id="acc-flt-price-min" class="input-dark" min="0" placeholder="Цена от (TJS)" oninput="renderAccountsList()">
               <input type="number" id="acc-flt-price-max" class="input-dark" min="0" placeholder="до (TJS)" oninput="renderAccountsList()">
               <input type="number" id="acc-flt-lvl-min" class="input-dark" min="0" placeholder="Уровень от" oninput="renderAccountsList()">
-              <select id="acc-flt-game-sel-1" class="input-dark" onchange="renderAccountsList()"></select>
-              <select id="acc-flt-game-sel-2" class="input-dark" onchange="renderAccountsList()"></select>
+              <select id="acc-flt-game-sel-1" class="input-dark" aria-label="Категория аккаунта" onchange="renderAccountsList()"></select>
+              <select id="acc-flt-game-sel-2" class="input-dark" aria-label="Предметы и Evo оружие" onchange="renderAccountsList()"></select>
+              <select id="acc-flt-game-sel-3" class="input-dark" aria-label="Ранг аккаунта" onchange="renderAccountsList()"></select>
             </div>
             <div class="acc-bind-bar" id="acc-bind-filter-bar">
               <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Привязка:</span>
@@ -3322,129 +3323,84 @@
 
     const GAME_ACCOUNT_SPECS = {
       pubg: {
-        extra1Label: 'Prime / RP статус',
-        extra1Placeholder: 'Например: Prime Plus / RP 100',
-        extra2Label: 'Evo / Мифики / Скины',
-        extra2Placeholder: 'Например: M416 Ледник 4 ур.',
-        sel1Options: ['Все статусы', 'Prime', 'Prime Plus', 'RP Max'],
-        sel2Options: ['Все прокачки', 'Evo пушки', 'Мифики', 'Скины авто']
+        sel1Options: ['Все категории PUBG', 'Prime', 'Prime Plus', 'Royale Pass', 'Коллекция'],
+        sel2Options: ['Все Evo PUBG', 'Evo оружие', 'Мифические предметы', 'Редкие скины', 'Скины авто'],
+        sel3Options: ['Все ранги PUBG', 'Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Корона', 'Ас', 'Завоеватель']
       },
       ff: {
-        extra1Label: 'Премиум / Ягды / Сеты',
-        extra1Placeholder: 'Например: Премиум, Ягды, редкие сеты',
-        extra2Label: 'Ранг / Уровень / Booyah Pass',
-        extra2Placeholder: 'Например: Мастер, 72 уровень',
-        sel1Options: ['Все категории FF', 'Премиум', 'Ягды', 'Сеты', 'Evo оружие', 'Коллекция'],
-        sel2Options: ['Все ранги FF', 'Героик', 'Мастер', 'Алмаз', 'Booyah Pass']
+        sel1Options: ['Все категории Free Fire', 'Премиум', 'Ягды', 'Сеты', 'Коллекция'],
+        sel2Options: ['Все оружие Free Fire', 'Evo оружие', 'Прокачанное оружие', 'Редкие скины'],
+        sel3Options: ['Все ранги Free Fire', 'Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Героик', 'Мастер']
       },
       mlbb: {
-        extra1Label: 'Герои / Облики (Skins)',
-        extra1Placeholder: 'Например: 120 героев, 180 скинов',
-        extra2Label: 'Ранг / Эмблемы / Сервер',
-        extra2Placeholder: 'Например: Мифическая слава',
-        sel1Options: ['Все ранги MLBB', 'Эпик', 'Легенда', 'Мифический', 'Мифическая слава'],
-        sel2Options: ['Все коллекции MLBB', 'Коллектор', 'Лимитированные скины', 'Много скинов', 'Фулл эмблемы']
+        sel1Options: ['Все категории MLBB', 'Премиум', 'Коллектор', 'Эпические скины', 'Лимитированные скины'],
+        sel2Options: ['Все коллекции MLBB', 'Редкие облики', 'Коллекция героев', 'Фулл эмблемы'],
+        sel3Options: ['Все ранги MLBB', 'Эпик', 'Легенда', 'Мифический', 'Мифическая слава']
       },
       standoff2: {
-        extra1Label: 'Инвентарь / Ножи / Перчатки',
-        extra1Placeholder: 'Например: M9 Bayonet, перчатки',
-        extra2Label: 'Медали / Звание / Голда',
-        extra2Placeholder: 'Например: Легенда / 500G',
-        sel1Options: ['Все звания Standoff 2', 'Феникс', 'Мастер', 'Рейнджер', 'Элита', 'Легенда'],
-        sel2Options: ['Весь инвентарь Standoff 2', 'Ножи', 'Перчатки', 'StatTrack', 'Арканы', 'С голдой']
+        sel1Options: ['Все категории Standoff 2', 'Премиум инвентарь', 'Ножи', 'Перчатки', 'Арканы'],
+        sel2Options: ['Все предметы Standoff 2', 'StatTrack', 'Редкие скины', 'Коллекция'],
+        sel3Options: ['Все звания Standoff 2', 'Сильвер', 'Голд', 'Рейнджер', 'Феникс', 'Мастер', 'Элита', 'Легенда']
       },
       genshin: {
-        extra1Label: 'Ранг приключений (AR)',
-        extra1Placeholder: 'Например: AR 58',
-        extra2Label: '5★ персонажи и оружие / Сервер',
-        extra2Placeholder: 'Например: 10×5★, Европа',
-        sel1Options: ['Все AR Genshin', 'AR 45+', 'AR 55+', 'AR 60'],
-        sel2Options: ['Все серверы Genshin', 'Europe', 'Asia', 'America', 'TW/HK/MO']
+        sel1Options: ['Все категории Genshin', 'Премиум аккаунт', 'Редкие персонажи', 'Редкое оружие'],
+        sel2Options: ['Все коллекции Genshin', '5★ персонажи', '5★ оружие', 'Много созвездий'],
+        sel3Options: ['Все ранги Genshin', 'AR 45+', 'AR 50+', 'AR 55+', 'AR 60']
       },
       coc: {
-        extra1Label: 'Ратуша / Уровень базы',
-        extra1Placeholder: 'Например: Ратуша 15',
-        extra2Label: 'Герои / Лига / Стены',
-        extra2Placeholder: 'Например: Король 80, Легенда',
-        sel1Options: ['Все ратуши CoC', 'ТХ 10–12', 'ТХ 13–14', 'ТХ 15–16'],
-        sel2Options: ['Все базы CoC', 'Прокачанные герои', 'Максимальные стены', 'Лига Легенд']
+        sel1Options: ['Все категории CoC', 'Премиум база', 'Прокачанная база', 'Редкие декорации'],
+        sel2Options: ['Все улучшения CoC', 'Прокачанные герои', 'Максимальные стены', 'Редкие предметы'],
+        sel3Options: ['Все уровни ратуши', 'ТХ 10–12', 'ТХ 13–14', 'ТХ 15', 'ТХ 16', 'ТХ 17']
       },
       roblox: {
-        extra1Label: 'Robux / Предметы',
-        extra1Placeholder: 'Например: 10 000 Robux, редкие предметы',
-        extra2Label: 'Возраст / Premium / Игры',
-        extra2Placeholder: 'Например: Premium, редкие питомцы',
-        sel1Options: ['Все аккаунты Roblox', 'С Robux', 'С редкими предметами', 'С питомцами'],
-        sel2Options: ['Все статусы Roblox', 'Premium', 'Старый аккаунт', 'Прокачанный']
+        sel1Options: ['Все категории Roblox', 'Premium', 'Robux', 'Редкие предметы', 'Редкие питомцы'],
+        sel2Options: ['Все предметы Roblox', 'Limited', 'Редкие аксессуары', 'Прокачанные игры'],
+        sel3Options: ['Все уровни Roblox', 'Начальный', 'Средний', 'Высокий', 'Максимальный']
       },
       steam: {
-        extra1Label: 'Уровень Steam / Игры',
-        extra1Placeholder: 'Например: уровень 40, 100 игр',
-        extra2Label: 'Инвентарь / Значки',
-        extra2Placeholder: 'Например: CS2 скины, редкие значки',
-        sel1Options: ['Все уровни Steam', 'Уровень 10+', 'Уровень Steam 30+', 'Уровень Steam 50+'],
-        sel2Options: ['Весь инвентарь Steam', 'С CS2 предметами', 'С редкими значками', 'Много игр']
+        sel1Options: ['Все категории Steam', 'Premium аккаунт', 'Много игр', 'Редкие игры'],
+        sel2Options: ['Весь инвентарь Steam', 'Предметы CS2', 'Редкие значки', 'Карточки'],
+        sel3Options: ['Все уровни Steam', 'Уровень 10+', 'Уровень 20+', 'Уровень 30+', 'Уровень 50+', 'Уровень 100+']
       },
       bs: {
-        extra1Label: 'Кубки / Бойцы',
-        extra1Placeholder: 'Например: 50 000 кубков, все бойцы',
-        extra2Label: 'Скины / Гиперзаряды',
-        extra2Placeholder: 'Например: редкие скины, гиперзаряды',
-        sel1Options: ['Все аккаунты Brawl Stars', 'Много кубков', 'Все бойцы', 'Максимальные бойцы'],
-        sel2Options: ['Все коллекции Brawl Stars', 'Редкие скины', 'Гиперзаряды', 'Много скинов']
+        sel1Options: ['Все категории Brawl Stars', 'Премиум аккаунт', 'Редкие скины', 'Большая коллекция'],
+        sel2Options: ['Все бойцы Brawl Stars', 'Все бойцы', 'Гиперзаряды', 'Редкие бойцы'],
+        sel3Options: ['Все уровни Brawl Stars', 'Мало кубков', 'Много кубков', '30 000+', '50 000+']
       },
       cr: {
-        extra1Label: 'Арена / Кубки',
-        extra1Placeholder: 'Например: 9000 кубков, арена 20',
-        extra2Label: 'Карты / Эволюции / Башня',
-        extra2Placeholder: 'Например: прокачанные карты, эволюции',
-        sel1Options: ['Все уровни Clash Royale', 'Высокая арена', '9000+ кубков', 'Максимальный уровень'],
-        sel2Options: ['Все карты Clash Royale', 'Эволюции', 'Максимальные карты', 'Башня высокого уровня']
+        sel1Options: ['Все категории Clash Royale', 'Премиум аккаунт', 'Редкие эмоции', 'Большая коллекция'],
+        sel2Options: ['Все карты Clash Royale', 'Эволюции', 'Максимальные карты', 'Редкие карты'],
+        sel3Options: ['Все ранги Clash Royale', 'Арена 15+', 'Арена 20+', 'Лига Чемпионов', '9000+ кубков']
       },
       arena: {
-        extra1Label: 'Ранг / Уровень',
-        extra1Placeholder: 'Например: Ас, 50 уровень',
-        extra2Label: 'Оружие / Контейнеры',
-        extra2Placeholder: 'Например: редкое оружие и снаряжение',
-        sel1Options: ['Все ранги Arena Breakout', 'Эксперт', 'Элитный', 'Мастер', 'Ас'],
-        sel2Options: ['Всё снаряжение Arena Breakout', 'Редкое оружие', 'Редкие предметы', 'Прокачанный склад']
+        sel1Options: ['Все категории Arena Breakout', 'Премиум склад', 'Редкие предметы', 'Прокачанный аккаунт'],
+        sel2Options: ['Всё снаряжение Arena Breakout', 'Редкое оружие', 'Редкая броня', 'Редкие контейнеры'],
+        sel3Options: ['Все ранги Arena Breakout', 'Эксперт', 'Элитный', 'Мастер', 'Ас']
       },
       blood: {
-        extra1Label: 'Ранг / Уровень Blood Strike',
-        extra1Placeholder: 'Например: Легенда, 60 уровень',
-        extra2Label: 'Оружие / Скины',
-        extra2Placeholder: 'Например: прокачанные пушки, редкие скины',
-        sel1Options: ['Все ранги Blood Strike', 'Алмаз', 'Мастер', 'Легенда'],
-        sel2Options: ['Всё оружие Blood Strike', 'Легендарные скины', 'Прокачанное оружие', 'Редкие предметы']
+        sel1Options: ['Все категории Blood Strike', 'Премиум аккаунт', 'Редкие скины', 'Большая коллекция'],
+        sel2Options: ['Всё оружие Blood Strike', 'Evo оружие', 'Легендарные скины', 'Прокачанное оружие'],
+        sel3Options: ['Все ранги Blood Strike', 'Алмаз', 'Мастер', 'Легенда']
       },
       supersus: {
-        extra1Label: 'Уровень / Ранг Super Sus',
-        extra1Placeholder: 'Например: 60 уровень, высокий ранг',
-        extra2Label: 'Облики / Звёзды',
-        extra2Placeholder: 'Например: редкие облики, много звёзд',
-        sel1Options: ['Все ранги Super Sus', 'Высокий ранг', 'Максимальный уровень'],
-        sel2Options: ['Все облики Super Sus', 'Редкие облики', 'Много золотых звёзд']
+        sel1Options: ['Все категории Super Sus', 'Премиум аккаунт', 'Редкие облики', 'Большая коллекция'],
+        sel2Options: ['Все предметы Super Sus', 'Редкие облики', 'Золотые звёзды', 'Коллекция'],
+        sel3Options: ['Все ранги Super Sus', 'Высокий ранг', 'Максимальный уровень']
       }
     };
 
     function getAccountSpecForGame(gameId) {
       if (String(gameId || '').toUpperCase() === 'ALL') {
         return {
-          extra1Label: 'Параметр выбранной игры',
-          extra1Placeholder: 'Сначала выберите конкретную игру для фильтрации',
-          extra2Label: 'Дополнительный параметр игры',
-          extra2Placeholder: 'Сначала выберите конкретную игру для фильтрации',
-          sel1Options: ['Все параметры'],
-          sel2Options: ['Все категории']
+          sel1Options: ['Выберите игру для категорий'],
+          sel2Options: ['Выберите игру для Evo и предметов'],
+          sel3Options: ['Выберите игру для рангов']
         };
       }
       return GAME_ACCOUNT_SPECS[String(gameId || '').toLowerCase()] || {
-        extra1Label: 'Параметр этой игры',
-        extra1Placeholder: 'Укажите особенности аккаунта этой игры',
-        extra2Label: 'Дополнительные особенности',
-        extra2Placeholder: 'Укажите дополнительные особенности этой игры',
-        sel1Options: ['Все параметры этой игры'],
-        sel2Options: ['Все категории этой игры']
+        sel1Options: ['Все категории этой игры'],
+        sel2Options: ['Все предметы этой игры'],
+        sel3Options: ['Все ранги этой игры']
       };
     }
 
@@ -5847,20 +5803,19 @@
     }
 
     function syncAccFilterSelectsByGame() {
-      const gid = selectedAccGameFilter === 'ALL' ? 'pubg' : selectedAccGameFilter;
-      const spec = getAccountSpecForGame(gid);
-      const s1 = document.getElementById('acc-flt-game-sel-1');
-      const s2 = document.getElementById('acc-flt-game-sel-2');
-      if (s1) {
-        const cur1 = s1.value;
-        s1.innerHTML = spec.sel1Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-        if (spec.sel1Options.includes(cur1)) s1.value = cur1;
-      }
-      if (s2) {
-        const cur2 = s2.value;
-        s2.innerHTML = spec.sel2Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-        if (spec.sel2Options.includes(cur2)) s2.value = cur2;
-      }
+      const spec = getAccountSpecForGame(selectedAccGameFilter);
+      const selects = [
+        ['acc-flt-game-sel-1', spec.sel1Options],
+        ['acc-flt-game-sel-2', spec.sel2Options],
+        ['acc-flt-game-sel-3', spec.sel3Options]
+      ];
+      selects.forEach(([id, options]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const current = el.value;
+        el.innerHTML = options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+        if (options.includes(current)) el.value = current;
+      });
     }
 
     function toggleAccBindFilter(bindName) {
@@ -5879,11 +5834,13 @@
       const lMin = document.getElementById('acc-flt-lvl-min');
       const s1 = document.getElementById('acc-flt-game-sel-1');
       const s2 = document.getElementById('acc-flt-game-sel-2');
+      const s3 = document.getElementById('acc-flt-game-sel-3');
       if (pMin) pMin.value = '';
       if (pMax) pMax.value = '';
       if (lMin) lMin.value = '';
       if (s1) s1.selectedIndex = 0;
       if (s2) s2.selectedIndex = 0;
+      if (s3) s3.selectedIndex = 0;
       renderAccountsList();
     }
 
@@ -6274,6 +6231,7 @@
       const lMin = parseFloat(document.getElementById('acc-flt-lvl-min')?.value || '');
       const s1Val = document.getElementById('acc-flt-game-sel-1')?.value || '';
       const s2Val = document.getElementById('acc-flt-game-sel-2')?.value || '';
+      const s3Val = document.getElementById('acc-flt-game-sel-3')?.value || '';
 
       const list = asArray(state.accounts).filter(a => {
         if (!a || delSet.has(String(a.id))) return false;
@@ -6288,8 +6246,10 @@
           if (!binds.includes(selectedAccBindFilter)) return false;
         }
         const combinedMeta = `${a.extra1 || ''} ${a.extra2 || ''} ${a.desc || ''}`.toLowerCase();
-        if (s1Val && !s1Val.startsWith('Все') && !combinedMeta.includes(s1Val.toLowerCase())) return false;
-        if (s2Val && !s2Val.startsWith('Все') && !combinedMeta.includes(s2Val.toLowerCase())) return false;
+        const selectedOptions = [s1Val, s2Val, s3Val].filter(v =>
+          v && !v.startsWith('Все') && !v.startsWith('Выберите игру')
+        );
+        if (selectedOptions.some(v => !combinedMeta.includes(v.toLowerCase()))) return false;
         return true;
       });
 
