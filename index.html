@@ -2390,6 +2390,12 @@
               <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Способ оплаты (6 вариантов):</div>
               <div class="bank-grid-2" id="game-dock-banks-grid"></div>
 
+              <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:0.7rem;margin-top:0.15rem;">
+                <label for="dock-promo-code" style="display:block;font-size:0.78rem;font-weight:800;color:#c4b5fd;margin-bottom:5px;">Промокод</label>
+                <input type="text" id="dock-promo-code" class="input-dark" placeholder="Введите DROX5" maxlength="24" autocomplete="off" oninput="updateDockPromoPreview()" style="width:100%;text-transform:uppercase;">
+                <div id="dock-promo-status" role="status" style="font-size:0.73rem;margin-top:5px;color:var(--text-muted);">DROX5 — скидка 2% на все товары.</div>
+              </div>
+
               <button type="button" class="btn-green" style="width:100%; margin-top:4px;" onclick="paySelectedGameOrder()">Оплатить заказ</button>
               <button type="button" class="btn-ghost" style="width:100%;" onclick="switchTopSection('WALLET')">Пополнить баланс</button>
             </aside>
@@ -4856,6 +4862,24 @@
       });
     }
 
+    function updateDockPromoPreview() {
+      const code = String(document.getElementById('dock-promo-code')?.value || '').trim().toUpperCase();
+      const status = document.getElementById('dock-promo-status');
+      if (status) {
+        if (!code) {
+          status.style.color = 'var(--text-muted)';
+          status.textContent = 'DROX5 — скидка 2% на все товары.';
+        } else if (code === 'DROX5') {
+          status.style.color = '#86efac';
+          status.textContent = 'Промокод DROX5 применён — скидка 2%.';
+        } else {
+          status.style.color = '#f87171';
+          status.textContent = 'Промокод не найден.';
+        }
+      }
+      if (selectedGameItemIdx !== null) selectGameItemCard(selectedGameItemIdx);
+    }
+
     function paySelectedGameOrder() {
       const game = state.games.find(g => g.id === currentGamePageId);
       if (!game) return;
@@ -4866,6 +4890,12 @@
         return;
       }
       const item = items[selectedGameItemIdx];
+      const dockPromoCode = String(document.getElementById('dock-promo-code')?.value || '').trim().toUpperCase();
+      if (dockPromoCode && dockPromoCode !== 'DROX5') {
+        const promoStatus = document.getElementById('dock-promo-status');
+        if (promoStatus) { promoStatus.style.color = '#f87171'; promoStatus.textContent = 'Промокод не найден. Проверьте ввод.'; }
+        return;
+      }
       if (!parsePriceNumber(item.price)) {
         const statusEl = document.getElementById('player-id-status');
         if (statusEl) { statusEl.style.color = '#fbbf24'; statusEl.textContent = 'Цена этого товара ещё не установлена. Администратор скоро добавит её.'; }
@@ -4879,7 +4909,8 @@
         priceStr: item.price,
         priceNum: parsePriceNumber(item.price),
         defaultId: getComposedPlayerIdValue(),
-        defaultMethod: selectedBankMethod
+        defaultMethod: selectedBankMethod,
+        promoCode: dockPromoCode
       });
     }
 
@@ -4908,7 +4939,7 @@
       if (idInp) idInp.value = cfg.defaultId || '';
       if (sel && cfg.defaultMethod) sel.value = cfg.defaultMethod;
       const promoInput = document.getElementById('pay-promo-code');
-      if (promoInput) promoInput.value = '';
+      if (promoInput) promoInput.value = String(cfg.promoCode || '');
       updateCheckoutPromoPreview();
       if (modal) modal.classList.add('open');
     }
@@ -5185,15 +5216,17 @@
       const refBadge = document.getElementById('order-dock-ref-badge');
       if (item && selEl && priceEl) {
         const pricing = computeOrderPriceWithReferral(parsePriceNumber(item.price));
+        const dockCode = String(document.getElementById('dock-promo-code')?.value || '').trim().toUpperCase();
+        const promoDiscount = dockCode === 'DROX5' ? Math.round(pricing.finalAmt * 0.02 * 100) / 100 : 0;
+        const displayTotal = Math.max(0, Math.round((pricing.finalAmt - promoDiscount) * 100) / 100);
         selEl.textContent = `${game.name} — ${item.name}`;
-        priceEl.textContent = `${formatTjs(pricing.finalAmt)} / ≈ ₽${Math.round(pricing.finalAmt * RUB_PER_TJS)}`;
+        priceEl.textContent = `${formatTjs(displayTotal)} / ≈ ₽${Math.round(displayTotal * RUB_PER_TJS)}`;
         if (refBadge) {
-          if (pricing.eligible && pricing.discountAmt > 0) {
-            refBadge.style.display = 'block';
-            refBadge.textContent = `Реферальная скидка 5%: −${formatTjs(pricing.discountAmt)}`;
-          } else {
-            refBadge.style.display = 'none';
-          }
+          const lines = [];
+          if (pricing.eligible && pricing.discountAmt > 0) lines.push(`Реферальная скидка 5%: −${formatTjs(pricing.discountAmt)}`);
+          if (promoDiscount > 0) lines.push(`DROX5: −${formatTjs(promoDiscount)} (2%)`);
+          refBadge.style.display = lines.length ? 'block' : 'none';
+          refBadge.textContent = lines.join(' · ');
         }
       }
       document.querySelectorAll('#game-page-items-wrap .item-box').forEach(el => {
