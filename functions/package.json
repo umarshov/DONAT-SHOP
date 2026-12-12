@@ -1,0 +1,16 @@
+{
+  "name": "shopdrox-functions",
+  "private": true,
+  "description": "SHOPDROX secure AI support backend",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-functions": "^6.3.2"
+  }
+}
