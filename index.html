@@ -3330,47 +3330,121 @@
         sel2Options: ['Все прокачки', 'Evo пушки', 'Мифики', 'Скины авто']
       },
       ff: {
-        extra1Label: 'Уровень / Эволюция оружия',
-        extra1Placeholder: 'Например: 72 ур., AK Синее пламя',
-        extra2Label: 'Ранг / Пропуск (Booyah Pass)',
-        extra2Placeholder: 'Например: Мастер / Booyah Pass',
-        sel1Options: ['Все ранги', 'Героик', 'Мастер', 'Алмаз'],
-        sel2Options: ['Все пропуски', 'Booyah Pass', 'Evo оружие', 'Коллекция']
+        extra1Label: 'Премиум / Ягды / Сеты',
+        extra1Placeholder: 'Например: Премиум, Ягды, редкие сеты',
+        extra2Label: 'Ранг / Уровень / Booyah Pass',
+        extra2Placeholder: 'Например: Мастер, 72 уровень',
+        sel1Options: ['Все категории FF', 'Премиум', 'Ягды', 'Сеты', 'Evo оружие', 'Коллекция'],
+        sel2Options: ['Все ранги FF', 'Героик', 'Мастер', 'Алмаз', 'Booyah Pass']
       },
       mlbb: {
         extra1Label: 'Герои / Облики (Skins)',
         extra1Placeholder: 'Например: 120 героев, 180 скинов',
         extra2Label: 'Ранг / Эмблемы / Сервер',
         extra2Placeholder: 'Например: Мифическая слава',
-        sel1Options: ['Все ранги', 'Эпик / Легенда', 'Мифический', 'Мифическая слава'],
-        sel2Options: ['Все наборы', 'Коллектор / Лимит', 'Много скинов', 'Фулл эмблемы']
+        sel1Options: ['Все ранги MLBB', 'Эпик', 'Легенда', 'Мифический', 'Мифическая слава'],
+        sel2Options: ['Все коллекции MLBB', 'Коллектор', 'Лимитированные скины', 'Много скинов', 'Фулл эмблемы']
       },
       standoff2: {
         extra1Label: 'Инвентарь / Ножи / Перчатки',
         extra1Placeholder: 'Например: M9 Bayonet, перчатки',
         extra2Label: 'Медали / Звание / Голда',
         extra2Placeholder: 'Например: Легенда / 500G',
-        sel1Options: ['Все звания', 'Феникс / Мастер', 'Рейнджер / Элита', 'Легенда'],
-        sel2Options: ['Все инвентари', 'Ножи / Перчатки', 'Статтрек / Арканы', 'С голдой']
+        sel1Options: ['Все звания Standoff 2', 'Феникс', 'Мастер', 'Рейнджер', 'Элита', 'Легенда'],
+        sel2Options: ['Весь инвентарь Standoff 2', 'Ножи', 'Перчатки', 'StatTrack', 'Арканы', 'С голдой']
       },
       genshin: {
         extra1Label: 'Ранг приключений (AR)',
         extra1Placeholder: 'Например: AR 58',
         extra2Label: '5★ персонажи и оружие / Сервер',
         extra2Placeholder: 'Например: 10×5★, Европа',
-        sel1Options: ['Все AR', 'AR 45+', 'AR 55+', 'AR 60'],
-        sel2Options: ['Все серверы', 'Europe', 'Asia', 'America']
+        sel1Options: ['Все AR Genshin', 'AR 45+', 'AR 55+', 'AR 60'],
+        sel2Options: ['Все серверы Genshin', 'Europe', 'Asia', 'America', 'TW/HK/MO']
+      },
+      coc: {
+        extra1Label: 'Ратуша / Уровень базы',
+        extra1Placeholder: 'Например: Ратуша 15',
+        extra2Label: 'Герои / Лига / Стены',
+        extra2Placeholder: 'Например: Король 80, Легенда',
+        sel1Options: ['Все ратуши CoC', 'ТХ 10–12', 'ТХ 13–14', 'ТХ 15–16'],
+        sel2Options: ['Все базы CoC', 'Прокачанные герои', 'Максимальные стены', 'Лига Легенд']
+      },
+      roblox: {
+        extra1Label: 'Robux / Предметы',
+        extra1Placeholder: 'Например: 10 000 Robux, редкие предметы',
+        extra2Label: 'Возраст / Premium / Игры',
+        extra2Placeholder: 'Например: Premium, редкие питомцы',
+        sel1Options: ['Все аккаунты Roblox', 'С Robux', 'С редкими предметами', 'С питомцами'],
+        sel2Options: ['Все статусы Roblox', 'Premium', 'Старый аккаунт', 'Прокачанный']
+      },
+      steam: {
+        extra1Label: 'Уровень Steam / Игры',
+        extra1Placeholder: 'Например: уровень 40, 100 игр',
+        extra2Label: 'Инвентарь / Значки',
+        extra2Placeholder: 'Например: CS2 скины, редкие значки',
+        sel1Options: ['Все уровни Steam', 'Уровень 10+', 'Уровень Steam 30+', 'Уровень Steam 50+'],
+        sel2Options: ['Весь инвентарь Steam', 'С CS2 предметами', 'С редкими значками', 'Много игр']
+      },
+      bs: {
+        extra1Label: 'Кубки / Бойцы',
+        extra1Placeholder: 'Например: 50 000 кубков, все бойцы',
+        extra2Label: 'Скины / Гиперзаряды',
+        extra2Placeholder: 'Например: редкие скины, гиперзаряды',
+        sel1Options: ['Все аккаунты Brawl Stars', 'Много кубков', 'Все бойцы', 'Максимальные бойцы'],
+        sel2Options: ['Все коллекции Brawl Stars', 'Редкие скины', 'Гиперзаряды', 'Много скинов']
+      },
+      cr: {
+        extra1Label: 'Арена / Кубки',
+        extra1Placeholder: 'Например: 9000 кубков, арена 20',
+        extra2Label: 'Карты / Эволюции / Башня',
+        extra2Placeholder: 'Например: прокачанные карты, эволюции',
+        sel1Options: ['Все уровни Clash Royale', 'Высокая арена', '9000+ кубков', 'Максимальный уровень'],
+        sel2Options: ['Все карты Clash Royale', 'Эволюции', 'Максимальные карты', 'Башня высокого уровня']
+      },
+      arena: {
+        extra1Label: 'Ранг / Уровень',
+        extra1Placeholder: 'Например: Ас, 50 уровень',
+        extra2Label: 'Оружие / Контейнеры',
+        extra2Placeholder: 'Например: редкое оружие и снаряжение',
+        sel1Options: ['Все ранги Arena Breakout', 'Эксперт', 'Элитный', 'Мастер', 'Ас'],
+        sel2Options: ['Всё снаряжение Arena Breakout', 'Редкое оружие', 'Редкие предметы', 'Прокачанный склад']
+      },
+      blood: {
+        extra1Label: 'Ранг / Уровень Blood Strike',
+        extra1Placeholder: 'Например: Легенда, 60 уровень',
+        extra2Label: 'Оружие / Скины',
+        extra2Placeholder: 'Например: прокачанные пушки, редкие скины',
+        sel1Options: ['Все ранги Blood Strike', 'Алмаз', 'Мастер', 'Легенда'],
+        sel2Options: ['Всё оружие Blood Strike', 'Легендарные скины', 'Прокачанное оружие', 'Редкие предметы']
+      },
+      supersus: {
+        extra1Label: 'Уровень / Ранг Super Sus',
+        extra1Placeholder: 'Например: 60 уровень, высокий ранг',
+        extra2Label: 'Облики / Звёзды',
+        extra2Placeholder: 'Например: редкие облики, много звёзд',
+        sel1Options: ['Все ранги Super Sus', 'Высокий ранг', 'Максимальный уровень'],
+        sel2Options: ['Все облики Super Sus', 'Редкие облики', 'Много золотых звёзд']
       }
     };
 
     function getAccountSpecForGame(gameId) {
+      if (String(gameId || '').toUpperCase() === 'ALL') {
+        return {
+          extra1Label: 'Параметр выбранной игры',
+          extra1Placeholder: 'Сначала выберите конкретную игру для фильтрации',
+          extra2Label: 'Дополнительный параметр игры',
+          extra2Placeholder: 'Сначала выберите конкретную игру для фильтрации',
+          sel1Options: ['Все параметры'],
+          sel2Options: ['Все категории']
+        };
+      }
       return GAME_ACCOUNT_SPECS[String(gameId || '').toLowerCase()] || {
-        extra1Label: 'Доп. параметр #1',
-        extra1Placeholder: 'Например: редкие предметы / статус',
-        extra2Label: 'Доп. параметр #2',
-        extra2Placeholder: 'Например: сервер / ранг / валюта',
-        sel1Options: ['Все варианты', 'Прокачанный', 'Базовый'],
-        sel2Options: ['Все категории', 'С предметами', 'Без привязок']
+        extra1Label: 'Параметр этой игры',
+        extra1Placeholder: 'Укажите особенности аккаунта этой игры',
+        extra2Label: 'Дополнительные особенности',
+        extra2Placeholder: 'Укажите дополнительные особенности этой игры',
+        sel1Options: ['Все параметры этой игры'],
+        sel2Options: ['Все категории этой игры']
       };
     }
 
@@ -5816,7 +5890,9 @@
     function renderAccGameFilterTabs() {
       const bar = document.getElementById('acc-game-category-tabs');
       if (!bar) return;
-      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...state.games.map(g => ({ id: g.id, name: g.name }))];
+      // Telegram Stars остаётся в общем каталоге, но не участвует в продаже аккаунтов.
+      const accountGames = asArray(state.games).filter(g => String(g.id || '').toLowerCase() !== 'tgstars');
+      const tabs = [{ id: 'ALL', name: 'Все игры' }, ...accountGames.map(g => ({ id: g.id, name: g.name }))];
       bar.innerHTML = tabs.map(t => `
         <button type="button" class="tab-btn ${selectedAccGameFilter === t.id ? 'active' : ''}" onclick="setAccGameFilter('${escapeHtml(t.id)}')">${escapeHtml(t.name)}</button>
       `).join('');
