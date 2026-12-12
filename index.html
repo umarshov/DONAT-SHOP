@@ -3332,13 +3332,13 @@
     const GAME_ACCOUNT_SPECS = {
       pubg: {
         sel1Options: ['Все категории PUBG', 'Prime', 'Prime Plus', 'Royale Pass', 'Коллекция'],
-        sel2Options: ['Все Evo PUBG', 'Evo оружие', 'Мифические предметы', 'Редкие скины', 'Скины авто'],
+        sel2Options: ['Все предметы PUBG', 'Мифические предметы', '1+ мифик', '3+ мифика', '5+ мификов', '10+ мификов', 'Evo оружие', 'Прокачанное Evo', 'Редкие скины', 'Скины авто'],
         sel3Options: ['Все ранги PUBG', 'Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Корона', 'Ас', 'Завоеватель']
       },
       ff: {
-        sel1Options: ['Все категории Free Fire', 'Премиум', 'Сеты', 'Коллекция'],
-        sel2Options: ['Все оружие Free Fire', 'Evo оружие', 'Прокачанное оружие', 'Редкие скины'],
-        sel3Options: ['Все ранги Free Fire', 'Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Героик', 'Мастер']
+        sel1Options: ['Все категории Free Fire', 'Премиум', 'Сеты', 'Коллекция', 'Редкие наборы'],
+        sel2Options: ['Все предметы Free Fire', 'Evo оружие', 'Evo  уровень 1+', 'Evo уровень 3+', 'Evo уровень 5+', 'Редкие скины', 'Редкие эмоции'],
+        sel3Options: ['Все уровни Free Fire', 'Уровень 50+', 'Уровень  уровень равно 60+', 'Уровень 70+', 'Уровень 80+', 'Уровень 90+', 'Уровень 100+', 'Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Героик', 'Мастер']
       },
       mlbb: {
         sel1Options: ['Все категории MLBB', 'Премиум', 'Коллектор', 'Эпические скины', 'Лимитированные скины'],
@@ -3397,31 +3397,20 @@
       }
     };
 
-    // Общие варианты доступны для каждой игры; игровые варианты остаются на месте.
-    const COMMON_ACCOUNT_FILTER_OPTIONS = {
-      sel1Options: ['Премиум аккаунт', 'Премиум', 'Сеты', 'Редкие скины', 'Большая коллекция', 'Редкие предметы', 'Прокачанный аккаунт'],
-      sel2Options: ['Evo оружие', 'Прокачанное оружие', 'Редкие скины', 'Редкие предметы', 'Коллекция', 'Лимитированные предметы'],
-      sel3Options: ['Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Мастер', 'Легенда', 'Высокий ранг', 'Максимальный уровень']
-    };
-
+    // Для каждой игры показываются только её собственные параметры.
     function getAccountSpecForGame(gameId) {
       const id = String(gameId || '').toLowerCase();
       if (id === 'all') {
         return {
-          sel1Options: ['Выберите игру для категорий', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel1Options],
-          sel2Options: ['Выберите игру для Evo и предметов', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel2Options],
-          sel3Options: ['Выберите игру для рангов', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel3Options]
+          sel1Options: ['Выберите игру для категорий'],
+          sel2Options: ['Выберите игру для предметов'],
+          sel3Options: ['Выберите игру для уровня или ранга']
         };
       }
-      const gameSpec = GAME_ACCOUNT_SPECS[id] || {
+      return GAME_ACCOUNT_SPECS[id] || {
         sel1Options: ['Все категории этой игры'],
         sel2Options: ['Все предметы этой игры'],
-        sel3Options: ['Все ранги этой игры']
-      };
-      return {
-        sel1Options: [...new Set([...gameSpec.sel1Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel1Options])],
-        sel2Options: [...new Set([...gameSpec.sel2Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel2Options])],
-        sel3Options: [...new Set([...gameSpec.sel3Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel3Options])]
+        sel3Options: ['Все уровни этой игры']
       };
     }
 
