@@ -1,0 +1,36 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "siteState": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'akhmedhalimov649@gmail.com' && auth.token.email_verified === true"
+    },
+    "publicCommunity": {
+      ".read": true,
+      "reviews": {
+        "$id": {
+          ".write": "(auth != null && auth.token.email === 'akhmedhalimov649@gmail.com' && auth.token.email_verified === true) || (!data.exists() && newData.exists())",
+          ".validate": "newData.hasChildren(['id', 'author', 'rating', 'text', 'date', 'createdAt']) && newData.numChildren() === 6",
+          "id": { ".validate": "newData.isString() && newData.val() === $id" },
+          "author": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "rating": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
+          "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1200" },
+          "date": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "createdAt": { ".validate": "newData.isNumber() && newData.val() > 0" }
+        }
+      },
+      "globalChat": {
+        "$id": {
+          ".write": "(auth != null && auth.token.email === 'akhmedhalimov649@gmail.com' && auth.token.email_verified === true) || (!data.exists() && newData.exists())",
+          ".validate": "newData.hasChildren(['id', 'sender', 'text', 'time', 'createdAt']) && newData.numChildren() === 5",
+          "id": { ".validate": "newData.isString() && newData.val() === $id" },
+          "sender": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
+          "time": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "createdAt": { ".validate": "newData.isNumber() && newData.val() > 0" }
+        }
+      }
+    }
+  }
+}
