@@ -1971,7 +1971,127 @@
     }
     @media(prefers-reduced-motion:reduce) { #shopdrox-ai-panel.open { animation:none; } #shopdrox-ai-toggle { transition:none; } }
 
-  </style>
+  
+
+    /* MOBILE ONLY: show the game catalog before the promo carousel.
+       Desktop layout and all existing desktop styles remain untouched. */
+    @media (max-width: 700px) {
+      #view-MAIN.sub-view.active {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      #view-MAIN #catalog-section {
+        order: 1;
+        margin-top: 0 !important;
+        padding: 0.78rem;
+      }
+      #view-MAIN #ad-carousel-box {
+        order: 2;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0.58rem;
+        border-radius: 15px;
+      }
+      #view-MAIN .bottom-feature-grid { order: 3; }
+      #view-MAIN #main-page-bottom-note { order: 4; }
+
+      #view-MAIN #catalog-section .section-top {
+        align-items: stretch;
+        gap: 0.65rem;
+        margin-bottom: 0.7rem;
+      }
+      #view-MAIN #catalog-section .section-heading {
+        font-size: 1rem;
+      }
+      #view-MAIN #catalog-section .search-inline {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+      }
+      #view-MAIN #games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+      #view-MAIN #games-grid .game-tile { min-width: 0; }
+      #view-MAIN #games-grid .game-tile img.game-cover {
+        height: clamp(88px, 27vw, 124px);
+        padding: 4px;
+      }
+      #view-MAIN #games-grid .game-tile-body {
+        padding: 0.5rem 0.35rem;
+      }
+      #view-MAIN #games-grid .game-tile-name {
+        font-size: 0.82rem;
+        overflow-wrap: anywhere;
+      }
+      #view-MAIN #games-grid .game-tile-sub { font-size: 0.69rem; }
+
+      #view-MAIN #ad-carousel-box .promo-garland {
+        margin: -0.58rem -0.58rem 0.55rem;
+      }
+      #view-MAIN #ad-carousel-box .promo-cards-viewport {
+        overflow: hidden;
+        padding: 0;
+      }
+      #view-MAIN #ad-media-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+      #view-MAIN #ad-media-stage .promo-banner-feature,
+      #view-MAIN #ad-media-stage .promo-banner-center {
+        grid-column: auto;
+        grid-row: auto;
+        width: 100%;
+        min-height: clamp(155px, 48vw, 215px);
+        padding: 0.9rem;
+        transform: none;
+      }
+      #view-MAIN #ad-media-stage .promo-banner-left,
+      #view-MAIN #ad-media-stage .promo-banner-right {
+        display: none;
+      }
+      #view-MAIN #ad-media-stage .promo-banner-content { max-width: 88%; }
+      #view-MAIN #ad-media-stage .promo-big-title {
+        font-size: clamp(1.12rem, 5vw, 1.55rem);
+      }
+      #view-MAIN #ad-media-stage .promo-sub-title {
+        font-size: 0.78rem;
+      }
+      #view-MAIN #ad-carousel-box .promo-arrow-btn {
+        width: 30px;
+        height: 30px;
+      }
+      #view-MAIN #ad-carousel-box .promo-footer-strip {
+        justify-content: center;
+        margin-top: 0.45rem;
+      }
+      #view-MAIN #ad-carousel-box .promo-footer-strip > div {
+        justify-content: center;
+      }
+
+      /* Make product tiles fit the phone without horizontal scrolling. */
+      .cards-grid-2,
+      .games-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cards-grid-2 { gap: 0.55rem; }
+      .cards-grid-2 .market-card {
+        min-width: 0;
+        padding: 0.58rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #view-MAIN #catalog-section,
+      #view-MAIN #ad-carousel-box { padding-left: 0.5rem; padding-right: 0.5rem; }
+      #view-MAIN #games-grid { gap: 0.42rem; }
+      .cards-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+</style>
 </head>
 <body>
   <div id="bg-ambient-layer" aria-hidden="true">
