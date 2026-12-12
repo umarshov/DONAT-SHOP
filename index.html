@@ -3397,18 +3397,31 @@
       }
     };
 
+    // Общие варианты доступны для каждой игры; игровые варианты остаются на месте.
+    const COMMON_ACCOUNT_FILTER_OPTIONS = {
+      sel1Options: ['Премиум аккаунт', 'Премиум', 'Сеты', 'Редкие скины', 'Большая коллекция', 'Редкие предметы', 'Прокачанный аккаунт'],
+      sel2Options: ['Evo оружие', 'Прокачанное оружие', 'Редкие скины', 'Редкие предметы', 'Коллекция', 'Лимитированные предметы'],
+      sel3Options: ['Бронза', 'Серебро', 'Золото', 'Платина', 'Алмаз', 'Мастер', 'Легенда', 'Высокий ранг', 'Максимальный уровень']
+    };
+
     function getAccountSpecForGame(gameId) {
-      if (String(gameId || '').toUpperCase() === 'ALL') {
+      const id = String(gameId || '').toLowerCase();
+      if (id === 'all') {
         return {
-          sel1Options: ['Выберите игру для категорий'],
-          sel2Options: ['Выберите игру для Evo и предметов'],
-          sel3Options: ['Выберите игру для рангов']
+          sel1Options: ['Выберите игру для категорий', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel1Options],
+          sel2Options: ['Выберите игру для Evo и предметов', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel2Options],
+          sel3Options: ['Выберите игру для рангов', ...COMMON_ACCOUNT_FILTER_OPTIONS.sel3Options]
         };
       }
-      return GAME_ACCOUNT_SPECS[String(gameId || '').toLowerCase()] || {
+      const gameSpec = GAME_ACCOUNT_SPECS[id] || {
         sel1Options: ['Все категории этой игры'],
         sel2Options: ['Все предметы этой игры'],
         sel3Options: ['Все ранги этой игры']
+      };
+      return {
+        sel1Options: [...new Set([...gameSpec.sel1Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel1Options])],
+        sel2Options: [...new Set([...gameSpec.sel2Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel2Options])],
+        sel3Options: [...new Set([...gameSpec.sel3Options, ...COMMON_ACCOUNT_FILTER_OPTIONS.sel3Options])]
       };
     }
 
