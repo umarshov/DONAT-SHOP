@@ -4468,7 +4468,7 @@
       if (wBtn) wBtn.classList.toggle('active', sec === 'WALLET');
       if (sec === 'GAME') renderGamePage();
       if (sec === 'WALLET') renderWalletPage();
-      if (sec === 'ACCOUNTS') { syncAccFormByGame(); syncAccFilterSelectsByGame(); renderAccountsList(); }
+      if (sec === 'ACCOUNTS') { renderAccGameFilterTabs(); syncAccFormByGame(); syncAccFilterSelectsByGame(); renderAccountsList(); }
       if (sec === 'REVIEWS') renderReviewsList();
       if (sec === 'DONATORS') renderDonatorsList();
       if (sec === 'TOURNAMENTS') renderTournamentsList();
@@ -5756,6 +5756,7 @@
       if (donPick) donPick.innerHTML = opts;
       syncAccFormByGame();
       syncAccFilterSelectsByGame();
+      renderAccGameFilterTabs();
     }
 
     function syncAccFormByGame() {
